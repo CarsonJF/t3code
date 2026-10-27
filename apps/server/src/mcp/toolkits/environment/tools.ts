@@ -6,12 +6,17 @@ import {
   McpServerName,
   OrchestratorMcpEnvironmentTarget,
   OrchestratorMcpFailure,
+  ProjectIconColor,
+  ProjectIconOverride,
   ProjectId,
   ServerSettings,
   SecretRef,
   ServerSettingsPatch,
   TrimmedNonEmptyString,
+  ThreadGroup,
+  ThreadGroupId,
 } from "@t3tools/contracts";
+import * as Crypto from "effect/Crypto";
 import * as Schema from "effect/Schema";
 import { Tool, Toolkit } from "effect/ai";
 import * as ServerEnvironment from "../../../environment/ServerEnvironment.ts";
@@ -148,9 +153,57 @@ const McpServerUpdateTool = Tool.make("t3_mcp_server_update", {
     servers: Schema.Record(McpServerName, mcpServerFields(McpValueRead)),
   }),
 }).annotate(Tool.Destructive, true);
+const ThreadGroupsResult = Schema.Struct({
+  groups: Schema.Array(ThreadGroup),
+  projects: Schema.Array(Schema.Struct({ projectId: ProjectId, groupId: ThreadGroupId })),
+});
+const ThreadGroupsReadTool = Tool.make("t3_thread_groups_read", {
+  ...shared,
+  description:
+    "Read this environment's sidebar thread groups and each project's group (projects without one are omitted).",
+  success: ThreadGroupsResult,
+})
+  .annotate(Tool.Readonly, true)
+  .annotate(Tool.Destructive, false);
+const groupColor = Schema.optionalKey(Schema.NullOr(ProjectIconColor));
+const groupIcon = Schema.optionalKey(Schema.NullOr(ProjectIconOverride));
+const ThreadGroupsUpdateTool = Tool.make("t3_thread_groups_update", {
+  ...shared,
+  description:
+    "Edit sidebar thread groups. Live full-access or default caller thread only. Ops apply in order, all or none. `createGroup` returns the new id in `groups`; assign it in a later call. `setProjectGroup` moves the project's future threads only; `groupId: null` ungroups. Deleting a group ungroups its threads.",
+  parameters: Schema.Struct({
+    ops: Schema.Array(
+      Schema.Union([
+        Schema.Struct({
+          type: Schema.Literal("createGroup"),
+          name: ThreadGroup.fields.name,
+          color: groupColor,
+          icon: groupIcon,
+        }),
+        Schema.Struct({
+          type: Schema.Literal("updateGroup"),
+          groupId: ThreadGroupId,
+          name: Schema.optionalKey(ThreadGroup.fields.name),
+          color: groupColor,
+          icon: groupIcon,
+        }),
+        Schema.Struct({ type: Schema.Literal("deleteGroup"), groupId: ThreadGroupId }),
+        Schema.Struct({
+          type: Schema.Literal("setProjectGroup"),
+          projectIds: Schema.Array(ProjectId).check(Schema.isMinLength(1)),
+          groupId: Schema.NullOr(ThreadGroupId),
+        }),
+      ]),
+    ).check(Schema.isMinLength(1), Schema.isMaxLength(50)),
+  }),
+  success: ThreadGroupsResult,
+  dependencies: [...shared.dependencies, Project.ProjectService, Crypto.Crypto],
+}).annotate(Tool.Destructive, true);
 export const EnvironmentToolkit = Toolkit.make(
   EnvironmentReadTool,
   EnvironmentPreferencesTool,
   McpServersReadTool,
   McpServerUpdateTool,
+  ThreadGroupsReadTool,
+  ThreadGroupsUpdateTool,
 );
