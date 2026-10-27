@@ -93,6 +93,7 @@ import {
   ThreadListSnoozedShelfHeader,
   ThreadListWorkingShelfHeader,
 } from "./thread-list-items";
+import { ThreadGroupHeader } from "./thread-group-header";
 import { useThreadRowProviderInstanceResolver } from "./thread-provider-instance";
 import type { ThreadPrPresentation } from "../../state/thread-pr-presentation";
 import { ThreadPrDemandProvider } from "../../state/thread-pr-demand";
@@ -711,6 +712,8 @@ function ThreadNavigationSidebarPane(props: ThreadNavigationSidebarProps) {
           onToggleShowAll: toggleProjectFolderShowAll,
           pane: "sidebar",
         });
+      case "list-thread-group":
+        return <ThreadGroupHeader item={item} pane="sidebar" />;
       case "list-working-shelf":
         return (
           <ThreadListWorkingShelfHeader
