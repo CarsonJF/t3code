@@ -29,6 +29,10 @@ export type ThreadActionMenuId =
   | "share-guest"
   | "move-workspace"
   | "continue-elsewhere"
+  | "group"
+  | "group:none"
+  | "group:new"
+  | `group:set:${string}`
   | "copy"
   | "copy-path"
   | "copy-branch"
@@ -142,6 +146,10 @@ export interface ThreadActionMenuState {
   readonly canTurnIntoProject?: boolean;
   /** Only for the open thread's menu: elsewhere these shortcuts would act on another thread. */
   readonly shortcutLabel?: (command: KeybindingCommand) => string | null;
+  readonly threadGroups?: {
+    readonly groups: ReadonlyArray<{ readonly id: string; readonly name: string }>;
+    readonly currentGroupId: string | null;
+  };
 }
 
 /**
@@ -158,25 +166,28 @@ export type SidebarThreadMenuState = Omit<
 };
 
 /**
- * Local navigation, read markers, and copying remain available to read-only clients. Organize and
- * Hand off are only submenus; their children decide.
+ * Local navigation, read markers, grouping, and copying remain available to read-only clients.
+ * Organize and Hand off are only submenus; their children decide.
  */
 export function threadActionRequiresOperate(action: ThreadActionMenuId): boolean {
-  return ![
-    "find",
-    "organize",
-    "hand-off",
-    "popout",
-    "new-thread-on-branch",
-    "project-settings",
-    "mark-unread",
-    "share-guest",
-    "copy",
-    "copy-path",
-    "copy-branch",
-    "copy-thread",
-    "copy-thread-id",
-  ].includes(action);
+  return (
+    !action.startsWith("group") &&
+    ![
+      "find",
+      "organize",
+      "hand-off",
+      "popout",
+      "new-thread-on-branch",
+      "project-settings",
+      "mark-unread",
+      "share-guest",
+      "copy",
+      "copy-path",
+      "copy-branch",
+      "copy-thread",
+      "copy-thread-id",
+    ].includes(action)
+  );
 }
 
 /**
@@ -535,6 +546,7 @@ export function buildThreadActionMenuItems(
   state: ThreadActionMenuState,
   resolve: MessageResolver = m,
 ): ReadonlyArray<ContextMenuItem<ThreadActionMenuId>> {
+  const { threadGroups } = state;
   const menuItems: ReadonlyArray<ContextMenuItem<ThreadActionMenuId>> = [
     // The way back leads a popped-out thread's menu.
     ...(state.canPopout && state.isPoppedOut
@@ -654,6 +666,28 @@ export function buildThreadActionMenuItems(
             label: resolve(msg("Turn into project")),
             icon: "folder-plus",
             disabled: state.isRunning,
+          },
+        ]
+      : []),
+    ...(threadGroups
+      ? [
+          {
+            id: "group" as const,
+            label: "Move to group",
+            icon: "folder",
+            children: [
+              {
+                id: "group:none" as const,
+                label: "No group",
+                checked: threadGroups.currentGroupId === null,
+              },
+              ...threadGroups.groups.map((group) => ({
+                id: `group:set:${group.id}` as const,
+                label: group.name,
+                checked: group.id === threadGroups.currentGroupId,
+              })),
+              { id: "group:new" as const, label: "New group…", separatorBefore: true },
+            ],
           },
         ]
       : []),
