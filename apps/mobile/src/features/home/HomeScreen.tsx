@@ -94,6 +94,7 @@ import {
   ThreadListSnoozedShelfHeader,
   ThreadListWorkingShelfHeader,
 } from "../threads/thread-list-items";
+import { ThreadGroupHeader } from "../threads/thread-group-header";
 import { useThreadRowProviderInstanceResolver } from "../threads/thread-provider-instance";
 import { useOpenThreadPullRequests } from "../threads/use-open-thread-pull-requests";
 import type { ThreadPrPresentation } from "../../state/thread-pr-presentation";
@@ -736,6 +737,9 @@ export function HomeScreen(props: HomeScreenProps) {
         onToggleShowAll: toggleProjectFolderShowAll,
         pane: sidebarSurface ? "sidebar" : "screen",
       });
+    }
+    if (item.type === "list-thread-group") {
+      return <ThreadGroupHeader item={item} pane={primaryColumn ? "sidebar" : "screen"} />;
     }
     if (item.type === "list-working-shelf") {
       return (

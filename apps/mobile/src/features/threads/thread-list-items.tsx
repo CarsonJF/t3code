@@ -153,6 +153,7 @@ import {
   type ThreadListStatus,
 } from "./threadList";
 import { QueuedMessageIcon } from "./queued-message-icon";
+import { useThreadGroupMenu } from "./thread-group-menu";
 import { shouldFadeThreadRow } from "./thread-row-emphasis";
 import { ThreadSearchMatchExcerpt } from "./thread-search-match";
 import {
@@ -1571,6 +1572,7 @@ export const ThreadListRow = memo(function ThreadListRow(props: {
     }
     onSelectThread(thread);
   }, [firstIssue, issueCount, navigation, onSelectThread, thread]);
+  const threadGroupMenu = useThreadGroupMenu(thread);
   const handleRegenerateTitle = useCallback(
     () => onRegenerateThreadTitle(thread),
     [onRegenerateThreadTitle, thread],
@@ -1811,6 +1813,7 @@ export const ThreadListRow = memo(function ThreadListRow(props: {
             },
           ]
         : []),
+      ...threadGroupMenu.actions,
     ];
     const handOffActions: MenuAction[] = [
       ...(canContinueElsewhere
@@ -1923,6 +1926,7 @@ export const ThreadListRow = memo(function ThreadListRow(props: {
     m,
     swipeActions.secondary,
     thread.branch,
+    threadGroupMenu.actions,
   ]);
   const handleMenuAction = useCallback(
     ({ nativeEvent }: { readonly nativeEvent: { readonly event: string } }) => {
@@ -1930,6 +1934,7 @@ export const ThreadListRow = memo(function ThreadListRow(props: {
         onStartMultiSelect?.(thread);
         return;
       }
+      threadGroupMenu.onAction(nativeEvent.event);
       if (nativeEvent.event === "new-thread-on-branch") onNewThreadOnBranch(thread);
       if (nativeEvent.event === "group:new") addThreadToNewGroup(thread, m);
       if (nativeEvent.event === "group:remove") removeThreadFromGroup(thread, m);
@@ -2018,6 +2023,7 @@ export const ThreadListRow = memo(function ThreadListRow(props: {
       m,
       onNewThreadOnBranch,
       onStartMultiSelect,
+      threadGroupMenu,
       thread,
       navigation,
       handleArchive,
