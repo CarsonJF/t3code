@@ -19,6 +19,7 @@ import { useMemo, useState, useSyncExternalStore } from "react";
 
 import { scopedProjectKey, scopedThreadKey } from "../../lib/scopedEntities";
 import { useOlderSettledShelf, useOlderSettledShelfGrowth } from "../../state/olderSettledShelf";
+import { useCollapsedThreadGroups, useThreadGroupsView } from "../../state/thread-groups";
 import type { PendingNewTask } from "../../state/use-pending-new-tasks";
 import {
   buildThreadListV2Items,
@@ -30,6 +31,7 @@ import {
   type ThreadListV2Item,
 } from "./threadListV2";
 import { computeThreadMoveAvailability } from "./threadOrder";
+import { withThreadGroupSections } from "./thread-group-sections";
 
 /**
  * Screens' select handlers read the content-only key set; a fresh one per list rebuild gave
@@ -393,7 +395,7 @@ export function useThreadListV2(input: {
     input.activeReorderEnvironmentIds,
     activeReorderDisabled,
   );
-  const items = useMemo(() => {
+  const listItems = useMemo(() => {
     const visibleReorderEnvironmentIds = visibleReorderEnvironmentIdsForMask(
       layout.items,
       visibleReorderMask,
@@ -436,6 +438,28 @@ export function useThreadListV2(input: {
     input.shelfPreferencesLoaded,
     messages,
   ]);
+  const threadGroups = useThreadGroupsView();
+  const collapsedThreadGroups = useCollapsedThreadGroups().collapsed;
+  const items = useMemo(
+    () =>
+      withThreadGroupSections({
+        items: listItems,
+        ...threadGroups,
+        collapsedGroupIds: collapsedThreadGroups,
+        selectedThreadKey: input.selectedThreadKey,
+        includeEmptyGroups: input.environmentId === null && input.projectRefs == null,
+        searching: input.searchQuery.trim().length > 0,
+      }),
+    [
+      listItems,
+      threadGroups,
+      collapsedThreadGroups,
+      input.selectedThreadKey,
+      input.environmentId,
+      input.projectRefs,
+      input.searchQuery,
+    ],
+  );
   return { layout, items, contentOnlyThreadKeys, olderSettledShelf };
 }
 
