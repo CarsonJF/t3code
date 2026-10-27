@@ -26,6 +26,10 @@ import { msg } from "gt-react";
 
 import { pickSnoozePreset, resolveSnoozePresets } from "../components/Sidebar.snooze";
 import {
+  handleThreadGroupMenuAction,
+  readThreadGroupMenuState,
+} from "../components/threadGroupMenu";
+import {
   buildThreadActionMenuItems,
   canMarkLatestRunUnread,
   isThreadTriageAction,
@@ -171,10 +175,12 @@ export function useThreadActionMenu(input: {
       canContinueElsewhere:
         threadCanStartHandoff(thread.handoff) && readCanMoveThreads(threadRef.environmentId),
       canTurnIntoProject: canTurnThreadIntoProject(threadRef),
+      threadGroups: readThreadGroupMenuState(thread),
     });
     const run = async (action: ThreadActionMenuId) => {
       const api = readLocalApi();
       if (!api) return;
+      if (await handleThreadGroupMenuAction(action, thread)) return;
       if (
         threadActionRequiresOperate(action) &&
         !(isThreadTriageAction(action)
