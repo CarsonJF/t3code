@@ -48,6 +48,10 @@ vi.mock("../components/ThreadGroupDialog", () => ({
   ungrouped: vi.fn(),
   useSetThreadGroups: () => vi.fn(),
 }));
+vi.mock("../components/threadGroupMenu", () => ({
+  readThreadGroupMenuState: () => undefined,
+  handleThreadGroupMenuAction: async () => false,
+}));
 vi.mock("react", () => ({
   useCallback: (callback: unknown) => callback,
   useMemo: (factory: () => unknown) => factory(),
