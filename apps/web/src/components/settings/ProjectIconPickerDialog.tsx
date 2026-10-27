@@ -14,6 +14,7 @@ import {
   projectIconColorClassName,
 } from "../../projectIconOptions";
 import { cn } from "~/lib/utils";
+import { readIconImage } from "../../lib/iconImage";
 import { lucideIconByName } from "../../lib/lucideIconByName";
 import { ProjectIconGlyph } from "../ProjectFavicon";
 import { Button } from "../ui/button";
@@ -43,6 +44,7 @@ export interface ProjectIconDraft {
   readonly color: ProjectIconColor;
   readonly letters: string;
   readonly emoji: string;
+  readonly imageDataUrl: string | null;
 }
 
 export function initialProjectIconDraft(
@@ -53,14 +55,21 @@ export function initialProjectIconDraft(
   return {
     mode: current?.kind ?? "lucide",
     iconName: current?.kind === "lucide" ? current.name : DEFAULT_ICON,
-    color: current && current.kind !== "emoji" ? current.color : automatic.color,
+    color:
+      current && (current.kind === "lucide" || current.kind === "monogram")
+        ? current.color
+        : automatic.color,
     letters: current?.kind === "monogram" ? current.text : automatic.monogram,
     emoji: current?.kind === "emoji" ? current.emoji : "💻",
+    imageDataUrl: current?.kind === "image" ? current.dataUrl : null,
   };
 }
 
-/** Null when the monogram letters or the emoji are not valid yet. */
+/** Null when the monogram letters or the emoji are not valid yet, or no image is chosen. */
 export function projectIconFromDraft(draft: ProjectIconDraft): ProjectIconOverride | null {
+  if (draft.mode === "image") {
+    return draft.imageDataUrl ? { kind: "image", dataUrl: draft.imageDataUrl } : null;
+  }
   if (draft.mode === "lucide") return { kind: "lucide", name: draft.iconName, color: draft.color };
   if (draft.mode === "emoji") {
     const emoji = firstEmoji(draft.emoji);
@@ -312,7 +321,7 @@ export function ProjectIconPicker({
         value={[draft.mode]}
         onValueChange={(next) => {
           const mode = next[0];
-          if (mode === "lucide" || mode === "emoji" || mode === "monogram") {
+          if (mode === "lucide" || mode === "emoji" || mode === "monogram" || mode === "image") {
             onDraftChange({ ...draft, mode });
           }
         }}
@@ -326,9 +335,12 @@ export function ProjectIconPicker({
         <Toggle value="monogram">
           <T>Monogram</T>
         </Toggle>
+        <Toggle value="image">
+          <T>Image</T>
+        </Toggle>
       </ToggleGroup>
 
-      {draft.mode !== "emoji" ? (
+      {draft.mode === "lucide" || draft.mode === "monogram" ? (
         <div>
           <PickerSectionLabel>
             <T>Color</T>
@@ -361,6 +373,8 @@ export function ProjectIconPicker({
         <LucideIconPane draft={draft} savedIcon={savedIcon} onDraftChange={onDraftChange} />
       ) : draft.mode === "emoji" ? (
         <EmojiPane draft={draft} onDraftChange={onDraftChange} />
+      ) : draft.mode === "image" ? (
+        <ImagePane draft={draft} onDraftChange={onDraftChange} />
       ) : (
         <div className="space-y-1.5">
           <label
@@ -389,6 +403,49 @@ export function ProjectIconPicker({
           </p>
         </div>
       )}
+    </div>
+  );
+}
+
+function ImagePane({
+  draft,
+  onDraftChange,
+}: {
+  readonly draft: ProjectIconDraft;
+  readonly onDraftChange: (draft: ProjectIconDraft) => void;
+}) {
+  const [imageError, setImageError] = useState<string | null>(null);
+  const chooseImage = async (file: File | undefined) => {
+    if (!file) return;
+    try {
+      onDraftChange({ ...draft, imageDataUrl: await readIconImage(file) });
+      setImageError(null);
+    } catch (error) {
+      setImageError(error instanceof Error ? error.message : "That image could not be used.");
+    }
+  };
+  return (
+    <div className="space-y-1.5">
+      <label htmlFor="project-icon-image" className="block text-xs font-medium text-muted-foreground">
+        Image file
+      </label>
+      <Input
+        id="project-icon-image"
+        type="file"
+        accept="image/png,image/jpeg,image/webp,image/svg+xml,image/gif"
+        aria-describedby="project-icon-image-hint"
+        aria-invalid={imageError !== null}
+        onChange={(event) => void chooseImage(event.currentTarget.files?.[0])}
+      />
+      <p
+        id="project-icon-image-hint"
+        className={cn(
+          "text-xs",
+          imageError === null ? "text-muted-foreground" : "text-destructive-foreground",
+        )}
+      >
+        {imageError ?? "PNG, JPEG, WebP, or SVG. It is shrunk to a small square."}
+      </p>
     </div>
   );
 }
@@ -453,7 +510,7 @@ function ProjectIconPickerBody({
           <T>Choose project icon</T>
         </DialogTitle>
         <DialogDescription>
-          <T>Choose an icon, emoji, or monogram.</T>
+          <T>Choose an icon, emoji, monogram, or your own image.</T>
         </DialogDescription>
       </DialogHeader>
       <DialogPanel>
@@ -476,7 +533,9 @@ function ProjectIconPickerBody({
                     ? iconLabel(shown.name)
                     : shown.kind === "emoji"
                       ? gt`Emoji`
-                      : gt`Monogram`}
+                      : shown.kind === "image"
+                        ? gt`Image`
+                        : gt`Monogram`}
                 </div>
               </div>
             </div>
