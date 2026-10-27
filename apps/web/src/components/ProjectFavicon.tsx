@@ -54,6 +54,11 @@ function renderExplicitProjectIcon(
   icon: ProjectIconOverride | null | undefined,
   className?: string,
 ): ReactNode | null {
+  if (icon?.kind === "image") {
+    return (
+      <img src={icon.dataUrl} alt="" className={cn("size-3.5 shrink-0 object-contain", className)} />
+    );
+  }
   if (icon?.kind === "monogram") {
     return <ProjectMonogram text={icon.text} color={icon.color} className={className} />;
   }
