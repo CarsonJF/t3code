@@ -146,10 +146,13 @@ export interface ThreadActionMenuState {
   readonly canTurnIntoProject?: boolean;
   /** Only for the open thread's menu: elsewhere these shortcuts would act on another thread. */
   readonly shortcutLabel?: (command: KeybindingCommand) => string | null;
-  readonly threadGroups?: {
-    readonly groups: ReadonlyArray<{ readonly id: string; readonly name: string }>;
-    readonly currentGroupId: string | null;
-  };
+  /** Groups are saved in server settings, so the caller omits this without `settings:write`. */
+  readonly threadGroups?:
+    | {
+        readonly groups: ReadonlyArray<{ readonly id: string; readonly name: string }>;
+        readonly currentGroupId: string | null;
+      }
+    | undefined;
 }
 
 /**
@@ -166,8 +169,8 @@ export type SidebarThreadMenuState = Omit<
 };
 
 /**
- * Local navigation, read markers, grouping, and copying remain available to read-only clients.
- * Organize and Hand off are only submenus; their children decide.
+ * Local navigation, read markers, and copying remain available to read-only clients; grouping
+ * checks its own grant. Organize and Hand off are only submenus; their children decide.
  */
 export function threadActionRequiresOperate(action: ThreadActionMenuId): boolean {
   return (
