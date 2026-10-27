@@ -67,6 +67,10 @@ import type { SnoozePresetSetting } from "@t3tools/contracts/settings";
 
 import type { ThreadListProvider } from "../../state/thread-list-environments";
 import type { ThreadMoveAvailability } from "./threadOrder";
+import {
+  threadGroupListItemsAreEqual,
+  type ThreadListGroupListItem,
+} from "./thread-group-header-item";
 
 import { relativeTime } from "../../lib/time";
 import type { PendingNewTask } from "../../state/use-pending-new-tasks";
@@ -419,12 +423,14 @@ export type ThreadListRowItem =
   | ThreadListProjectFolderMoreListItem
   | ThreadListWorkingShelfListItem
   | ThreadListSnoozedShelfListItem
-  | ThreadListSettledShelfListItem;
+  | ThreadListSettledShelfListItem
+  | ThreadListGroupListItem;
 
 export function isThreadListRowItem(value: { readonly type: string }): value is ThreadListRowItem {
   return (
     value.type === "list-thread" ||
     value.type === "list-group" ||
+    value.type === "list-thread-group" ||
     value.type === "list-pending" ||
     value.type === "list-project-folder" ||
     value.type === "list-project-folder-more" ||
@@ -499,6 +505,8 @@ export function threadListRowsAreEqual(
         previous.expanded === item.expanded &&
         previous.disabled === item.disabled
       );
+    case "list-thread-group":
+      return previous.type === "list-thread-group" && threadGroupListItemsAreEqual(previous, item);
   }
 }
 
