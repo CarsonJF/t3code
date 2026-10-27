@@ -53,6 +53,15 @@ function renderExplicitProjectIcon(
   project: ProjectFaviconProject,
   className?: string,
 ): ReactNode | null {
+  if (project.projectIcon?.kind === "image") {
+    return (
+      <img
+        src={project.projectIcon.dataUrl}
+        alt=""
+        className={cn("size-3.5 shrink-0 object-contain", className)}
+      />
+    );
+  }
   if (project.projectIcon?.kind === "monogram") {
     return (
       <ProjectMonogram
