@@ -60,6 +60,8 @@ export type T3McpToolSummaryAction =
   | "mcp-server-list"
   | "mcp-server-update"
   | "mcp-server-remove"
+  | "thread-groups-read"
+  | "thread-groups-update"
   | "attachment-prepare"
   | "attachment-discard"
   | "attachment-send"
@@ -446,6 +448,11 @@ const T3_MCP_TOOLS: Readonly<Record<string, T3McpToolDefinition>> = {
   t3_mcp_server_update: tool(
     ["Set up", "Setting up", "Set up", "an MCP server"],
     "mcp-server-update",
+  ),
+  t3_thread_groups_read: tool(["Read", "Reading", "Read", "thread groups"], "thread-groups-read"),
+  t3_thread_groups_update: tool(
+    ["Update", "Updating", "Updated", "thread groups"],
+    "thread-groups-update",
   ),
   t3_thread_launch: tool(["Launch", "Launching", "Launched", "a project thread"], "thread-create"),
   t3_thread_import: tool(
