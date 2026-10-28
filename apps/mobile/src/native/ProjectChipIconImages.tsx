@@ -1,10 +1,4 @@
-import type { ProjectIconColor } from "@t3tools/contracts";
-import {
-  resolveSvgColorScheme,
-  type FaviconColorScheme,
-} from "@t3tools/shared/projectFaviconColorScheme";
-import * as Base64 from "effect/encoding/Base64";
-import * as Result from "effect/Result";
+import type { ProjectColor } from "@t3tools/contracts";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import { AsyncResult, Atom } from "effect/reactivity";
@@ -14,11 +8,10 @@ import Svg, { parse, Rect, SvgAst, Text, type JsxAST } from "react-native-svg";
 import { inlineStyles } from "react-native-svg/css";
 import { useResolveClassNames } from "uniwind";
 
-import { resolveSvgImageSize } from "../features/threads/markdownImageSize";
 import {
   countGlyphs,
+  customProjectColorValues,
   projectIconColorClassNames,
-  type ProjectChipIcon,
   type ProjectIconGlyph,
 } from "../lib/projectIcon";
 
@@ -39,27 +32,25 @@ let nextTileKey = 0;
 let pendingTiles: ReadonlyArray<PendingTile> = [];
 const listeners = new Set<() => void>();
 
-function rasterize(content: TileContent) {
-  return Effect.callback<string, ProjectIconRasterizeError>((resume) => {
-    const remove = () => {
-      pendingTiles = pendingTiles.filter((pending) => pending !== tile);
-      notify();
-    };
-    const tile: PendingTile = {
-      key: nextTileKey++,
-      content,
-      finish(base64) {
-        remove();
-        resume(
-          base64
-            ? Effect.succeed(`data:image/png;base64,${base64.replace(/\s/g, "")}`)
-            : Effect.fail(new ProjectIconRasterizeError({ cause: new Error("No image data") })),
-        );
-      },
-    };
-    pendingTiles = [...pendingTiles, tile];
-    queueMicrotask(notify);
-    return Effect.sync(remove);
+export function projectGlyphKey(glyph: ProjectIconGlyph): string {
+  return JSON.stringify(
+    glyph.kind === "emoji" ? ["emoji", glyph.emoji] : ["monogram", glyph.text, glyph.color],
+  );
+}
+
+function decodeGlyphKey(key: string): ProjectIconGlyph {
+  const [kind, text, color] = JSON.parse(key) as [string, string, ProjectColor];
+  return kind === "emoji" ? { kind: "emoji", emoji: text } : { kind: "monogram", text, color };
+}
+
+function rasterize(key: string): Promise<string> {
+  const existing = tiles.get(key);
+  if (existing) return existing.promise;
+  let resolve!: (uri: string) => void;
+  let reject!: () => void;
+  const promise = new Promise<string>((done, fail) => {
+    resolve = done;
+    reject = fail;
   });
 }
 
@@ -183,20 +174,11 @@ function GlyphCapture(props: { readonly tile: PendingTile }) {
   );
 }
 
-function GlyphTile(props: { readonly glyph: ProjectIconGlyph }) {
-  return props.glyph.kind === "emoji" ? (
-    <Text x={TILE_SIZE / 2} y={TILE_SIZE * 0.8} textAnchor="middle" fontSize={TILE_SIZE * 0.8}>
-      {props.glyph.emoji}
-    </Text>
-  ) : (
-    <MonogramTile text={props.glyph.text} color={props.glyph.color} />
-  );
-}
-
-function MonogramTile(props: { readonly text: string; readonly color: ProjectIconColor }) {
+function MonogramTile(props: { readonly text: string; readonly color: ProjectColor }) {
   const classNames = projectIconColorClassNames(props.color);
   const background = useResolveClassNames(classNames.background);
   const foreground = useResolveClassNames(`font-mono ${classNames.text}`);
+  const custom = customProjectColorValues(props.color);
   const fontSize = TILE_SIZE * (countGlyphs(props.text) === 1 ? 0.6 : 0.515625);
   return (
     <>
@@ -204,13 +186,13 @@ function MonogramTile(props: { readonly text: string; readonly color: ProjectIco
         width={TILE_SIZE}
         height={TILE_SIZE}
         rx={TILE_SIZE * 0.25}
-        fill={String(background.backgroundColor)}
+        fill={String(custom?.background.backgroundColor ?? background.backgroundColor)}
       />
       <Text
         x={TILE_SIZE / 2}
         y={TILE_SIZE / 2 + fontSize * 0.36}
         textAnchor="middle"
-        fill={String(foreground.color)}
+        fill={String(custom?.text.color ?? foreground.color)}
         fontFamily={typeof foreground.fontFamily === "string" ? foreground.fontFamily : undefined}
         fontWeight="700"
         fontSize={fontSize}
