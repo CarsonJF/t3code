@@ -1,5 +1,7 @@
-import type { ProjectIconColor, ProjectIconOverride } from "@t3tools/contracts";
+import { isNamedProjectColor } from "@t3tools/client-runtime/thread-groups";
+import type { ProjectColor, ProjectIconColor, ProjectIconOverride } from "@t3tools/contracts";
 import { msg, type Msg } from "gt-react";
+import type { CSSProperties } from "react";
 
 export const PROJECT_ICON_COLORS: ReadonlyArray<{
   readonly value: ProjectIconColor;
@@ -140,8 +142,13 @@ const PROJECT_ICON_COLOR_CLASSES = Object.fromEntries(
   PROJECT_ICON_COLORS.map(({ value, className }) => [value, className]),
 ) as Record<ProjectIconColor, string>;
 
-export function projectIconColorClassName(color: ProjectIconColor): string {
-  return PROJECT_ICON_COLOR_CLASSES[color];
+/** Empty for a custom color, which `projectIconColorStyle` carries instead. */
+export function projectIconColorClassName(color: ProjectColor): string {
+  return isNamedProjectColor(color) ? PROJECT_ICON_COLOR_CLASSES[color] : "";
+}
+
+export function projectIconColorStyle(color: ProjectColor | null | undefined) {
+  return color && !isNamedProjectColor(color) ? ({ color } satisfies CSSProperties) : undefined;
 }
 
 const PROJECT_ICON_TINT_CLASSES = Object.fromEntries(
@@ -152,9 +159,11 @@ export function projectIconTintClassName(color: ProjectIconColor): string {
   return PROJECT_ICON_TINT_CLASSES[color];
 }
 
-/** The color behind a group, or undefined for no icon or an emoji, which have no color. */
+/** The palette color behind a group; undefined for no icon, an emoji or image, or a custom color. */
 export function groupIconColor(
   icon: ProjectIconOverride | undefined,
 ): ProjectIconColor | undefined {
-  return icon && icon.kind !== "emoji" ? icon.color : undefined;
+  return (icon?.kind === "lucide" || icon?.kind === "monogram") && isNamedProjectColor(icon.color)
+    ? icon.color
+    : undefined;
 }
