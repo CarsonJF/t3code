@@ -1,5 +1,5 @@
 import { deriveProjectIdentity } from "../../projectIdentity";
-import type { ProjectIconColor, ProjectIconOverride } from "@t3tools/contracts";
+import type { ProjectColor, ProjectIconOverride } from "@t3tools/contracts";
 import { T, useGT, useMessages } from "gt-react";
 import { SearchIcon } from "lucide-react";
 import { createElement, useState, type ReactNode } from "react";
@@ -10,12 +10,13 @@ import {
   PROJECT_EMOJI_CATEGORIES,
   PROJECT_EMOJIS,
   PROJECT_ICON_CATEGORIES,
-  PROJECT_ICON_COLORS,
   projectIconColorClassName,
+  projectIconColorStyle,
 } from "../../projectIconOptions";
 import { cn } from "~/lib/utils";
 import { readIconImage } from "../../lib/iconImage";
 import { lucideIconByName } from "../../lib/lucideIconByName";
+import { ColorPicker } from "../ColorPicker";
 import { ProjectIconGlyph } from "../ProjectFavicon";
 import { Button } from "../ui/button";
 import {
@@ -41,7 +42,7 @@ const GRID_CLASS_NAME = "grid grid-cols-[repeat(auto-fill,minmax(2.25rem,1fr))] 
 export interface ProjectIconDraft {
   readonly mode: ProjectIconOverride["kind"];
   readonly iconName: string;
-  readonly color: ProjectIconColor;
+  readonly color: ProjectColor;
   readonly letters: string;
   readonly emoji: string;
   readonly imageDataUrl: string | null;
@@ -99,11 +100,13 @@ function IconGrid({
   names,
   selected,
   colorClassName,
+  colorStyle,
   onSelect,
 }: {
   readonly names: ReadonlyArray<string>;
   readonly selected: string;
   readonly colorClassName: string;
+  readonly colorStyle: ReturnType<typeof projectIconColorStyle>;
   readonly onSelect: (name: string) => void;
 }) {
   return (
@@ -118,6 +121,7 @@ function IconGrid({
             OPTION_CLASS_NAME,
             selected === name && [SELECTED_OPTION_CLASS_NAME, colorClassName],
           )}
+          style={selected === name ? colorStyle : undefined}
           onClick={() => onSelect(name)}
         >
           <PickerIcon name={name} />
@@ -141,6 +145,7 @@ function LucideIconPane({
   const [query, setQuery] = useState("");
   const matches = filterProjectIconNames(query);
   const colorClassName = projectIconColorClassName(draft.color);
+  const colorStyle = projectIconColorStyle(draft.color);
   const select = (iconName: string) => onDraftChange({ ...draft, iconName });
   // A saved or picked icon outside the sections stays visible at the top.
   const current = [...new Set([draft.iconName, savedIcon])].filter(
@@ -182,6 +187,7 @@ function LucideIconPane({
                   names={matches}
                   selected={draft.iconName}
                   colorClassName={colorClassName}
+                  colorStyle={colorStyle}
                   onSelect={select}
                 />
               ) : (
@@ -200,6 +206,7 @@ function LucideIconPane({
                       names={current}
                       selected={draft.iconName}
                       colorClassName={colorClassName}
+                      colorStyle={colorStyle}
                       onSelect={select}
                     />
                   </section>
@@ -211,6 +218,7 @@ function LucideIconPane({
                       names={category.icons}
                       selected={draft.iconName}
                       colorClassName={colorClassName}
+                      colorStyle={colorStyle}
                       onSelect={select}
                     />
                   </section>
@@ -307,7 +315,6 @@ export function ProjectIconPicker({
   readonly preview: ReactNode;
 }) {
   const gt = useGT();
-  const m = useMessages();
   const validMonogram = isValidProjectMonogram(
     draft.letters.normalize("NFKC").trim().toUpperCase(),
   );
@@ -345,27 +352,11 @@ export function ProjectIconPicker({
           <PickerSectionLabel>
             <T>Color</T>
           </PickerSectionLabel>
-          <div className="flex flex-wrap" role="group" aria-label={gt`Icon color`}>
-            {PROJECT_ICON_COLORS.map((option) => (
-              <button
-                key={option.value}
-                type="button"
-                aria-label={m(option.label)}
-                aria-pressed={draft.color === option.value}
-                className="flex size-6 items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
-                onClick={() => onDraftChange({ ...draft, color: option.value })}
-              >
-                <span
-                  className={cn(
-                    "size-3.5 rounded-full",
-                    option.swatchClassName,
-                    draft.color === option.value &&
-                      "ring-2 ring-foreground/80 ring-offset-2 ring-offset-popover",
-                  )}
-                />
-              </button>
-            ))}
-          </div>
+          <ColorPicker
+            label={gt`Icon color`}
+            value={draft.color}
+            onChange={(color) => onDraftChange({ ...draft, color })}
+          />
         </div>
       ) : null}
 
