@@ -4,6 +4,7 @@ import {
   MessageId,
   type ModelSelection,
   ThreadId,
+  totLaunchedThreadId,
   OrchestratorMcpFailure,
   type OrchestrationV2ThreadLaunchWorkspaceStrategy,
   ProjectId,
@@ -30,6 +31,7 @@ import * as Project from "../../../project/ProjectService.ts";
 import * as ProjectCloneTracker from "../../../project/ProjectCloneTracker.ts";
 import { mutateProjectWithClone } from "../../../project/ProjectMutation.ts";
 import * as ManagedProjectFolders from "../../../project/ManagedProjectFolders.ts";
+import * as TotService from "../../../tots/TotService.ts";
 import * as Repositories from "../../../sourceControl/SourceControlRepositoryService.ts";
 import * as GitVcsDriver from "../../../vcs/GitVcsDriver.ts";
 import * as ServerSettings from "../../../serverSettings.ts";
@@ -47,6 +49,7 @@ import {
   refuseAgentModePick,
   resolveRuntimeMode,
 } from "../../delegatedTaskModes.ts";
+import { readTotCaller, refuseTots } from "../../totCaller.ts";
 import * as McpInvocationContext from "../../McpInvocationContext.ts";
 import * as McpToolAccess from "../../McpToolAccess.ts";
 import * as OrchestrationMcp from "../../OrchestratorMcpService.ts";
@@ -252,7 +255,17 @@ const launchesThread = McpToolAccess.startsThreads(
         input.clientRequestId === undefined
           ? yield* newCommandId()
           : yield* launchCommandId(scope.requestNamespace, input.clientRequestId);
-      const threadId = ThreadId.make(commandId);
+      // A Tot's launches carry its id, so every client leaves them to it.
+      const tot = yield* readTotCaller();
+      const threadId = Option.isSome(tot)
+        ? totLaunchedThreadId(tot.value.totId, commandId)
+        : ThreadId.make(commandId);
+      // A Tot's own folder makes any agent there act as that Tot.
+      if (Option.isSome(tot) && input.projectId === undefined && input.scratch !== true)
+        return yield* new OrchestratorMcpFailure({
+          code: "invalid_request",
+          message: "A Tot must pass projectId or scratch:true.",
+        });
       const messageId = MessageId.make(commandId);
       const attachments = input.attachments ?? [];
       if (input.generateTitle === true && !input.message?.trim() && attachments.length === 0)
@@ -299,6 +312,15 @@ const launchesThread = McpToolAccess.startsThreads(
               ),
             )).projectId
           : yield* resolveProjectId(context, input.projectId);
+      if (
+        Option.isSome(tot) &&
+        (yield* (yield* TotService.TotService).list).some((each) => each.projectId === projectId)
+      )
+        return yield* new OrchestratorMcpFailure({
+          code: "invalid_request",
+          message:
+            "Nothing launches into a Tot's own folder. Pass another projectId or scratch:true.",
+        });
       // A retry of an accepted launch replays it: it keeps the model it started
       // with and skips the checks only a new launch needs, which the project
       // may no longer pass, such as a base branch deleted since.
@@ -493,6 +515,15 @@ const launchesThread = McpToolAccess.startsThreads(
           )?.supportedRuntimeModes,
         });
       }
+      // Watched before it starts, so the Tot hears about its first transition.
+      if (Option.isSome(tot) && tot.value.via === "local")
+        yield* (yield* TotService.TotService)
+          .addWatch(tot.value.totId, {
+            environmentId: scope.environmentId,
+            threadId,
+            reason: "launched",
+          })
+          .pipe(Effect.mapError(unavailable));
       const result = yield* ThreadMessageIntake.launchThread({
         commandId,
         threadId,
@@ -577,6 +608,16 @@ export const layer = McpToolAccess.toLayer(ProjectToolkit, {
     launchesThread,
     (input, environmentId, launched) =>
       Effect.gen(function* () {
+        // A Tot here hears about what it launched on a linked environment too.
+        const tot = yield* readTotCaller();
+        if (Option.isSome(tot) && tot.value.via === "local")
+          yield* (yield* TotService.TotService)
+            .addWatch(tot.value.totId, {
+              environmentId,
+              threadId: launched.threadId,
+              reason: "launched",
+            })
+            .pipe(Effect.mapError(unavailable));
         const { scope, threads, caller } = yield* loadCaller();
         const forwarding = yield* Effect.serviceOption(PeerForwarding.PeerForwarding);
         // A task or a workflow step there belongs to its run here, not to a group.
@@ -806,6 +847,7 @@ export const layer = McpToolAccess.toLayer(ProjectToolkit, {
   ),
   t3_project_delete: McpToolAccess.writesEnvironment((input) =>
     Effect.gen(function* () {
+      yield* refuseTots("A Tot cannot delete projects. Archive or settle their threads instead.");
       const folders = yield* ManagedProjectFolders.ManagedProjectFolders;
       if (yield* folders.isScratchProject(input.projectId))
         return yield* new OrchestratorMcpFailure({
