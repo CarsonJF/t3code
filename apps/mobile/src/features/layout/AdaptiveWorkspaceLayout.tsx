@@ -295,7 +295,7 @@ function AdaptiveWorkspaceLayoutContent(
   const selectedTabUsesColumns = useWorkspaceTabsSelector((state) =>
     workspaceUsesColumns(state.selectedTab),
   );
-  // Settings and Usage occupy the workspace rather than a list/detail pair.
+  // Settings and the page tabs (Usage, Tots, Workflows) occupy the workspace rather than a list/detail pair.
   const androidSettingsOpen = useAndroidWorkspaceRoot()?.settingsOpen ?? false;
   const safeAreaInsets = useSafeAreaInsets();
   const workspacePage =
