@@ -28,7 +28,8 @@ import { normalizeAnswerKeys, queueEntry } from "./handlers.ts";
 import { ThreadToolkit } from "./tools.ts";
 
 const homeThread = ThreadId.make("tot:home:current");
-const worker = ThreadId.make("thread:worker");
+const worker = ThreadId.make("tot-launched:home:c1");
+const unmanaged = ThreadId.make("thread:supervised");
 const approval = RuntimeRequestId.make("request:approval");
 
 const harness = (callerThread: ThreadId) => {
@@ -47,6 +48,7 @@ const harness = (callerThread: ThreadId) => {
       capabilities: new Set(["orchestration" as const]),
     }),
     Layer.mock(TotService.TotService)({
+      list: Effect.succeed([{ ...DEFAULT_HOME_TOT, threadId: homeThread }]),
       totForThread: (threadId) =>
         Effect.succeed(
           threadId === homeThread
@@ -179,3 +181,20 @@ it("normalizeAnswerKeys unwraps a quoted key only when it uniquely matches a que
     expect(normalizeAnswerKeys(answers, new Set(ids))).toBe(answers);
   }
 });
+
+it.effect("a Tot approves only in threads it launched or watches", () =>
+  Effect.gen(function* () {
+    const { call, dispatched } = harness(homeThread);
+    const result = yield* call({
+      action: "respond",
+      threadId: unmanaged,
+      requestId: approval,
+      decision: "accept",
+    });
+    expect(result).toMatchObject({
+      code: "capability_denied",
+      message: "A Tot approves requests only in threads it launched or watches.",
+    });
+    expect(dispatched).toHaveLength(0);
+  }),
+);
