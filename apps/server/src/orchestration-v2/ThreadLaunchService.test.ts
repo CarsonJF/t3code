@@ -7,6 +7,7 @@ import {
   ProviderDriverKind,
   ProviderInstanceId,
   ThreadId,
+  DEFAULT_HOME_TOT,
 } from "@t3tools/contracts";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
@@ -845,6 +846,29 @@ it.live("refuses a new worktree whose explicit branch already exists", () =>
           "feature/taken",
           "ThreadLaunchBranchExistsError",
         ]);
+      }).pipe(Effect.provide(fixture.layer));
+    }),
+  ),
+);
+
+it.live("keeps a Tot's project to the Tot's own thread", () =>
+  withGitRepo("launch-tot-project-", ({ repo }) =>
+    Effect.gen(function* () {
+      const fixture = makeLaunchFixture({
+        workspaceRoot: repo,
+        serverSettings: { tots: [{ ...DEFAULT_HOME_TOT, projectId }] },
+      });
+      yield* Effect.gen(function* () {
+        const launches = yield* ThreadLaunch.ThreadLaunchService;
+        const refused = yield* launches
+          .launch(launchInput({ command: "tot-project-extra", thread: "thread:extra" }))
+          .pipe(Effect.flip);
+        assert.include(String(refused.cause), "Home");
+        const own = yield* launches.launch({
+          ...launchInput({ command: "tot-project-own", thread: "tot:home:own" }),
+          title: "Home",
+        });
+        assert.equal(own.threadId, "tot:home:own");
       }).pipe(Effect.provide(fixture.layer));
     }),
   ),
