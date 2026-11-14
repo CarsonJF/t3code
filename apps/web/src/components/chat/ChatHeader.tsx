@@ -1,5 +1,6 @@
 import {
   AuthOrchestrationOperateScope,
+  isGroupChatThreadId,
   parseTotThreadId,
   type EnvironmentId,
   type ScopedThreadRef,
@@ -94,7 +95,8 @@ export const ChatHeader = memo(function ChatHeader({
 }: ChatHeaderProps) {
   const gt = useGT();
   // A Tot's thread is the Tot: no project, no title (the hero names it), renamed with the Tot.
-  const isTotThread = parseTotThreadId(activeThreadId) !== null;
+  const isTotThread =
+    parseTotThreadId(activeThreadId) !== null || isGroupChatThreadId(activeThreadId);
   const projects = useProjects();
   const projectGroupingSettings = useClientSettings(selectProjectGroupingSettings);
   const activeProjectName = activeProject
