@@ -1,5 +1,6 @@
 export * from "./baseSchemas.ts";
 export * from "./canonicalDigest.ts";
+export * from "./groupChats.ts";
 export * from "./tots.ts";
 export * from "./assistantCitations.ts";
 export * from "./composerContext.ts";
