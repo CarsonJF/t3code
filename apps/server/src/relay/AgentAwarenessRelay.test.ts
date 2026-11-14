@@ -286,8 +286,7 @@ const makeTestRelay = Effect.fnUntraced(function* (
       ),
     ),
     Effect.provideService(FetchHttpClient.Fetch, fetch),
-    Effect.provide(layerPlatform),
-    Effect.provide(ServerSettings.layerTest()),
+    Effect.provide(Layer.merge(layerPlatform, ServerSettings.layerTest())),
   );
   return {
     relay,
