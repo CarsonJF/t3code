@@ -402,6 +402,40 @@ export function AppearanceSettingsPanel() {
             />
           }
         />
+        {isElectron ? (
+          <SettingsRow
+            {...searchableSetting("minimap-system-audio")}
+            description={gt`When the minimap is in view, automatically follow all audio on this device, including calls and alerts. Screen access is required to start. Video stops immediately. Audio stays on this device and is never saved.`}
+            control={
+              <Switch
+                checked={syncAudio}
+                onCheckedChange={setSyncAudio}
+                aria-label={searchableSetting("minimap-system-audio").title}
+              />
+            }
+          />
+        ) : null}
+        <SettingsRow
+          {...searchableSetting("animate-tot-avatars")}
+          description="Tot faces move in a Tot's own thread and when you hover them. Off keeps them still."
+          resetAction={
+            settings.animateTotAvatars !== DEFAULT_UNIFIED_SETTINGS.animateTotAvatars ? (
+              <SettingResetButton
+                label="Tot avatar animation"
+                onClick={() =>
+                  updateSettings({ animateTotAvatars: DEFAULT_UNIFIED_SETTINGS.animateTotAvatars })
+                }
+              />
+            ) : null
+          }
+          control={
+            <Switch
+              checked={settings.animateTotAvatars}
+              onCheckedChange={(checked) => updateSettings({ animateTotAvatars: Boolean(checked) })}
+              aria-label="Animate Tot avatars"
+            />
+          }
+        />
         <AdvancedSettings
           targetIds={[
             searchableSetting("panel-animations").id,
