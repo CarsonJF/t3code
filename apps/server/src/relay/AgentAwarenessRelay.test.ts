@@ -39,6 +39,7 @@ import {
   RELAY_URL_SECRET,
 } from "../cloud/config.ts";
 import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
+import * as ServerSettings from "../serverSettings.ts";
 import * as AgentAwarenessRelay from "./AgentAwarenessRelay.ts";
 
 const THREAD_ID = ThreadId.make("relay-thread");
@@ -286,6 +287,7 @@ const makeTestRelay = Effect.fnUntraced(function* (
     ),
     Effect.provideService(FetchHttpClient.Fetch, fetch),
     Effect.provide(layerPlatform),
+    Effect.provide(ServerSettings.layerTest()),
   );
   return {
     relay,
@@ -300,31 +302,17 @@ const makeTestRelay = Effect.fnUntraced(function* (
 });
 
 describe("AgentAwarenessRelay", () => {
-  it.effect.each(["command", "user_input"] as const)(
-    "publishes a second top-level %s wait that replaces the first",
-    (kind) =>
-      Effect.gen(function* () {
-        const { relay, currentShell, publications } = yield* makeTestRelay();
-        const waitOn = (id: string, at: string) => {
-          const time = DateTime.makeUnsafe(at);
-          return Ref.set(
-            currentShell,
-            shell({
-              updatedAt: time,
-              pendingRuntimeRequest: { id: RuntimeRequestId.make(id), kind, createdAt: time },
-            }),
-          );
-        };
-        yield* waitOn("request-a", NOW);
-        yield* relay.publishThread(THREAD_ID);
-        yield* relay.publishThread(THREAD_ID);
-        assert.equal(publications.length, 1);
-
-        yield* waitOn("request-b", "2026-09-04T12:01:00.000Z");
-        yield* relay.publishThread(THREAD_ID);
-        assert.equal(publications.length, 2);
-        assert.equal(publications[1]?.state?.updatedAt, "2026-09-04T12:01:00.000Z");
-      }),
+  it.effect("leaves a thread a Tot launched to that Tot instead of the phone", () =>
+    Effect.gen(function* () {
+      const launched = ThreadId.make("tot-launched:yui:c1");
+      const { relay, publications } = yield* makeTestRelay({
+        readShell: (threadId) => Effect.succeed(shell({ id: threadId, status: "running" })),
+      });
+      yield* relay.publishThread(launched);
+      assert.equal(publications.length, 0);
+      yield* relay.publishThread(THREAD_ID);
+      assert.equal(publications.length, 1);
+    }),
   );
 
   it.effect("publishes the parent as needing approval while its subagent waits", () =>

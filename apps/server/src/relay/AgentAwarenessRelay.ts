@@ -1,11 +1,13 @@
 import { makeForegroundWorkTracker } from "../orchestration-v2/foregroundWork.ts";
 import type { AgentAwarenessThread } from "../orchestration-v2/ProjectionStore.ts";
+import * as ServerSettings from "../serverSettings.ts";
 import {
   isListedThreadLineage,
   ThreadId,
   type EnvironmentId,
   type OrchestrationV2DomainEvent,
   type Project,
+  isQuietTotThread,
 } from "@t3tools/contracts";
 import {
   RelayApi,
@@ -459,6 +461,7 @@ export const makeWithSource = Effect.fn("AgentAwarenessRelay.makeWithSource")(fu
 }: AgentAwarenessSource) {
   const secrets = yield* ServerSecretStore.ServerSecretStore;
   const serverEnvironment = yield* ServerEnvironment.ServerEnvironmentIdentity;
+  const serverSettings = yield* ServerSettings.ServerSettingsService;
   const random = yield* SecureRandom.SecureRandom;
   const signingKey = yield* EnvironmentSigningKey;
   const scope = yield* Effect.scope;
@@ -606,6 +609,12 @@ export const makeWithSource = Effect.fn("AgentAwarenessRelay.makeWithSource")(fu
   });
 
   const publishThreadUnsafe = Effect.fn("publishThreadUnsafe")(function* (threadId: ThreadId) {
+    // A Tot hears about the threads it launched; the phone does not.
+    const tots = yield* serverSettings.getSettings.pipe(
+      Effect.map((settings) => settings.tots),
+      Effect.orElseSucceed(() => null),
+    );
+    if (isQuietTotThread(threadId, tots)) return;
     const publishAgentActivity = yield* readPublishAgentActivityEnabled;
     if (!publishAgentActivity) {
       yield* cancelPublishRetries;
