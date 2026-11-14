@@ -571,6 +571,95 @@ it.effect("waitForThread until attention returns when the run stops for an appro
   }).pipe(Effect.provide(layer));
 });
 
+it.effect("waitForThread until attention wakes for an approval a running run opens", () => {
+  const projectId = ProjectId.make("project:thread-management:wait-request");
+  const threadId = ThreadId.make("thread:thread-management:wait-request");
+  const layer = makeLayer();
+
+  return Effect.gen(function* () {
+    const orchestrator = yield* Orchestrator.OrchestratorV2;
+    const eventSink = yield* EventSink.EventSinkV2;
+    const threads = yield* ThreadManagementService.ThreadManagementService;
+    const now = yield* DateTime.now;
+
+    yield* orchestrator.dispatch({
+      type: "thread.create",
+      commandId: CommandId.make("wait-request:create"),
+      threadId,
+      projectId,
+      title: "Running approval",
+      modelSelection,
+      runtimeMode: "full-access",
+      interactionMode: "default",
+      branch: null,
+      worktreePath: null,
+      createdBy: "user",
+      creationSource: "web",
+    });
+    yield* orchestrator.dispatch({
+      type: "message.dispatch",
+      commandId: CommandId.make("wait-request:message"),
+      threadId,
+      messageId: MessageId.make("wait-request:message"),
+      text: "Run a command",
+      attachments: [],
+      dispatchMode: { type: "start_immediately" },
+      createdBy: "user",
+      creationSource: "web",
+    });
+    const run = (yield* orchestrator.getThreadProjection(threadId)).runs[0]!;
+    // Claude keeps the run running while a command waits for approval.
+    yield* eventSink.write({
+      events: [
+        {
+          id: EventId.make("wait-request:run-running"),
+          type: "run.updated",
+          threadId,
+          runId: run.id,
+          occurredAt: now,
+          payload: { ...run, status: "running", startedAt: now },
+        },
+      ],
+    });
+
+    const attentive = yield* threads
+      .waitForThread({ projectId, threadId, runId: run.id, timeoutMs: 60_000, untilAttention: true })
+      .pipe(Effect.forkChild);
+    yield* TestClock.adjust("50 millis");
+    expect(attentive.pollUnsafe()).toBeUndefined();
+
+    const request = (id: string, kind: "dynamic_tool_call" | "command") => ({
+      id: EventId.make(`wait-request:${id}`),
+      type: "runtime-request.updated" as const,
+      threadId,
+      runId: run.id,
+      occurredAt: now,
+      payload: {
+        id: RuntimeRequestId.make(id),
+        nodeId: run.rootNodeId!,
+        providerTurnId: null,
+        nativeRequestRef: null,
+        kind,
+        status: "pending" as const,
+        responseCapability: { type: "message" as const },
+        createdAt: now,
+        resolvedAt: null,
+      },
+    });
+    // An app's tool call is the client's to answer, so the approval behind it is the one reported.
+    yield* eventSink.write({
+      events: [request("request:app", "dynamic_tool_call"), request("request:echo", "command")],
+    });
+
+    expect(yield* Fiber.join(attentive)).toMatchObject({
+      timedOut: false,
+      run: { id: run.id, status: "running" },
+      attention: "approval",
+      attentionRequestId: "request:echo",
+    });
+  }).pipe(Effect.provide(layer));
+});
+
 it.effect("forceStopThread refuses once a newer run has started without killing anything", () => {
   const projectId = ProjectId.make("project:thread-management:force-stop");
   const threadId = ThreadId.make("thread:thread-management:force-stop");
