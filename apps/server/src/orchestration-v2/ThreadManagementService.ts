@@ -213,8 +213,8 @@ export interface ThreadManagementWaitInput {
    * its agent waits to be woken, and submit it from a later turn.
    */
   readonly untilOutput?: boolean;
-  /** Return as soon as the run leaves the queue: it started, or Send now moved its message. */
-  readonly untilStarted?: boolean;
+  /** Also return when the run stops to wait on a question or an approval. */
+  readonly untilAttention?: boolean;
 }
 
 export interface ThreadManagementWaitResult {
@@ -224,6 +224,8 @@ export interface ThreadManagementWaitResult {
   readonly timedOut: boolean;
   /** With `untilDelegatedWorkSettled`, once settled: the run with the thread's final answer. */
   readonly resultRun?: OrchestrationV2Run;
+  /** With `untilAttention`: what the waiting run asks for. */
+  readonly attention?: "question" | "approval";
 }
 
 export interface ThreadManagementInterruptInput {
@@ -1449,6 +1451,13 @@ const make = Effect.gen(function* () {
       runs: ReadonlyArray<OrchestrationV2Run>,
     ) {
       const current = yield* outcome(runs);
+      if (input.untilAttention === true && current.run.status === "waiting") {
+        const { runtimeRequests } = yield* getProjectThreadRecords(input, ["runtimeRequests"]);
+        const asked = runtimeRequests.find((request) => request.status === "pending");
+        const attention: "question" | "approval" | undefined =
+          asked === undefined ? undefined : asked.kind === "user_input" ? "question" : "approval";
+        return { ...current, settled: true, resultRun: undefined, attention };
+      }
       // Only the runs whose work holds this wait open can ask its caller a question.
       const delegated =
         current.settled && untilDelegatedWorkSettled
@@ -1459,14 +1468,21 @@ const make = Effect.gen(function* () {
           delegated?.runs ?? [current.run],
         );
         if (canonicalJsonDigest(pendingQuestionRequestIds) !== input.questionCursor) {
-          return { ...current, settled: true, resultRun: undefined, pendingQuestionRequestIds };
+          return {
+            ...current,
+            settled: true,
+            resultRun: undefined,
+            pendingQuestionRequestIds,
+            attention: undefined,
+          };
         }
       }
-      if (!delegated) return { ...current, resultRun: undefined };
+      if (!delegated) return { ...current, resultRun: undefined, attention: undefined };
       return {
         ...current,
         settled: delegated.resultRun !== undefined,
         resultRun: delegated.resultRun,
+        attention: undefined,
       };
     });
     const settledResult = (current: Effect.Success<ReturnType<typeof evaluate>>) => ({
@@ -1477,6 +1493,7 @@ const make = Effect.gen(function* () {
         ? { pendingQuestionRequestIds: current.pendingQuestionRequestIds }
         : {}),
       ...(current.resultRun === undefined ? {} : { resultRun: current.resultRun }),
+      ...(current.attention === undefined ? {} : { attention: current.attention }),
     });
     const initial = yield* evaluate(runs);
     if (initial.settled) return settledResult(initial);
