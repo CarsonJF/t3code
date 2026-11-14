@@ -12,6 +12,7 @@ import {
   ProviderInstanceId,
   ProviderThreadId,
   ProviderTurnId,
+  RuntimeRequestId,
   ThreadId,
   TurnItemId,
 } from "@t3tools/contracts";
@@ -473,6 +474,95 @@ it.effect(
     }).pipe(Effect.provide(layer));
   },
 );
+
+it.effect("waitForThread until attention returns when the run stops for an approval", () => {
+  const projectId = ProjectId.make("project:thread-management:wait-attention");
+  const threadId = ThreadId.make("thread:thread-management:wait-attention");
+  const layer = makeLayer();
+
+  return Effect.gen(function* () {
+    const orchestrator = yield* Orchestrator.OrchestratorV2;
+    const eventSink = yield* EventSink.EventSinkV2;
+    const threads = yield* ThreadManagementService.ThreadManagementService;
+    const now = yield* DateTime.now;
+
+    yield* orchestrator.dispatch({
+      type: "thread.create",
+      commandId: CommandId.make("wait-attention:create"),
+      threadId,
+      projectId,
+      title: "Attention",
+      modelSelection,
+      runtimeMode: "full-access",
+      interactionMode: "default",
+      branch: null,
+      worktreePath: null,
+      createdBy: "user",
+      creationSource: "web",
+    });
+    yield* orchestrator.dispatch({
+      type: "message.dispatch",
+      commandId: CommandId.make("wait-attention:message"),
+      threadId,
+      messageId: MessageId.make("wait-attention:message"),
+      text: "Run something that needs approval",
+      attachments: [],
+      dispatchMode: { type: "start_immediately" },
+      createdBy: "user",
+      creationSource: "web",
+    });
+    const run = (yield* orchestrator.getThreadProjection(threadId)).runs[0]!;
+
+    const attentive = yield* threads
+      .waitForThread({ projectId, threadId, runId: run.id, timeoutMs: 60_000, untilAttention: true })
+      .pipe(Effect.forkChild);
+    const plain = yield* threads
+      .waitForThread({ projectId, threadId, runId: run.id, timeoutMs: 60_000 })
+      .pipe(Effect.forkChild);
+    yield* TestClock.adjust("50 millis");
+    expect(attentive.pollUnsafe()).toBeUndefined();
+
+    yield* eventSink.write({
+      events: [
+        {
+          id: EventId.make("wait-attention:request"),
+          type: "runtime-request.updated",
+          threadId,
+          runId: run.id,
+          occurredAt: now,
+          payload: {
+            id: RuntimeRequestId.make("request:wait-attention"),
+            nodeId: run.rootNodeId!,
+            providerTurnId: null,
+            nativeRequestRef: null,
+            kind: "command",
+            status: "pending",
+            responseCapability: { type: "message" },
+            createdAt: now,
+            resolvedAt: null,
+          },
+        },
+        {
+          id: EventId.make("wait-attention:run-waiting"),
+          type: "run.updated",
+          threadId,
+          runId: run.id,
+          occurredAt: now,
+          payload: { ...run, status: "waiting", startedAt: now },
+        },
+      ],
+    });
+
+    expect(yield* Fiber.join(attentive)).toMatchObject({
+      timedOut: false,
+      run: { id: run.id, status: "waiting" },
+      attention: "approval",
+    });
+    // Without the option the wait holds on for the run's end, as before.
+    yield* TestClock.adjust("61 seconds");
+    expect(yield* Fiber.join(plain)).toMatchObject({ timedOut: true });
+  }).pipe(Effect.provide(layer));
+});
 
 it.effect("forceStopThread refuses once a newer run has started without killing anything", () => {
   const projectId = ProjectId.make("project:thread-management:force-stop");
