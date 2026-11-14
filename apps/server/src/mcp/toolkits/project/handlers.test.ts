@@ -14,6 +14,10 @@ import {
   type OrchestrationV2ThreadShell,
   type RuntimeMode,
   type ServerProvider,
+  DEFAULT_HOME_TOT,
+  TotId,
+  type Tot,
+  type TotWatch,
 } from "@t3tools/contracts";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -31,6 +35,7 @@ import * as ManagedProjectFolders from "../../../project/ManagedProjectFolders.t
 import * as Project from "../../../project/ProjectService.ts";
 import * as DocumentText from "../../../provider/DocumentText.ts";
 import * as ProviderRegistryMock from "../../../provider/testUtils/providerRegistryMock.ts";
+import * as TotTestkit from "../../../tots/TotTestkit.ts";
 import * as GitVcsDriver from "../../../vcs/GitVcsDriver.ts";
 import * as McpInvocationContext from "../../McpInvocationContext.ts";
 import * as McpToolAccess from "../../McpToolAccess.ts";
@@ -62,6 +67,12 @@ const clientLaunchHarness = (input: {
   readonly isScratchProject?: (projectId: ProjectId) => boolean;
   readonly onDeleteProject?: (projectId: ProjectId) => void;
   readonly importThread?: ThreadImportService.ThreadImportService["Service"]["importThread"];
+  /** Calls as this scope instead of a plain full client. */
+  readonly invocation?: Partial<McpInvocationContext.McpInvocationScope>;
+  /** The calling thread's shell, for a thread caller. */
+  readonly callerShell?: OrchestrationV2ThreadShell;
+  /** Tots on this environment, and where their watches land. */
+  readonly tots?: { readonly list: ReadonlyArray<Tot>; readonly watches: Array<TotWatch> };
 }) => {
   const projectId = ProjectId.make("project:client-target");
   const modelSelection = {
@@ -136,6 +147,8 @@ const clientLaunchHarness = (input: {
         // A thread exists once a launch started it.
         getThreadShell: (threadId) => {
           if (threadId === input.callerThread?.id) return Effect.succeed(input.callerThread);
+          if (input.callerShell !== undefined && threadId === input.callerShell.id)
+            return Effect.succeed(input.callerShell);
           const launch = input.launched.find((candidate) => candidate.threadId === threadId);
           return Effect.succeed(
             launch === undefined
@@ -268,11 +281,10 @@ const clientLaunchHarness = (input: {
             }
           : undefined,
       issuedAt: 0,
-      capabilities: new Set([
-        "orchestration" as const,
-        ...(input.pullRequests ? ["pull-requests" as const] : []),
-      ]),
+      capabilities: new Set(["orchestration" as const]),
+      ...input.invocation,
     }),
+    TotTestkit.totsLayer(input.tots?.list ?? [], input.tots?.watches),
     DocumentText.layer.pipe(Layer.provideMerge(NodeServices.layer)),
   );
 
@@ -1081,4 +1093,128 @@ it.effect("a project read reports the automatic pull that Settings applies", () 
       expect(result.at(-1)?.result).toMatchObject({ id: projectId, autoPull: true });
     }),
   ),
+);
+
+const yuiThread = ThreadId.make("tot:yui:current");
+const yui: Tot = {
+  ...DEFAULT_HOME_TOT,
+  id: TotId.make("yui"),
+  name: "Yui",
+  threadId: yuiThread,
+  projectId: ProjectId.make("project:yui"),
+};
+
+const launchAs = Effect.fn("test.launchAs")(function* (
+  options: {
+    readonly invocation: Partial<McpInvocationContext.McpInvocationScope>;
+    readonly callerShell?: OrchestrationV2ThreadShell;
+    readonly tots?: ReadonlyArray<Tot>;
+  },
+  params: { readonly projectId?: ProjectId | "target"; readonly scratch?: boolean },
+) {
+  const launched: Array<ThreadLaunch.ThreadLaunchInput> = [];
+  const watches: Array<TotWatch> = [];
+  return yield* Effect.scoped(
+    Effect.gen(function* () {
+      const { projectId, call } = yield* clientLaunchHarness({
+        runtimeModeCeiling: "full-access",
+        launched,
+        invocation: options.invocation,
+        ...(options.callerShell === undefined ? {} : { callerShell: options.callerShell }),
+        tots: { list: options.tots ?? [yui], watches },
+      });
+      const result = yield* call("t3_thread_launch", {
+        title: "Fix",
+        message: "Fix the bug",
+        ...(params.projectId === undefined
+          ? {}
+          : { projectId: params.projectId === "target" ? projectId : params.projectId }),
+        ...(params.scratch === undefined ? {} : { scratch: params.scratch }),
+      });
+      return { result: result.at(-1)?.result, launched, watches };
+    }),
+  );
+});
+
+const linkedTot = (
+  access: "full-access" | "auto",
+): Partial<McpInvocationContext.McpInvocationScope> => ({
+  client: {
+    sessionId: "peer",
+    label: "Asuna",
+    access,
+    linked: true,
+    senderThread: { environmentId: EnvironmentId.make("asuna"), threadId: yuiThread, title: "Yui" },
+  },
+});
+
+it.effect("a Tot over a full-access link launches a thread it owns", () =>
+  Effect.gen(function* () {
+    const { launched } = yield* launchAs(
+      { invocation: linkedTot("full-access") },
+      { projectId: "target" },
+    );
+    expect(launched[0]?.threadId?.startsWith("tot-launched:yui:")).toBe(true);
+  }),
+);
+
+it.effect("a Tot sender over a link below full access launches an ordinary thread", () =>
+  Effect.gen(function* () {
+    const { launched } = yield* launchAs(
+      { invocation: linkedTot("auto") },
+      { projectId: "target" },
+    );
+    expect(launched[0]?.threadId?.startsWith("tot-launched:")).toBe(false);
+  }),
+);
+
+it.effect("a Tot must name a project or ask for scratch", () =>
+  Effect.gen(function* () {
+    const { result, launched } = yield* launchAs({ invocation: linkedTot("full-access") }, {});
+    expect(result).toMatchObject({
+      code: "invalid_request",
+      message: "A Tot must pass projectId or scratch:true.",
+    });
+    expect(launched).toHaveLength(0);
+  }),
+);
+
+it.effect("nothing launches into a Tot's own project", () =>
+  Effect.gen(function* () {
+    const { result, launched } = yield* launchAs(
+      { invocation: linkedTot("full-access") },
+      { projectId: ProjectId.make("project:yui") },
+    );
+    expect(result).toMatchObject({
+      code: "invalid_request",
+      message: "Nothing launches into a Tot's own folder. Pass another projectId or scratch:true.",
+    });
+    expect(launched).toHaveLength(0);
+  }),
+);
+
+it.effect("a Tot here watches what it launches before the launch starts", () =>
+  Effect.gen(function* () {
+    const { launched, watches } = yield* launchAs(
+      {
+        invocation: {
+          client: undefined,
+          thread: {
+            threadId: yuiThread,
+            providerSessionId: "session",
+            providerInstanceId: ProviderInstanceId.make("codex"),
+          },
+        },
+        callerShell: {
+          ...liveThreadShell(yuiThread, { activeRunId: RunId.make("run") }),
+          projectId: ProjectId.make("project:yui"),
+        },
+      },
+      { projectId: "target" },
+    );
+    expect(launched[0]?.threadId?.startsWith("tot-launched:yui:")).toBe(true);
+    expect(watches).toEqual([
+      { environmentId: "environment", threadId: launched[0]?.threadId, reason: "launched" },
+    ]);
+  }),
 );
