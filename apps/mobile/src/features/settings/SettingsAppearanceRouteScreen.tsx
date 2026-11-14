@@ -16,6 +16,7 @@ import { TerminalAppearanceSection } from "./appearance/sections/TerminalAppeara
 import { TextAppearanceSection } from "./appearance/sections/TextAppearanceSection";
 import { ThemeAppearanceSection } from "./appearance/sections/ThemeAppearanceSection";
 import { ToolCallsAppearanceSection } from "./appearance/sections/ToolCallsAppearanceSection";
+import { TotsAppearanceSection } from "./appearance/sections/TotsAppearanceSection";
 
 export function SettingsAppearanceRouteScreen() {
   const gt = useGT();
@@ -50,6 +51,7 @@ export function SettingsAppearanceRouteScreen() {
           />
           <SettingsRow icon="text.alignleft" label={gt`Thread rows`} target="SettingsThreadRows" />
         </SettingsSection>
+        <TotsAppearanceSection />
       </ScrollView>
     </SettingsScreen>
   );
