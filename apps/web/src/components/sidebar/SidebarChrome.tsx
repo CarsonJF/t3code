@@ -1,4 +1,12 @@
-import { ArrowLeftIcon, ArrowRightIcon, ChartNoAxesColumnIcon, SettingsIcon } from "lucide-react";
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  BotIcon,
+  ChartNoAxesColumnIcon,
+  SettingsIcon,
+} from "lucide-react";
+import { openTotEditor, useTotHostEnvironmentId } from "../tots/totEditorStore";
+import { TotEditorHost } from "../tots/TotEditorDialog";
 import type { ReactNode } from "react";
 import { T, useGT } from "gt-react";
 import { memo } from "react";
@@ -239,6 +247,7 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
   const pullRequestsSupported = usePullRequestsSupported();
   const issuesSupported = useIssuesSupported();
   const [hiddenEntries] = useHiddenNavigationEntries();
+  const totHostEnvironmentId = useTotHostEnvironmentId();
   const closeMobileSidebar = () => {
     if (isMobile) {
       setOpenMobile(false);
@@ -322,6 +331,16 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
               onClick={handleUsageClick}
             />
           ) : null}
+          {totHostEnvironmentId === null ? null : (
+            <SidebarUtilityItem
+              icon={<BotIcon />}
+              label="New Tot"
+              onClick={() => {
+                closeMobileSidebar();
+                openTotEditor({ mode: "create", environmentId: totHostEnvironmentId });
+              }}
+            />
+          )}
         </>
       )}
       <SidebarThreadUndoNotice />
@@ -346,6 +365,7 @@ export const SidebarChromeFooter = memo(function SidebarChromeFooter({
       <div className={cn(isElectron && "drag-region")}>
         <SidebarUtilityMenu />
       </div>
+      <TotEditorHost />
     </SidebarFooter>
   );
 });
