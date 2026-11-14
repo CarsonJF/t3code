@@ -337,8 +337,7 @@ const makeTestRelay = Effect.fnUntraced(function* (
       getById: () => Ref.get(currentProject).pipe(Effect.asSome),
     }),
     Effect.provideService(FetchHttpClient.Fetch, fetch),
-    Effect.provide(NodeCrypto.layer),
-    Effect.provide(ServerSettings.layerTest()),
+    Effect.provide(Layer.merge(NodeCrypto.layer, ServerSettings.layerTest())),
   );
   return {
     relay,
