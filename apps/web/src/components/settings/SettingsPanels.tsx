@@ -539,6 +539,7 @@ export function useSettingsRestore(onRestored?: () => void) {
     ...(settings.animateTotAvatars !== DEFAULT_UNIFIED_SETTINGS.animateTotAvatars
       ? ["Animate Tot avatars"]
       : []),
+    ...(settings.totToasts !== DEFAULT_UNIFIED_SETTINGS.totToasts ? ["Tot toasts"] : []),
     ...(settings.panelAnimationDurationMs !== DEFAULT_UNIFIED_SETTINGS.panelAnimationDurationMs
       ? [gt`Panel animations`]
       : []),
@@ -740,6 +741,7 @@ export function useSettingsRestore(onRestored?: () => void) {
       effortDisplay: DEFAULT_UNIFIED_SETTINGS.effortDisplay,
       mathRenderingEnabled: DEFAULT_UNIFIED_SETTINGS.mathRenderingEnabled,
       animateTotAvatars: DEFAULT_UNIFIED_SETTINGS.animateTotAvatars,
+      totToasts: DEFAULT_UNIFIED_SETTINGS.totToasts,
       language: DEFAULT_UNIFIED_SETTINGS.language,
       usageLimitsShowUsed: DEFAULT_UNIFIED_SETTINGS.usageLimitsShowUsed,
       timestampFormat: DEFAULT_UNIFIED_SETTINGS.timestampFormat,
