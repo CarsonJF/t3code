@@ -39,7 +39,8 @@ import { isElectron } from "~/env";
 import { useNewThreadHandler } from "~/hooks/useHandleNewThread";
 import { useScratchProject } from "~/hooks/useScratchProject";
 import { newProjectId } from "~/lib/utils";
-import { readThreadShells, useProjects, waitForProject } from "~/state/entities";
+import { readThreadShells, waitForProject } from "~/state/entities";
+import { usePickableProjects } from "~/state/tots";
 import { appAtomRegistry } from "~/rpc/atomRegistry";
 import { useEnvironments, usePrimaryEnvironmentId } from "~/state/environments";
 import { environmentPresentations } from "~/state/presentation";
@@ -114,7 +115,7 @@ export function NewThreadLinkView({ link }: { readonly link: NewThreadLink }) {
   const gt = useGT();
   const navigate = useNavigate();
   const ready = useAtomValue(allReachableShellsLiveAtom);
-  const projects = useProjects();
+  const projects = usePickableProjects();
   const { environments } = useEnvironments();
   const primaryEnvironmentId = usePrimaryEnvironmentId();
   const handleNewThread = useNewThreadHandler();
