@@ -2,6 +2,8 @@ import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { m, type MessageResolver } from "../i18n/messages";
 import { ThreadContextDragGhost } from "./chat/ThreadContextDragGhost";
+import { openTotEditor, useTotHostEnvironmentId } from "./tots/totEditorStore";
+import { useTots } from "../state/tots";
 import { threadPullRequestLinkMode } from "@t3tools/client-runtime/thread-pull-request-compatibility";
 import { visibleThreadPullRequests } from "@t3tools/shared/threadPullRequests";
 
@@ -55,6 +57,7 @@ import {
   type EnvironmentId,
   type FilesystemBrowseResult,
   SourceControlProviderKind,
+  HOME_TOT_ID,
   PRIMARY_LOCAL_ENVIRONMENT_ID,
   type Project,
   resolveEnvironmentMachineKind,
@@ -66,6 +69,7 @@ import {
   ArrowLeftIcon,
   BotIcon,
   BugIcon,
+  BotIcon,
   ChartNoAxesColumnIcon,
   CheckIcon,
   ChevronRightIcon,
@@ -472,6 +476,8 @@ function OpenCommandPaletteDialog(props: {
   const [workspaceFolder] = useState(() =>
     props.openIntent?.kind === "change-workspace-folder" ? props.openIntent.target : null,
   );
+  const tots = useTots();
+  const totHostEnvironmentId = useTotHostEnvironmentId();
   // Keyed by palette session: the intent and restored search only seed this
   // mount, and closing must not change what the closing palette shows.
   const [initialSearch] = useState(() => {
@@ -1972,6 +1978,35 @@ function OpenCommandPaletteDialog(props: {
       run: async () => {
         await navigate({ to: "/workflows" });
       },
+    });
+  }
+
+  for (const { environmentId, tot } of tots) {
+    const threadId = tot.threadId;
+    if (threadId === null) continue;
+    actionItems.push({
+      kind: "action",
+      value: `action:tot:${environmentId}:${tot.id}`,
+      searchTerms: ["tot", "agent", tot.name],
+      title: `Open ${tot.name}`,
+      icon: <BotIcon className={ITEM_ICON_CLASS} />,
+      ...(tot.id === HOME_TOT_ID ? { shortcutCommand: "tots.openHome" as const } : {}),
+      run: async () => {
+        await navigate({
+          to: "/$environmentId/$threadId",
+          params: buildThreadRouteParams(scopeThreadRef(environmentId, threadId)),
+        });
+      },
+    });
+  }
+  if (totHostEnvironmentId !== null) {
+    actionItems.push({
+      kind: "action",
+      value: "action:new-tot",
+      searchTerms: ["new tot", "create tot", "agent", "coordinator"],
+      title: "New Tot",
+      icon: <BotIcon className={ITEM_ICON_CLASS} />,
+      run: async () => openTotEditor({ mode: "create", environmentId: totHostEnvironmentId }),
     });
   }
 
