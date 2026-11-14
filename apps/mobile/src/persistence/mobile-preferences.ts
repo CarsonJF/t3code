@@ -146,6 +146,8 @@ export interface Preferences {
   readonly liveActivitiesEnabled?: boolean;
   /** Push only approvals, questions and failures; finished turns stay quiet. */
   readonly notificationsOnlyWhenNeeded?: boolean;
+  /** Tot faces move in the Tots tab; off keeps them still. */
+  readonly animateTotAvatars?: boolean;
   readonly themeId?: MobileThemeId;
   readonly lightThemeId?: MobileThemeId;
   readonly darkThemeId?: MobileThemeId;
@@ -276,6 +278,7 @@ function sanitizePreferences(parsed: Preferences): Preferences {
     pullRequestMergeMethod?: PullRequestMergeMethod;
     liveActivitiesEnabled?: boolean;
     notificationsOnlyWhenNeeded?: boolean;
+    animateTotAvatars?: boolean;
     themeId?: MobileThemeId;
     lightThemeId?: MobileThemeId;
     darkThemeId?: MobileThemeId;
@@ -374,6 +377,10 @@ function sanitizePreferences(parsed: Preferences): Preferences {
   }
   if (typeof parsed.notificationsOnlyWhenNeeded === "boolean") {
     preferences.notificationsOnlyWhenNeeded = parsed.notificationsOnlyWhenNeeded;
+  }
+
+  if (typeof parsed.animateTotAvatars === "boolean") {
+    preferences.animateTotAvatars = parsed.animateTotAvatars;
   }
   if (
     typeof parsed.themeId === "string" &&
