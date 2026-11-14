@@ -1452,9 +1452,17 @@ const make = Effect.gen(function* () {
       runs: ReadonlyArray<OrchestrationV2Run>,
     ) {
       const current = yield* outcome(runs);
-      if (input.untilAttention === true && current.run.status === "waiting") {
+      // A run can stay "running" while a request waits on someone, so look at the requests.
+      if (input.untilAttention === true && !isTerminalRunStatus(current.run.status)) {
         const { runtimeRequests } = yield* getProjectThreadRecords(input, ["runtimeRequests"]);
-        const asked = runtimeRequests.find((request) => request.status === "pending");
+        // App tool calls and auth refreshes are the client's to answer, not an agent's.
+        const asked = runtimeRequests.find(
+          (request) =>
+            request.status === "pending" &&
+            request.kind !== "dynamic_tool_call" &&
+            request.kind !== "auth_refresh",
+        );
+        if (asked !== undefined || current.run.status === "waiting") {
         const attention: "question" | "approval" | undefined =
           asked === undefined ? undefined : asked.kind === "user_input" ? "question" : "approval";
         return {
@@ -1464,6 +1472,7 @@ const make = Effect.gen(function* () {
           attention,
           attentionRequestId: asked?.id,
         };
+      }
       }
       // Only the runs whose work holds this wait open can ask its caller a question.
       const delegated =
@@ -1525,7 +1534,9 @@ const make = Effect.gen(function* () {
           [
             "run.updated",
             "thread.deleted",
-            ...(input.questionCursor === undefined ? [] : (["runtime-request.updated"] as const)),
+            ...(input.questionCursor === undefined && input.untilAttention !== true
+              ? []
+              : (["runtime-request.updated"] as const)),
             ...(input.untilOutput === true ? (["run.output-submitted"] as const) : []),
             // What delegated work reads besides runs: tasks and their
             // deliveries, and a provider thread's background tasks.
