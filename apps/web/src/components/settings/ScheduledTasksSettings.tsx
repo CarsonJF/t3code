@@ -84,11 +84,8 @@ import {
   useEnvironmentHttpBaseUrl,
   type EnvironmentPresentation,
 } from "../../state/environments";
-import {
-  useDestinationThreadShells,
-  useProjects,
-  useQuietThreadShellSelector,
-} from "../../state/entities";
+import { useDestinationThreadShells, useQuietThreadShellSelector } from "../../state/entities";
+import { usePickableProjects } from "../../state/tots";
 import { buildThreadRouteParams } from "../../threadRoutes";
 import { scopeThreadRef } from "@t3tools/client-runtime/environment";
 import { environmentAtomList, environmentIdsKey } from "../../state/environmentAtomList";
@@ -1670,7 +1667,7 @@ function ScheduledTaskEditorForm({
     connected ? serverEnvironment.scheduledTasksLive({ environmentId, input: {} }) : null,
     messages,
   );
-  const allProjects = useProjects();
+  const allProjects = usePickableProjects();
   const projectsOn = (id: EnvironmentId) =>
     allProjects.filter(
       (project) => project.environmentId === id && matchesScheduledTaskScope(scope, id, project.id),
