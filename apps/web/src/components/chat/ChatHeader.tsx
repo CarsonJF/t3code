@@ -1,11 +1,12 @@
 import {
   AuthOrchestrationOperateScope,
+  parseTotThreadId,
   type EnvironmentId,
   type ScopedThreadRef,
   type ThreadId,
 } from "@t3tools/contracts";
 import { contextMenuSourceOf } from "~/contextMenuSource";
-import { TotThreadFace } from "../tots/TotThreadFace";
+import { useTotForThread } from "../tots/TotThreadHero";
 import { scopeThreadRef } from "@t3tools/client-runtime/environment";
 import {
   resolveProjectDisplayTitle,
@@ -85,7 +86,7 @@ function resolveRenameCommit(input: {
 export const ChatHeader = memo(function ChatHeader({
   activeThreadEnvironmentId,
   activeThreadId,
-  activeThreadTitle,
+  activeThreadTitle: threadTitle,
   activeThreadLinkOrigin,
   isServerThread,
   activeProject,
@@ -97,6 +98,10 @@ export const ChatHeader = memo(function ChatHeader({
   onFindInThread,
 }: ChatHeaderProps) {
   const gt = useGT();
+  // A Tot's thread is the Tot: it shows the Tot's name, not a project, and renames with the Tot.
+  const isTotThread = parseTotThreadId(activeThreadId) !== null;
+  const activeThreadTitle =
+    useTotForThread(activeThreadEnvironmentId, activeThreadId)?.tot.name ?? threadTitle;
   const projects = useProjects();
   const projectGroupingSettings = useClientSettings(selectProjectGroupingSettings);
   const iconFallbacks = useProjectIconFallbacks(activeProject, projectGroupingSettings);
@@ -184,6 +189,7 @@ export const ChatHeader = memo(function ChatHeader({
   const startRename = () => {
     if (
       !isServerThread ||
+      isTotThread ||
       !readEnvironmentScope(activeThreadEnvironmentId, AuthOrchestrationOperateScope)
     )
       return;
@@ -305,7 +311,7 @@ export const ChatHeader = memo(function ChatHeader({
         ariaLabel={gt`Thread breadcrumb`}
         className="flex-1 overflow-clip [overflow-clip-margin:2px]"
       >
-        {activeProject ? (
+        {activeProject && !isTotThread ? (
           <>
             <WorkspaceBreadcrumbItem className="shrink">
               {onNewThreadInProject === undefined ? (
@@ -413,10 +419,6 @@ export const ChatHeader = memo(function ChatHeader({
               }
               label={<div dir={textDirection(activeThreadTitle)}>{activeThreadTitle}</div>}
             >
-                <TotThreadFace
-                  environmentId={activeThreadEnvironmentId}
-                  threadId={activeThreadId}
-                />
               <h2 className="min-w-0" dir={textDirection(activeThreadTitle)}>
                 <WorkspaceBreadcrumbText>{activeThreadTitle}</WorkspaceBreadcrumbText>
               </h2>
