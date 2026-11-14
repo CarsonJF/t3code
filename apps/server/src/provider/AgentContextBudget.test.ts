@@ -1,5 +1,3 @@
-import * as NodeFS from "node:fs";
-
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as TotTestkit from "../tots/TotTestkit.ts";
 import * as NodeServices from "@effect/platform-node/NodeServices";
@@ -9,10 +7,13 @@ import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderS
 import * as SecretResolverCore from "@t3tools/secret-provider-core/server/SecretResolver";
 import * as FeatureFlags from "@t3tools/shared/FeatureFlags";
 import * as SourceControlRateLimit from "@t3tools/source-control-core/server/SourceControlRateLimit";
+import * as Config from "effect/Config";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
+import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
+import * as Path from "effect/Path";
 import * as PubSub from "effect/PubSub";
 import * as Stream from "effect/Stream";
 import { McpSchema, McpServer } from "effect/ai";
@@ -385,9 +386,14 @@ it.layer(layerAdvertisedTools)("AgentContextBudget", (it) => {
       };
 
       // The fork's nightly sets this after rebasing so a drifting budget never blocks a release.
-      if (process.env.UPDATE_AGENT_CONTEXT_BUDGET === "1") {
-        NodeFS.writeFileSync(
-          new URL("./agentContextBudget.json", import.meta.url),
+      const update = yield* Config.String("UPDATE_AGENT_CONTEXT_BUDGET").pipe(
+        Config.withDefault(""),
+      );
+      if (update === "1") {
+        const fs = yield* FileSystem.FileSystem;
+        const path = yield* Path.Path;
+        yield* fs.writeFileString(
+          path.join(import.meta.dirname, "agentContextBudget.json"),
           `${JSON.stringify(measured, null, 2)}\n`,
         );
         return;
@@ -397,6 +403,6 @@ it.layer(layerAdvertisedTools)("AgentContextBudget", (it) => {
         measured,
         "Set agentContextBudget.json to the measured values. Before you cut text to fit, run the evals that cover it (evals/README.md).",
       ).toEqual(budget);
-    }),
+    }).pipe(Effect.provide(NodeServices.layer)),
   );
 });
