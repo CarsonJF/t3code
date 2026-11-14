@@ -10,6 +10,7 @@ import {
 } from "@t3tools/contracts";
 import { scopedProjectKey, scopeProjectRef } from "@t3tools/client-runtime/environment";
 import { isScratchProject } from "@t3tools/client-runtime/state/projects";
+import { buildProjectPickerSections } from "@t3tools/client-runtime/thread-groups";
 import { T, useGT, Var } from "gt-react";
 import { FolderPlusIcon, ListTreeIcon } from "lucide-react";
 import { useAtomValue } from "@effect/atom-react";
@@ -19,7 +20,7 @@ import { openCommandPalette } from "~/commandPaletteBus";
 import { shortcutLabelForCommand } from "~/keybindings";
 import { primaryServerKeybindingsAtom } from "~/state/server";
 import { useNewThreadHandler } from "~/hooks/useHandleNewThread";
-import { useOrderWhileOpen } from "~/hooks/useOrderWhileOpen";
+import { useOrderWhileOpen, useValueWhileOpen } from "~/hooks/useOrderWhileOpen";
 import { moveDraftToProject } from "~/lib/moveDraftToProject";
 import { useProjectPin } from "~/hooks/useProjectGroupUpdate";
 import { useScratchProject } from "~/hooks/useScratchProject";
@@ -38,11 +39,13 @@ import {
   type SidebarProjectPickerEntry,
   type SidebarProjectSnapshot,
 } from "~/sidebarProjectGrouping";
-import { useProjects } from "~/state/entities";
+import { useProjects, useVisibleThreadShells } from "~/state/entities";
+import { useThreadGroupsStore } from "~/threadGroupsStore";
 import { useEnvironments, usePrimaryEnvironmentId } from "~/state/environments";
 import { ProjectEnvironmentBadge } from "../ProjectEnvironmentBadge";
 import { ProjectFavicon } from "../ProjectFavicon";
 import { isProjectPinShortcut, ProjectPinButton } from "../ProjectPinButton";
+import { sortLogicalProjectsForSidebar } from "../Sidebar.logic";
 import { useSortedProjectGroups } from "../CommandPaletteLookups";
 import { useVirtualizedCombobox, VirtualizedComboboxList } from "../VirtualizedComboboxList";
 import {
@@ -65,8 +68,21 @@ const ADD_PROJECT_VALUE = "add-project";
 const EMPTY_STRING_LIST: readonly string[] = [];
 const EMPTY_PICKER_ENTRY_MAP: ReadonlyMap<string, SidebarProjectPickerEntry> = new Map();
 
+// Section headers are list rows only; the combobox sees just the project rows.
+const HEADER_PREFIX = "header:";
+// The most recent project is listed twice, once on top under this prefix.
+const RECENT_PREFIX = "recent:";
+
 function identityKey(value: string) {
   return value;
+}
+
+function projectKeyOf(key: string) {
+  return key.startsWith(RECENT_PREFIX) ? key.slice(RECENT_PREFIX.length) : key;
+}
+
+function isHeaderRow(row: string) {
+  return row.startsWith(HEADER_PREFIX);
 }
 
 interface DraftHeroHeadlineProps {
@@ -316,6 +332,9 @@ function DraftHeroProjectPicker({
   const baseFilter = ComboboxPrimitive.useFilter();
   const combobox = useVirtualizedCombobox();
   const { canPinProjectGroup, toggleProjectGroupPin } = useProjectPin();
+  const threads = useVisibleThreadShells();
+  const projectSortOrder = useClientSettings((settings) => settings.sidebarProjectSortOrder);
+  const threadGroups = useThreadGroupsStore();
 
   const projectPickerEntries = hasPopupContent
     ? buildSidebarProjectPickerEntries({
@@ -332,37 +351,73 @@ function DraftHeroProjectPicker({
           !isScratchProject(targetProject, scratchWorkspaceRootFor(targetProject.environmentId)),
       )
     : [];
-  // The active project always leads buildSidebarProjectPickerEntries, so seeding it while closed
-  // lets Base UI resolve selectedIndex = 0 before open without building every picker entry.
-  const baseKeys: readonly string[] = hasPopupContent
-    ? [...menuEntries.map(({ group }) => group.projectKey), ADD_PROJECT_VALUE]
+  // Pinning from a row keeps rows in place, and in their section, while the picker is open.
+  const menuKeys = new Set(menuEntries.map(({ group }) => group.projectKey));
+  const menuGroups = useOrderWhileOpen(
+    hasPopupContent ? pickableGroups.filter((group) => menuKeys.has(group.projectKey)) : [],
+    (group) => group.projectKey,
+    hasPopupContent,
+  );
+  const placement = useValueWhileOpen(
+    {
+      pinnedKeys: new Set(menuGroups.flatMap((group) => (group.pinned ? [group.projectKey] : []))),
+      mostRecentKey:
+        menuGroups.length < 2
+          ? null
+          : (projectSortOrder === "updated_at"
+              ? menuGroups
+              : sortLogicalProjectsForSidebar(menuGroups, threads, "updated_at")
+            )[0]!.projectKey,
+    },
+    hasPopupContent,
+  );
+  const sections = buildProjectPickerSections({
+    projects: menuGroups,
+    mostRecent: menuGroups.find((group) => group.projectKey === placement.mostRecentKey) ?? null,
+    isPinned: (group) => placement.pinnedKeys.has(group.projectKey),
+    projectRefs: (group) => group.memberProjectRefs,
+    byEnvironment: threadGroups.byEnvironment,
+    groups: threadGroups.groups,
+  });
+  const headerLabels = new Map(
+    sections.map((section) => [`${HEADER_PREFIX}${section.key}`, section.label] as const),
+  );
+  const sectionRows = sections.flatMap((section) => [
+    `${HEADER_PREFIX}${section.key}`,
+    ...section.projects.map((group) =>
+      section.key === "recent" ? `${RECENT_PREFIX}${group.projectKey}` : group.projectKey,
+    ),
+  ]);
+  // The active project leads the closed list, so Base UI resolves a selection before open
+  // without building every picker entry.
+  const rows: readonly string[] = hasPopupContent
+    ? [...sectionRows, ADD_PROJECT_VALUE]
     : activeProjectKey.length > 0
       ? [activeProjectKey]
       : EMPTY_STRING_LIST;
-
-  // Pinning from a row keeps rows in place while the picker is open.
-  const orderedKeys = useOrderWhileOpen(baseKeys, identityKey, hasPopupContent);
+  const orderedKeys = rows.filter((row) => !isHeaderRow(row));
 
   const pickerSearch = hasPopupContent ? pickerQuery.trim().normalize("NFC") : "";
-  const filteredKeys =
+  // Searching shows one flat list, each project once.
+  const shownRows =
     !hasPopupContent || pickerSearch.length === 0
-      ? orderedKeys
-      : orderedKeys.filter((key) => {
-          if (key === ADD_PROJECT_VALUE) return false;
-          const entry = projectEntryByKey.get(key);
-          return (
-            entry !== undefined &&
-            baseFilter.contains(entry.group.displayName.normalize("NFC"), pickerSearch)
-          );
-        });
+      ? rows
+      : menuGroups
+          .filter((group) =>
+            baseFilter.contains(group.displayName.normalize("NFC"), pickerSearch),
+          )
+          .map((group) => group.projectKey);
+  const filteredKeys = shownRows.filter((row) => !isHeaderRow(row));
+  const itemIndexByRow = new Map(filteredKeys.map((key, index) => [key, index] as const));
+  const rowIndexByItem = filteredKeys.map((key) => shownRows.indexOf(key));
   const labelForKey = (key: string) =>
     key === ADD_PROJECT_VALUE
       ? gt`Add project`
-      : (projectEntryByKey.get(key)?.group.displayName ?? key);
+      : (projectEntryByKey.get(projectKeyOf(key))?.group.displayName ?? key);
   const selectedKey =
     activeProjectKey.length > 0 && orderedKeys.includes(activeProjectKey) ? activeProjectKey : null;
   const initialSelectedIndex =
-    hasPopupContent && selectedKey !== null ? orderedKeys.indexOf(selectedKey) : -1;
+    hasPopupContent && selectedKey !== null ? shownRows.indexOf(selectedKey) : -1;
   const pinShortcutLabel = hasPopupContent
     ? shortcutLabelForCommand(keybindings, "thread.pin")
     : null;
@@ -375,8 +430,9 @@ function DraftHeroProjectPicker({
       onOpenAddProject();
       return;
     }
-    const entry = projectEntryByKey.get(key);
-    if (!entry || key === activeProjectKey) {
+    const projectKey = projectKeyOf(key);
+    const entry = projectEntryByKey.get(projectKey);
+    if (!entry || projectKey === activeProjectKey) {
       return;
     }
     onSelectProject(entry.targetProject);
@@ -388,6 +444,8 @@ function DraftHeroProjectPicker({
     environmentMachineById,
     pinShortcutLabel,
     pickableGroups,
+    itemIndexByRow,
+    headerLabels,
   };
 
   return (
@@ -399,7 +457,9 @@ function DraftHeroProjectPicker({
       itemToStringLabel={labelForKey}
       open={pickerOpen}
       onItemHighlighted={(key, eventDetails) => {
-        combobox.onItemHighlighted(pickerOpen, key, eventDetails);
+        // The list counts header rows, the combobox does not.
+        const rowIndex = rowIndexByItem[eventDetails.index] ?? -1;
+        combobox.onItemHighlighted(pickerOpen, key, { ...eventDetails, index: rowIndex });
       }}
       onOpenChange={(open) => {
         setPickerOpen(open);
@@ -448,7 +508,9 @@ function DraftHeroProjectPicker({
           onKeyDown={(event) => {
             if (event.nativeEvent.isComposing || event.keyCode === 229) return;
             const highlighted = combobox.getHighlightedKey();
-            const group = highlighted ? projectEntryByKey.get(highlighted)?.group : undefined;
+            const group = highlighted
+              ? projectEntryByKey.get(projectKeyOf(highlighted))?.group
+              : undefined;
             if (group && canPinProjectGroup(group) && isProjectPinShortcut(event, keybindings)) {
               event.preventDefault();
               event.stopPropagation();
@@ -460,14 +522,27 @@ function DraftHeroProjectPicker({
           <T>No matching projects.</T>
         </ComboboxEmpty>
         <VirtualizedComboboxList
-          items={filteredKeys}
+          items={shownRows}
           controller={combobox}
+          getItemType={(row) => (isHeaderRow(row) ? "header" : "item")}
           extraData={listExtraData}
           initialSelectedIndex={initialSelectedIndex}
           searchQuery={pickerQuery}
-          renderItem={(key, index) => {
+          renderItem={(key) => {
+            if (isHeaderRow(key)) {
+              return (
+                <div
+                  key={key}
+                  aria-hidden="true"
+                  className="px-2 py-1.5 font-medium text-muted-foreground text-xs"
+                >
+                  {headerLabels.get(key)}
+                </div>
+              );
+            }
+            const index = itemIndexByRow.get(key) ?? -1;
             const label = labelForKey(key);
-            const entry = projectEntryByKey.get(key);
+            const entry = projectEntryByKey.get(projectKeyOf(key));
             return (
               <ComboboxItem
                 key={key}
