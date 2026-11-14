@@ -381,11 +381,9 @@ export class ServerSettingsService extends Context.Service<
       server: McpServerProjectOverride | null,
     ) => Effect.Effect<ServerSettings, ServerSettingsError>;
 
-    /** Updates one project's overrides on the latest settings so no other change is lost. */
-    readonly updateProjectSettingsOverrides: (
-      projectId: ProjectId,
-      update: (current: ProjectSettingsOverrides | undefined) => ProjectSettingsOverrides,
-      patch?: ProjectSettingsOverrides,
+    /** Tots are server-owned: only TotService writes them, never a client patch. */
+    readonly updateTots: (
+      update: (tots: ServerSettings["tots"]) => ServerSettings["tots"],
     ) => Effect.Effect<ServerSettings, ServerSettingsError>;
 
     readonly withSettingsSnapshot: <A, E, R>(
@@ -464,9 +462,9 @@ const makeTest = Effect.fn("serverSettings.makeTest")(function* (
       updateTestSettings((currentSettings) =>
         Effect.succeed(setProjectMcpServer(currentSettings, projectId, name, server)),
       ),
-    updateProjectSettingsOverrides: (projectId, update) =>
+    updateTots: (update) =>
       updateTestSettings((currentSettings) =>
-        Effect.succeed(applyProjectSettingsOverridesUpdate(currentSettings, projectId, update)),
+        Effect.succeed({ ...currentSettings, tots: update(currentSettings.tots) }),
       ),
     withSettingsSnapshot: (use) =>
       writeSemaphore.withPermits(1)(getSettings.pipe(Effect.flatMap(use))),
@@ -1801,11 +1799,9 @@ const make = Effect.gen(function* () {
       updateAndPersistSettings({}, (current) =>
         Effect.succeed(setProjectMcpServer(current, projectId, name, server)),
       ),
-    updateProjectSettingsOverrides: (projectId, update, patch) =>
-      updateAndPersistSettings(
-        patch === undefined ? {} : { projectSettingsOverrides: { [projectId]: patch } },
-        (current) =>
-          Effect.succeed(applyProjectSettingsOverridesUpdate(current, projectId, update)),
+    updateTots: (update) =>
+      updateAndPersistSettings({}, (current) =>
+        Effect.succeed({ ...current, tots: update(current.tots) }),
       ),
     withSettingsSnapshot,
     get streamChanges() {
