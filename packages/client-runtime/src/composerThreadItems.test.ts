@@ -197,4 +197,25 @@ describe("matchComposerEnvironmentItems", () => {
     expect(labelsFor("Ada’s MacBook Pro", "ada's")).toEqual(["Ada’s MacBook Pro"]);
     expect(labelsFor("Café Mac", "cafe")).toEqual(["Café Mac"]);
   });
+
+  it("adds the composer's own machine when asked, for the Tot chat", () => {
+    expect(
+      matchComposerEnvironmentItems({
+        environments,
+        environmentId: EnvironmentId.make("env-here"),
+        linkedEnvironments: new Map(),
+        includeOwnEnvironment: true,
+        query: "lap",
+      }),
+    ).toEqual([
+      {
+        id: "environment:env-here",
+        type: "environment",
+        environmentId: "env-here",
+        machine: "laptop",
+        label: "Laptop",
+        description: "Machine",
+      },
+    ]);
+  });
 });
