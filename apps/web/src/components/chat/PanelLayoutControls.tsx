@@ -31,6 +31,8 @@ export interface PanelLayoutControlsProps {
   threadPanelPresentation: ThreadPanelPresentation;
   threadPanelPopoverHandle?: ReturnType<typeof PopoverCreateHandle>;
   threadPanelShortcutLabel: string | null;
+  /** The thread details control's label; Tot threads use it for their settings. */
+  threadPanelLabel?: string | undefined;
   rightPanelAvailable: boolean;
   rightPanelOpen: boolean;
   rightPanelShortcutLabel: string | null;
@@ -51,6 +53,7 @@ export const PanelLayoutControls = memo(function PanelLayoutControls({
   threadPanelPresentation,
   threadPanelPopoverHandle,
   threadPanelShortcutLabel,
+  threadPanelLabel,
   rightPanelAvailable,
   rightPanelOpen,
   rightPanelShortcutLabel,
@@ -61,12 +64,13 @@ export const PanelLayoutControls = memo(function PanelLayoutControls({
 }: PanelLayoutControlsProps) {
   const gt = useGT();
   const closeFromPanelByPointer = useRef(false);
+  const resolvedThreadPanelLabel = threadPanelLabel ?? gt("Toggle thread details");
   const threadPanelToggle = (
     <Toggle
       className="relative shrink-0 [-webkit-app-region:no-drag]"
       pressed={threadPanelOpen}
       onPressedChange={threadPanelPresentation === "popover" ? undefined : onToggleThreadPanel}
-      aria-label={gt`Toggle thread details panel`}
+      aria-label={gt("{label} panel", { label: resolvedThreadPanelLabel })}
       variant="ghost"
       size="sm"
     >
@@ -78,8 +82,8 @@ export const PanelLayoutControls = memo(function PanelLayoutControls({
       render={<span className="flex shrink-0" data-thread-panel-toggle />}
       label={
         threadPanelShortcutLabel
-          ? gt`Toggle thread details (${{ shortcut: threadPanelShortcutLabel }})`
-          : gt`Toggle thread details`
+          ? gt`${{ label: resolvedThreadPanelLabel }} (${{ shortcut: threadPanelShortcutLabel }})`
+          : resolvedThreadPanelLabel
       }
       side="bottom"
     >
