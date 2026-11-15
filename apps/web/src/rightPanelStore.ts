@@ -35,6 +35,7 @@ const RIGHT_PANEL_KINDS = [
   "thread",
   "linked-thread",
   "workflow-run",
+  "tot-settings",
 ] as const;
 export type RightPanelKind = (typeof RIGHT_PANEL_KINDS)[number];
 
@@ -124,7 +125,8 @@ export type RightPanelSurface =
       environmentId: string;
       runId: string;
       title: string;
-    };
+    }
+  | { id: "tot-settings"; kind: "tot-settings" };
 
 export type ThreadSurface = { id: `thread:${string}`; kind: "thread"; threadId: ThreadId };
 
@@ -360,6 +362,8 @@ const singletonSurface = (
       return { id: "subagents", kind };
     case "device":
       return { id: "device", kind };
+    case "tot-settings":
+      return { id: "tot-settings", kind };
   }
 };
 
