@@ -109,6 +109,8 @@ import {
   userMessageFileLabel,
 } from "./TimelineUserMessageRow.logic";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
+import { WatchReportRow } from "./WatchReportRow";
+import { watchReportLines } from "./watchReport.logic";
 
 // Drawn inside the media so dark screenshots keep an edge on the dark background.
 const MEDIA_EDGE_CLASS_NAME =
@@ -414,8 +416,11 @@ export function UserMessageRow({ row }: { row: Extract<TimelineRow, { kind: "mes
   const item = row.projectedItem?.item;
   const modelSwitch = item?.type === "user_message" ? item.modelSwitch : undefined;
   const note = useModelSwitchNote(ctx.activeThreadEnvironmentId, modelSwitch);
+  const watchReport = watchReportLines(row.message.text);
   const specialRow =
-    ctx.workflowOpening?.messageId === row.message.id ? (
+    watchReport !== null ? (
+      <WatchReportRow lines={watchReport} environmentId={ctx.activeThreadEnvironmentId} />
+    ) : ctx.workflowOpening?.messageId === row.message.id ? (
       <WorkflowOpeningBlock
         opening={ctx.workflowOpening}
         environmentId={ctx.activeThreadEnvironmentId}
