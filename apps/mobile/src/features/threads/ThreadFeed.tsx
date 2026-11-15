@@ -70,6 +70,7 @@ import { KeyboardAwareLegendList } from "@legendapp/list/keyboard";
 import { KeyboardController } from "react-native-keyboard-controller";
 import { useViewabilityAmount, type LegendListRef } from "@legendapp/list/react-native";
 import { scopeThreadRef } from "@t3tools/client-runtime/environment";
+import { TOT_FACE_STATE_LABELS } from "@t3tools/client-runtime/tots";
 import type { HandoffEndpoints } from "@t3tools/client-runtime/handoff";
 import {
   IDLE_COMPACTING_LABELS,
@@ -392,8 +393,9 @@ import {
 } from "./threadFeedEndFollow";
 import { useMessageTimeFormatter } from "./useMessageTimeFormatter";
 import { perfProbe, type PerfProbe } from "../development/perf-probe-hooks";
-import { useAnimateTotAvatars, useTots } from "../../state/tots";
+import { useAnimateTotAvatars, useTotFace, useTots } from "../../state/tots";
 import { TotLiveFace } from "../tots/TotLiveFace";
+import { TOT_THREAD_HEADER_HEIGHT, TotThreadHeader } from "../tots/TotThreadHeader";
 
 // iOS interactive dismissal starts only once the finger reaches the keyboard, below the floating
 // composer, so a drag toward older messages dismisses it explicitly.
@@ -3138,6 +3140,7 @@ function ThreadFeedPlaceholder(props: {
   readonly bottomInset: number;
   readonly detail: string;
   readonly horizontalPadding: number;
+  readonly status?: string;
   readonly title: string;
   readonly topInset: number;
   readonly visual?: ReactNode;
@@ -3157,6 +3160,9 @@ function ThreadFeedPlaceholder(props: {
       <View className="max-w-[320px] items-center gap-2">
         {props.visual}
         <Text className="text-center font-t3-bold text-lg text-foreground">{props.title}</Text>
+        {props.status === undefined ? null : (
+          <Text className="text-center text-xs text-foreground-muted">{props.status}</Text>
+        )}
         <Text className="text-center text-sm leading-normal text-foreground-secondary">
           {props.detail}
         </Text>
@@ -3325,6 +3331,7 @@ export const ThreadFeed = memo(function ThreadFeed(props: ThreadFeedProps) {
   const tot = useTots().find(
     (entry) => entry.environmentId === props.environmentId && entry.tot.threadId === props.threadId,
   );
+  const totFace = useTotFace(tot ?? null);
   const animateTot = useAnimateTotAvatars();
   const workflowOpening = useWorkflowOpening(props.detailRef);
   const guestShare = useThreadGuestShare(props.detailRef);
@@ -4939,6 +4946,15 @@ export const ThreadFeed = memo(function ThreadFeed(props: ThreadFeedProps) {
     );
   }
 
+  const feedPlaceholderVisible =
+    presentedFeed.length === 0 &&
+    !props.worktreeSetup &&
+    props.activeWorkStartedAt === null &&
+    props.contentPresentation.kind === "ready";
+  // A Tot's empty thread names itself with the big face, so its pinned header stays off then.
+  const totHeaderHeight =
+    tot === undefined || feedPlaceholderVisible ? 0 : TOT_THREAD_HEADER_HEIGHT;
+
   return (
     <PresentationSource identifier={fileShareSourceIdentifier} style={{ flex: 1 }}>
       <View ref={viewportRef} className="flex-1" onLayout={handleViewportLayout}>
@@ -5086,16 +5102,26 @@ export const ThreadFeed = memo(function ThreadFeed(props: ThreadFeedProps) {
             }
             contentContainerStyle={{
               ...(props.fitShortFeedToViewport ? { minHeight: "100%" } : {}),
-              paddingTop: FEED_PADDING_TOP,
+              paddingTop: FEED_PADDING_TOP + totHeaderHeight,
               paddingLeft: contentHorizontalPadding + contentLeftInset,
               paddingRight: contentHorizontalPadding + contentRightInset,
             }}
           />
         </View>
-        {presentedFeed.length === 0 &&
-        !props.worktreeSetup &&
-        props.activeWorkStartedAt === null &&
-        props.contentPresentation.kind === "ready" ? (
+        {tot !== undefined && totHeaderHeight > 0 ? (
+          <View
+            style={{
+              position: "absolute",
+              top: anchorTopInset,
+              left: contentLeftInset,
+              right: contentRightInset,
+              height: totHeaderHeight,
+            }}
+          >
+            <TotThreadHeader entry={tot} animate={animateTot} />
+          </View>
+        ) : null}
+        {feedPlaceholderVisible ? (
           <View
             pointerEvents="none"
             style={[StyleSheet.absoluteFill, { left: contentLeftInset, right: contentRightInset }]}
@@ -5108,11 +5134,12 @@ export const ThreadFeed = memo(function ThreadFeed(props: ThreadFeedProps) {
                   }
                 : {
                     title: tot.tot.name,
+                    status: TOT_FACE_STATE_LABELS[totFace],
                     detail: gt`Tell it what you want done. It starts, watches and answers the threads in its scope for you.`,
                     visual: (
                       <TotLiveFace
                         avatar={tot.tot.avatar}
-                        state="idle"
+                        state={totFace}
                         size={112}
                         animate={animateTot}
                       />
