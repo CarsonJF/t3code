@@ -49,6 +49,9 @@ const FilePreviewPanel = lazy(() => import("../files/FilePreviewPanel"));
 const PullRequestDetailPanel = lazy(() => trackRequiredChunkLoad(loadPullRequestDetailPanel));
 const IssueDetailPanel = lazy(() => trackRequiredChunkLoad(loadIssueDetailPanel));
 const ThreadPullRequestsPanel = lazy(() => trackRequiredChunkLoad(loadThreadPullRequestsPanel));
+const TotSettingsPanel = lazy(() =>
+  import("../tots/TotSettingsPanel").then((module) => ({ default: module.TotSettingsPanel })),
+);
 
 type RightPanelTerminalProps = Omit<
   PersistentThreadTerminalPanelProps,
@@ -253,6 +256,16 @@ export function RightPanelSurfaceContent(props: {
       return (
         <Suspense fallback={null}>
           <ThreadPullRequestsPanel threadRef={threadRef} />
+        </Suspense>
+      );
+    case "tot-settings":
+      return (
+        <Suspense fallback={null}>
+          <TotSettingsPanel
+            key={scopedThreadKey(threadRef)}
+            environmentId={props.environmentId}
+            threadRef={threadRef}
+          />
         </Suspense>
       );
     case "thread":

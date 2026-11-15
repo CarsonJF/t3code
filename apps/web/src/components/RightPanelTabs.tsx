@@ -61,6 +61,7 @@ import {
   Globe2,
   MessagesSquare,
   Plus,
+  Settings2Icon,
   TerminalSquare,
   Volume2Icon,
   VolumeOffIcon,
@@ -663,6 +664,8 @@ function surfaceTitle(
       return surface.title;
     case "linked-thread":
       return linkedThreadTitle(surface, resolve(msg`Thread on ${{ label: surface.label }}`));
+    case "tot-settings":
+      return resolve(msg("Tot settings"));
     case "preview": {
       const snapshot = surface.resourceId ? sessions[surface.resourceId] : null;
       if (!snapshot || snapshot.navStatus._tag === "Idle") return resolve(msg("Browser"));
@@ -759,6 +762,8 @@ function SurfaceIcon({
       return <MessagesSquare className="size-3 shrink-0" />;
     case "workflow-run":
       return <WorkflowIcon className="size-3 shrink-0" />;
+    case "tot-settings":
+      return <Settings2Icon className="size-3 shrink-0" />;
     case "device":
       return surface.target?.platform === "ios" ? (
         <AppleIcon className="size-3 shrink-0" />
