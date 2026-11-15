@@ -157,6 +157,17 @@ describe("ComposerContextRecord", () => {
       payload: { anything: [1, 2, 3] },
     });
   });
+
+  it("reads a machine mention with or without its OS", () => {
+    expect(Option.getOrThrow(decodeRecord(knownRecords.environment))).toEqual(
+      knownRecords.environment,
+    );
+    expect(Option.getOrThrow(decodeRecord({ ...knownRecords.environment, os: "linux" }))).toEqual({
+      ...knownRecords.environment,
+      os: "linux",
+    });
+    expect(Option.isNone(decodeRecord({ ...knownRecords.environment, os: "beos" }))).toBe(true);
+  });
 });
 
 describe("OrchestrationMessageContext", () => {
