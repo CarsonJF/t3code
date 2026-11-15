@@ -59,6 +59,10 @@
       "types": "./src/mobileTheme.ts",
       "import": "./src/mobileTheme.ts"
     },
+    "./totTheme": {
+      "types": "./src/totTheme.ts",
+      "import": "./src/totTheme.ts"
+    },
     "./themePreview": {
       "types": "./src/themePreview.ts",
       "import": "./src/themePreview.ts"
