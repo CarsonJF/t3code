@@ -50,7 +50,7 @@ import type { SwipeableMethods } from "react-native-gesture-handler/ReanimatedSw
 
 import type { ThreadListProvider } from "../../state/thread-list-environments";
 import { totFaceInputFromShell, totFaceState } from "@t3tools/client-runtime/tots";
-import { SymbolView, type AppSymbolName } from "../../components/ui/AppSymbol";
+import { SymbolView } from "../../components/ui/AppSymbol";
 import { AppText as Text } from "../../components/ui/AppText";
 import { Menu } from "../../components/ui/Menu";
 import { EnvironmentMachineSymbol } from "../../components/EnvironmentMachineSymbol";
@@ -91,8 +91,12 @@ import {
   resolveThreadListV2SwipeActions,
   layoutThreadListV2RowMenuActions,
   threadListV2RowAccessibilityLabel,
-  type ThreadListV2Status,
 } from "./threadListV2";
+import {
+  DONE_STATUS_PRESENTATION,
+  THREAD_STATUS_PRESENTATION,
+  type ThreadStatusPresentation,
+} from "./thread-status-presentation";
 import { QueuedMessageIcon } from "./queued-message-icon";
 import { useThreadGroupMenu } from "./thread-group-menu";
 import { TOT_ROW_FACE_SIZE, TotStillFace } from "../tots/TotStillFace";
@@ -112,82 +116,6 @@ import {
   type SidebarRowLayout,
   type SidebarRowToken,
 } from "@t3tools/client-runtime/thread-row-layout";
-
-interface StatusLabel {
-  // Null when the icon and timer carry the status on their own.
-  readonly label: string | null;
-  readonly icon: AppSymbolName;
-  readonly className: string;
-  readonly iconTintClassName: string;
-}
-const STATUS_LABEL_BY_STATUS: Partial<Record<ThreadListV2Status, StatusLabel>> = {
-  connecting: {
-    label: msg("Connecting", { $context: "connection status" }),
-    icon: "wifi.slash",
-    className: "text-foreground-muted",
-    iconTintClassName: "accent-foreground-muted",
-  },
-  reconnecting: {
-    label: msg("Reconnecting", { $context: "connection status" }),
-    icon: "wifi.slash",
-    className: "text-foreground-muted",
-    iconTintClassName: "accent-foreground-muted",
-  },
-  offline: {
-    label: msg("Offline", { $context: "connection status" }),
-    icon: "wifi.slash",
-    className: "text-foreground-muted",
-    iconTintClassName: "accent-foreground-muted",
-  },
-  approval: {
-    label: msg("Approval", { $context: "thread status, waiting for approval" }),
-    icon: "exclamationmark.shield",
-    className: "text-warning-foreground",
-    iconTintClassName: "accent-warning-foreground",
-  },
-  input: {
-    label: msg("Input", { $context: "thread status, waiting for user input" }),
-    icon: "questionmark.bubble",
-    className: "text-adaptive-indigo-600-300",
-    iconTintClassName: "accent-adaptive-indigo-600-300",
-  },
-  request: {
-    label: msg("Request", { $context: "thread status, a guest request is waiting" }),
-    icon: "person.crop.circle",
-    className: "text-adaptive-fuchsia-600-300",
-    iconTintClassName: "accent-adaptive-fuchsia-600-300",
-  },
-  working: {
-    label: null,
-    icon: "circle.dashed",
-    className: "text-adaptive-sky-600-400",
-    iconTintClassName: "accent-adaptive-sky-600-400",
-  },
-  waiting: {
-    label: null,
-    icon: "circle.dashed.inset.filled",
-    className: "text-foreground-muted",
-    iconTintClassName: "accent-foreground-muted",
-  },
-  failed: {
-    label: msg("Failed", { $context: "thread status" }),
-    icon: "exclamationmark.circle",
-    className: "text-danger-foreground",
-    iconTintClassName: "accent-danger-foreground",
-  },
-  limited: {
-    label: msg("Limited", { $context: "thread status, usage limit reached" }),
-    icon: "exclamationmark.circle",
-    className: "text-warning-foreground",
-    iconTintClassName: "accent-warning-foreground",
-  },
-};
-const DONE_STATUS_LABEL: StatusLabel = {
-  label: msg("Done", { $context: "thread status, turn finished" }),
-  icon: "checkmark.circle",
-  className: "text-adaptive-emerald-700-300",
-  iconTintClassName: "accent-adaptive-emerald-700-300",
-};
 
 // DM Sans has no tabular figures, so a ticking timer in it reflows the row every second.
 const TABULAR_DURATION_STYLE = {
@@ -222,19 +150,19 @@ function ThreadListV2Duration(props: {
 export function threadRowStatusLabel(
   status: ThreadListV2Status,
   options: { readonly goalActive: boolean; readonly unread: boolean },
-): StatusLabel | undefined {
-  const label = STATUS_LABEL_BY_STATUS[status];
+): ThreadStatusPresentation | undefined {
+  const label = status === "ready" ? undefined : THREAD_STATUS_PRESENTATION[status];
   if (label && status === "working" && options.goalActive) {
     return { ...label, label: msg("Goal", { $context: "thread status, working toward a goal" }) };
   }
-  return label ?? (options.unread ? DONE_STATUS_LABEL : undefined);
+  return label ?? (options.unread ? DONE_STATUS_PRESENTATION : undefined);
 }
 
 export type ThreadRowStatusValue =
   | { readonly kind: "woke"; readonly onDismiss: () => void }
   | {
       readonly kind: "run";
-      readonly label: StatusLabel;
+      readonly label: ThreadStatusPresentation;
       /** When the timer after the label started, or null for no timer. */
       readonly timerStartedAt: string | null;
     };
