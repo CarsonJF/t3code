@@ -1387,6 +1387,23 @@ describe("thread list search filtering and multi-environment metadata", () => {
 
     expect(layout.items.map((item) => item.thread.id)).toEqual(["listed"]);
   });
+
+  it("notices changed status counts on a group header", () => {
+    const header: ThreadListRowItem = {
+      type: "list-thread-group",
+      key: "list-thread-group:status",
+      group: { id: "status", name: "Status" },
+      count: 2,
+      expanded: false,
+      statuses: [{ status: "input", count: 1 }],
+    };
+    const moreWaiting = {
+      ...header,
+      statuses: [{ status: "input" as const, count: 2 }],
+    };
+    expect(threadListRowsAreEqual(header, header)).toBe(true);
+    expect(threadListRowsAreEqual(header, moreWaiting)).toBe(false);
+  });
 });
 
 describe("thread multi-select state and bulk action planning", () => {
