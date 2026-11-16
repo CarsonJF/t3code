@@ -51,6 +51,7 @@ import {
 import type { SwipeableMethods } from "react-native-gesture-handler/ReanimatedSwipeable";
 
 import type { ThreadListProvider } from "../../state/thread-list-environments";
+import { totFaceInputFromShell, totFaceState } from "@t3tools/client-runtime/tots";
 import { SymbolView, type AppSymbolName } from "../../components/ui/AppSymbol";
 import { AppText as Text } from "../../components/ui/AppText";
 import { Menu } from "../../components/ui/Menu";
@@ -111,6 +112,8 @@ import {
 } from "./threadListV2";
 import { QueuedMessageIcon } from "./queued-message-icon";
 import { useThreadGroupMenu } from "./thread-group-menu";
+import { TOT_ROW_FACE_SIZE, TotStillFace } from "../tots/TotStillFace";
+import { useThreadTot } from "../../state/tots";
 import { shouldFadeThreadRow } from "./thread-row-emphasis";
 import { ThreadSearchMatchExcerpt } from "./thread-search-match";
 import {
@@ -948,7 +951,10 @@ export const ThreadListV2PendingRow = memo(function ThreadListV2PendingRow(props
         </View>
       ) : null}
       {branch || props.environmentLabel ? (
-        <View className="mt-1 flex-row items-center gap-1" style={{ paddingLeft: titleTextInset }}>
+        <View
+          className="mt-0.5 flex-row items-center gap-1"
+          style={{ paddingLeft: titleTextInset }}
+        >
           {props.environmentLabel && props.environmentMachine ? (
             <EnvironmentMachineSymbol
               kind={props.environmentMachine}
@@ -1174,6 +1180,7 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
   const multiSelected = selectionMode && props.multiSelected === true;
   const inFolder = variant === "folder";
   const dormant = useSwipeRowDormant(props.activationKey);
+  const tot = useThreadTot(thread);
 
   const selectThread = () => onSelectThread(thread);
   const { providerStack, providerIconUrl } = useMemo(() => {
@@ -1845,13 +1852,25 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
     environmentId: thread.environmentId,
     title: thread.title,
     titleClassName: cn(
-      "text-base",
-      !recede && "font-t3-medium",
+      "text-base font-t3-medium",
       selected ? selectedThreadRowColors.foregroundClassName : rowAppearance.foregroundClassName,
       isRegeneratingTitle && "opacity-55",
     ),
     project: props.project,
     projectIconFallbacks,
+    leading:
+      tot !== null
+        ? {
+            node: (
+              <TotStillFace
+                avatar={tot.tot.avatar}
+                state={totFaceState(totFaceInputFromShell(tot.tot, thread))}
+                size={TOT_ROW_FACE_SIZE}
+              />
+            ),
+            size: TOT_ROW_FACE_SIZE,
+          }
+        : null,
     branch: thread.branch,
     isWorktree: Boolean(thread.worktreePath?.trim()),
     issues: thread.issues,
@@ -2183,7 +2202,13 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
           )}
         >
           {selectionCheckbox}
-          {!inFolder && props.project ? (
+          {tot !== null ? (
+            <TotStillFace
+              avatar={tot.tot.avatar}
+              state={totFaceState(totFaceInputFromShell(tot.tot, thread))}
+              size={TOT_ROW_FACE_SIZE}
+            />
+          ) : !inFolder && props.project ? (
             <View className={selected && snoozedRow ? undefined : "opacity-40"}>
               <ProjectFavicon
                 environmentId={thread.environmentId}
@@ -2393,6 +2418,8 @@ export interface ThreadRowItemContent {
       })
     | null;
   readonly projectIconFallbacks?: ComponentProps<typeof ProjectFavicon>["fallbackProjects"];
+  /** Shown in the project icon's place, such as a Tot's face. */
+  readonly leading?: { readonly node: ReactNode; readonly size: number } | null;
   readonly branch: string | null;
   readonly isWorktree?: boolean;
   readonly issues: ReadonlyArray<{ readonly displayKey: string }> | undefined;
@@ -2470,6 +2497,15 @@ export function threadRowItemNode(
         </Text>
       );
     case "projectIcon": {
+      if (content.leading) {
+        return options?.alignToTitleLine === false ? (
+          content.leading.node
+        ) : (
+          <View className="justify-center" style={{ height: metrics.titleLineHeight }}>
+            {content.leading.node}
+          </View>
+        );
+      }
       if (!project) return null;
       const favicon = (
         <ProjectFavicon
@@ -2725,8 +2761,8 @@ export function ThreadRowLines(props: {
       0,
       layout[titleLine].findIndex((token) => token.id === "title"),
     )
-    .some((token) => token.id === "projectIcon" && content.project)
-    ? metrics.projectIconSize + 8
+    .some((token) => token.id === "projectIcon" && (content.leading || content.project))
+    ? (content.leading?.size ?? metrics.projectIconSize) + 8
     : 0;
   const renderItems = (tokens: ReadonlyArray<SidebarRowToken>, onTitleLine: boolean) =>
     tokens.map((token) => {
@@ -2761,7 +2797,7 @@ export function ThreadRowLines(props: {
             <View
               className={cn(
                 "flex-row gap-2",
-                visibleIndex > 0 && "mt-1",
+                visibleIndex > 0 && (isTitleLine ? "mt-1" : "mt-0.5"),
                 isTitleLine ? "items-start" : "items-center",
               )}
               style={{
