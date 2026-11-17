@@ -14,6 +14,7 @@ import {
   SecretRef,
   ThreadId,
   TurnItemId,
+  TotId,
 } from "@t3tools/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -1695,4 +1696,42 @@ it.effect(
         );
       }).pipe(Effect.provide(layer));
     }).pipe(Effect.provide(SqlitePersistence.layerMemory)),
+);
+
+it.effect("remembers the Tot that created a task across later edits", () =>
+  Effect.gen(function* () {
+    const sql = yield* SqlClient.SqlClient;
+    const layer = makeScheduledTaskServiceLayer({
+      sql,
+      scheduler: { register: () => Effect.void },
+    });
+    yield* Effect.gen(function* () {
+      const service = yield* ScheduledTaskService.ScheduledTaskService;
+      const base = {
+        title: "Reminder",
+        prompt: "Check the build",
+        enabled: true,
+        schedule: { type: "interval", everyMs: 60_000 } as const,
+        projectId: ProjectId.make("project:test"),
+        workspaceStrategy: { type: "root" } as const,
+        modelSelection: { instanceId: ProviderInstanceId.make("codex"), model: "gpt-5.4" },
+        runtimeMode: "full-access" as const,
+        interactionMode: "default" as const,
+      };
+      const { task } = yield* service.upsert({ ...base, createdByTotId: TotId.make("yui") });
+      assert.equal(task.createdByTotId, "yui");
+
+      // A client edit carries no author; the row keeps the Tot that made it.
+      yield* service.upsert({ ...base, id: task.id, title: "Reminder edited" });
+      const stored = (yield* service.list()).tasks.find((candidate) => candidate.id === task.id);
+      assert.equal(stored?.createdByTotId, "yui");
+
+      const personMade = yield* service.upsert({
+        ...base,
+        id: ScheduledTaskId.make("task:person"),
+        title: "Made by a person",
+      });
+      assert.isUndefined(personMade.task.createdByTotId);
+    }).pipe(Effect.provide(layer));
+  }).pipe(Effect.provide(SqlitePersistence.layerMemory)),
 );
