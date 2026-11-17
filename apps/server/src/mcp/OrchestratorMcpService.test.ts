@@ -37,6 +37,7 @@ import {
   RunId,
   RuntimeRequestId,
   ThreadId,
+  TotId,
   type OrchestrationV2ServerCommand,
   type OrchestrationV2StoredEvent,
   type OrchestrationV2ThreadProjection,
@@ -3909,7 +3910,7 @@ it.layer(layerMcpSupportBase)("OrchestratorMcpService provider resolution", (it)
       }),
     );
 
-    it.effect("titles a task from its prompt's first non-blank line", () =>
+    it.effect("stamps the Tot that asked, and leaves user rows unattributed", () =>
       Effect.gen(function* () {
         const inputs = yield* Ref.make<ReadonlyArray<ScheduledTaskUpsertInput>>([]);
         const mcp = yield* OrchestratorMcpService.OrchestratorMcpService.pipe(
@@ -3917,19 +3918,20 @@ it.layer(layerMcpSupportBase)("OrchestratorMcpService provider resolution", (it)
             service(
               masterRepository,
               yield* Ref.make<ReadonlyArray<ScheduledTask["workspaceStrategy"]>>([]),
+              existing,
               inputs,
             ),
           ),
         );
-        yield* mcp.scheduleTask(client, {
-          projectId,
-          prompt: "  \n  Check the build every morning\nThen report",
-          schedule,
-        });
-        assert.deepEqual(
-          (yield* Ref.get(inputs)).map((input) => input.title),
-          ["Check the build every morning"],
+        yield* mcp.scheduleTask(
+          client,
+          { projectId, prompt: "Check the build", schedule },
+          TotId.make("yui"),
         );
+        yield* mcp.scheduleTask(client, { projectId, prompt: "Check the build", schedule });
+        const saved = yield* Ref.get(inputs);
+        assert.equal(saved[0]?.createdByTotId, "yui");
+        assert.isUndefined(saved[1]?.createdByTotId);
       }),
     );
 
