@@ -10,6 +10,9 @@ export function PreviewImage(props: {
   readonly mimeType?: string;
   readonly onError?: (message: string) => void;
   readonly isLocalFile?: boolean;
+  /** Controlled expanded preview; the host owns it when `onExpandedChange` is provided. */
+  readonly expanded?: boolean;
+  readonly onExpandedChange?: (expanded: boolean) => void;
 }) {
   return (
     <Suspense fallback={<FileSurfaceLoading />}>
