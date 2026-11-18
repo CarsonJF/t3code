@@ -595,6 +595,7 @@ describe("ThreadFeed previews", () => {
           createElement(ThreadFeed, {
             environmentId: EnvironmentId.make("environment-1"),
             threadId,
+            tot: null,
             detailRef: null,
             threadTitle: "preview",
             workspaceRoot: "/repo",
