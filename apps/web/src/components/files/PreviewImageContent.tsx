@@ -15,6 +15,9 @@ export default function PreviewImageContent(props: {
   readonly mimeType?: string;
   readonly onError?: (message: string) => void;
   readonly isLocalFile?: boolean;
+  /** Controlled expanded preview; internal state is used when `onExpandedChange` is absent. */
+  readonly expanded?: boolean;
+  readonly onExpandedChange?: (expanded: boolean) => void;
 }) {
   const gt = useGT();
   const sizeFormat = new Intl.NumberFormat(useFormattingLocale());
@@ -22,7 +25,13 @@ export default function PreviewImageContent(props: {
   const [downloadTooLarge, setDownloadTooLarge] = useState<PreviewFailure | null>(null);
   const [loadAnyway, setLoadAnyway] = useState(false);
   const allowLargeFile = props.isLocalFile === true || loadAnyway || props.src.startsWith("blob:");
-  const [expanded, setExpanded] = useState(false);
+  const [internalExpanded, setInternalExpanded] = useState(false);
+  const expanded =
+    props.onExpandedChange !== undefined ? (props.expanded ?? false) : internalExpanded;
+  const setExpanded = (next: boolean) => {
+    if (props.onExpandedChange !== undefined) props.onExpandedChange(next);
+    else setInternalExpanded(next);
+  };
   const [natural, setNatural] = useState({ width: 0, height: 0, src: props.src });
   const [viewport, setViewport] = useState({ width: 0, height: 0 });
   const [zoom, setZoom] = useState<number | null>(null);
