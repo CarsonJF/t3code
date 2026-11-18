@@ -252,6 +252,7 @@ import {
 import { ComposerPopoverHost } from "./ComposerPopoverHost";
 import { ThreadFeed, type ThreadFeedHistoryControls } from "./ThreadFeed";
 import { useTotThemeTokens } from "../tots/useTotThemeTokens";
+import { useThreadTot } from "../../state/tots";
 import { WorkspaceMutationIdProvider } from "./WorkspaceMutationIdProvider";
 import { useThreadHasSubagents, useThreadTurnSubagents } from "./ThreadAgentsSheet";
 import { ComposerQueuedEditBanner } from "./ComposerQueuedEdit";
@@ -1717,6 +1718,8 @@ function ThreadDetailBody(
   const { themeAppearance, themeVariables } = useAppearancePreferences();
   const isDarkMode = themeAppearance === "dark";
   const totTheme = useTotThemeTokens(props.environmentId, props.selectedThread.id);
+  // The same shell the list resolves, so a Tot's card and its thread agree on whose it is.
+  const tot = useThreadTot(props.selectedThread);
 
   const clearFeedLongPress = () => {
     if (feedLongPressTimerRef.current !== null) clearTimeout(feedLongPressTimerRef.current);
@@ -1905,14 +1908,98 @@ function ThreadDetailBody(
             <WorkspaceMutationIdProvider threadRef={props.selectedThreadDetailRef}>
               <ColumnWidth width={columnWidth}>
                 <McpServerIconsProvider environmentId={props.environmentId}>
-                  {props.selectedThreadFeed !== undefined ? (
-                    <ThreadFeed {...feedProps} feed={props.selectedThreadFeed} />
-                  ) : (
-                    <ThreadTimelineFeed
-                      {...feedProps}
-                      pendingCreationMessage={props.pendingCreationMessage ?? null}
-                    />
-                  )}
+                  <ThreadFeed
+                    toolCallVisibility={toolCallVisibility}
+                    windowsHost={props.serverConfig?.environment.platform.os === "windows"}
+                    environmentId={props.environmentId}
+                    threadId={props.selectedThread.id}
+                    tot={tot}
+                    detailRef={props.selectedThreadDetailRef}
+                    workspaceRoot={props.threadCwd}
+                    feed={props.selectedThreadFeed}
+                    childThreadInputs={childThreadInputs}
+                    onOpenAgents={
+                      hasSubagents
+                        ? () => {
+                            Keyboard.dismiss();
+                            if (props.onOpenAgentsInspector) {
+                              props.onOpenAgentsInspector();
+                              return;
+                            }
+                            navigation.navigate("ThreadAgents", {
+                              environmentId: props.environmentId,
+                              threadId: props.selectedThread.id,
+                            });
+                          }
+                        : undefined
+                    }
+                    pendingHandoff={props.pendingHandoff}
+                    statusLines={statusLines}
+                    footer={
+                      props.missingWorkspace ? (
+                        <MissingWorkspaceCard
+                          thread={props.selectedThread}
+                          workspace={props.missingWorkspace}
+                        />
+                      ) : null
+                    }
+                    worktreeSetup={props.worktreeSetup}
+                    preparingWorktree={
+                      props.creationState?.kind === "preparing" &&
+                      props.creationState.preparingWorktree &&
+                      !props.worktreeSetup
+                    }
+                    queuedMessages={props.queuedMessages}
+                    dispatchingMessageId={props.dispatchingMessageId}
+                    // A native subagent has no composer to edit a pending message in;
+                    // Cancel on the edit banner would discard it.
+                    onEditPendingMessage={
+                      isProviderSubagent || pendingMessageEditBlocked
+                        ? null
+                        : handleEditPendingMessage
+                    }
+                    contentPresentation={props.contentPresentation}
+                    syncing={props.syncing}
+                    threadTitle={props.selectedThread.title}
+                    latestRun={props.activityRun}
+                    activeWorkStartedAt={props.activeWorkStartedAt}
+                    runlessWorkActive={props.runlessWorkActive ?? false}
+                    listRef={listRef}
+                    freeze={freeze}
+                    anchorMessageId={anchorMessageId}
+                    openAtLastUserMessage={openAtLastUserMessage}
+                    jumpToMessageId={jumpMessageLoaded ? jumpMessageId : null}
+                    onJumpedToMessage={() => finishThreadMessageJump(selectedThreadKey)}
+                    contentInsetEndAdjustment={combinedContentInsetEndAdjustment}
+                    keyboardOffset={composerKeyboardOffset}
+                    sendingWithKeyboard={sendingWithKeyboard}
+                    fitShortFeedToViewport={questionInFlow && !isKeyboardVisible}
+                    contentBottomInset={
+                      questionInFlow
+                        ? 0
+                        : estimatedOverlayHeight +
+                          (showFloatingStatus ? FLOATING_WORKING_CONTROL_COVERAGE : FEED_END_GAP)
+                    }
+                    contentMaxWidth={contentMaxWidth}
+                    historyControls={props.historyControls}
+                    contentSideInsets={deriveContentSideInsets(nativeMetrics)}
+                    layoutVariant={layoutVariant}
+                    usesAutomaticContentInsets={props.usesAutomaticContentInsets}
+                    onHeaderMaterialVisibilityChange={props.onHeaderMaterialVisibilityChange}
+                    onIsAtEndChange={setIsAtEnd}
+                    skills={selectedProviderSkills}
+                    onCiteAssistantText={canCiteAssistantText ? handleCiteAssistantText : undefined}
+                    onAttachPreviewFile={
+                      props.canOperateThread &&
+                      !isProviderSubagent &&
+                      !composerSlotHidden &&
+                      !props.isSavingQueuedEdit &&
+                      props.composerDraftKey !== null
+                        ? props.onAttachPreviewFile
+                        : undefined
+                    }
+                    onUseArtifactTemplate={handleUseArtifactTemplate}
+                  />
                 </McpServerIconsProvider>
               </ColumnWidth>
             </WorkspaceMutationIdProvider>
