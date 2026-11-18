@@ -867,7 +867,26 @@ export default defineConfig({
           ],
         },
       },
-      untranslatedCopy,
+      // Registered always so a disable comment for intentional English counts as used.
+      // `vp run i18n:untranslated` counts what it flags.
+      {
+        files: [
+          "apps/web/src/**",
+          "apps/mobile/src/**",
+          "apps/mobile-nitro/src/**",
+          "packages/client-runtime/src/**",
+        ],
+        excludeFiles: [
+          "**/*.{test,spec,story,bench}.{ts,tsx}",
+          "**/{test,testkit,testing,fixtures}/**",
+          "**/*.test-fixtures.ts",
+          "**/{test-fixtures,*TestFixtures}.ts",
+          "apps/mobile/src/features/development/**",
+          "packages/client-runtime/src/rpc/**",
+        ],
+        // This fork's custom features predate the rule; keep it visible but non-blocking.
+        rules: { "t3code/no-untranslated-copy": "warn" },
+      },
       {
         // React Compiler owns memoization; upstream rules do not ban redundant useMemo/useCallback.
         files: ["apps/web/src/**/*.{ts,tsx}"],
