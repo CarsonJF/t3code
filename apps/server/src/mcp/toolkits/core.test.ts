@@ -2,6 +2,7 @@ import { expect, it } from "@effect/vitest";
 import {
   ChatImageAttachment,
   CommandId,
+  DEFAULT_HOME_TOT,
   DEFAULT_SERVER_SETTINGS,
   EnvironmentId,
   EventId,
@@ -15,6 +16,7 @@ import {
   RunId,
   ScheduledTaskId,
   ThreadId,
+  TotId,
   TurnItemId,
   type OrchestrationV2DomainEvent,
   type OrchestrationV2ProjectedTurnItem,
@@ -50,6 +52,7 @@ import * as ThreadViewers from "../../orchestration-v2/ThreadViewers.ts";
 import * as PreviewBrowser from "../../preview/PreviewBrowser.ts";
 import * as DocumentText from "../../provider/DocumentText.ts";
 import * as ScheduledTaskService from "../../scheduledTasks/ScheduledTaskService.ts";
+import * as ServerSettings from "../../serverSettings.ts";
 import * as McpHttpServer from "../McpHttpServer.ts";
 import * as McpInvocationContext from "../McpInvocationContext.ts";
 import * as McpToolAccessTestkit from "../McpToolAccess.testkit.ts";
@@ -112,6 +115,7 @@ const client = McpSchema.McpServerClient.of({
 interface CoreSupportOptions {
   readonly adapterRegistry?: Layer.Layer<ProviderAdapterRegistry.ProviderAdapterRegistryV2>;
   readonly prefix?: string;
+  readonly settings?: Parameters<typeof ServerSettings.layerTest>[0];
   readonly seedThreads?: ReadonlyArray<OrchestrationV2ThreadShell>;
   readonly wrapThreads?: (
     real: ThreadManagement.ThreadManagementService["Service"],
@@ -177,6 +181,7 @@ const layerCoreSupport = (options: CoreSupportOptions = {}) => {
       serverVersion: "0.0.0",
       capabilities: { repositoryIdentity: false },
     },
+    ...(options.settings === undefined ? {} : { settings: options.settings }),
   });
   const layerSupport = seedThreadsLayer(options.seedThreads ?? []).pipe(
     Layer.provideMerge(layerBase),
@@ -930,6 +935,81 @@ it.effect.each([
         }),
       ),
     );
+  },
+);
+
+it.effect(
+  "t3_thread_send_attachments sends to a Tot's current thread, not one a fresh start settled",
+  () => {
+    const former = ThreadId.make("tot:workbot:former");
+    const current = ThreadId.make("tot:workbot:current");
+    const stored = ChatImageAttachment.make({
+      type: "image",
+      id: "owned-image",
+      name: "original.png",
+      mimeType: "image/png",
+      sizeBytes: 12,
+    });
+    const workbot = { ...DEFAULT_HOME_TOT, id: TotId.make("workbot"), name: "WorkBot" };
+    const sendTo = (threadId: ThreadId, totThreadId: ThreadId | null) => {
+      const targets: Array<ThreadId> = [];
+      return Effect.gen(function* () {
+        const server = yield* McpServer.McpServer;
+        const result = yield* server
+          .callTool({
+            name: "t3_thread_send_attachments",
+            arguments: { threadId, message: "See the file.", attachments: [stored] },
+          })
+          .pipe(
+            Effect.provideService(McpInvocationContext.McpInvocationContext, scope),
+            Effect.provideService(McpSchema.McpServerClient, client),
+          );
+        return { result, targets };
+      }).pipe(
+        Effect.provide(
+          McpHttpServer.layerAttachmentToolkit.pipe(
+            Layer.provideMerge(McpHttpServer.layerInProcessMcpServer),
+            Layer.provide(AssetSigner.layer),
+            Layer.provide(
+              layerCoreSupport({
+                prefix: "t3-mcp-attachment-",
+                settings: { tots: [{ ...workbot, threadId: totThreadId }] },
+                wrapThreads: () => ({
+                  getThreadShell: (id) => Effect.succeed(McpToolAccessTestkit.liveThreadShell(id)),
+                  getProjectThreadRecords: ({ threadId: id }) =>
+                    Effect.succeed({
+                      ...McpToolAccessTestkit.idleThreadProjection(
+                        McpToolAccessTestkit.liveThreadShell(id),
+                      ),
+                      messages: [{ attachments: [stored] }],
+                    } as never),
+                  sendToThread: (input) => {
+                    targets.push(input.threadId);
+                    return Effect.succeed({
+                      run: { id: RunId.make("run:sent"), status: "running" },
+                      message: { attachments: [stored] },
+                      delivery: "started",
+                    } as never);
+                  },
+                }),
+              }),
+            ),
+          ),
+        ),
+      );
+    };
+    return Effect.gen(function* () {
+      const redirected = yield* sendTo(former, current);
+      expect(redirected.result.isError).toBe(false);
+      expect(redirected.targets).toEqual([current]);
+      expect(redirected.result.structuredContent).toMatchObject({ threadId: current });
+      expect((yield* sendTo(current, current)).targets).toEqual([current]);
+
+      const off = yield* sendTo(former, null);
+      expect(off.targets).toEqual([]);
+      expect(declaredFailure(off.result)).toMatchObject({ code: "thread_not_sendable" });
+      expect(declaredFailure(off.result)?.message).toContain("WorkBot, which is off");
+    });
   },
 );
 
