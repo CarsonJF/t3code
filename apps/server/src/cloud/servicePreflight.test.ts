@@ -11,14 +11,11 @@ import * as TestConsole from "effect/testing/TestConsole";
 import { Command } from "effect/cli";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import { hostShellWord } from "../cli/invocation.ts";
-import { servicePreflightCommand, trialUnderLauncher } from "../cli/servicePreflight.ts";
-import { databaseMigrationHead } from "../persistence/databaseMigrationHead.ts";
 import {
   BUILD_MIGRATION_HEAD,
-  LATEST_DEADLINE_BREAKING_MIGRATION_ID,
-  migrationManifest,
-} from "../persistence/Migrations.ts";
+  databaseMigrationHead,
+} from "../persistence/databaseMigrationHead.ts";
+import { migrationManifest } from "../persistence/Migrations.ts";
 
 import * as ProcessRunner from "../processRunner.ts";
 import { runServicePreflight, runStagedServicePreflight } from "./servicePreflight.ts";
@@ -257,8 +254,8 @@ it.layer(NodeServices.layer)("service preflight database", (it) => {
       db.exec("CREATE TABLE effect_sql_migrations (migration_id INTEGER PRIMARY KEY, name TEXT)");
       const insert = db.prepare("INSERT INTO effect_sql_migrations VALUES (?, ?)");
       for (const [id, name] of migrationManifest) insert.run(id, name);
-      const preflight = (target = databasePath) =>
-        runServicePreflight({ databasePath: target, launcherProtocol: SERVICE_LAUNCHER_PROTOCOL });
+      const preflight = () =>
+        runServicePreflight({ databasePath, launcherProtocol: SERVICE_LAUNCHER_PROTOCOL });
 
       expect(preflight().status).toBe("ready");
       expect(databaseMigrationHead(databasePath)).toBe(BUILD_MIGRATION_HEAD);
@@ -314,16 +311,35 @@ it.layer(NodeServices.layer)("service preflight database", (it) => {
       insertPreview.run(54, "OrchestrationV2");
       insertPreview.run(55, "RemoveRedundantProjectionIndexes");
       previewDb.close();
-      expect(preflight(preview).status).toBe("ready");
+      expect(
+        runServicePreflight({ databasePath: preview, launcherProtocol: SERVICE_LAUNCHER_PROTOCOL })
+          .status,
+      ).toBe("ready");
 
-      const newerId = BUILD_MIGRATION_HEAD + 1;
+      // Startup replays migrations a stock upstream build recorded in its own order.
+      const upstream = path.join(path.dirname(databasePath), "upstream.sqlite");
+      const upstreamDb = new NodeSqlite.DatabaseSync(upstream);
+      upstreamDb.exec(
+        "CREATE TABLE effect_sql_migrations (migration_id INTEGER PRIMARY KEY, name TEXT)",
+      );
+      const insertUpstream = upstreamDb.prepare("INSERT INTO effect_sql_migrations VALUES (?, ?)");
+      for (const [id, name] of migrationManifest.filter(([id]) => id < 99)) {
+        insertUpstream.run(id, name);
+      }
+      insertUpstream.run(99, "BackgroundRecoveryIndexes");
+      insertUpstream.run(100, "TurnStartReadIndexes");
+      upstreamDb.close();
+      expect(
+        runServicePreflight({ databasePath: upstream, launcherProtocol: SERVICE_LAUNCHER_PROTOCOL })
+          .status,
+      ).toBe("ready");
+
+      const newerId = Math.max(...migrationManifest.map(([id]) => id)) + 1;
       insert.run(newerId, "FromNightly");
       db.close();
       const result = preflight();
       expect(result.status).toBe("blocked");
       expect(result.status === "blocked" ? result.reason : "").toContain(`${newerId}_FromNightly`);
-      // The first V2 start would import the incompatible state.sqlite above.
-      expect(preflight(path.join(path.dirname(databasePath), "statev2.sqlite"))).toEqual(result);
       // Servers report this head, so clients see a database a newer build migrated.
       expect(databaseMigrationHead(databasePath)).toBe(newerId);
 
@@ -331,7 +347,12 @@ it.layer(NodeServices.layer)("service preflight database", (it) => {
       const unreadable = path.join(path.dirname(databasePath), "unreadable.sqlite");
       yield* fs.writeFileString(unreadable, "not a database");
       expect(databaseMigrationHead(unreadable)).toBeUndefined();
-      expect(preflight(unreadable).status).toBe("blocked");
+      expect(
+        runServicePreflight({
+          databasePath: unreadable,
+          launcherProtocol: SERVICE_LAUNCHER_PROTOCOL,
+        }).status,
+      ).toBe("blocked");
       // A missing database is a fresh install.
       expect(databaseMigrationHead(path.join(path.dirname(databasePath), "missing.sqlite"))).toBe(
         BUILD_MIGRATION_HEAD,

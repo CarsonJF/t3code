@@ -5,12 +5,9 @@ import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 
 import packageJson from "../../package.json" with { type: "json" };
-import { recordedMigrations } from "../persistence/databaseMigrationHead.ts";
-import {
-  BUILD_MIGRATION_HEAD,
-  checkMigrationHistory,
-  LATEST_DEADLINE_BREAKING_MIGRATION_ID,
-} from "../persistence/Migrations.ts";
+import { BUILD_MIGRATION_HEAD, recordedMigrations } from "../persistence/databaseMigrationHead.ts";
+import { skippedV2Migrations, withoutReorderedMigrations } from "../persistence/Migrations.ts";
+import { reconciledV2PreviewHistory } from "../persistence/reconcileV2PreviewMigration.ts";
 import type * as ProcessRunner from "../processRunner.ts";
 import { bootServiceUnitPath } from "./bootService.ts";
 import {
@@ -20,9 +17,6 @@ import {
   PinnedRuntimePreflightBlockedError,
 } from "./pinnedRuntime.ts";
 import {
-  compareExactServiceVersions,
-  decodeServiceUnit,
-  isExactServiceVersion,
   isSupportedLauncherProtocol,
   SERVICE_LAUNCHER_CONTEXT_ENV,
   SERVICE_LAUNCHER_PROTOCOL,
@@ -103,9 +97,31 @@ export function runServicePreflight(input: {
       reason: `Could not read this database to confirm t3@${version} supports it.`,
     };
   }
-  if ("message" in recorded) return { status: "blocked", version, reason: recorded.message };
-  const { reason, latest = 0 } = checkMigrationHistory(recorded);
-  if (reason) return { status: "blocked", version, reason };
+  const newer = recorded
+    .filter(({ id }) => id > BUILD_MIGRATION_HEAD)
+    .map(({ id, name }) => `${id}_${name}`);
+  if (newer.length > 0) {
+    return {
+      status: "blocked",
+      version,
+      reason: `This database has migrations that t3@${version} does not know: ${newer.join(", ")}. A newer build wrote them, and running t3@${version} on this database is not safe. Stay on the newer release, or wait for a release that includes these migrations.`,
+    };
+  }
+
+  // Startup reconciles V2 preview ids and replays reordered migrations before it checks the
+  // history, so check what it will see.
+  const reconciled = reconciledV2PreviewHistory(recorded);
+  const incompatible =
+    reconciled === null
+      ? ["an unexpected V2 preview history"]
+      : skippedV2Migrations(withoutReorderedMigrations(reconciled));
+  if (incompatible.length > 0) {
+    return {
+      status: "blocked",
+      version,
+      reason: `This database has incompatible migration history: ${incompatible.join(", ")}. Start the build that wrote it, or report this migration history so an upgrade path can be added.`,
+    };
+  }
 
   const { trial } = input;
   if (trial === undefined || latest >= BUILD_MIGRATION_HEAD) {
@@ -213,15 +229,8 @@ export const runStagedServicePreflight = Effect.fn("cloud.service_preflight.run_
     readonly runtime: PinnedRuntimePaths;
     readonly targetVersion: string;
     readonly databasePath: string;
-    readonly launcherProtocol?: SupportedLauncherProtocol;
+    readonly launcherProtocol: SupportedLauncherProtocol;
   }) {
-    // Local installs bring their own launcher. Older builds may predate protocol 4,
-    // but every stable release since 0.0.43 accepts 3.
-    const launcherProtocol =
-      input.launcherProtocol ??
-      (compareExactServiceVersions(input.targetVersion, packageJson.version) < 0
-        ? 3
-        : SERVICE_LAUNCHER_PROTOCOL);
     const step = "running the staged service preflight";
     const command = pinnedRuntimeCommand(input.runtime);
     const result = yield* input.runner
@@ -238,7 +247,7 @@ export const runStagedServicePreflight = Effect.fn("cloud.service_preflight.run_
           "--database-path",
           input.databasePath,
           "--launcher-protocol",
-          String(launcherProtocol),
+          String(input.launcherProtocol),
         ],
         timeout: PREFLIGHT_TIMEOUT,
       })
@@ -257,7 +266,7 @@ export const runStagedServicePreflight = Effect.fn("cloud.service_preflight.run_
           new PinnedRuntimeInstallError({ step: "decoding the staged service preflight", cause }),
       ),
     );
-    const preflight = decodeServicePreflightResult(parsed, launcherProtocol);
+    const preflight = decodeServicePreflightResult(parsed, input.launcherProtocol);
     if (preflight === undefined || preflight.version !== input.targetVersion) {
       return yield* new PinnedRuntimeInstallError({
         step: "verifying the staged service preflight",
