@@ -1,9 +1,12 @@
 import { describe, expect, it } from "@effect/vitest";
 import {
+  DEFAULT_HOME_TOT,
+  DEFAULT_SERVER_SETTINGS,
   ProjectId,
   ProviderInstanceId,
   RuntimeRequestId,
   ThreadId,
+  TotId,
   type OrchestrationV2ThreadShell,
 } from "@t3tools/contracts";
 import * as DateTime from "effect/DateTime";
@@ -463,5 +466,22 @@ describe("worktreeUsedByOtherThread", () => {
     expect(used([childOf(settling)])).toBe(false);
     const archivedParent = sibling("archived-parent", { archivedAt: at(-1) });
     expect(used([childOf(archivedParent.id)], [archivedParent])).toBe(false);
+  });
+});
+
+describe("isSweepCandidate", () => {
+  it("keeps a Tot's own thread open unless its Tot opted in to settling", () => {
+    const settings = {
+      ...DEFAULT_SERVER_SETTINGS,
+      sidebarAutoSettleAfterDays: 3,
+      tots: [
+        DEFAULT_HOME_TOT,
+        { ...DEFAULT_HOME_TOT, id: TotId.make("yui"), name: "Yui", autoSettle: true },
+      ],
+    };
+    const candidates = ["idle-work", "tot:home:current", "tot:yui:current"].filter((id) =>
+      ThreadSettlementService.isSweepCandidate(shell({ id: ThreadId.make(id) }), settings, NOW_MS),
+    );
+    expect(candidates).toEqual(["idle-work", "tot:yui:current"]);
   });
 });
