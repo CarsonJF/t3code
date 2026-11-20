@@ -1496,7 +1496,9 @@ it.effect(
               HandoffTestkit.layerUnused,
             ),
           ),
-          Layer.provide(Layer.mock(PeerForwarding.PeerForwarding)({})),
+          Layer.provide(
+            Layer.merge(Layer.mock(PeerForwarding.PeerForwarding)({}), TotTestkit.notTotLayer),
+          ),
           Layer.provide(Layer.mock(PeerLinkRequests.PeerLinkRequests)({})),
           Layer.provide(Layer.mock(PeerLinks.PeerLinks)({})),
         ),
