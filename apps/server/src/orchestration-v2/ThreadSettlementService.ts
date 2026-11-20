@@ -10,6 +10,7 @@ import {
   CommandId,
   isDelegatedAppThread,
   isOrchestrationV2WorkActive,
+  totThreadAutoSettles,
   type ThreadId,
   type OrchestrationV2DomainEvent,
   type OrchestrationV2ThreadShell,
@@ -299,6 +300,19 @@ function autoSettlementSettingsKey(settings: import("@t3tools/contracts").Server
   ]);
 }
 
+export function isSweepCandidate(
+  thread: ProjectionStore.ProjectionSettlementCandidate,
+  settings: import("@t3tools/contracts").ServerSettings,
+  nowMs: number,
+  automaticSettlementEnabled = autoSettlementConfigured(settings),
+): boolean {
+  return (
+    (automaticSettlementEnabled || isDelegatedAppThread(thread)) &&
+    totThreadAutoSettles(thread.id, settings.tots) &&
+    isAutoSettlementCandidate(thread, nowMs)
+  );
+}
+
 export const make = Effect.gen(function* () {
   const orchestrator = yield* Orchestrator.OrchestratorV2;
   const projections = yield* ProjectionStore.ProjectionStoreV2;
@@ -351,10 +365,8 @@ export const make = Effect.gen(function* () {
       if (nowMs - readAtMs >= QUIET_SYNC_INTERVAL_MS) quietOpenReadAt.delete(key);
     }
     // Merge events resweep all candidates because unlinked threads settle through branch lookup.
-    const candidates = threads.filter(
-      (thread) =>
-        (automaticSettlementEnabled || isDelegatedAppThread(thread)) &&
-        isAutoSettlementCandidate(thread, nowMs),
+    const candidates = threads.filter((thread) =>
+      isSweepCandidate(thread, settings, nowMs, automaticSettlementEnabled),
     );
 
     // Runs per candidate thread, thousands per sweep on busy servers; the sweep owns the span.
