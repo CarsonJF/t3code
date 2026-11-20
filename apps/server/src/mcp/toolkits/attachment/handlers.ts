@@ -1,6 +1,9 @@
-import { type ChatAttachment, MessageId, OrchestratorMcpFailure } from "@t3tools/contracts";
-import { stableStringify } from "@t3tools/shared/relaySigning";
-import * as Digest from "effect/crypto/Digest";
+import {
+  type ChatAttachment,
+  MessageId,
+  OrchestratorMcpFailure,
+  parseTotThreadId,
+} from "@t3tools/contracts";
 import * as Effect from "effect/Effect";
 import * as Hex from "effect/encoding/Hex";
 import type { Tool } from "effect/ai";
@@ -10,6 +13,9 @@ import * as McpInvocationContext from "../../McpInvocationContext.ts";
 import * as Upload from "../../../assets/AttachmentUpload.ts";
 import * as Claims from "../../../orchestration-v2/AttachmentClaims.ts";
 import * as ThreadMessageIntake from "../../../orchestration-v2/ThreadMessageIntake.ts";
+import * as ServerSettings from "../../../serverSettings.ts";
+import { totSendTarget } from "../../../tots/totSendTarget.ts";
+import { assertSameLink } from "../../linkOrigin.ts";
 import * as McpToolAccess from "../../McpToolAccess.ts";
 import {
   isThreadManagementError,
@@ -18,6 +24,7 @@ import {
 } from "../../OrchestratorMcpService.ts";
 import {
   assertSendableThread,
+  assertTargetWithinLimits,
   dispatchFailure,
   newCommandId,
   readThread,
@@ -73,6 +80,7 @@ export const layer = McpToolAccess.toLayer(
   Effect.gen(function* () {
     const sendToThread = yield* ThreadMessageIntake.makeAttachmentSender;
     const assetSigner = yield* AssetSigner.AssetSigner;
+    const serverSettings = yield* ServerSettings.ServerSettingsService;
     const uploadOwners = yield* PendingUploadOwners.PendingUploadOwners;
     return {
       // A pending upload belongs to its caller until a send claims it, so
@@ -118,13 +126,28 @@ export const layer = McpToolAccess.toLayer(
         (input) => [input.threadId],
         (input) =>
           Effect.gen(function* () {
-            const { caller, projection, scope } = yield* readThread(
-              input.threadId,
+            // A Tot's former thread resolves to its current one, as t3_thread_send does.
+            const named = input.threadId;
+            const targetId =
+              named === undefined || parseTotThreadId(named) === null
+                ? named
+                : yield* serverSettings.getSettings.pipe(
+                    Effect.mapError(unavailable),
+                    Effect.flatMap((settings) => totSendTarget(named, settings.tots)),
+                  );
+            const context = yield* readThread(
+              targetId,
               ["messages"],
               input.attachments.every(Claims.attachmentIsPendingUpload)
                 ? { messageIds: [] }
                 : undefined,
             );
+            const { caller, projection } = context;
+            // The access check ran on the thread named; check the thread it resolved to.
+            if (targetId !== named) {
+              yield* assertTargetWithinLimits(context.limits, projection.thread);
+              yield* assertSameLink(context, projection.thread);
+            }
             yield* assertSendableThread(projection.thread, caller?.id);
             if (projection.thread.archivedAt !== null)
               return yield* new OrchestratorMcpFailure({
