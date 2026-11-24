@@ -658,6 +658,8 @@ export const OrchestratorMcpThreadSendResult = Schema.Struct({
   delivery: Schema.Literals(["started", "queued", "steered", "restarted"]),
   /** With `steered`: whether the provider has read the message yet. */
   read: Schema.optional(Schema.Boolean),
+  /** False when this Tot-to-Tot exchange hit its limit, so no report will follow. */
+  reportsBack: Schema.optional(Schema.Literal(false)),
 });
 export type OrchestratorMcpThreadSendResult = typeof OrchestratorMcpThreadSendResult.Type;
 
@@ -692,8 +694,13 @@ export const OrchestratorMcpThreadWaitResult = Schema.Struct({
   pendingQuestionRequestIds: Schema.optional(Schema.Array(RuntimeRequestId)),
   threadId: ThreadId,
   runId: Schema.NullOr(RunId),
+  /** The run's own outcome. */
   status: OrchestratorMcpThreadStatus,
+  /** Only when it differs from `status`: `waiting` while awaited background work is live. */
+  threadStatus: Schema.optional(OrchestratorMcpThreadStatus),
   timedOut: Schema.Boolean,
+  /** With `runId` and until 'attention': the run this run's background work woke. */
+  continuedByRunId: Schema.optional(RunId),
   next: Schema.optional(OrchestratorMcpRunningTaskNext),
   /** With untilDelegatedWorkSettled, once settled: the run whose reply is the thread's result. */
   resultRun: Schema.optional(Schema.Struct({ runId: RunId, status: OrchestrationV2RunStatus })),

@@ -11,6 +11,8 @@ import {
   PROVIDER_SEND_TURN_MAX_INPUT_CHARS,
   findProviderHandoffAtRewindBoundary,
   latestProviderTurnForAttempt,
+  isTotWorkerMessage,
+  TOT_WORKER_NOTE,
   type CheckpointId,
   type MessageId,
   type OrchestrationV2DomainEvent,
@@ -1838,10 +1840,15 @@ export const layer: Layer.Layer<
         session,
       }).pipe(Effect.provideService(ProjectionStore.ProjectionStoreV2, projectionStore));
       // Part of the user text, so every way a turn starts carries it, after the user's own words.
+      const plainPrompt = !goalCommand && !isProviderCommand(providerMessage);
+      const briefedText =
+        plainPrompt && isTotWorkerMessage(projection.thread.id, providerMessage)
+          ? `${promptText}\n\n${TOT_WORKER_NOTE}`
+          : promptText;
       const userText =
-        run.outputSchema === undefined || goalCommand || isProviderCommand(providerMessage)
-          ? promptText
-          : `${promptText}\n\n${outputInstructions(run.outputSchema)}`;
+        run.outputSchema === undefined || !plainPrompt
+          ? briefedText
+          : `${briefedText}\n\n${outputInstructions(run.outputSchema)}`;
       // A scheduled side session can leave the last visible answer outside the conversation we resume.
       // An undelivered send stays in the retry handoff until a prompt reaches the provider.
       const earlierRuns = projection.runs.filter((source) => source.ordinal < followUp.ordinal);
