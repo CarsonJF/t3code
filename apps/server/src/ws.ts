@@ -4342,6 +4342,7 @@ const layerWsRpc = (
           [WS_METHODS.groupChatsUpdate]: (input) => groupChats.update(input),
           [WS_METHODS.groupChatsRemove]: (input) => groupChats.remove(input.id),
           [WS_METHODS.totsDesignAvatar]: (input) => tots.askForAvatar(input.id, input.prompt),
+          [WS_METHODS.totsAvatarLibrary]: () => tots.avatarLibrary,
           [WS_METHODS.serverDiscoverSourceControl]: (_input) => sourceControlDiscovery.discover,
           [WS_METHODS.serverCheckSecretSource]: (input) => secretCheck.check(input.source),
           [WS_METHODS.serverGetTraceDiagnostics]: (_input) =>
