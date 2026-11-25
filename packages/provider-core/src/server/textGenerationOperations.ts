@@ -27,6 +27,19 @@ export const TranscriptionPostProcessingOutput = Schema.Struct({ transcription: 
 const TRANSCRIPTION_JSON_REPLY_INSTRUCTION =
   'Return only a JSON object with a single "transcription" string containing the cleaned transcript. This response format overrides any output-format instructions above. Do not include Markdown fences or commentary.';
 
+/** Loose on purpose: structured-output APIs reject range checks, and the caller validates. */
+export const AvatarFigureOutput = Schema.Struct({
+  version: Schema.Number,
+  id: Schema.String,
+  name: Schema.String,
+  body: Schema.Struct({ path: Schema.String }),
+  eyes: Schema.Struct({
+    x: Schema.Number,
+    y: Schema.Number,
+    spacing: Schema.Number,
+    scale: Schema.Number,
+  }),
+});
 export type Operation = keyof ProviderTextGeneration;
 
 export interface Request<S extends Schema.Top> {
@@ -232,6 +245,18 @@ export function fromRunner(
       });
     });
 
+  const generateAvatarFigure: ProviderTextGeneration["generateAvatarFigure"] = Effect.fn(
+    `${name}.generateAvatarFigure`,
+  )(function* (input) {
+    return yield* run({
+      operation: "generateAvatarFigure",
+      cwd: input.cwd,
+      prompt: input.prompt,
+      outputSchema: AvatarFigureOutput,
+      modelSelection: input.modelSelection,
+    });
+  });
+
   const generateReviewGuide: ProviderTextGeneration["generateReviewGuide"] = Effect.fn(
     `${name}.generateReviewGuide`,
   )(function* (input) {
@@ -251,5 +276,6 @@ export function fromRunner(
     generateThreadTitle,
     generateReviewGuide,
     generateTranscriptionPostProcessing,
+    generateAvatarFigure,
   } satisfies ProviderTextGeneration;
 }
