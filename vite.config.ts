@@ -394,6 +394,7 @@ export default defineConfig({
     ignorePatterns: [
       ".repos/**",
       "infra/task-cache/vendor/**",
+      "packages/open-bot-avatar/**",
       // Macroscope requires one glob per line; Markdown formatting corrupts it.
       ".macroscope/ignore.md",
       ".alchemy",
@@ -428,7 +429,26 @@ export default defineConfig({
     ],
   },
   lint: {
-    ignorePatterns: lintIgnorePatterns,
+    ignorePatterns: [
+      ".repos",
+      ".repos/**",
+      "infra/task-cache/vendor/**",
+      "packages/open-bot-avatar/**",
+      "dist",
+      "dist-electron",
+      "node_modules",
+      "pnpm-lock.yaml",
+      "*.tsbuildinfo",
+      "**/routeTree.gen.ts",
+      "**/*.graphql.ts",
+      "packages/source-control-github/schema/**",
+      "apps/server/schema/**",
+      "apps/mobile/android/**",
+      "apps/mobile/ios/**",
+      "apps/mobile/uniwind-types.d.ts",
+      // These re-export nitrogen output, which exists only after a native prepare.
+      "apps/mobile-nitro/Modules/**/*.nitro.ts",
+    ],
     plugins: [
       "eslint",
       "oxc",
