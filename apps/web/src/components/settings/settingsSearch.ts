@@ -27,6 +27,7 @@ export type SettingsPath =
   | "/settings/diffs"
   | "/settings/keybindings"
   | "/settings/snap-shot"
+  | "/settings/touch-bar"
   | "/settings/providers"
   | "/settings/tools"
   | "/settings/threads"
@@ -110,6 +111,7 @@ export const SETTINGS_SECTION_LABELS: Readonly<Record<SettingsPath, string>> = {
   "/settings/diffs": msg("Diffs & pull requests"),
   "/settings/keybindings": msg("Keybindings"),
   "/settings/snap-shot": msg("SnapShots"),
+  "/settings/touch-bar": msg("Touch Bar"),
   "/settings/providers": msg("Providers"),
   "/settings/threads": msg("Threads"),
   "/settings/browser": msg("Browser"),
@@ -155,6 +157,7 @@ const ALL_SETTINGS_NAV_GROUPS: ReadonlyArray<SettingsNavGroup> = [
       "/settings/keybindings",
       "/settings/voice",
       "/settings/snap-shot",
+      "/settings/touch-bar",
     ],
   },
   {
@@ -185,15 +188,17 @@ const ALL_SETTINGS_NAV_GROUPS: ReadonlyArray<SettingsNavGroup> = [
 ];
 
 /**
- * Sidebar groups. Secrets shows only when some environment's server enables secret providers, and
- * Tools only when some environment has the Labs MCP gateway on.
+ * Sidebar groups. Secrets shows only when some environment's server enables secret providers,
+ * Tools only when some environment has the Labs MCP gateway on, and Touch Bar only in the
+ * desktop app on a Mac.
  */
 export function settingsNavGroups(
   hasSecretProvidersEnvironment: boolean,
   hasMcpGatewayEnvironment: boolean,
+  hasTouchBar = typeof navigator !== "undefined" && isElectron && isMacPlatform(navigator.platform),
 ) {
   return NAV_GROUPS_BY_AVAILABILITY[
-    `${hasSecretProvidersEnvironment ? 1 : 0}${hasMcpGatewayEnvironment ? 1 : 0}`
+    `${hasSecretProvidersEnvironment ? 1 : 0}${hasMcpGatewayEnvironment ? 1 : 0}${hasTouchBar ? 1 : 0}`
   ]!;
 }
 
@@ -203,13 +208,17 @@ const navGroupsWithout = (hidden: ReadonlySet<string>) =>
     paths: group.paths.filter((path) => !hidden.has(path)),
   }));
 
+const OPTIONAL_NAV_PATHS = ["/settings/secrets", "/settings/tools", "/settings/touch-bar"] as const;
+
 /** Built once per combination, so the sidebar gets a stable list. */
-const NAV_GROUPS_BY_AVAILABILITY: Readonly<Record<string, ReturnType<typeof navGroupsWithout>>> = {
-  "11": navGroupsWithout(new Set()),
-  "10": navGroupsWithout(new Set(["/settings/tools"])),
-  "01": navGroupsWithout(new Set(["/settings/secrets"])),
-  "00": navGroupsWithout(new Set(["/settings/secrets", "/settings/tools"])),
-};
+const NAV_GROUPS_BY_AVAILABILITY: Readonly<Record<string, ReturnType<typeof navGroupsWithout>>> =
+  Object.fromEntries(
+    Array.from({ length: 2 ** OPTIONAL_NAV_PATHS.length }, (_, mask) => {
+      const key = OPTIONAL_NAV_PATHS.map((_, index) => (mask >> index) & 1).join("");
+      const hidden = OPTIONAL_NAV_PATHS.filter((_, index) => key[index] === "0");
+      return [key, navGroupsWithout(new Set(hidden))];
+    }),
+  );
 
 export function keybindingSearchAnchorId<Command extends KeybindingCommand>(command: Command) {
   return `keybinding-${command}` as const;
@@ -1148,6 +1157,14 @@ const SETTINGS_SEARCH_ITEMS = [
   },
   ...KEYBINDING_SEARCH_ITEMS,
   {
+    id: "touch-bar-enabled",
+    title: msg("Show usage limits on the Touch Bar"),
+    to: "/settings/touch-bar",
+    searchTerms: [msg("macbook pro touch bar usage limits strip control")],
+    desktopOnly: true,
+    macOnly: true,
+  },
+  {
     id: "snap-shot-enabled",
     title: msg("SnapShots"),
     searchTerms: [msg("window capture screenshot")],
@@ -1675,6 +1692,7 @@ const SETTINGS_CATEGORY_SCOPES: Readonly<Record<SettingsPath, SettingsSearchScop
   "/settings/chat": null,
   "/settings/diffs": null,
   "/settings/snap-shot": null,
+  "/settings/touch-bar": null,
   "/settings/keybindings": null,
   "/settings/providers": null,
   "/settings/threads": null,
