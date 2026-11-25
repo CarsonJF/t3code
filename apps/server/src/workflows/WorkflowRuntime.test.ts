@@ -19,11 +19,11 @@ import * as TestClock from "effect/testing/TestClock";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
 import WorkflowsMigration from "../persistence/Migrations/111_Workflows.ts";
-import WorkflowSkippedRunsMigration from "../persistence/Migrations/114_WorkflowSkippedRuns.ts";
-import WorkflowRunTagsMigration from "../persistence/Migrations/116_WorkflowRunTags.ts";
-import WorkflowMailSenderMigration from "../persistence/Migrations/118_WorkflowMailSender.ts";
-import WorkflowPoolsMigration from "../persistence/Migrations/119_WorkflowPools.ts";
-import WorkflowRunSubjectMigration from "../persistence/Migrations/120_WorkflowRunSubject.ts";
+import WorkflowSkippedRunsMigration from "../persistence/Migrations/115_WorkflowSkippedRuns.ts";
+import WorkflowRunTagsMigration from "../persistence/Migrations/117_WorkflowRunTags.ts";
+import WorkflowMailSenderMigration from "../persistence/Migrations/119_WorkflowMailSender.ts";
+import WorkflowPoolsMigration from "../persistence/Migrations/120_WorkflowPools.ts";
+import WorkflowRunSubjectMigration from "../persistence/Migrations/121_WorkflowRunSubject.ts";
 import WorkflowOpenedRunReceiptsMigration from "../persistence/Migrations/122_WorkflowOpenedRunReceipts.ts";
 import WorkflowRunTagIndexMigration from "../persistence/Migrations/123_WorkflowRunTagIndex.ts";
 import { type AgentResult, WorkflowAgentError, WorkflowAgents } from "./WorkflowAgents.ts";
