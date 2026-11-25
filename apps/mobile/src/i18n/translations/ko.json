@@ -5802,5 +5802,17 @@
   "7385ca17ce898a69": "실행 중인 하위 에이전트",
   "f1fe5ff1f4c8bef4": "항목을 길게 눌러 다른 줄로 끌거나 숨김으로 끌어 숨기세요. 제목, 브랜치 또는 환경을 탭하면 표시 방식을 바꿀 수 있습니다.",
   "0d42104c6921fb4a": "한 줄",
-  "c799f2ecb8c6429a": "두 줄로 줄바꿈"
+  "c799f2ecb8c6429a": "두 줄로 줄바꿈",
+  "bf46f2af2d5cc173": "{count, plural, one {Checked thread groups {count} time} other {Checked thread groups {count} times}}",
+  "b237c0cbf553bd58": "{count, plural, one {Tried to check thread groups {count} time} other {Tried to check thread groups {count} times}}",
+  "181021e1c877777a": "{count, plural, one {Updated thread groups {count} time} other {Updated thread groups {count} times}}",
+  "2d6c8f24c6b2262d": "{count, plural, one {Tried to update thread groups {count} time} other {Tried to update thread groups {count} times}}",
+  "6fb4edd760679da7": "S",
+  "4ce03694e870b0de": "W",
+  "a7a5e6d4db8f4e6d": "M",
+  "8810d0d4f6034375": "Running",
+  "c89f9a3e9e89efc0": "Idle",
+  "267bd2982a153996": "Deleted group",
+  "f68ebd9661469c87": "Tell it what you want done. It starts, watches and answers the threads in its scope for you.",
+  "c900815e1a139742": "Tots"
 }
