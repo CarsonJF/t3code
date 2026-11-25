@@ -5872,5 +5872,17 @@
   "f8cfb0a4af931a49": "Favoritos",
   "47d674b1232b75b5": "{count, plural, =1 {Se buscaron pull requests} other {Se buscaron pull requests {count} veces}}",
   "bd9130b2a7ca2500": "{count, plural, =1 {Se intentó buscar pull requests} other {Se intentó buscar pull requests {count} veces}}",
-  "f0dd2a6ab5be5bf0": "{status, select, inProgress {Buscando pull requests} completed {Se buscaron pull requests} failed {No se pudieron buscar pull requests} declined {Se rechazó la búsqueda de pull requests} stopped {Se detuvo la búsqueda de pull requests} other {Buscando pull requests}}"
+  "f0dd2a6ab5be5bf0": "{status, select, inProgress {Buscando pull requests} completed {Se buscaron pull requests} failed {No se pudieron buscar pull requests} declined {Se rechazó la búsqueda de pull requests} stopped {Se detuvo la búsqueda de pull requests} other {Buscando pull requests}}",
+  "bf46f2af2d5cc173": "{count, plural, one {Checked thread groups {count} time} other {Checked thread groups {count} times}}",
+  "b237c0cbf553bd58": "{count, plural, one {Tried to check thread groups {count} time} other {Tried to check thread groups {count} times}}",
+  "181021e1c877777a": "{count, plural, one {Updated thread groups {count} time} other {Updated thread groups {count} times}}",
+  "2d6c8f24c6b2262d": "{count, plural, one {Tried to update thread groups {count} time} other {Tried to update thread groups {count} times}}",
+  "6fb4edd760679da7": "S",
+  "4ce03694e870b0de": "W",
+  "a7a5e6d4db8f4e6d": "M",
+  "8810d0d4f6034375": "Running",
+  "c89f9a3e9e89efc0": "Idle",
+  "267bd2982a153996": "Deleted group",
+  "f68ebd9661469c87": "Tell it what you want done. It starts, watches and answers the threads in its scope for you.",
+  "c900815e1a139742": "Tots"
 }
