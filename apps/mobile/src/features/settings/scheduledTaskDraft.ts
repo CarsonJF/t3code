@@ -20,6 +20,10 @@ import {
   type WebhookFilterDraft,
 } from "@t3tools/client-runtime/scheduled-task-webhook";
 import {
+  scheduledTaskGateDraft,
+  type ScheduledTaskGateDraft,
+} from "@t3tools/client-runtime/scheduled-task-gate";
+import {
   resolveProjectSettings,
   type LegacyProjectSettingsFields,
 } from "@t3tools/shared/projectSettings";
@@ -198,7 +202,7 @@ export function scheduleFromDraft(draft: ScheduleDraft): ScheduledTaskUpsertSche
 }
 
 type Workspace = "worktree" | "root" | "existing_worktree";
-export type ScheduledTaskDraft = {
+export type ScheduledTaskDraft = ScheduledTaskGateDraft & {
   readonly task: ScheduledTask | null;
   readonly title: string;
   readonly prompt: string;
@@ -246,6 +250,8 @@ function draftSignature(draft: ScheduledTaskDraft): string {
     draft.startFromOrigin,
     draft.runtimeMode,
     draft.gateScript,
+    draft.precheck,
+    draft.missedRunGraceMinutes,
   ]);
 }
 
@@ -308,6 +314,7 @@ export function createDraft(
     startFromOrigin: true,
     runtimeMode: "full-access",
     gateScript: "",
+    ...scheduledTaskGateDraft(null),
   };
 }
 
@@ -335,5 +342,6 @@ export function editDraft(task: ScheduledTask): ScheduledTaskDraft {
         : true,
     runtimeMode: task.runtimeMode,
     gateScript: task.gateScript ?? "",
+    ...scheduledTaskGateDraft(task),
   };
 }
