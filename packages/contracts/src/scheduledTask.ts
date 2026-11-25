@@ -343,6 +343,8 @@ export const ScheduledTask = Schema.Struct({
   ),
   workspaceStrategy: OrchestrationV2ThreadLaunchWorkspaceStrategy,
   modelSelection: ModelSelection,
+  /** Bound runs use `modelSelection` instead of following the thread's current model. */
+  modelPinned: Schema.optional(Schema.Boolean),
   runtimeMode: RuntimeMode,
   interactionMode: ProviderInteractionMode,
   createdBy: OrchestrationV2Actor,
@@ -411,6 +413,8 @@ export const ScheduledTaskUpsertInput = Schema.Struct({
   sendMode: Schema.optional(ScheduledTaskSendMode),
   workspaceStrategy: OrchestrationV2ThreadLaunchWorkspaceStrategy,
   modelSelection: ModelSelection,
+  /** Omitted: keep the stored pin, so a client that does not know it leaves it alone. */
+  modelPinned: Schema.optional(Schema.Boolean),
   runtimeMode: RuntimeMode,
   interactionMode: ProviderInteractionMode,
   /** Omitted: keep the stored command, or none for a new task. Null clears it. */

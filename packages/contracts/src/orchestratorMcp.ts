@@ -964,6 +964,12 @@ export const OrchestratorMcpScheduleTaskInput = Schema.Struct({
       description: "Use `auto` when the bound thread's agent waits in one long turn.",
     }),
   ),
+  modelSelection: Schema.optional(
+    ModelSelection.annotate({
+      description:
+        "Model for every run, bound or not. Default: this thread's model, which bound runs then follow as it changes.",
+    }),
+  ),
   clientRequestId: Schema.optional(OrchestratorMcpClientRequestId),
 });
 export type OrchestratorMcpScheduleTaskInput = typeof OrchestratorMcpScheduleTaskInput.Type;
@@ -988,7 +994,7 @@ export const OrchestratorMcpScheduledTask = Schema.Struct({
   projectId: ProjectId,
   boundThreadId: Schema.NullOr(ThreadId),
   freshSession: Schema.Boolean,
-  sendMode: ScheduledTask.fields.sendMode,
+  modelSelection: ModelSelection,
   schedule: ScheduledTaskSchedule,
   nextRunAt: Schema.NullOr(IsoDateTime),
   lastRunStatus: ScheduledTaskRunStatus,
@@ -1011,7 +1017,8 @@ export const OrchestratorMcpListScheduledTasksInput = Schema.Struct({
   environmentId: OrchestratorMcpEnvironmentTarget,
   projectId: Schema.optional(
     ProjectId.annotate({
-      description: "Default: your thread's project, or all outside a thread.",
+      description:
+        "Default: your thread's project, or all outside a thread. A Tot also gets the projects it owns.",
     }),
   ),
   scheduledTaskId: Schema.optional(ScheduledTaskId),
@@ -1021,6 +1028,8 @@ export type OrchestratorMcpListScheduledTasksInput =
 
 export const OrchestratorMcpListScheduledTasksResult = Schema.Struct({
   tasks: Schema.Array(OrchestratorMcpScheduledTask),
+  /** Why a default listing may not be everything, such as projects it did not cover. */
+  note: Schema.optional(Schema.String),
 });
 export type OrchestratorMcpListScheduledTasksResult =
   typeof OrchestratorMcpListScheduledTasksResult.Type;
@@ -1034,7 +1043,7 @@ export const OrchestratorMcpUpdateScheduledTaskInput = Schema.Struct({
   enabled: Schema.optional(Schema.Boolean),
   bindToCurrentThread: Schema.optional(Schema.Boolean),
   freshSession: Schema.optional(Schema.Boolean),
-  sendMode: OrchestratorMcpScheduleTaskInput.fields.sendMode,
+  modelSelection: Schema.optional(ModelSelection),
 });
 export type OrchestratorMcpUpdateScheduledTaskInput =
   typeof OrchestratorMcpUpdateScheduledTaskInput.Type;
