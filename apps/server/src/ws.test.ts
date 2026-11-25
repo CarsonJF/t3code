@@ -188,6 +188,7 @@ import * as ServerRuntimeStartup from "./serverRuntimeStartup.ts";
 import * as ServerSelfUpdate from "./cloud/selfUpdate.ts";
 import * as NpmRelease from "./cloud/npmRelease.ts";
 import * as GroupChatService from "./tots/GroupChatService.ts";
+import * as AvatarFigureDesigner from "./tots/AvatarFigureDesigner.ts";
 import * as TotService from "./tots/TotService.ts";
 import * as SessionStore from "./auth/SessionStore.ts";
 import * as SourceControlDiscovery from "./sourceControl/SourceControlDiscovery.ts";
@@ -1609,6 +1610,7 @@ const layerUnusedConfigRpcServices = Layer.mergeAll(
   Layer.succeed(BuiltInDrivers.SourceControlDrivers, []),
   Layer.mock(DocumentText.DocumentText)({}),
   Layer.mock(TotService.TotService)({}),
+  Layer.mock(AvatarFigureDesigner.AvatarFigureDesigner)({}),
   Layer.mock(GroupChatService.GroupChatService)({}),
   Layer.mock(ServerSecretStore.ServerSecretStore)({}),
   Layer.mock(SecretCheck.SecretCheck)({}),
