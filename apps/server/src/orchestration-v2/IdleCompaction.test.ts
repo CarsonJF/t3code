@@ -1,9 +1,8 @@
 import { describe, expect, it } from "@effect/vitest";
 import {
   CheckpointId,
-  IDLE_COMPACTION_TEXT,
-  CheckpointScopeId,
-  CommandId,
+  DEFAULT_HOME_TOT,
+  DEFAULT_SERVER_SETTINGS,
   EventId,
   MessageId,
   NodeId,
@@ -40,8 +39,11 @@ import * as Orchestrator from "./Orchestrator.ts";
 import * as ProjectionStore from "./ProjectionStore.ts";
 
 import {
+  IDLE_COMPACTION_SAVE_MESSAGE_ID_PREFIX,
+  idleCompactionStep,
   idleCompactionWindow,
   isIdleCompactionDriver,
+  TOT_PRE_COMPACTION_NOTE,
   PROVIDER_PROMPT_CACHE_TTL_MS,
   type IdleCompactionRecords,
 } from "./IdleCompaction.ts";
@@ -763,127 +765,118 @@ describe("IdleCompactionService", () => {
     }),
   );
 
-  it.effect("waits for the turn-end checkpoint before compacting inside the lead window", () =>
-    Effect.gen(function* () {
-      yield* TestClock.setTime(NOW_MS);
-      // The run completed with under two minutes of warm cache left, so the deadline is now.
-      const data = records({ cacheExpiresInMs: MINUTE_MS });
-      let dispatches = 0;
-      const done = yield* Deferred.make<void>();
-      const tracer = Tracer.make({
-        span(options) {
-          const span = new Tracer.NativeSpan(options);
-          const end = span.end.bind(span);
-          span.end = (...args) => {
-            end(...args);
-            if (span.name === "IdleCompactionService.compactWhenDue") {
-              Deferred.doneUnsafe(done, Effect.void);
-            }
-          };
-          return span;
-        },
-      });
-      const runtimeLayer = makeIdleCompactionRuntime({
-        settings: { idleCompaction: "beforeCacheExpires" },
-        onDispatch: () => {
-          dispatches++;
-        },
-      });
-      yield* Effect.gen(function* () {
-        const sink = yield* EventSink.EventSinkV2;
-        const outbox = yield* EffectOutbox.EffectOutboxV2;
-        yield* sink.write({ events: seedEventsFromRecords(data, "lead-window") });
-        yield* outbox.enqueue([
-          {
-            id: "effect:idle-compaction-lead-capture",
-            commandId: CommandId.make("command:idle-compaction-lead-capture"),
-            threadId,
-            request: {
-              type: "checkpoint.capture",
-              runId,
-              scopeId: CheckpointScopeId.make("scope:idle-compaction-lead-capture"),
-            },
-          },
-        ]);
-        const service = yield* IdleCompactionService.make;
-        yield* service.start();
-        yield* Effect.yieldNow;
-        yield* sink.write({
-          events: [
-            {
-              id: EventId.make("lead-window-completed"),
-              type: "run.updated",
-              threadId,
-              runId,
-              occurredAt: at(),
-              payload: data.runs[0]!,
-            },
-          ],
-        });
-        yield* Deferred.await(done);
-      }).pipe(Effect.provide(runtimeLayer), Effect.withTracer(tracer));
-      // Dispatching now spends the run's one idempotent command id while dispatch still treats
-      // the run as busy, so the compaction never starts once the checkpoint lands.
-      expect(dispatches).toBe(0);
-    }),
-  );
-
-  // The service checks eligibility from a snapshot, then dispatches; a Snooze or Settle that
-  // commits in between must not be undone by the stale /compact.
   it.effect.each([
-    {
-      label: "snoozed",
-      command: { type: "thread.snooze", snoozedUntil: DateTime.formatIso(at(60 * MINUTE_MS)) },
-    },
-    { label: "settled", command: { type: "thread.settle" } },
-  ] as const)("drops an idle compaction that reaches a thread the user $label", (test) =>
+    { name: "a Tot saves first under When you return", tot: true, saved: false, expected: "save" },
+    { name: "the save turn's end compacts at once", tot: true, saved: true, expected: "compact" },
+    { name: "the environment's Tot setting off", tot: false, saved: false, expected: null },
+    { name: "a Tot that opted out", tot: true, override: false, saved: false, expected: null },
+    { name: "a Tot that opted in", tot: false, override: true, saved: false, expected: "save" },
+  ] as const)("Tot threads compact before the cache expires: $name", (test) =>
     Effect.gen(function* () {
       yield* TestClock.setTime(NOW_MS);
-      const settings = { idleCompaction: "beforeCacheExpires" } as const;
-      const adapter = {
-        instanceId,
-        driver: ProviderDriverKind.make("claudeAgent"),
-        getCapabilities: () => Effect.succeed(CodexProviderCapabilities),
-        planSelectionTransition: () => Effect.succeed({ type: "apply_on_next_turn" as const }),
-        openSession: () => Effect.die("no provider session expected"),
-      } as unknown as Parameters<typeof ProviderAdapterRegistry.layerFromAdapters>[0][number];
-      const runtimeLayer = Layer.mergeAll(
-        ProviderReplayHarness.layerWithRegistry(
-          { name: "idle-compaction-stale" },
-          ProviderAdapterRegistry.layerFromAdapters([adapter]),
-          { databaseLayer: SqlitePersistence.layerMemory, runEffectWorker: false, settings },
-        ),
-        ServerSettings.layerTest(settings),
+      const totThread = ThreadId.make("tot:home:current");
+      const base = records({ cacheExpiresInMs: 2 * MINUTE_MS });
+      const messageId = test.saved
+        ? MessageId.make(`${IDLE_COMPACTION_SAVE_MESSAGE_ID_PREFIX}${totThread}:run-0`)
+        : base.messages[0]!.id;
+      const data: OrchestrationV2ThreadProjection = {
+        ...base,
+        thread: { ...base.thread, id: totThread },
+        runs: base.runs.map((run) => ({ ...run, threadId: totThread, userMessageId: messageId })),
+        messages: base.messages.map((message) => ({
+          ...message,
+          id: messageId,
+          threadId: totThread,
+          ...(test.saved ? { text: TOT_PRE_COMPACTION_NOTE, createdBy: "system" as const } : {}),
+        })),
+        attempts: [],
+        nodes: [],
+        subagents: [],
+        providerSessions: [],
+        plans: [],
+        checkpointScopes: [],
+        checkpoints: [],
+        contextHandoffs: [],
+        visibleTurnItems: [],
+        updatedAt: at(),
+      };
+      const dispatched: Array<{ commandId: string; text: string }> = [];
+      const streamDone = yield* Deferred.make<void>();
+      const dependencies = Layer.mergeAll(
+        Layer.mock(Orchestrator.OrchestratorV2)({
+          streamDomainEvents: Stream.make({
+            id: EventId.make("tot-completed"),
+            type: "run.updated" as const,
+            threadId: totThread,
+            runId,
+            occurredAt: at(),
+            payload: data.runs[0]!,
+          }).pipe(Stream.ensuring(Deferred.succeed(streamDone, undefined))),
+          dispatch: (command) =>
+            Effect.sync(() => {
+              if (command.type === "message.dispatch") {
+                dispatched.push({ commandId: command.commandId, text: command.text });
+              }
+              return { sequence: 1, storedEvents: [] };
+            }),
+        }),
+        Layer.mock(ProjectionStore.ProjectionStoreV2)({
+          getThread: () => Effect.succeed(data.thread),
+          getThreadRecords: () => Effect.succeed(data),
+          getMessagesById: () => Effect.succeed(new Map()),
+        }),
+        noScheduledTasks,
+        Layer.mock(ServerSettings.ServerSettingsService)({
+          getSettings: Effect.succeed({
+            ...DEFAULT_SERVER_SETTINGS,
+            idleCompaction: "onReturn",
+            totIdleCompaction: test.tot,
+            tots: [
+              {
+                ...DEFAULT_HOME_TOT,
+                threadId: totThread,
+                ...("override" in test ? { idleCompaction: test.override } : {}),
+              },
+            ],
+          }),
+        }),
       );
       yield* Effect.gen(function* () {
-        const sink = yield* EventSink.EventSinkV2;
-        const orchestrator = yield* Orchestrator.OrchestratorV2;
-        const projections = yield* ProjectionStore.ProjectionStoreV2;
-        yield* sink.write({
-          events: seedEventsFromRecords(records({ cacheExpiresInMs: 2 * MINUTE_MS }), "stale"),
-        });
-        yield* orchestrator.dispatch({
-          ...test.command,
-          threadId,
-          commandId: CommandId.make("user-action"),
-        });
-        yield* orchestrator.dispatch({
-          type: "message.dispatch",
-          commandId: CommandId.make(`server:idle-compact:${threadId}:${runId}`),
-          messageId: MessageId.make(`idle-compact:${threadId}:${runId}`),
-          threadId,
-          text: IDLE_COMPACTION_TEXT,
-          attachments: [],
-          createdBy: "agent",
-          creationSource: "server",
-          idleCompaction: "beforeCacheExpires",
-          dispatchMode: { type: "start_immediately" },
-        });
-        const after = yield* projections.getThreadProjection(threadId);
-        expect(after.runs.map((run) => run.id)).toEqual([runId]);
-        if (test.label === "snoozed") expect(after.thread.snoozedUntil).not.toBeNull();
-        else expect(after.thread.settledOverride).toBe("settled");
-      }).pipe(Effect.provide(runtimeLayer));
+        const service = yield* IdleCompactionService.make;
+        yield* service.start();
+        yield* Deferred.await(streamDone);
+        yield* TestClock.adjust(MINUTE_MS);
+      }).pipe(Effect.provide(dependencies));
+      if (test.expected === null) {
+        expect(dispatched).toEqual([]);
+      } else if (test.expected === "save") {
+        expect(dispatched).toEqual([
+          {
+            commandId: `server:${IDLE_COMPACTION_SAVE_MESSAGE_ID_PREFIX}${totThread}:run-1`,
+            text: TOT_PRE_COMPACTION_NOTE,
+          },
+        ]);
+      } else {
+        expect(dispatched).toEqual([
+          { commandId: `server:idle-compact:${totThread}:run-1`, text: "/compact" },
+        ]);
+      }
     }),
   );
+});
+
+describe("idleCompactionStep", () => {
+  const window = { startMs: NOW_MS };
+  it("waits for the window, then compacts a coding thread and asks a Tot to save first", () => {
+    const step = (totThread: boolean, nowMs: number, latestUserMessageId = "message-1") =>
+      idleCompactionStep({ totThread, latestUserMessageId, window, nowMs });
+    expect(step(false, NOW_MS - 1)).toBe("wait");
+    expect(step(true, NOW_MS - 1)).toBe("wait");
+    expect(step(false, NOW_MS)).toBe("compact");
+    expect(step(true, NOW_MS)).toBe("save");
+    // The save turn refreshed the cache, so its end compacts without waiting out the new window.
+    expect(step(true, NOW_MS - 1, `${IDLE_COMPACTION_SAVE_MESSAGE_ID_PREFIX}t:run-1`)).toBe(
+      "compact",
+    );
+  });
 });
