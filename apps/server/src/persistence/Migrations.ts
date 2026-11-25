@@ -132,6 +132,7 @@ import Migration0118 from "./Migrations/118_ForkHistoryMembership.ts";
 import Migration0119 from "./Migrations/119_WorkflowMailSender.ts";
 import Migration0120 from "./Migrations/120_WorkflowPools.ts";
 import Migration0121 from "./Migrations/121_WorkflowRunSubject.ts";
+import Migration0122 from "./Migrations/122_ScheduledTaskPrecheck.ts";
 import Migration0126PendingOutcome from "./Migrations/126_ScheduledTaskPendingOutcome.ts";
 
 const migrationEntries = [
@@ -259,6 +260,7 @@ const migrationEntries = [
   [119, "WorkflowMailSender", Migration0119],
   [120, "WorkflowPools", Migration0120],
   [121, "WorkflowRunSubject", Migration0121],
+  [122, "ScheduledTaskPrecheck", Migration0122],
   [126, "ScheduledTaskPendingOutcome", Migration0126PendingOutcome],
 ] as const;
 
