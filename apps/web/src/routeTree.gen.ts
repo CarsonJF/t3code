@@ -28,6 +28,7 @@ import { Route as ThreadsEnvironmentIdThreadIdRouteImport } from './routes/threa
 import { Route as ChatSettingsWorktreesRouteImport } from './routes/_chat.settings.worktrees'
 import { Route as ChatSettingsVoiceRouteImport } from './routes/_chat.settings.voice'
 import { Route as ChatSettingsToolsRouteImport } from './routes/_chat.settings.tools'
+import { Route as ChatSettingsTouchBarRouteImport } from './routes/_chat.settings.touch-bar'
 import { Route as ChatSettingsTotsRouteImport } from './routes/_chat.settings.tots'
 import { Route as ChatSettingsThreadsRouteImport } from './routes/_chat.settings.threads'
 import { Route as ChatSettingsStorageRouteImport } from './routes/_chat.settings.storage'
@@ -151,6 +152,11 @@ const ChatSettingsVoiceRoute = ChatSettingsVoiceRouteImport.update({
 const ChatSettingsToolsRoute = ChatSettingsToolsRouteImport.update({
   id: '/tools',
   path: '/tools',
+  getParentRoute: () => ChatSettingsRoute,
+} as any)
+const ChatSettingsTouchBarRoute = ChatSettingsTouchBarRouteImport.update({
+  id: '/touch-bar',
+  path: '/touch-bar',
   getParentRoute: () => ChatSettingsRoute,
 } as any)
 const ChatSettingsTotsRoute = ChatSettingsTotsRouteImport.update({
@@ -351,6 +357,7 @@ export interface FileRoutesByFullPath {
   '/settings/threads': typeof ChatSettingsThreadsRoute
   '/settings/tools': typeof ChatSettingsToolsRoute
   '/settings/tots': typeof ChatSettingsTotsRoute
+  '/settings/touch-bar': typeof ChatSettingsTouchBarRoute
   '/settings/voice': typeof ChatSettingsVoiceRoute
   '/settings/worktrees': typeof ChatSettingsWorktreesRoute
   '/threads/$environmentId/$threadId': typeof ThreadsEnvironmentIdThreadIdRoute
@@ -400,6 +407,7 @@ export interface FileRoutesByTo {
   '/settings/threads': typeof ChatSettingsThreadsRoute
   '/settings/tools': typeof ChatSettingsToolsRoute
   '/settings/tots': typeof ChatSettingsTotsRoute
+  '/settings/touch-bar': typeof ChatSettingsTouchBarRoute
   '/settings/voice': typeof ChatSettingsVoiceRoute
   '/settings/worktrees': typeof ChatSettingsWorktreesRoute
   '/threads/$environmentId/$threadId': typeof ThreadsEnvironmentIdThreadIdRoute
@@ -451,6 +459,7 @@ export interface FileRoutesById {
   '/_chat/settings/threads': typeof ChatSettingsThreadsRoute
   '/_chat/settings/tools': typeof ChatSettingsToolsRoute
   '/_chat/settings/tots': typeof ChatSettingsTotsRoute
+  '/_chat/settings/touch-bar': typeof ChatSettingsTouchBarRoute
   '/_chat/settings/voice': typeof ChatSettingsVoiceRoute
   '/_chat/settings/worktrees': typeof ChatSettingsWorktreesRoute
   '/threads/$environmentId/$threadId': typeof ThreadsEnvironmentIdThreadIdRoute
@@ -502,6 +511,7 @@ export interface FileRouteTypes {
     | '/settings/threads'
     | '/settings/tools'
     | '/settings/tots'
+    | '/settings/touch-bar'
     | '/settings/voice'
     | '/settings/worktrees'
     | '/threads/$environmentId/$threadId'
@@ -551,6 +561,7 @@ export interface FileRouteTypes {
     | '/settings/threads'
     | '/settings/tools'
     | '/settings/tots'
+    | '/settings/touch-bar'
     | '/settings/voice'
     | '/settings/worktrees'
     | '/threads/$environmentId/$threadId'
@@ -601,6 +612,7 @@ export interface FileRouteTypes {
     | '/_chat/settings/threads'
     | '/_chat/settings/tools'
     | '/_chat/settings/tots'
+    | '/_chat/settings/touch-bar'
     | '/_chat/settings/voice'
     | '/_chat/settings/worktrees'
     | '/threads/$environmentId/$threadId'
@@ -752,6 +764,13 @@ declare module '@tanstack/react-router' {
       path: '/tools'
       fullPath: '/settings/tools'
       preLoaderRoute: typeof ChatSettingsToolsRouteImport
+      parentRoute: typeof ChatSettingsRoute
+    }
+    '/_chat/settings/touch-bar': {
+      id: '/_chat/settings/touch-bar'
+      path: '/touch-bar'
+      fullPath: '/settings/touch-bar'
+      preLoaderRoute: typeof ChatSettingsTouchBarRouteImport
       parentRoute: typeof ChatSettingsRoute
     }
     '/_chat/settings/tots': {
@@ -988,6 +1007,7 @@ interface ChatSettingsRouteChildren {
   ChatSettingsThreadsRoute: typeof ChatSettingsThreadsRoute
   ChatSettingsToolsRoute: typeof ChatSettingsToolsRoute
   ChatSettingsTotsRoute: typeof ChatSettingsTotsRoute
+  ChatSettingsTouchBarRoute: typeof ChatSettingsTouchBarRoute
   ChatSettingsVoiceRoute: typeof ChatSettingsVoiceRoute
   ChatSettingsWorktreesRoute: typeof ChatSettingsWorktreesRoute
 }
@@ -1020,6 +1040,7 @@ const ChatSettingsRouteChildren: ChatSettingsRouteChildren = {
   ChatSettingsThreadsRoute: ChatSettingsThreadsRoute,
   ChatSettingsToolsRoute: ChatSettingsToolsRoute,
   ChatSettingsTotsRoute: ChatSettingsTotsRoute,
+  ChatSettingsTouchBarRoute: ChatSettingsTouchBarRoute,
   ChatSettingsVoiceRoute: ChatSettingsVoiceRoute,
   ChatSettingsWorktreesRoute: ChatSettingsWorktreesRoute,
 }
