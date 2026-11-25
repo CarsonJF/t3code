@@ -4367,6 +4367,7 @@ const layerWsRpc = (
             tots.removeLibraryItem(input.kind, input.id).pipe(Effect.andThen(tots.avatarLibrary)),
           [WS_METHODS.totsDescribeAvatarFigure]: (input) =>
             avatarDesigner.describe(input.description),
+          [WS_METHODS.totsRevertMemoryTidy]: (input) => tots.revertMemoryTidy(input.id),
           [WS_METHODS.serverDiscoverSourceControl]: (_input) => sourceControlDiscovery.discover,
           [WS_METHODS.serverCheckSecretSource]: (input) => secretCheck.check(input.source),
           [WS_METHODS.serverGetTraceDiagnostics]: (_input) =>
