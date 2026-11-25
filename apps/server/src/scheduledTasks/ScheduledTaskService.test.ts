@@ -5,6 +5,7 @@ import {
   CommandId,
   EventId,
   MessageId,
+  type ModelSelection,
   ProjectId,
   ProviderInstanceId,
   RunId,
@@ -1738,6 +1739,63 @@ it.effect("remembers the Tot that created a task across later edits", () =>
         title: "Made by a person",
       });
       assert.isUndefined(personMade.task.createdByTotId);
+    }).pipe(Effect.provide(layer));
+  }).pipe(Effect.provide(SqlitePersistence.layerMemory)),
+);
+
+it.effect("a bound run sends the model only when the task pins it, and edits keep the pin", () =>
+  Effect.gen(function* () {
+    const project = ProjectId.make("project:pinned");
+    const sent = yield* Ref.make<Array<ModelSelection | undefined>>([]);
+    const sql = yield* SqlClient.SqlClient;
+    const layer = makeScheduledTaskServiceLayer({
+      sql,
+      scheduler: { register: () => Effect.void },
+      decorateThreadManagement: (real) => ({
+        ...real,
+        sendToThread: (input) =>
+          Ref.update(sent, (all) => [...all, input.modelSelection]).pipe(Effect.as({} as never)),
+        getThreadShell: () =>
+          Effect.succeed({ projectId: project, archivedAt: null, deletedAt: null } as never),
+      }),
+      decorateManagedFolders: (real) => ({
+        ...real,
+        isScratchProject: () => Effect.succeed(false),
+      }),
+    });
+    yield* Effect.gen(function* () {
+      const service = yield* ScheduledTaskService.ScheduledTaskService;
+      const flash = { instanceId: ProviderInstanceId.make("opencode"), model: "glm-5.3-flash" };
+      const base = {
+        title: "Check in",
+        prompt: "Check progress",
+        enabled: true,
+        schedule: { type: "interval", everyMs: 60_000 } as const,
+        projectId: project,
+        threadId: ThreadId.make("thread:pinned"),
+        workspaceStrategy: { type: "root" } as const,
+        modelSelection: flash,
+        runtimeMode: "full-access" as const,
+        interactionMode: "default" as const,
+      };
+      const pinned = yield* service.upsert({
+        ...base,
+        id: ScheduledTaskId.make("task:pinned"),
+        modelPinned: true,
+      });
+      const following = yield* service.upsert({
+        ...base,
+        id: ScheduledTaskId.make("task:following"),
+      });
+      // A client save that does not know the pin keeps it.
+      yield* service.upsert({ ...base, id: pinned.task.id, title: "Check in, edited" });
+      const stored = (yield* service.list()).tasks.find((task) => task.id === pinned.task.id);
+      assert.equal(stored?.modelPinned, true);
+      assert.isUndefined(following.task.modelPinned);
+
+      yield* service.runNow({ id: pinned.task.id });
+      yield* service.runNow({ id: following.task.id });
+      assert.deepEqual(yield* Ref.get(sent), [flash, undefined]);
     }).pipe(Effect.provide(layer));
   }).pipe(Effect.provide(SqlitePersistence.layerMemory)),
 );
