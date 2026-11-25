@@ -763,6 +763,10 @@
     "./turnFoldReplies": {
       "types": "./src/turnFoldReplies.ts",
       "import": "./src/turnFoldReplies.ts"
+    },
+    "./totTemplates": {
+      "types": "./src/totTemplates.ts",
+      "import": "./src/totTemplates.ts"
     }
   },
   "scripts": {
