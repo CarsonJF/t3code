@@ -2,8 +2,9 @@ import {
   CommandId,
   IDLE_COMPACTION_TEXT,
   MessageId,
-  resolveIdleCompaction,
+  parseTotThreadId,
   resolveProjectProviderInstanceEnabled,
+  resolveThreadIdleCompaction,
   scheduledTaskThreadMode,
   type ProviderInstanceId,
   type RunId,
@@ -19,7 +20,14 @@ import * as Stream from "effect/Stream";
 import * as ScheduledTaskService from "../scheduledTasks/ScheduledTaskService.ts";
 import { forkParked } from "../serverActivation.ts";
 import * as ServerSettings from "../serverSettings.ts";
-import { idleCompactionWindow, isIdleCompactionDriver } from "./IdleCompaction.ts";
+import {
+  IDLE_COMPACTION_MESSAGE_ID_PREFIX,
+  IDLE_COMPACTION_SAVE_MESSAGE_ID_PREFIX,
+  idleCompactionStep,
+  idleCompactionWindow,
+  isIdleCompactionDriver,
+  TOT_PRE_COMPACTION_NOTE,
+} from "./IdleCompaction.ts";
 import * as Orchestrator from "./Orchestrator.ts";
 import * as ProjectionStore from "./ProjectionStore.ts";
 
@@ -35,7 +43,8 @@ const driverOf = (
 /**
  * Sends `/compact` to an idle Claude or OpenCode thread shortly before its prompt cache expires,
  * or right away when its scheduled task fires again after expiry (Codex's cache never expires).
- * Timers live in memory, so a restart skips compactions still waiting.
+ * A Tot first gets a turn to save its working state. Timers live in memory, so a restart skips
+ * compactions still waiting.
  */
 export const make = Effect.gen(function* () {
   const orchestrator = yield* Orchestrator.OrchestratorV2;
@@ -75,7 +84,7 @@ export const make = Effect.gen(function* () {
       while (true) {
         const current = yield* settings.getSettings;
         const thread = yield* projections.getThread(threadId);
-        const mode = resolveIdleCompaction(current, thread.providerInstanceId);
+        const mode = resolveThreadIdleCompaction(current, threadId, thread.providerInstanceId);
         if (
           !isIdleCompactionDriver(driverOf(current, thread.providerInstanceId)) ||
           mode === "off" ||
@@ -116,7 +125,11 @@ export const make = Effect.gen(function* () {
             contextTransferStatuses: ["pending"],
           },
         );
-        const recordsMode = resolveIdleCompaction(current, records.thread.providerInstanceId);
+        const recordsMode = resolveThreadIdleCompaction(
+          current,
+          threadId,
+          records.thread.providerInstanceId,
+        );
         if (
           !isIdleCompactionDriver(driverOf(current, records.thread.providerInstanceId)) ||
           recordsMode === "off" ||
@@ -141,7 +154,7 @@ export const make = Effect.gen(function* () {
         }
         const nowMs = DateTime.toEpochMillis(yield* DateTime.now);
         const window = idleCompactionWindow(records, nowMs);
-        if (window?.runId !== run.id) return;
+        if (window?.runId !== run.id || latestRun === undefined) return;
         // The next scheduled run would miss the cache, so compact while it is warm.
         const compactNow = nextRunMs !== null && nextRunMs > window.endMs;
         if (!compactNow && recordsMode !== "beforeCacheExpires") return;
@@ -149,19 +162,47 @@ export const make = Effect.gen(function* () {
         // reports the run again, with its checkpoint, before the capture effect settles.
         if (
           compactNow &&
-          !latestRun?.checkpointId &&
+          !latestRun.checkpointId &&
           (yield* orchestrator.hasUnsettledCheckpointCapture(threadId))
         )
           return;
-        if (!compactNow && nowMs < window.startMs) {
+        const step = idleCompactionStep({
+          // The save turn's own completion only comes back to compact in this mode.
+          totThread: parseTotThreadId(threadId) !== null && recordsMode === "beforeCacheExpires",
+          latestUserMessageId: latestRun.userMessageId,
+          window: compactNow ? { startMs: nowMs } : window,
+          nowMs,
+        });
+        if (step === "wait") {
           yield* Effect.sleep(Duration.millis(window.startMs - nowMs));
           continue;
+        }
+        if (step === "save") {
+          // Its end is a completed run, which brings this service back to compact.
+          yield* orchestrator.dispatch({
+            type: "message.dispatch",
+            commandId: CommandId.make(
+              `server:${IDLE_COMPACTION_SAVE_MESSAGE_ID_PREFIX}${threadId}:${run.id}`,
+            ),
+            messageId: MessageId.make(
+              `${IDLE_COMPACTION_SAVE_MESSAGE_ID_PREFIX}${threadId}:${run.id}`,
+            ),
+            threadId,
+            text: TOT_PRE_COMPACTION_NOTE,
+            attachments: [],
+            createdBy: "system",
+            creationSource: "server",
+            dispatchMode: { type: "start_immediately" },
+          });
+          return;
         }
         yield* orchestrator.dispatch({
           type: "message.dispatch",
           // One compaction per completed run, even across duplicate events.
-          commandId: CommandId.make(`server:idle-compact:${threadId}:${run.id}`),
-          messageId: MessageId.make(`idle-compact:${threadId}:${run.id}`),
+          commandId: CommandId.make(
+            `server:${IDLE_COMPACTION_MESSAGE_ID_PREFIX}${threadId}:${run.id}`,
+          ),
+          messageId: MessageId.make(`${IDLE_COMPACTION_MESSAGE_ID_PREFIX}${threadId}:${run.id}`),
           threadId,
           text: IDLE_COMPACTION_TEXT,
           attachments: [],
