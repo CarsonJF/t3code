@@ -100,6 +100,7 @@ describe("V2 preview upgrade", () => {
         [119, "WorkflowMailSender"],
         [120, "WorkflowPools"],
         [121, "WorkflowRunSubject"],
+        [122, "ScheduledTaskPrecheck"],
       ]);
       assert.deepStrictEqual(yield* runMigrations(), []);
       assert.deepStrictEqual(yield* sql`SELECT * FROM orchestration_v2_legacy_imports`, imports);
@@ -244,6 +245,7 @@ describe("V2 preview upgrade", () => {
         [119, "WorkflowMailSender"],
         [120, "WorkflowPools"],
         [121, "WorkflowRunSubject"],
+        [122, "ScheduledTaskPrecheck"],
       ]);
     }).pipe(Effect.provide(NodeSqliteClient.layer({ filename: ":memory:" }))),
   );
