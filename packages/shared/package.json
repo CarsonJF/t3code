@@ -750,6 +750,10 @@
     "./hostRequest": {
       "types": "./src/hostRequest.ts",
       "import": "./src/hostRequest.ts"
+    },
+    "./totTemplates": {
+      "types": "./src/totTemplates.ts",
+      "import": "./src/totTemplates.ts"
     }
   },
   "scripts": {
