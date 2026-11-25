@@ -104,7 +104,9 @@ export function ThreadUndoNotice(props: {
   const undoMessage =
     notice === null
       ? ""
-      : noticeCount > 1
+      : notice.action === "DeletedGroup"
+        ? gt`Deleted group`
+        : noticeCount > 1
         ? notice.action === "Settled"
           ? gt`${plural(
               { count: noticeCount },
