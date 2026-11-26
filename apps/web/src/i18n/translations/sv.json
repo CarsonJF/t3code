@@ -22632,6 +22632,40 @@
   "6e96ce482c3d701e": "Avfärdad",
   "05c315b2aeaf837c": "I fyra timmar",
   "338ce4267d4f180c": "Behöver dig ({count})",
+  "16b243a1f0fff69b": "Planerad",
+  "d196bbded33998b4": "Markera som klar",
+  "eaa0d34f3c28c3bc": "Misslyckades",
+  "2713e2918ae87fcc": "Arbete",
+  "e4fcce4a72cd2887": [
+    "Mål som ",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    " har startat arbete för. Statusen följer dess trådar."
+  ],
+  "af70fa60e76b9b5f": "Kunde inte läsa in arbetet:",
+  "182049c015041be2": "Öppna igen",
+  "b58e74f61e48ef30": "Nollställ försök",
+  "b1b9cf874de3c93a": "Kunde inte uppdatera {title}",
+  "6774ad492caae447": "Klar",
+  "7b5e2fca586f73a8": "{count, plural, one {{count} försök} other {{count} försök}}",
+  "1cef2a8c21c52f92": "Avbruten",
+  "a41f47e1573c46f2": "Pågår",
+  "5f0519a313d37c8d": "Läser in arbete…",
+  "00d00206c7abd3c0": [
+    "Inget än. Arbete som ",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    " startar med ett mål visas här."
+  ],
+  "5b6dec876f2e4f2e": "{failed} misslyckade, gränsen är {cap}",
+  "141121e1748a73d3": "Väntar",
+  "8037a010afbb588a": "Behöver dig",
   "4674823505f89562": "Agenter når HTTP MCP-servrar via T3 Code, som loggar in på dem och håller inloggningen borta från agentens konfiguration. Servrar som är inloggade någon annanstans loggar in här igen. Öppna trådar byter när deras agent startar om.",
   "889c35cc22f62748": "MCP-gateway",
   "68cb5aca87d53d1d": "beta mcp server gateway logga in oauth token claude codex anslutning proxy",
