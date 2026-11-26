@@ -143,6 +143,11 @@ const clientLaunchHarness = (input: {
     Effect.map(ThreadManagement.ThreadManagementService, (real) =>
       ThreadManagement.ThreadManagementService.of({
         ...real,
+        // An unrestricted run, so a Tot caller keeps full access.
+        getProjectThreadRecords: (records) =>
+          input.callerShell !== undefined && records.threadId === input.callerShell.id
+            ? Effect.succeed({ runs: [] } as never)
+            : real.getProjectThreadRecords(records),
         // A thread exists once a launch started it.
         getThreadShell: (threadId) => {
           if (threadId === input.callerThread?.id) return Effect.succeed(input.callerThread);
