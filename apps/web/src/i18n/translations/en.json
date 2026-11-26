@@ -22746,7 +22746,6 @@
   "93e6e9252bdccfa1": "Could not send the decision",
   "5eb5603f5b29900d": "Threads",
   "39fd01a80e88ee2a": "Could not bring it back",
-  "2843b91a4c4a5e98": "Approvals, questions and failed runs from every Tot and linked machine show up here.",
   "a30ccddf9846901f": "For an hour",
   "2ac68b6da5c86403": "Until tomorrow morning",
   "cd3bf273c74438c2": "Approval",
@@ -22832,6 +22831,104 @@
   "be923022c33d15c5": "Scheduled task id",
   "f38f3c17a01c7093": "Linked environment",
   "85c730fca701f640": "Remove caller",
+  "c5e19e2d69c5207f": "Connecting",
+  "66b483d78b1f69ec": [
+    "MCP grant issued (",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    "), waiting for the companion to exchange its setup code."
+  ],
+  "3974a1c8d27fb8b9": "Load older messages",
+  "e2e55cb2dd4d1344": "Could not save the companions",
+  "bed9d3e3cecc6be7": "Revoke MCP",
+  "1a8ed8aebc5ac91e": "External Companions",
+  "868cf870dcb75675": "Answered",
+  "1cf02e750ba6251a": "Accept edits",
+  "63db50d72e72da95": "No companions yet",
+  "0ef416c08f583e40": "{count, plural, one {{count} unread} other {{count} unread}}",
+  "cf84573e22244b27": [
+    "Answered: ",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    }
+  ],
+  "017954af6e4e5255": "Children",
+  "22b961ed5aca6afa": [
+    "MCP grant for ",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    }
+  ],
+  "be5f0a14a8adf8b8": [
+    "MCP access: ",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    ". Renews itself while used."
+  ],
+  "50385e4a29e78714": "External Companions",
+  "01f1b7ea80a6d537": "Your answer",
+  "9bec74fe0017bac6": "Add it in Settings → External Companions.",
+  "27a6e8500eda7c2b": "Could not load older messages",
+  "d4a50d7c02a35383": "This companion is not registered",
+  "27979116f8b1fcd8": "Give the companion this setup code. It works once, within ten minutes, and is not shown again.",
+  "0980674e69d501f1": "Could not send the message",
+  "adf5eb437f367152": "Approvals, questions and failed runs from every Tot, companion and linked machine show up here.",
+  "bb081b4501ebd5a7": "Send",
+  "8d4ca23f01876a58": "The companion trades a setup code for one-hour MCP access that it renews itself, only from this machine. Revoke it here at any time.",
+  "30a56f7e1ff009f1": "Could not issue the grant",
+  "95df1da03d0347d1": "A new origin needs the token again: a saved token only goes where it was saved for.",
+  "276075eb99f582cf": "Add one with its URL and token.",
+  "02e4bb298880af45": "Children",
+  "8b4eabdfc58b5fa0": "Edit",
+  "b0dc2c9ea1ec6d90": "Ask before acting",
+  "b3c8e21b5dfc586d": "Open companion",
+  "6c8cf04cdc23eaba": "The conversation could not be read. It loads again when the companion is back.",
+  "5f5ca02947c8abb1": "companion agent service bearer token mcp grant children",
+  "2c5674665579a329": "Remove",
+  "ffb1eb468eaf0b06": "Token",
+  "02af338d7b3c0808": "Message {name}",
+  "3f71baf70aad6a38": "T3 reads its manifest from the base URL and sends the token as a bearer token.",
+  "9a1b199e16600d74": [
+    "Connect this app to ",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    " to answer its companions here."
+  ],
+  "c851cde8a524f926": "Copied.",
+  "cd21c76abe888449": "Edit companion",
+  "652118d78a932e2a": "Issue setup code",
+  "4e856401b998933c": "Add a companion",
+  "f0578e109081ffe8": "Access",
+  "7a8677489fabed40": "Token endpoint:",
+  "3d493ff28b5fba22": "Could not revoke the grant",
+  "ee38a3adf88fb3c2": "Companions",
+  "74202565bb77aaf0": "Connect an environment to manage its companions.",
+  "7982df88795fbe87": "MCP grant",
+  "09b910ec70f5ee9e": "Agent services you run elsewhere that speak External Companion Protocol v1. This server talks to them, so their tokens stay here.",
+  "a6b7d9df094eb2f8": "Add companion",
+  "3fb9f5581a8d4614": "Companion",
+  "83b364ee20adb1f7": [
+    "No messages with ",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    " yet."
+  ],
   "60b223a4ed49fb07": "This machine's key changed. Refresh and compare the code again.",
   "93cd1976850fed52": ["Relay rejected the machine request (", ["reason"], ")."],
   "2bd26446508bc312": "This machine request no longer exists.",
