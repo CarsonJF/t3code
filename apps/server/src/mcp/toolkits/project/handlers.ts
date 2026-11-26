@@ -50,6 +50,7 @@ import {
   resolveRuntimeMode,
 } from "../../delegatedTaskModes.ts";
 import { readTotCaller, refuseTots } from "../../totCaller.ts";
+import { checkObjective, forwardedObjectiveTarget, recordAttempt } from "../../totWork.ts";
 import * as McpInvocationContext from "../../McpInvocationContext.ts";
 import * as McpToolAccess from "../../McpToolAccess.ts";
 import * as OrchestrationMcp from "../../OrchestratorMcpService.ts";
@@ -357,6 +358,8 @@ const launchesThread = McpToolAccess.startsThreads(
       const launchedModel =
         launched === null || launched.deletedAt !== null ? undefined : launched.modelSelection;
       const replaying = launchedModel !== undefined;
+      // A replay was recorded when it was accepted.
+      const objective = replaying ? undefined : yield* checkObjective(input.objective);
       if (launched !== null && replaying && launched.projectId !== projectId)
         return yield* new OrchestratorMcpFailure({
           code: "invalid_request",
@@ -616,6 +619,12 @@ const launchesThread = McpToolAccess.startsThreads(
         yield* SpawnGroup.groupSpawnedThread(scope, context.threads, caller.id, (group) =>
           SpawnGroup.joinSpawnGroup(context.threads, thread.id, group),
         );
+      const recorded = yield* recordAttempt(objective, {
+        kind: "launch",
+        environmentId: scope.environmentId,
+        threadId: thread.id,
+        runId: run?.id ?? null,
+      });
       return {
         threadId: thread.id,
         link: McpInvocationContext.threadLinkFor(scope, thread.id, thread.title),
@@ -623,6 +632,7 @@ const launchesThread = McpToolAccess.startsThreads(
         modelSelection: thread.modelSelection,
         runId: run?.id ?? null,
         status: run?.status ?? null,
+        ...recorded,
       };
     }),
   // The launched thread carries the caller's link, if it has one.
@@ -644,31 +654,40 @@ export const layer = McpToolAccess.toLayer(ProjectToolkit, {
               reason: "launched",
             })
             .pipe(Effect.mapError(unavailable));
-        const { scope, threads, caller } = yield* loadCaller();
-        const forwarding = yield* Effect.serviceOption(PeerForwarding.PeerForwarding);
-        // A task or a workflow step there belongs to its run here, not to a group.
-        if (
-          caller === undefined ||
-          Option.isNone(forwarding) ||
-          input.delegatedFrom !== undefined ||
-          input.workflowRun !== undefined
-        )
-          return launched;
-        // The machine there refuses while its Thread groups is off, and an older one has no such tool.
-        yield* SpawnGroup.groupSpawnedThread(
-          scope,
-          threads,
-          caller.id,
-          (group) =>
-            forwarding.value.call(scope, ThreadToolkit.tools.t3_thread_group, environmentId, {
-              threadId: launched.threadId,
-              action: "group",
-              group,
-            }),
-          `${environmentId}:${launched.threadId}`,
-        );
-        return launched;
-      }).pipe(Effect.orElseSucceed(() => launched)),
+        const recorded = yield* recordAttempt(yield* forwardedObjectiveTarget(input.objective), {
+          kind: "launch",
+          environmentId,
+          threadId: launched.threadId,
+          runId: launched.runId,
+        });
+        yield* Effect.gen(function* () {
+          const { scope, threads, caller } = yield* loadCaller();
+          const forwarding = yield* Effect.serviceOption(PeerForwarding.PeerForwarding);
+          // A task or a workflow step there belongs to its run here, not to a group.
+          if (
+            caller === undefined ||
+            Option.isNone(forwarding) ||
+            input.delegatedFrom !== undefined ||
+            input.workflowRun !== undefined
+          )
+            return;
+          // The machine there refuses while its Thread groups is off, and an older one has no such tool.
+          yield* SpawnGroup.groupSpawnedThread(
+            scope,
+            threads,
+            caller.id,
+            (group) =>
+              forwarding.value.call(scope, ThreadToolkit.tools.t3_thread_group, environmentId, {
+                threadId: launched.threadId,
+                action: "group",
+                group,
+              }),
+            `${environmentId}:${launched.threadId}`,
+          );
+        }).pipe(Effect.ignore);
+        return { ...launched, ...recorded };
+      }),
+    (params) => checkObjective(params.objective),
   ),
   t3_thread_import: McpToolAccess.startsThreads(
     (input) => input,
