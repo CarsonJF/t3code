@@ -22614,7 +22614,6 @@
     ")"
   ],
   "df1fb90eb9a77fbf": "Schemalagda uppgifter",
-  "d25661576338fcf0": "Behöver dig",
   "7c5a3071fb7d9f14": "Inget behöver dig",
   "3ffa3898db62ec7e": "Schemalagd körning misslyckades",
   "2df485ee15283e6b": "Kunde inte läsa den här datorn:",
@@ -22627,7 +22626,6 @@
   "5c8772e727c04218": "Fråga",
   "6e96ce482c3d701e": "Avfärdad",
   "05c315b2aeaf837c": "I fyra timmar",
-  "338ce4267d4f180c": "Behöver dig ({count})",
   "16b243a1f0fff69b": "Planerad",
   "d196bbded33998b4": "Markera som klar",
   "eaa0d34f3c28c3bc": "Misslyckades",
@@ -22825,6 +22823,16 @@
   ],
   "a59436c0eebf13af": "Kunde inte försöka igen med det kontot",
   "de52f30cce176b8c": "Försök igen med {account}",
+  "d6c5494cf45ad5e7": "Öppna Behöver dig",
+  "708f9144bda073a1": "Öppna Behöver dig",
+  "9353579fe56bdf6e": [
+    "Visa alla ",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    }
+  ],
   "4674823505f89562": "Agenter når HTTP MCP-servrar via T3 Code, som loggar in på dem och håller inloggningen borta från agentens konfiguration. Servrar som är inloggade någon annanstans loggar in här igen. Öppna trådar byter när deras agent startar om.",
   "889c35cc22f62748": "MCP-gateway",
   "68cb5aca87d53d1d": "beta mcp server gateway logga in oauth token claude codex anslutning proxy",
