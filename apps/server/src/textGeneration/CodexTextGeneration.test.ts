@@ -654,6 +654,7 @@ it.effect.each(PREFLIGHT_PRIMARY_STATES)("text generation preflight: %s", (prima
           generateTranscriptionPostProcessing: () => Effect.die("unused"),
           generateAvatarFigure: () => Effect.die("unused"),
           generateMemoryTidy: () => Effect.die("unused"),
+          generateReplySuggestions: () => Effect.die("unused"),
           generateThreadTitle: (input) =>
             Effect.sync(() => {
               calls.push(input.modelSelection);
@@ -768,6 +769,7 @@ it.effect.each(["openrouter", "opencode"] as const)(
           generateTranscriptionPostProcessing: () => Effect.die("unused"),
           generateAvatarFigure: () => Effect.die("unused"),
           generateMemoryTidy: () => Effect.die("unused"),
+          generateReplySuggestions: () => Effect.die("unused"),
           generateReviewGuide: (input) =>
             Effect.sync(() => {
               calls.push(input.modelSelection);
