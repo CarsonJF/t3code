@@ -84,6 +84,9 @@ import { attachmentRelativePath } from "../../attachmentStore.ts";
 import { EnvironmentToolkit } from "../../mcp/toolkits/environment/tools.ts";
 import { HtmlToolkit } from "../../mcp/toolkits/html/tools.ts";
 import { MessageToolkit } from "../../mcp/toolkits/message/tools.ts";
+import { PullRequestsToolkit } from "../../mcp/toolkits/pullRequests/tools.ts";
+import { IssuesToolkit } from "../../mcp/toolkits/issues/tools.ts";
+import { claudeReadOnlyBashHook } from "./claudeReadOnlyShell.ts";
 import { OrchestratorToolkit } from "../../mcp/toolkits/orchestrator/tools.ts";
 import { PreviewControlsToolkit } from "../../mcp/toolkits/previewControls/tools.ts";
 import { ProjectToolkit } from "../../mcp/toolkits/project/tools.ts";
@@ -682,9 +685,13 @@ describe("ClaudeAdapter query policy, launch args, MCP config & redaction", () =
       },
       expected: {
         permissionMode: "dontAsk",
-        tools: ClaudeAdapter.CLAUDE_READ_ONLY_ALLOWED_TOOLS,
-        allowedTools: ClaudeAdapter.CLAUDE_READ_ONLY_ALLOWED_TOOLS,
+        tools: [...ClaudeAdapter.CLAUDE_READ_ONLY_ALLOWED_TOOLS, "Bash"],
+        allowedTools: [
+          ...ClaudeAdapter.CLAUDE_READ_ONLY_ALLOWED_TOOLS,
+          ...ClaudeAdapter.CLAUDE_READ_ONLY_BASH_RULES,
+        ],
         installPermissionCallback: false,
+        guardShell: true,
       },
     },
     {
@@ -747,6 +754,35 @@ describe("ClaudeAdapter query policy, launch args, MCP config & redaction", () =
     assert.deepEqual(queryPolicy, expected as ClaudeAdapter.ClaudeRuntimeQueryPolicy);
   });
 
+  it("puts every Bash call of a guarded turn through T3 Code's read-only check", () => {
+    const guarded = ClaudeAdapter.makeClaudeQueryOptions({
+      modelSelection: CLAUDE_TEST_MODEL_SELECTION,
+      nativeThreadId: "native-read-only-shell",
+      resume: false,
+      cwd: "/workspace",
+      bashGuard: claudeReadOnlyBashHook,
+    });
+    assert.deepEqual(guarded.hooks?.PreToolUse, [
+      { matcher: "Bash", hooks: [claudeReadOnlyBashHook] },
+    ]);
+    const unguarded = ClaudeAdapter.makeClaudeQueryOptions({
+      modelSelection: CLAUDE_TEST_MODEL_SELECTION,
+      nativeThreadId: "native-shell",
+      resume: false,
+      cwd: "/workspace",
+    });
+    assert.isUndefined(unguarded.hooks?.PreToolUse);
+  });
+
+  it("pre-approves only reading shell commands for a read-only turn", () => {
+    const writes =
+      /\b(merge|close|comment|create|edit|delete|rerun|push|commit|restart|rm|stop|start|kill|exec|api)\b|--output|vacuum|rotate/;
+    for (const rule of ClaudeAdapter.CLAUDE_READ_ONLY_BASH_RULES) {
+      assert.match(rule, /^Bash\([a-z -]+:\*\)$/);
+      assert.notMatch(rule, writes);
+    }
+  });
+
   const T3_MCP_SERVERS = {
     "t3-code": {
       type: "http",
@@ -783,6 +819,8 @@ describe("ClaudeAdapter query policy, launch args, MCP config & redaction", () =
       ...Object.values(PreviewControlsToolkit.tools),
       ...Object.values(HtmlToolkit.tools),
       ...Object.values(MessageToolkit.tools),
+      ...Object.values(PullRequestsToolkit.tools),
+      ...Object.values(IssuesToolkit.tools),
     ]
       .filter((tool) => Context.get(tool.annotations, Tool.Readonly))
       .map((tool) => `mcp__t3-code__${tool.name}`)
