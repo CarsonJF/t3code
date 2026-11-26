@@ -1,6 +1,7 @@
 import {
   type OrchestrationV2ConversationMessage,
   type OrchestrationV2RunAttempt,
+  type TurnCaller,
   withMessageSenderNote,
 } from "@t3tools/contracts";
 import type { ProviderAdapterSessionRuntime } from "@t3tools/provider-core/server/ProviderAdapter";
@@ -18,7 +19,8 @@ export const restartSteerPrompt = Effect.fn("ProviderTurnStartService.restartSte
     readonly attempts: ReadonlyArray<OrchestrationV2RunAttempt>;
     readonly providerMessage: OrchestrationV2ConversationMessage;
     readonly manualResume: boolean;
-    readonly session: ProviderAdapterSessionRuntime;
+    readonly supportsReceipts: boolean;
+    readonly caller?: TurnCaller | undefined;
   }) {
     const { attempt, providerMessage } = input;
     const store = yield* ProjectionStore.ProjectionStoreV2;
@@ -62,6 +64,7 @@ export const restartSteerPrompt = Effect.fn("ProviderTurnStartService.restartSte
             text: part.text,
             records: part.context?.records ?? [],
           }),
+          part === providerMessage ? input.caller : undefined,
         );
         return part.createdBy === "user" && promptMessages[index - 1]?.createdBy === "agent"
           ? `User message:\n${text}`
