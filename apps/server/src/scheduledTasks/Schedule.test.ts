@@ -47,19 +47,38 @@ describe("scheduled task schedule calculation", () => {
     expect(next ? DateTime.formatIso(next) : null).toBe(expected);
   });
 
-  it("keeps an interval on the cadence of the slot that was due", () => {
-    const hourly = { type: "interval", everyMs: 3_600_000 } as const;
-    const dueAt = DateTime.makeUnsafe("2026-07-01T09:00:00.000Z");
-    const at = (iso: string) =>
-      DateTime.formatIso(
-        nextScheduledRunAt(hourly, DateTime.makeUnsafe(iso), dueAt) ?? DateTime.makeUnsafe(0),
+  it("keeps an interval inside its weekdays and active hours", () => {
+    const weekdayDaytime = {
+      type: "interval",
+      everyMs: 4 * 60 * 60 * 1000,
+      weekdays: [1, 2, 3, 4, 5],
+      activeHours: { from: "08:00", to: "20:00" },
+    } as const;
+    const at = (day: number, hour: number) =>
+      DateTime.makeZonedUnsafe(
+        { year: 2026, month: 11, day, hour, minute: 0, second: 0, millisecond: 0 },
+        { timeZone: "America/New_York", adjustForTimeZone: true },
       );
-    // A run that started late still leads to the next whole slot.
-    expect(at("2026-07-01T09:00:02.000Z")).toBe("2026-07-01T10:00:00.000Z");
-    // After a long delay, slots that already passed are skipped, not run back to back.
-    expect(at("2026-07-01T11:30:00.000Z")).toBe("2026-07-01T12:00:00.000Z");
-    // A slot still ahead, such as one saved by an edit during the run, is kept.
-    expect(at("2026-07-01T08:59:00.000Z")).toBe("2026-07-01T09:00:00.000Z");
+    const partsOf = (next: DateTime.DateTime | null) => (next ? DateTime.toParts(next) : null);
+    // Wednesday 25 Nov 2026, 09:00: the next run is four hours on, at 13:00.
+    expect(partsOf(nextScheduledRunAt(weekdayDaytime, at(25, 9)))).toMatchObject({
+      day: 25,
+      hour: 13,
+    });
+    // 18:00 plus four hours is past 20:00, so the next run opens Thursday's window.
+    expect(partsOf(nextScheduledRunAt(weekdayDaytime, at(25, 18)))).toMatchObject({
+      day: 26,
+      hour: 8,
+    });
+    // Friday evening skips the weekend.
+    expect(partsOf(nextScheduledRunAt(weekdayDaytime, at(27, 18)))).toMatchObject({
+      day: 30,
+      weekDay: 1,
+      hour: 8,
+    });
+    expect(
+      isSameSchedule(weekdayDaytime, { type: "interval", everyMs: weekdayDaytime.everyMs }),
+    ).toBe(false);
   });
 
   it("compares schedules structurally", () => {
