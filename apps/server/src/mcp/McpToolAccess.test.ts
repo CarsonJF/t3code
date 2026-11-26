@@ -13,8 +13,10 @@ import {
   ProviderThreadId,
   RunId,
   RuntimeMode,
+  ScheduledTaskId,
   ThreadId,
   TurnItemId,
+  lookAroundThreadId,
 } from "@t3tools/contracts";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
@@ -50,6 +52,7 @@ const backgroundThreadId = ThreadId.make("thread:background");
 const oldProviderThreadId = ThreadId.make("thread:old-provider-background");
 const archivedThreadId = ThreadId.make("thread:archived-background");
 const unknownOwnerThreadId = ThreadId.make("thread:unknown-background-owner");
+const sweepThreadId = lookAroundThreadId(ScheduledTaskId.make("task:look-around"));
 
 const seedThread = (
   projections: ProjectionStore.ProjectionStoreV2["Service"],
@@ -205,6 +208,10 @@ const makeSeededThreadsLayer = () => {
       yield* seedThread(projections, fullAccessThreadId);
       yield* seedRun(projections, fullAccessThreadId, "running");
 
+      // Even a sweep thread stored in Full access stays read-only.
+      yield* seedThread(projections, sweepThreadId);
+      yield* seedRun(projections, sweepThreadId, "running");
+
       yield* seedThread(projections, endedThreadId);
 
       yield* seedThread(projections, backgroundThreadId);
@@ -279,6 +286,10 @@ const ProbeToolkit = Toolkit.make(
     McpSchema.EnabledWhen,
     McpInvocationContext.hiddenFromOutsideClients,
   ),
+  Tool.make("submits_output", probe).annotate(
+    McpSchema.EnabledWhen,
+    McpInvocationContext.hiddenFromOutsideClients,
+  ),
   Tool.make("writes", probe),
   Tool.make("writes_with_capability", probe),
   Tool.make("writes_threads", {
@@ -300,6 +311,7 @@ const probeHandlers: McpToolAccess.Handlers<typeof ProbeToolkit.tools> = {
   reads: McpToolAccess.reads(() => ran),
   reads_as_caller: McpToolAccess.readsAsCaller(() => ran),
   acts_as_caller: McpToolAccess.actsAsCaller(() => ran),
+  submits_output: McpToolAccess.actsAsCaller(() => ran, { restrictedRuns: "allowed" }),
   writes: McpToolAccess.writes(() => ran, { linkedCallers: { refused: "drive the probe" } }),
   writes_with_capability: McpToolAccess.writesWithCapability(() => ran),
   writes_threads: McpToolAccess.writesThreads(
@@ -347,6 +359,7 @@ export const refusedAtCompileTime = () => {
       reads: unchecked,
       reads_as_caller: unchecked,
       acts_as_caller: unchecked,
+      submits_output: unchecked,
       writes: unchecked,
       writes_with_capability: unchecked,
       writes_threads: unchecked,
@@ -388,6 +401,7 @@ const supervised = threadCaller(supervisedThreadId);
 const plan = threadCaller(planThreadId);
 const fullAccess = threadCaller(fullAccessThreadId);
 const ended = threadCaller(endedThreadId);
+const sweep = threadCaller(sweepThreadId);
 const background = threadCaller(backgroundThreadId);
 const oldProviderBackground = threadCaller(oldProviderThreadId);
 const archivedBackground = threadCaller(archivedThreadId);
@@ -498,6 +512,19 @@ it.layer(probeServer())("local tool access", (it) => {
     ["writes_owner_work", linkedClient, {}, "capability_denied"],
     ["writes_owner_work", atCeilingClient, {}, "ran"],
     ["writes_environment", atCeilingClient, {}, "capability_denied"],
+
+    // A Look around sweep reads and hands back its result; every change is refused.
+    ["reads", sweep, {}, "ran"],
+    ["reads_as_caller", sweep, {}, "ran"],
+    ["submits_output", sweep, {}, "ran"],
+    ["submits_output", fullAccess, {}, "ran"],
+    ["acts_as_caller", sweep, {}, "capability_denied"],
+    ["writes", sweep, {}, "capability_denied"],
+    ["writes_with_capability", sweep, {}, "capability_denied"],
+    ["writes_threads", sweep, { threadId: supervisedThreadId }, "capability_denied"],
+    ["starts_threads", sweep, {}, "capability_denied"],
+    ["writes_environment", sweep, {}, "capability_denied"],
+    ["writes_owner_work", sweep, {}, "capability_denied"],
   ] as const)("%s from %o with %o: %s", ([tool, scope, args, expected]) =>
     call(tool, scope, args).pipe(Effect.map((outcome) => expect(outcome).toBe(expected))),
   );
@@ -734,6 +761,9 @@ it.effect.each([
   ["writes", "ask", "capability_denied"],
   ["writes", undefined, "ran"],
   ["acts_as_caller", "read-only", "capability_denied"],
+  // A limited turn still hands back its result, as a sweep does.
+  ["submits_output", "read-only", "ran"],
+  ["submits_output", "ask", "ran"],
   ["writes_threads", "ask", "capability_denied"],
   ["starts_threads", "read-only", "capability_denied"],
   ["writes_environment", "ask", "capability_denied"],
