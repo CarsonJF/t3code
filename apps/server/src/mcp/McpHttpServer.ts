@@ -321,6 +321,23 @@ const withLinkLabel = (
     : { ...invocation, client: { ...invocation.client, label } };
 };
 
+/** Records the Discord user an outside client relays for; a malformed header names nobody. */
+const withOnBehalfOf = (
+  invocation: McpInvocationContext.McpInvocationScope,
+  request: HttpServerRequest.HttpServerRequest,
+): McpInvocationContext.McpInvocationScope => {
+  const header = request.headers[McpInvocationContext.ON_BEHALF_OF_HEADER];
+  const client = invocation.client;
+  if (header === undefined || client === undefined || client.linked === true) return invocation;
+  const match = /^discord\/(\d{1,32})$/u.exec(header.trim());
+  return match?.[1] === undefined
+    ? invocation
+    : {
+        ...invocation,
+        client: { ...client, onBehalfOf: { service: "discord", userId: match[1] } },
+      };
+};
+
 // Unanswered by then, the request goes on with forge tools listed, as when the lookup fails.
 const FORGE_LOOKUP_WAIT = Duration.seconds(1);
 
@@ -418,7 +435,7 @@ const makeMcpAuthMiddleware = Effect.gen(function* () {
       });
     }
     const asked = withModeLimit(
-      withLinkLabel(withSenderThread(invocation, request), request),
+      withOnBehalfOf(withLinkLabel(withSenderThread(invocation, request), request), request),
       request,
     );
     if (asked === undefined) return invalidModeLimit;
