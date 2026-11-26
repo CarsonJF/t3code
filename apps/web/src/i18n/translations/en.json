@@ -22728,7 +22728,6 @@
     ")"
   ],
   "df1fb90eb9a77fbf": "Scheduled tasks",
-  "d25661576338fcf0": "Needs you",
   "7c5a3071fb7d9f14": "Nothing needs you",
   "3ffa3898db62ec7e": "Scheduled run failed",
   "2df485ee15283e6b": "Could not read this machine:",
@@ -22741,7 +22740,6 @@
   "5c8772e727c04218": "Question",
   "6e96ce482c3d701e": "Dismissed",
   "05c315b2aeaf837c": "For four hours",
-  "338ce4267d4f180c": "Needs you ({count})",
   "16b243a1f0fff69b": "Planned",
   "d196bbded33998b4": "Mark done",
   "eaa0d34f3c28c3bc": "Failed",
@@ -22939,6 +22937,16 @@
   ],
   "a59436c0eebf13af": "Could not retry on that account",
   "de52f30cce176b8c": "Retry on {account}",
+  "d6c5494cf45ad5e7": "Open Needs you",
+  "708f9144bda073a1": "Open Needs you",
+  "9353579fe56bdf6e": [
+    "See all ",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    }
+  ],
   "60b223a4ed49fb07": "This machine's key changed. Refresh and compare the code again.",
   "93cd1976850fed52": ["Relay rejected the machine request (", ["reason"], ")."],
   "2bd26446508bc312": "This machine request no longer exists.",
