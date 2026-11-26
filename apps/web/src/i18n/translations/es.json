@@ -23212,6 +23212,25 @@
   "1ac57b144ca26d2d": "Última revisión: necesita atención",
   "233b5e78ed50c4b0": "El proveedor de {name} no puede mantener la revisión en solo lectura, así que no se puede activar. Elige un modelo de Codex o Claude para este Tot.",
   "ea0097edaa06817b": "Solo entre semana",
+  "13629f8216661033": [
+    "Conecta esta app a ",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    " para reintentar aquí con otra cuenta, o abre el hilo allí."
+  ],
+  "1012470564ed461f": [
+    "Reintentar con ",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    }
+  ],
+  "a59436c0eebf13af": "No se pudo reintentar con esa cuenta",
+  "de52f30cce176b8c": "Reintentar con {account}",
   "60b223a4ed49fb07": "La clave de este equipo cambió. Actualiza y vuelve a comparar el código.",
   "93cd1976850fed52": ["El relay rechazó la solicitud del equipo (", ["reason"], ")."],
   "2bd26446508bc312": "Esta solicitud de equipo ya no existe.",
