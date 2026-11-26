@@ -23064,6 +23064,25 @@
   "1ac57b144ca26d2d": "Dernière ronde : demande de l'attention",
   "233b5e78ed50c4b0": "Le fournisseur de {name} ne peut pas garder une ronde en lecture seule, elle ne peut donc pas être activée. Choisissez un modèle Codex ou Claude pour ce Tot.",
   "ea0097edaa06817b": "En semaine uniquement",
+  "13629f8216661033": [
+    "Connectez cette app à ",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    " pour réessayer ici avec un autre compte, ou ouvrez le fil là-bas."
+  ],
+  "1012470564ed461f": [
+    "Réessayer avec ",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    }
+  ],
+  "a59436c0eebf13af": "Impossible de réessayer avec ce compte",
+  "de52f30cce176b8c": "Réessayer avec {account}",
   "4674823505f89562": "Les agents accèdent aux serveurs MCP HTTP via T3 Code, qui s'y connecte et garde la connexion hors de la configuration de l'agent. Les serveurs connectés ailleurs se reconnectent ici. Les fils ouverts basculent au redémarrage de leur agent.",
   "889c35cc22f62748": "Passerelle MCP",
   "68cb5aca87d53d1d": "bêta mcp serveur passerelle gateway connexion oauth jeton claude codex connecteur proxy",

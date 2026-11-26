@@ -22953,6 +22953,25 @@
   "1ac57b144ca26d2d": "Última revisión: necesita atención",
   "233b5e78ed50c4b0": "El proveedor de {name} no puede mantener la revisión en solo lectura, así que no se puede activar. Elige un modelo de Codex o Claude para este Tot.",
   "ea0097edaa06817b": "Solo entre semana",
+  "13629f8216661033": [
+    "Conecta esta app a ",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    " para reintentar aquí con otra cuenta, o abre el hilo allí."
+  ],
+  "1012470564ed461f": [
+    "Reintentar con ",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    }
+  ],
+  "a59436c0eebf13af": "No se pudo reintentar con esa cuenta",
+  "de52f30cce176b8c": "Reintentar con {account}",
   "4674823505f89562": "Los agentes acceden a los servidores MCP HTTP a través de T3 Code, que inicia sesión en ellos y mantiene la sesión fuera de la configuración del agente. Los servidores con sesión iniciada en otro lugar vuelven a iniciarla aquí. Los hilos abiertos cambian cuando su agente se reinicia.",
   "889c35cc22f62748": "Pasarela MCP",
   "68cb5aca87d53d1d": "beta mcp servidor pasarela gateway iniciar sesión oauth token claude codex conector proxy",

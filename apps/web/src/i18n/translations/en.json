@@ -22661,6 +22661,25 @@
   "1ac57b144ca26d2d": "Last sweep: needs attention",
   "233b5e78ed50c4b0": "{name}'s provider cannot keep a sweep read-only, so it cannot be turned on. Pick a Codex or Claude model for this Tot.",
   "ea0097edaa06817b": "Weekdays only",
+  "13629f8216661033": [
+    "Connect this app to ",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    " to retry on another account here, or open the thread there."
+  ],
+  "1012470564ed461f": [
+    "Retry on ",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    }
+  ],
+  "a59436c0eebf13af": "Could not retry on that account",
+  "de52f30cce176b8c": "Retry on {account}",
   "4674823505f89562": "Agents reach HTTP MCP servers through T3 Code, which signs them in and keeps the sign-in out of the agent's config. Servers signed in elsewhere sign in again here. Open threads switch over when their agent restarts.",
   "889c35cc22f62748": "MCP gateway",
   "68cb5aca87d53d1d": "beta mcp server gateway sign in oauth token claude codex connector proxy",
