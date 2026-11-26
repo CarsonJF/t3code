@@ -19,7 +19,7 @@ import { assertSameLink } from "../../linkOrigin.ts";
 import * as McpToolAccess from "../../McpToolAccess.ts";
 import {
   isThreadManagementError,
-  stableCommandId,
+  outsideClientCaller,
   threadManagementFailure,
 } from "../../OrchestratorMcpService.ts";
 import {
@@ -170,6 +170,10 @@ export const layer = McpToolAccess.toLayer(
               commandId,
               messageId,
               ...(caller === undefined ? {} : { senderThreadId: caller.id }),
+              ...(caller === undefined && context.scope.client?.senderThread !== undefined
+                ? { linkedSender: context.scope.client.senderThread }
+                : {}),
+              ...outsideClientCaller(context.scope, caller),
               text: input.message ?? "",
               attachments,
               mode: "auto",
