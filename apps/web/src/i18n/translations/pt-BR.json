@@ -22770,7 +22770,6 @@
     ")"
   ],
   "df1fb90eb9a77fbf": "Tarefas agendadas",
-  "d25661576338fcf0": "Precisa de você",
   "7c5a3071fb7d9f14": "Nada precisa de você",
   "3ffa3898db62ec7e": "Uma execução agendada falhou",
   "2df485ee15283e6b": "Não foi possível ler esta máquina:",
@@ -22783,7 +22782,6 @@
   "5c8772e727c04218": "Pergunta",
   "6e96ce482c3d701e": "Dispensado",
   "05c315b2aeaf837c": "Por quatro horas",
-  "338ce4267d4f180c": "Precisa de você ({count})",
   "16b243a1f0fff69b": "Planejado",
   "d196bbded33998b4": "Marcar como concluído",
   "eaa0d34f3c28c3bc": "Falhou",
@@ -22980,5 +22978,15 @@
     }
   ],
   "a59436c0eebf13af": "Não foi possível tentar novamente com essa conta",
-  "de52f30cce176b8c": "Tentar novamente com {account}"
+  "de52f30cce176b8c": "Tentar novamente com {account}",
+  "d6c5494cf45ad5e7": "Abrir Precisa de você",
+  "708f9144bda073a1": "Abrir Precisa de você",
+  "9353579fe56bdf6e": [
+    "Ver os ",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    }
+  ]
 }
