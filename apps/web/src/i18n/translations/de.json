@@ -22832,7 +22832,6 @@
     ")"
   ],
   "df1fb90eb9a77fbf": "Geplante Aufgaben",
-  "d25661576338fcf0": "Braucht dich",
   "7c5a3071fb7d9f14": "Nichts braucht dich",
   "3ffa3898db62ec7e": "Geplanter Lauf fehlgeschlagen",
   "2df485ee15283e6b": "Dieser Rechner konnte nicht gelesen werden:",
@@ -22845,7 +22844,6 @@
   "5c8772e727c04218": "Frage",
   "6e96ce482c3d701e": "Verworfen",
   "05c315b2aeaf837c": "Für vier Stunden",
-  "338ce4267d4f180c": "Braucht dich ({count})",
   "16b243a1f0fff69b": "Geplant",
   "d196bbded33998b4": "Als erledigt markieren",
   "eaa0d34f3c28c3bc": "Fehlgeschlagen",
@@ -23044,6 +23042,17 @@
   ],
   "a59436c0eebf13af": "Erneuter Versuch mit diesem Konto fehlgeschlagen",
   "de52f30cce176b8c": "Mit {account} erneut versuchen",
+  "d6c5494cf45ad5e7": "„Braucht dich“ öffnen",
+  "708f9144bda073a1": "„Braucht dich“ öffnen",
+  "9353579fe56bdf6e": [
+    "Alle ",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    " anzeigen"
+  ],
   "4674823505f89562": "Agenten erreichen HTTP-MCP-Server über T3 Code, das sie anmeldet und die Anmeldung aus der Konfiguration des Agenten heraushält. Anderswo angemeldete Server werden hier neu angemeldet. Offene Threads wechseln, sobald ihr Agent neu startet.",
   "889c35cc22f62748": "MCP-Gateway",
   "68cb5aca87d53d1d": "beta mcp server gateway anmelden oauth token claude codex connector proxy",
