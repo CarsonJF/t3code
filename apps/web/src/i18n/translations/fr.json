@@ -22875,7 +22875,6 @@
     ")"
   ],
   "df1fb90eb9a77fbf": "Tâches planifiées",
-  "d25661576338fcf0": "Vous attend",
   "7c5a3071fb7d9f14": "Rien ne vous attend",
   "3ffa3898db62ec7e": "Une exécution planifiée a échoué",
   "2df485ee15283e6b": "Impossible de lire cette machine :",
@@ -22888,7 +22887,6 @@
   "5c8772e727c04218": "Question",
   "6e96ce482c3d701e": "Ignoré",
   "05c315b2aeaf837c": "Pendant quatre heures",
-  "338ce4267d4f180c": "Vous attend ({count})",
   "16b243a1f0fff69b": "Prévu",
   "d196bbded33998b4": "Marquer comme terminé",
   "eaa0d34f3c28c3bc": "Échec",
@@ -23086,6 +23084,16 @@
   ],
   "a59436c0eebf13af": "Impossible de réessayer avec ce compte",
   "de52f30cce176b8c": "Réessayer avec {account}",
+  "d6c5494cf45ad5e7": "Ouvrir « Vous attend »",
+  "708f9144bda073a1": "Ouvrir « Vous attend »",
+  "9353579fe56bdf6e": [
+    "Voir les ",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    }
+  ],
   "4674823505f89562": "Les agents accèdent aux serveurs MCP HTTP via T3 Code, qui s'y connecte et garde la connexion hors de la configuration de l'agent. Les serveurs connectés ailleurs se reconnectent ici. Les fils ouverts basculent au redémarrage de leur agent.",
   "889c35cc22f62748": "Passerelle MCP",
   "68cb5aca87d53d1d": "bêta mcp serveur passerelle gateway connexion oauth jeton claude codex connecteur proxy",
