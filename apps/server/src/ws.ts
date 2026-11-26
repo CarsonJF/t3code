@@ -256,6 +256,7 @@ import * as NeedsYou from "./needsYou/NeedsYou.ts";
 import * as ExternalCompanions from "./companions/ExternalCompanions.ts";
 import { COMPANION_TOKEN_ROUTE } from "./companions/http.ts";
 import { loopbackBindAddress } from "./auth/utils.ts";
+import * as UsageLimitFallback from "./orchestration-v2/UsageLimitFallback.ts";
 import * as TotService from "./tots/TotService.ts";
 import * as TotWorkService from "./tots/TotWorkService.ts";
 import * as DatabaseStorage from "./persistence/DatabaseStorage.ts";
@@ -3438,6 +3439,7 @@ const layerWsRpc = (
         const peerClientPairing = yield* PeerClientPairing.PeerClientPairing;
         const threadHandoff = yield* ThreadHandoff.ThreadHandoff;
         const tots = yield* TotService.TotService;
+        const usageLimitFallback = yield* UsageLimitFallback.UsageLimitFallback;
         const companions = Option.getOrUndefined(
           yield* Effect.serviceOption(ExternalCompanions.ExternalCompanions),
         );
@@ -4392,6 +4394,8 @@ const layerWsRpc = (
             companions === undefined
               ? Effect.fail(noCompanions)
               : companions.revokeGrant(input.companionId),
+          [WS_METHODS.usageLimitRetryOnAccount]: (input) =>
+            usageLimitFallback.retryOnAccount(input).pipe(Effect.asVoid),
           [WS_METHODS.serverDiscoverSourceControl]: (_input) => sourceControlDiscovery.discover,
           [WS_METHODS.serverCheckSecretSource]: (input) => secretCheck.check(input.source),
           [WS_METHODS.serverGetTraceDiagnostics]: (_input) =>
