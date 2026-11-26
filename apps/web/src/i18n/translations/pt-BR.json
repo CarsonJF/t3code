@@ -22968,6 +22968,25 @@
   "1ac57b144ca26d2d": "Última varredura: precisa de atenção",
   "233b5e78ed50c4b0": "O provedor de {name} não consegue manter a varredura somente leitura, então ela não pode ser ativada. Escolha um modelo Codex ou Claude para este Tot.",
   "ea0097edaa06817b": "Somente dias úteis",
+  "13629f8216661033": [
+    "Conecte este app a ",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    " para tentar novamente aqui com outra conta, ou abra a conversa lá."
+  ],
+  "1012470564ed461f": [
+    "Tentar novamente com ",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    }
+  ],
+  "a59436c0eebf13af": "Não foi possível tentar novamente com essa conta",
+  "de52f30cce176b8c": "Tentar novamente com {account}",
   "4674823505f89562": "Os agentes acessam servidores MCP HTTP pelo T3 Code, que faz o login neles e mantém o login fora da configuração do agente. Servidores conectados em outro lugar fazem login de novo aqui. Threads abertas mudam quando o agente reinicia.",
   "889c35cc22f62748": "Gateway MCP",
   "68cb5aca87d53d1d": "beta mcp servidor gateway login entrar oauth token claude codex conector proxy",
