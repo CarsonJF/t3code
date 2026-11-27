@@ -2103,8 +2103,8 @@ export const layer = Layer.effect(
               const fromRef =
                 signatureInput?.secretRef === undefined
                   ? bearerInput?.secretRef === undefined
-                  ? undefined
-                  : yield* secretRequests
+                    ? undefined
+                    : yield* secretRequests
                         .consume({ ref: bearerInput.secretRef, projectId: input.projectId })
                         .pipe(
                           Effect.catch((error) =>
