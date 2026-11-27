@@ -3,6 +3,17 @@ import { useEffect } from "react";
 
 import { restoreFocusOnThreadEnter } from "../../lib/terminalFocus";
 
+/** Focuses the composer a frame after entering a conversation; returns the cancel. */
+export function focusComposerAfterEntry(focusComposer: () => void): () => void {
+  const frame = window.requestAnimationFrame(() => {
+    // Keep focus on a sidebar rename input or the draft project picker trigger.
+    const active = document.activeElement;
+    if (active?.matches("[data-sidebar-row] input, [data-draft-project-trigger]")) return;
+    focusComposer();
+  });
+  return () => window.cancelAnimationFrame(frame);
+}
+
 /** Restores thread focus as soon as the composer mounts. */
 export function useFocusComposerOnThreadOpen(
   threadRef: ScopedThreadRef | null,
