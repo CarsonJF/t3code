@@ -90,6 +90,26 @@ export const ModelListRow = memo(function ModelListRow(props: {
           </Badge>
         ) : null}
       </div>
+      {props.isSelected ? <CheckIcon className="size-3.5 shrink-0" aria-hidden="true" /> : null}
+      {props.subProvider ? (
+        <span className="min-w-0 shrink truncate text-xs text-muted-foreground/70">
+          {props.subProvider}
+        </span>
+      ) : null}
+      {props.showNewBadge ? (
+        <span
+          className="shrink-0 rounded border border-update/35 bg-update/15 px-0.5 py-px text-3xs font-bold uppercase leading-none tracking-wide text-update-foreground"
+          aria-label={gt("New model")}
+        >
+          {gt("New", { $context: "badge on a newly added model" })}
+        </span>
+      ) : null}
+      {props.unavailable ? (
+        <Badge variant="outline" size="sm">
+          <T context="badge on a model that cannot be selected">Unavailable</T>
+        </Badge>
+      ) : null}
+    </div>
   );
 
   const row = (
@@ -151,14 +171,14 @@ export const ModelListRow = memo(function ModelListRow(props: {
               onKeyDown={(event) => {
                 if (event.key !== "Escape") event.stopPropagation();
               }}
-                onPointerEnter={() => setFavoriteActiveKey(modelKey)}
-                onPointerLeave={() =>
-                  setFavoriteActiveKey((current) => (current === modelKey ? null : current))
-                }
-                onFocus={() => setFavoriteActiveKey(modelKey)}
-                onBlur={() =>
-                  setFavoriteActiveKey((current) => (current === modelKey ? null : current))
-                }
+              onPointerEnter={() => setFavoriteActiveKey(modelKey)}
+              onPointerLeave={() =>
+                setFavoriteActiveKey((current) => (current === modelKey ? null : current))
+              }
+              onFocus={() => setFavoriteActiveKey(modelKey)}
+              onBlur={() =>
+                setFavoriteActiveKey((current) => (current === modelKey ? null : current))
+              }
               disabled={Boolean(props.disabledReason)}
               aria-label={props.isFavorite ? gt`Remove from favorites` : gt`Add to favorites`}
             >
