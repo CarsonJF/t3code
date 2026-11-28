@@ -103,6 +103,7 @@ describe("V2 preview upgrade", () => {
         [122, "ScheduledTaskPrecheck"],
         [123, "TotObjectives"],
         [124, "ScheduledTaskReadOnly"],
+        [125, "PeerLinkReachabilityErrors"],
       ]);
       assert.deepStrictEqual(yield* runMigrations(), []);
       assert.deepStrictEqual(yield* sql`SELECT * FROM orchestration_v2_legacy_imports`, imports);
@@ -250,6 +251,7 @@ describe("V2 preview upgrade", () => {
         [122, "ScheduledTaskPrecheck"],
         [123, "TotObjectives"],
         [124, "ScheduledTaskReadOnly"],
+        [125, "PeerLinkReachabilityErrors"],
       ]);
     }).pipe(Effect.provide(NodeSqliteClient.layer({ filename: ":memory:" }))),
   );
