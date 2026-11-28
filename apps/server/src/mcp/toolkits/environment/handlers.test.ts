@@ -311,6 +311,7 @@ const groupsLayer = (
         ThreadCommandExecutor.layer,
         NodeCrypto.layer,
         liveThreadsLayer,
+        Layer.mock(HostResources.HostResources)({}),
         Layer.succeed(McpInvocationContext.McpInvocationContext, {
           environmentId,
           requestNamespace: "provider:groups",
