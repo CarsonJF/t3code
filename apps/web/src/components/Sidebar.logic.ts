@@ -910,18 +910,21 @@ export function resolveCollapsedGroupStatuses(
   const counts = new Map<CollapsedGroupStatus, number>();
   for (const thread of threads) {
     const raw = resolveSidebarThreadStatus(thread);
+    // Connection phases describe the environment, not the thread's work.
     const status: CollapsedGroupStatus | null =
-      raw === "limited"
-        ? "failed"
-        : raw === "ready"
-          ? hasUnseenCompletion(thread)
-            ? "done"
-            : null
-          : raw === "waiting"
-            ? "waiting"
-            : raw === "preparing"
-              ? "working"
-              : raw;
+      raw === "connecting" || raw === "reconnecting" || raw === "offline"
+        ? null
+        : raw === "limited"
+          ? "failed"
+          : raw === "ready"
+            ? hasUnseenCompletion(thread)
+              ? "done"
+              : null
+            : raw === "waiting"
+              ? "waiting"
+              : raw === "preparing"
+                ? "working"
+                : raw;
     if (status !== null) counts.set(status, (counts.get(status) ?? 0) + 1);
   }
   return COLLAPSED_GROUP_STATUS_ORDER.flatMap((status) => {
