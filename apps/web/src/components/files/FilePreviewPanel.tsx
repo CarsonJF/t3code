@@ -70,7 +70,7 @@ import {
   useRef,
   useState,
   type ComponentProps,
-  type ReactNode,
+  type KeyboardEvent as ReactKeyboardEvent,
   type RefObject,
 } from "react";
 
