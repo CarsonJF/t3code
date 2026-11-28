@@ -135,6 +135,7 @@ import Migration0121 from "./Migrations/121_WorkflowRunSubject.ts";
 import Migration0122 from "./Migrations/122_ScheduledTaskPrecheck.ts";
 import Migration0123 from "./Migrations/123_TotObjectives.ts";
 import Migration0124 from "./Migrations/124_ScheduledTaskReadOnly.ts";
+import Migration0125 from "./Migrations/125_PeerLinkReachabilityErrors.ts";
 import Migration0126PendingOutcome from "./Migrations/126_ScheduledTaskPendingOutcome.ts";
 
 const migrationEntries = [
@@ -265,6 +266,7 @@ const migrationEntries = [
   [122, "ScheduledTaskPrecheck", Migration0122],
   [123, "TotObjectives", Migration0123],
   [124, "ScheduledTaskReadOnly", Migration0124],
+  [125, "PeerLinkReachabilityErrors", Migration0125],
   [126, "ScheduledTaskPendingOutcome", Migration0126PendingOutcome],
 ] as const;
 
