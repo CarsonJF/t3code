@@ -34,16 +34,19 @@ export function resolveThreadGroupHeaderStatuses(
   const counts = new Map<ThreadGroupHeaderStatus, number>();
   for (const thread of threads) {
     const raw = resolveThreadListV2RowStatus(thread);
+    // Connection phases describe the environment, not the thread's work.
     const status: ThreadGroupHeaderStatus | null =
-      raw === "limited"
-        ? "failed"
-        : raw === "ready"
-          ? threadHasUnseenCompletion(thread)
-            ? "done"
-            : null
-          : raw === "waiting"
-            ? "waiting"
-            : raw;
+      raw === "connecting" || raw === "reconnecting" || raw === "offline"
+        ? null
+        : raw === "limited"
+          ? "failed"
+          : raw === "ready"
+            ? threadHasUnseenCompletion(thread)
+              ? "done"
+              : null
+            : raw === "waiting"
+              ? "waiting"
+              : raw;
     if (status !== null) counts.set(status, (counts.get(status) ?? 0) + 1);
   }
   return GROUP_STATUS_ORDER.flatMap((status) => {
