@@ -312,8 +312,6 @@ function threadGroups(state: ThreadGroupsState, history: ThreadGroupHistory) {
     }),
   };
 }
-const invalid = (message: string) =>
-  new OrchestratorMcpFailure({ code: "invalid_request", message });
 const access = Effect.gen(function* () {
   const context = yield* readCaller();
   const environment = yield* Environment.ServerEnvironment;
