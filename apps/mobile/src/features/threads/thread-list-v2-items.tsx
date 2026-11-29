@@ -108,6 +108,7 @@ import {
   resolveThreadListV2SwipeActions,
   layoutThreadListV2RowMenuActions,
   threadListV2RowAccessibilityLabel,
+  type ThreadListV2Status,
 } from "./threadListV2";
 import {
   DONE_STATUS_PRESENTATION,
