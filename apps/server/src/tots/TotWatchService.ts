@@ -11,6 +11,7 @@ import {
   parseTotLaunchedThreadId,
   parseTotThreadId,
   RunId,
+  RUN_STOPPED_BY_USER_REASON,
   type ThreadId,
   type Tot,
   type TotId,
@@ -41,7 +42,6 @@ import { IDLE_COMPACTION_MESSAGE_ID_PREFIX } from "../orchestration-v2/IdleCompa
 import * as ThreadManagementService from "../orchestration-v2/ThreadManagementService.ts";
 import * as TotService from "./TotService.ts";
 import * as TotWorkService from "./TotWorkService.ts";
-import { USER_STOP_REASON } from "../orchestration-v2/RunExecutionService.ts";
 import {
   BACKGROUND_WAKE_GRACE_MS,
   EMPTY_STEERING_NOTE,
@@ -237,7 +237,7 @@ const watchedStateFromWait = (
 const stoppedByFrom = (message: string | undefined) =>
   message === undefined
     ? null
-    : message === USER_STOP_REASON
+    : message === RUN_STOPPED_BY_USER_REASON
       ? "the user"
       : message.startsWith("Stopped by an agent")
         ? "an agent"
