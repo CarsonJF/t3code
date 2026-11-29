@@ -2421,6 +2421,8 @@ it("selects only notebook content on Cmd/Ctrl+A", async () => {
   await userEvent.click(screen.getByText("Quarterly analysis notes."));
   await userEvent.keyboard(selectAllKey);
   expectNotebookOnlySelection();
+});
+
 describe("media step controls", () => {
   const image = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="2" height="2"/>';
   const folder = (names: ReadonlyArray<string>): ReadonlyArray<ProjectEntry> =>
