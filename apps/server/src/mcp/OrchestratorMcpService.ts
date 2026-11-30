@@ -4198,14 +4198,13 @@ const make = Effect.gen(function* () {
       const status = result.run === null ? "idle" : runOutcome(result.run);
       // `status` stays the run's outcome for the CLI, workflows and older peers.
       const shownStatus =
-        status === "completed"
-          ? threadStatus(
-              null,
-              status,
-              (yield* threadManagement
-                .getThreadShell(input.threadId)
-                .pipe(Effect.orElseSucceed(() => null)))?.pendingBackgroundTasks,
-            )
+        status === "completed" &&
+        backgroundWorkHoldsCompletion(
+          (yield* threadManagement
+            .getThreadShell(input.threadId)
+            .pipe(Effect.orElseSucceed(() => null)))?.pendingBackgroundTasks ?? [],
+        )
+          ? "waiting"
           : status;
       const continuedByRunId =
         input.runId !== undefined &&
