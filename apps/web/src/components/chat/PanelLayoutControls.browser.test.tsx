@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { describe, expect, it } from "vite-plus/test";
+import { describe, expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
 
 import { act, render } from "../../../test/render";
@@ -45,6 +45,14 @@ describe("PanelLayoutControls right panel toggle", () => {
     };
     await using screen = await render(<Workspace />);
     await userEvent.click(screen.getByRole("textbox", { name: "Message side chat" }));
+    // The focus request gives up after two seconds, and a loaded runner can hold a frame longer.
+    // A due timer still runs before that deadline.
+    using _frame = vi
+      .spyOn(window, "requestAnimationFrame")
+      .mockImplementation((callback) => window.setTimeout(() => callback(performance.now())));
+    using _cancelFrame = vi
+      .spyOn(window, "cancelAnimationFrame")
+      .mockImplementation((id) => window.clearTimeout(id));
 
     await userEvent.click(screen.getByRole("button", { name: "Toggle right panel" }));
 
