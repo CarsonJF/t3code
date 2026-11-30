@@ -4906,10 +4906,10 @@ export const layer = Layer.unwrap(
                   Layer.succeed(TotService.TotService, totService),
                   Layer.succeed(AvatarFigureDesigner.AvatarFigureDesigner, avatarDesigner),
                   Layer.succeed(NeedsYou.NeedsYou, needsYou),
+                  Layer.succeed(GroupChatService.GroupChatService, groupChatService),
                   optionalServices,
                 ),
               ),
-              Layer.provide(Layer.succeed(GroupChatService.GroupChatService, groupChatService)),
               // Share server-lifetime PR caches so WS mutations invalidate every client's HTTP diffs.
               Layer.provide(Layer.succeed(PullRequestService.PullRequestService, pullRequests)),
               Layer.provide(Layer.succeed(IssueService.IssueService, issues)),
