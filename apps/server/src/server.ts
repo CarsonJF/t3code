@@ -1069,9 +1069,9 @@ const layerMakeRoutes = Layer.mergeAll(
       ),
       Layer.provideMerge(TotWorkService.layer),
       Layer.provideMerge(TotService.layer),
+      Layer.provideMerge(AvatarFigureDesigner.layer),
     ),
   ),
-  Layer.provide(AvatarFigureDesigner.layer),
   // Links to other environments, shared by clients (WebSocket) and agents (/mcp).
   Layer.provide(
     Layer.mergeAll(PeerForwarding.layer, PeerThreadRelay.layer, PeerClientPairing.layer).pipe(
