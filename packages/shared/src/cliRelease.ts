@@ -52,10 +52,14 @@ export function cliReleaseDownloadBaseUrl(
   baseUrl: string | undefined = CLI_RELEASE_DEFAULT_BASE_URL,
 ): string {
   const base = (baseUrl?.trim() || CLI_RELEASE_DEFAULT_BASE_URL).replace(/\/+$/, "");
-  // An update mirror lays out its own `v<version>` paths; only the fork's GitHub feed uses
-  // the `-custom` tag suffix.
-  const tagSuffix = base === CLI_RELEASE_DEFAULT_BASE_URL ? CLI_RELEASE_TAG_SUFFIX : "";
-  return `${base}/v${version}${tagSuffix}`;
+  return `${base}/${cliReleaseDirectory(version, base)}`;
+}
+
+// An update mirror lays out its own `v<version>` paths; only the fork's GitHub feed uses
+// the `-custom` tag suffix.
+function cliReleaseDirectory(version: string, baseUrl: string): string {
+  const isForkFeed = baseUrl.replace(/\/+$/, "") === CLI_RELEASE_DEFAULT_BASE_URL;
+  return `v${version}${isForkFeed ? CLI_RELEASE_TAG_SUFFIX : ""}`;
 }
 
 /** `segments` added to `baseUrl`'s path, keeping its query, such as a signed mirror URL's token. */
@@ -71,7 +75,8 @@ export function cliReleaseAssetUrl(
   fileName: string,
   baseUrl: string | undefined = CLI_RELEASE_DEFAULT_BASE_URL,
 ): string {
-  return releaseAssetUrl(cliReleaseDownloadBaseUrl(version, baseUrl), fileName);
+  const base = baseUrl?.trim() || CLI_RELEASE_DEFAULT_BASE_URL;
+  return releaseAssetUrl(base, cliReleaseDirectory(version, base), fileName);
 }
 
 export function parseChecksums(text: string): ReadonlyMap<string, string> {
