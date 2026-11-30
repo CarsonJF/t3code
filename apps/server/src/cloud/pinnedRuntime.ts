@@ -14,6 +14,7 @@ import { HttpClient, HttpClientError, HttpClientRequest, HttpClientResponse } fr
 
 import {
   CLI_RELEASE_CHECKSUMS_FILE,
+  CLI_RELEASE_TAG_SUFFIX,
   cliArchiveFileName,
   cliArchivePlatformKey,
   cliArchiveTarCommand,
@@ -178,7 +179,7 @@ const decodeGithubReleaseIndex = Schema.decodeUnknownEffect(
 
 const resolveGithubReleaseAssets = Effect.fn("cloud.pinned_runtime.resolve_github_release_assets")(
   function* (httpClient: HttpClient.HttpClient, version: string, githubToken: string) {
-    const tag = `v${version}`;
+    const tag = `v${version}${CLI_RELEASE_TAG_SUFFIX}`;
     for (let page = 1; page <= GITHUB_RELEASE_INDEX_MAX_PAGES; page += 1) {
       const url = cliReleaseIndexPageUrl(page);
       const request = HttpClientRequest.get(url).pipe(
