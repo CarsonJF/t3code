@@ -137,6 +137,7 @@ import Migration0123 from "./Migrations/123_TotObjectives.ts";
 import Migration0124 from "./Migrations/124_ScheduledTaskReadOnly.ts";
 import Migration0125 from "./Migrations/125_PeerLinkReachabilityErrors.ts";
 import Migration0126 from "./Migrations/126_AgentFeedbackErrorCode.ts";
+import Migration0127 from "./Migrations/127_WorkflowOpenedRunReceipts.ts";
 
 const migrationEntries = [
   [1, "OrchestrationEvents", Migration0001],
@@ -268,6 +269,7 @@ const migrationEntries = [
   [124, "ScheduledTaskReadOnly", Migration0124],
   [125, "PeerLinkReachabilityErrors", Migration0125],
   [126, "AgentFeedbackErrorCode", Migration0126],
+  [127, "WorkflowOpenedRunReceipts", Migration0127],
 ] as const;
 
 export const migrationManifest = migrationEntries.map(([id, name]) => [id, name] as const);
