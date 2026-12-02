@@ -199,7 +199,7 @@ function NeedsYouRow(props: {
   const Icon = NEEDS_YOU_KIND_ICONS[item.kind];
   const hideUntil = async (until: Date | null) =>
     reportResult(
-      gt("Could not hide it"),
+      gt`Could not hide it`,
       await hide({
         environmentId: machine.via,
         input: {
@@ -210,13 +210,13 @@ function NeedsYouRow(props: {
       }),
     );
   const kindLabel = {
-    approval: gt("Approval"),
-    question: gt("Question"),
-    failed_run: gt("Failed run"),
-    stopped_run: gt("Stopped run"),
-    scheduled_failure: gt("Scheduled run failed"),
-    companion: gt("Companion"),
-    sweep_attention: gt("Look around found something"),
+    approval: gt`Approval`,
+    question: gt`Question`,
+    failed_run: gt`Failed run`,
+    stopped_run: gt`Stopped run`,
+    scheduled_failure: gt`Scheduled run failed`,
+    companion: gt`Companion`,
+    sweep_attention: gt`Look around found something`,
   }[item.kind];
   return (
     <li
@@ -344,7 +344,7 @@ function ApprovalActions(props: {
       input: { threadId: item.threadId, requestId: item.requestId, decision },
     });
     setPending(false);
-    reportResult(gt("Could not send the decision"), result);
+    reportResult(gt`Could not send the decision`, result);
   };
   return (
     <div className="flex gap-2">
@@ -390,7 +390,7 @@ function RetryOnAccount(props: {
       input: { threadId: item.threadId, runId: item.runId, instanceId },
     });
     setPending(false);
-    reportResult(gt("Could not retry on that account"), result);
+    reportResult(gt`Could not retry on that account`, result);
   };
   return (
     <div className="flex flex-wrap gap-2">
@@ -450,7 +450,7 @@ function QuestionAnswer(props: {
           input: { environmentId: machine.environmentId, ...target },
         });
     setPending(false);
-    reportResult(gt("Could not send the answer"), result);
+    reportResult(gt`Could not send the answer`, result);
   };
   return (
     <div className="flex flex-col gap-3">
@@ -509,7 +509,7 @@ function QuestionAnswer(props: {
               <Input
                 size="sm"
                 aria-label={question.question}
-                placeholder={gt("Type an answer")}
+                placeholder={gt`Type an answer`}
                 value={picked[question.id] ?? ""}
                 onChange={(event) => choose(event.target.value)}
                 onKeyDown={(event) => {
@@ -603,7 +603,7 @@ function HiddenItems(props: { readonly machines: ReadonlyArray<NeedsYouMachine> 
                 variant="outline"
                 onClick={async () =>
                   reportResult(
-                    gt("Could not bring it back"),
+                    gt`Could not bring it back`,
                     await restore({
                       environmentId: machine.via,
                       input: { environmentId: machine.environmentId, key: item.key },

@@ -13567,44 +13567,86 @@
   "24acaf6376f08666": ["Design ", ["theme"]],
   "fc81bc22e1922b68": ["Darstellung ", ["mode"]],
   "8d545d54c0a9e950": "Die Befehle, Bearbeitungen und Suchen ausblenden, die Agenten ausführen. „Erfolgreiche ausblenden“ behält Fehler. „Zen“ zeigt nur endgültige Antworten. Genehmigungen, Fragen und Fehler werden immer angezeigt.",
-  "f68ebd9661469c87": "Tell it what you want done. It starts, watches and answers the threads in its scope for you.",
-  "8810d0d4f6034375": "Running",
-  "c900815e1a139742": "Tots",
-  "bf46f2af2d5cc173": "{count, plural, one {Checked thread groups {count} time} other {Checked thread groups {count} times}}",
-  "2d6c8f24c6b2262d": "{count, plural, one {Tried to update thread groups {count} time} other {Tried to update thread groups {count} times}}",
-  "4ce03694e870b0de": "W",
-  "181021e1c877777a": "{count, plural, one {Updated thread groups {count} time} other {Updated thread groups {count} times}}",
-  "6fb4edd760679da7": "S",
-  "267bd2982a153996": "Deleted group",
-  "b237c0cbf553bd58": "{count, plural, one {Tried to check thread groups {count} time} other {Tried to check thread groups {count} times}}",
-  "a7a5e6d4db8f4e6d": "M",
-  "c89f9a3e9e89efc0": "Idle",
-  "c460b71d67ca48af": "Gib ganze Minuten von 0 bis {max} ein oder lass das Feld leer.",
-  "f1d077b23b6f98cc": "Optionaler Shell-Befehl",
-  "8ca0ed2936c6f7bb": "Übersprungen (Vorabprüfung)",
-  "43fe3696205a7dcd": "Braucht eine Aufgabe mit Vollzugriff",
-  "2db247c57d9f0085": "{label}: {detail}",
-  "e40e6d4ec89b5365": "Standard",
-  "25bdaed653d3d2c3": "Die vorgeschlagenen Routinen einer Vorlage werden pausiert angelegt.",
-  "08a88c17c1b27751": "Übersprungen (verpasster Lauf)",
   "c0e9384b86cdbf37": "Läuft vor jedem geplanten Lauf bis zu 60 Sekunden im Projektordner. Ein Exit-Code ungleich null überspringt den Lauf, ohne einen Agenten zu starten.",
-  "f9454e5383f18094": "Vorabprüfungsbefehl",
-  "21e2cabc339e6ee1": "Nachholfrist (Minuten)",
-  "fc72809a59128290": "Leer",
-  "03732d87be62dd2a": "Ausgangspunkt",
-  "4b3694d90784a5be": "Nächtliches Aufräumen des Gedächtnisses",
-  "6eb33caef72a98a1": "Gegen 03:30 entfernt ein günstiges Modell Doppeltes aus {memory} und fasst es zusammen. Die vorige Fassung bleibt als {backup}.",
-  "61f41d071cbfb786": "Übersprungen",
-  "5781cb3bcb8fedb8": "Ungültige Nachholfrist",
-  "8b84d7ff5492dd87": "Noch kein Rundgang.",
-  "94c00ff3d1c9116e": "Umschauen",
-  "deeeb2f9f7e0f73e": "Was geprüft wird",
-  "43ed1e8b6f94d851": "Letzter Rundgang: ok, {time}",
-  "8f71572fc417cde3": "Der Anbieter dieses Tot kann einen Rundgang nicht schreibgeschützt halten. Wähle ein Codex- oder Claude-Modell.",
-  "cd79fe8de4c658c9": "Schalte den Tot einmal ein, um den Rundgang einzurichten.",
-  "bc1a710d973c4857": "Letzter Rundgang braucht Aufmerksamkeit: {findings}",
-  "e5cc1c6a5c6457cf": "Ein schreibgeschützter Rundgang nach Zeitplan; der Server lehnt jede Änderung ab. Still, wenn alles in Ordnung ist. Zeitplan und Vorabprüfung änderst du am Desktop oder im Web.",
-  "f4e1531edae9a180": "Was geprüft wird, etwa CI im Fork oder Zustand der Container",
+  "156fbf581624b24e": ["Letzter Rundgang: ok, ", ["time"]],
+  "818bb813d9a71176": "Optionaler Shell-Befehl",
+  "bbf1fa931618e2bd": "Übersprungen",
+  "6e3e3d47fd31911d": ["Letzter Rundgang braucht Aufmerksamkeit: ", ["findings"]],
+  "70acc2341681c4d1": "Ein schreibgeschützter Rundgang nach Zeitplan; der Server lehnt jede Änderung ab. Still, wenn alles in Ordnung ist. Zeitplan und Vorabprüfung änderst du am Desktop oder im Web.",
+  "ac18bc14f8f6d59c": "Übersprungen (verpasster Lauf)",
+  "2313bb30fa3571d4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to update thread groups ", ["count"], " time"],
+        "other": ["Tried to update thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "85d7aae6c9320059": "Was geprüft wird, etwa CI im Fork oder Zustand der Container",
+  "8f884f76c9a89ee7": "Ausgangspunkt",
+  "d85142f35d440007": "Braucht eine Aufgabe mit Vollzugriff",
+  "c32c07a3bfa9a9b0": "Läuft",
+  "9e77f06708a4bb40": "Tots",
+  "b9cb7142951621d0": [["label"], ": ", ["detail"]],
+  "0933de0aef7789b9": "Inaktiv",
+  "208e762058ec13fd": "Tell it what you want done. It starts, watches and answers the threads in its scope for you.",
+  "36b0308f57859634": [
+    "Gegen 03:30 entfernt ein günstiges Modell Doppeltes aus ",
+    ["memory"],
+    " und fasst es zusammen. Die vorige Fassung bleibt als ",
+    ["backup"],
+    "."
+  ],
+  "3d6dc93f8b1bb029": "M",
+  "a6db0dc954940163": "Die vorgeschlagenen Routinen einer Vorlage werden pausiert angelegt.",
+  "95c227def55c45fc": "Deleted group",
+  "755a334601a4c263": "Was geprüft wird",
+  "d0f3b81a25aedc24": "Übersprungen (Vorabprüfung)",
+  "83519732e6149065": "Nachholfrist (Minuten)",
+  "0dd2dfaa21365025": ["Gib ganze Minuten von 0 bis ", ["max"], " ein oder lass das Feld leer."],
+  "56a44ac11612ff45": "S",
+  "8dccbaabff13d49b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to check thread groups ", ["count"], " time"],
+        "other": ["Tried to check thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "bfe26ebd9eb97d4f": "Standard",
+  "c335a22bda15f0ed": "W",
+  "23837718fb242737": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Checked thread groups ", ["count"], " time"],
+        "other": ["Checked thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "09a5ad4c943f61f5": "Leer",
+  "c5ffc0c68649287f": "Nächtliches Aufräumen des Gedächtnisses",
+  "b3b8cf16203d87ec": "Vorabprüfungsbefehl",
+  "10ff0c7e170c5541": "Schalte den Tot einmal ein, um den Rundgang einzurichten.",
+  "e467b0d770ffeaf4": "Noch kein Rundgang.",
+  "5c7cdf719f6b39f4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Updated thread groups ", ["count"], " time"],
+        "other": ["Updated thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "cae7184feb323b7f": "Ungültige Nachholfrist",
+  "57d579f41159af8f": "Umschauen",
+  "50bc0f8005903b3b": "Der Anbieter dieses Tot kann einen Rundgang nicht schreibgeschützt halten. Wähle ein Codex- oder Claude-Modell.",
   "206e7ded56e57bd0": "In Fotos gesichert",
   "3ddbe29369a0f958": "Video ist zu groß, um es als Datei zu teilen",
   "83eb023509d8d7e6": "Videos über 50 MB können nicht direkt geteilt werden. Sichere es stattdessen in Fotos oder teile einen temporären Link (Empfänger müssen diesen Server erreichen können).",
