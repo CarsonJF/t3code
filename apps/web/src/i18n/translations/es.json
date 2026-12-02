@@ -22563,7 +22563,6 @@
   "868cf870dcb75675": "Respondido",
   "63db50d72e72da95": "Aún no hay acompañantes",
   "017954af6e4e5255": "Hijos",
-  "50385e4a29e78714": "Acompañantes externos",
   "9bec74fe0017bac6": "Agrégalo en Ajustes → Acompañantes externos.",
   "d4a50d7c02a35383": "Este acompañante no está registrado",
   "27979116f8b1fcd8": "Dale este código de configuración al acompañante. Funciona una sola vez, dentro de diez minutos, y no se vuelve a mostrar.",
@@ -22848,16 +22847,6 @@
   "a4b207f9cc510102": "Preview finish",
   "c15e8b3c7a17f25d": "Choose the order of providers and which of their limits appear.",
   "75adf3c5863c0592": "Preguntar antes de cambios",
-  "91128d97e7f7dcd9": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " sin leer"],
-        "other": [["count"], " sin leer"]
-      }
-    ]
-  ],
   "ad8d57b60d4dd692": "Hidden while the thread is running.",
   "8566079a9b29c819": "Remaining",
   "966a37a10315a633": [
@@ -23106,5 +23095,48 @@
     }
   ],
   "d6b78e759a045250": "Short",
-  "532e7fdbaa98ed9b": "Content"
+  "532e7fdbaa98ed9b": "Content",
+  "e9d8228a3fbbfdc8": "Fijar arriba",
+  "6a90cfa8f7a0c8b2": "Fijar un acompañante",
+  "98304e95d4865598": "Activar notificaciones",
+  "801e21fa5929625b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " con novedades"],
+        "other": [["count"], " con novedades"]
+      }
+    ]
+  ],
+  "b9257da65ef7153a": [["count"], " más: ", ["names"]],
+  "4c071a606319ed2d": "seleccionado",
+  "00719f250618e841": [
+    ["name"],
+    ", ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " sin leer"],
+        "other": [["count"], " sin leer"]
+      }
+    ]
+  ],
+  "58defdfd09739811": "Abrir",
+  "c21f5df9f1e9c46d": "Silenciar notificaciones",
+  "c1d0667eb8f090ab": "silenciado",
+  "9c8fdcaab9658f5c": "Todo tranquilo",
+  "709c52f644d0a54d": "apagado",
+  "6f983a6a14fb8040": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " notificación"],
+        "other": [["count"], " notificaciones"]
+      }
+    ]
+  ],
+  "ce029cb8889e909d": [["name"], ", fijado, ", ["note"]]
 }
