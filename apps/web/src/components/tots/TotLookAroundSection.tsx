@@ -57,10 +57,7 @@ export function TotLookAroundSection(props: {
   return (
     <TotSettingsSection
       title={<T>Look around</T>}
-      description={gt(
-        "A read-only sweep on a schedule. It can read files, run read-only commands and use T3 Code's read tools; the server refuses every change. It stays quiet when everything is fine and tells {name} when something needs attention.",
-        { name: props.tot.name },
-      )}
+      description={gt`A read-only sweep on a schedule. It can read files, run read-only commands and use T3 Code's read tools; the server refuses every change. It stays quiet when everything is fine and tells ${{ name: props.tot.name }} when something needs attention.`}
     >
       {tasksQuery.data === null ? (
         <p className="text-muted-foreground text-xs" role="status">
@@ -68,7 +65,7 @@ export function TotLookAroundSection(props: {
         </p>
       ) : !ready ? (
         <p className="text-muted-foreground text-xs">
-          {gt("Turn {name} on once to set up its sweep.", { name: props.tot.name })}
+          {gt`Turn ${{ name: props.tot.name }} on once to set up its sweep.`}
         </p>
       ) : (
         <LookAroundForm
@@ -82,10 +79,7 @@ export function TotLookAroundSection(props: {
       )}
       {support === "unsupported" ? (
         <p className="text-warning-foreground text-xs">
-          {gt(
-            "{name}'s provider cannot keep a sweep read-only, so it cannot be turned on. Pick a Codex or Claude model for this Tot.",
-            { name: props.tot.name },
-          )}
+          {gt`${{ name: props.tot.name }}'s provider cannot keep a sweep read-only, so it cannot be turned on. Pick a Codex or Claude model for this Tot.`}
         </p>
       ) : null}
       {task === undefined ? null : <LookAroundLastSweep task={task} />}
@@ -127,13 +121,13 @@ function LookAroundForm(props: {
         const error = squashAtomCommandFailure(result);
         toastManager.add({
           type: "error",
-          title: gt("Could not save Look around"),
+          title: gt`Could not save Look around`,
           description: error instanceof Error ? error.message : String(error),
         });
       }
       return;
     }
-    toastManager.add({ type: "success", title: gt("Look around saved") });
+    toastManager.add({ type: "success", title: gt`Look around saved` });
   };
   const toggle = (enabled: boolean) => {
     const next = { ...draft, enabled };
@@ -147,7 +141,7 @@ function LookAroundForm(props: {
         <Switch
           checked={draft.enabled}
           disabled={disabled || (!draft.enabled && props.support !== "supported")}
-          aria-label={gt("Look around for {name}", { name: props.tot.name })}
+          aria-label={gt`Look around for ${{ name: props.tot.name }}`}
           onCheckedChange={toggle}
         />
       </div>
@@ -160,7 +154,7 @@ function LookAroundForm(props: {
           value={draft.focus}
           disabled={disabled}
           rows={2}
-          placeholder={gt("Check CI on the fork, stale PRs, container health")}
+          placeholder={gt`Check CI on the fork, stale PRs, container health`}
           onChange={(event) => setDraft({ ...draft, focus: event.target.value })}
         />
       </div>
@@ -189,7 +183,7 @@ function LookAroundForm(props: {
               placeholder="08:00"
               value={draft.from}
               disabled={disabled}
-              aria-label={gt("From")}
+              aria-label={gt`From`}
               onChange={(event) => setDraft({ ...draft, from: event.target.value })}
             />
             <span className="text-muted-foreground text-xs">–</span>
@@ -198,7 +192,7 @@ function LookAroundForm(props: {
               placeholder="20:00"
               value={draft.to}
               disabled={disabled}
-              aria-label={gt("To")}
+              aria-label={gt`To`}
               onChange={(event) => setDraft({ ...draft, to: event.target.value })}
             />
           </div>
@@ -231,8 +225,8 @@ function LookAroundForm(props: {
       {!parsed.ok ? (
         <p className="text-destructive-foreground text-xs">
           {parsed.problem === "hours"
-            ? gt("Enter a whole number of hours, at least 1.")
-            : gt("Enter both times as HH:MM, or leave both empty for any time.")}
+            ? gt`Enter a whole number of hours, at least 1.`
+            : gt`Enter both times as HH:MM, or leave both empty for any time.`}
         </p>
       ) : null}
       <Button
@@ -242,7 +236,7 @@ function LookAroundForm(props: {
         disabled={disabled || !parsed.ok || blocked}
         onClick={() => void save(draft)}
       >
-        {saving ? gt("Saving…") : gt("Save Look around")}
+        {saving ? gt`Saving…` : gt`Save Look around`}
       </Button>
     </div>
   );
@@ -255,8 +249,8 @@ function LookAroundLastSweep(props: { readonly task: ScheduledTask }) {
     return (
       <p className="text-muted-foreground text-xs">
         {props.task.lastRunStatus === "failed" && props.task.lastRunError
-          ? gt("Last sweep failed: {error}", { error: props.task.lastRunError })
-          : gt("No sweep yet.")}
+          ? gt`Last sweep failed: ${{ error: props.task.lastRunError }}`
+          : gt`No sweep yet.`}
       </p>
     );
   }
@@ -264,7 +258,7 @@ function LookAroundLastSweep(props: { readonly task: ScheduledTask }) {
     <div className="flex flex-col gap-1">
       <div className="flex flex-wrap items-center gap-1.5">
         <Badge variant={sweep.status === "ok" ? "success" : "warning"}>
-          {sweep.status === "ok" ? gt("Last sweep: ok") : gt("Last sweep: needs attention")}
+          {sweep.status === "ok" ? gt`Last sweep: ok` : gt`Last sweep: needs attention`}
         </Badge>
         <span className="text-muted-foreground text-xs">
           <ScheduledRelativeLabel value={sweep.at} />

@@ -12577,42 +12577,84 @@
   "24acaf6376f08666": [["theme"], " 테마"],
   "fc81bc22e1922b68": [["mode"], " 모양"],
   "8d545d54c0a9e950": "에이전트가 실행하는 명령, 편집, 검색을 숨깁니다. 성공한 항목 숨기기는 실패를 남겨 둡니다. Zen은 최종 답변만 표시합니다. 승인, 질문, 오류는 항상 표시됩니다.",
-  "f68ebd9661469c87": "Tell it what you want done. It starts, watches and answers the threads in its scope for you.",
-  "8810d0d4f6034375": "Running",
-  "c900815e1a139742": "Tots",
-  "bf46f2af2d5cc173": "{count, plural, one {Checked thread groups {count} time} other {Checked thread groups {count} times}}",
-  "2d6c8f24c6b2262d": "{count, plural, one {Tried to update thread groups {count} time} other {Tried to update thread groups {count} times}}",
-  "4ce03694e870b0de": "W",
-  "181021e1c877777a": "{count, plural, one {Updated thread groups {count} time} other {Updated thread groups {count} times}}",
-  "6fb4edd760679da7": "S",
-  "267bd2982a153996": "Deleted group",
-  "b237c0cbf553bd58": "{count, plural, one {Tried to check thread groups {count} time} other {Tried to check thread groups {count} times}}",
-  "a7a5e6d4db8f4e6d": "M",
-  "c89f9a3e9e89efc0": "Idle",
-  "c460b71d67ca48af": "0~{max} 사이의 정수 분을 입력하거나 비워 두세요.",
-  "f1d077b23b6f98cc": "선택 사항인 셸 명령",
-  "8ca0ed2936c6f7bb": "건너뜀 (사전 확인)",
-  "43fe3696205a7dcd": "전체 액세스 작업이 필요합니다",
-  "2db247c57d9f0085": "{label}: {detail}",
-  "e40e6d4ec89b5365": "기본값",
-  "25bdaed653d3d2c3": "템플릿의 추천 루틴은 일시 중지 상태로 만들어집니다.",
-  "08a88c17c1b27751": "건너뜀 (놓친 실행)",
   "c0e9384b86cdbf37": "예약된 실행 전마다 프로젝트 폴더에서 최대 60초 동안 실행됩니다. 0이 아닌 종료 코드면 에이전트를 시작하지 않고 실행을 건너뜁니다.",
-  "f9454e5383f18094": "사전 확인 명령",
-  "21e2cabc339e6ee1": "놓친 실행 유예 시간(분)",
-  "fc72809a59128290": "빈 템플릿",
-  "03732d87be62dd2a": "시작 템플릿",
-  "4b3694d90784a5be": "야간 메모리 정리",
-  "6eb33caef72a98a1": "03:30쯤 저렴한 모델이 {memory}의 중복을 없애고 요약합니다. 이전 사본은 {backup}에 보관됩니다.",
-  "61f41d071cbfb786": "건너뜀",
-  "5781cb3bcb8fedb8": "놓친 실행 유예 시간이 잘못되었습니다",
-  "8b84d7ff5492dd87": "아직 점검이 없습니다.",
-  "94c00ff3d1c9116e": "둘러보기",
-  "deeeb2f9f7e0f73e": "확인할 항목",
-  "43ed1e8b6f94d851": "마지막 점검: 정상, {time}",
-  "8f71572fc417cde3": "이 Tot의 제공자는 점검을 읽기 전용으로 유지할 수 없습니다. Codex 또는 Claude 모델을 선택하세요.",
-  "cd79fe8de4c658c9": "점검을 설정하려면 Tot를 한 번 켜세요.",
-  "bc1a710d973c4857": "마지막 점검에서 확인 필요: {findings}",
-  "e5cc1c6a5c6457cf": "일정에 따라 실행되는 읽기 전용 점검으로, 변경은 서버가 모두 거부합니다. 문제가 없으면 조용합니다. 일정과 사전 확인은 데스크톱이나 웹에서 바꾸세요.",
-  "f4e1531edae9a180": "확인할 항목(예: 포크의 CI, 컨테이너 상태)"
+  "156fbf581624b24e": ["마지막 점검: 정상, ", ["time"]],
+  "818bb813d9a71176": "선택 사항인 셸 명령",
+  "bbf1fa931618e2bd": "건너뜀",
+  "6e3e3d47fd31911d": ["마지막 점검에서 확인 필요: ", ["findings"]],
+  "70acc2341681c4d1": "일정에 따라 실행되는 읽기 전용 점검으로, 변경은 서버가 모두 거부합니다. 문제가 없으면 조용합니다. 일정과 사전 확인은 데스크톱이나 웹에서 바꾸세요.",
+  "ac18bc14f8f6d59c": "건너뜀 (놓친 실행)",
+  "2313bb30fa3571d4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to update thread groups ", ["count"], " time"],
+        "other": ["Tried to update thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "85d7aae6c9320059": "확인할 항목(예: 포크의 CI, 컨테이너 상태)",
+  "8f884f76c9a89ee7": "시작 템플릿",
+  "d85142f35d440007": "전체 액세스 작업이 필요합니다",
+  "c32c07a3bfa9a9b0": "실행 중",
+  "9e77f06708a4bb40": "Tots",
+  "b9cb7142951621d0": [["label"], ": ", ["detail"]],
+  "0933de0aef7789b9": "유휴",
+  "208e762058ec13fd": "Tell it what you want done. It starts, watches and answers the threads in its scope for you.",
+  "36b0308f57859634": [
+    "03:30쯤 저렴한 모델이 ",
+    ["memory"],
+    "의 중복을 없애고 요약합니다. 이전 사본은 ",
+    ["backup"],
+    "에 보관됩니다."
+  ],
+  "3d6dc93f8b1bb029": "M",
+  "a6db0dc954940163": "템플릿의 추천 루틴은 일시 중지 상태로 만들어집니다.",
+  "95c227def55c45fc": "Deleted group",
+  "755a334601a4c263": "확인할 항목",
+  "d0f3b81a25aedc24": "건너뜀 (사전 확인)",
+  "83519732e6149065": "놓친 실행 유예 시간(분)",
+  "0dd2dfaa21365025": ["0~", ["max"], " 사이의 정수 분을 입력하거나 비워 두세요."],
+  "56a44ac11612ff45": "S",
+  "8dccbaabff13d49b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to check thread groups ", ["count"], " time"],
+        "other": ["Tried to check thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "bfe26ebd9eb97d4f": "기본값",
+  "c335a22bda15f0ed": "W",
+  "23837718fb242737": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Checked thread groups ", ["count"], " time"],
+        "other": ["Checked thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "09a5ad4c943f61f5": "빈 템플릿",
+  "c5ffc0c68649287f": "야간 메모리 정리",
+  "b3b8cf16203d87ec": "사전 확인 명령",
+  "10ff0c7e170c5541": "점검을 설정하려면 Tot를 한 번 켜세요.",
+  "e467b0d770ffeaf4": "아직 점검이 없습니다.",
+  "5c7cdf719f6b39f4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Updated thread groups ", ["count"], " time"],
+        "other": ["Updated thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "cae7184feb323b7f": "놓친 실행 유예 시간이 잘못되었습니다",
+  "57d579f41159af8f": "둘러보기",
+  "50bc0f8005903b3b": "이 Tot의 제공자는 점검을 읽기 전용으로 유지할 수 없습니다. Codex 또는 Claude 모델을 선택하세요."
 }

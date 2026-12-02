@@ -14433,5 +14433,85 @@
   "1ab119761e56e578": "Ustawia zarówno jasny, jak i ciemny wygląd",
   "24acaf6376f08666": ["Motyw ", ["theme"]],
   "fc81bc22e1922b68": ["Wygląd ", ["mode"]],
-  "8d545d54c0a9e950": "Ukrywa polecenia, edycje i wyszukiwania uruchamiane przez agentów. Ukryj udane zachowuje niepowodzenia. Zen pokazuje tylko końcowe odpowiedzi. Zatwierdzenia, pytania i błędy są zawsze widoczne."
+  "8d545d54c0a9e950": "Ukrywa polecenia, edycje i wyszukiwania uruchamiane przez agentów. Ukryj udane zachowuje niepowodzenia. Zen pokazuje tylko końcowe odpowiedzi. Zatwierdzenia, pytania i błędy są zawsze widoczne.",
+  "156fbf581624b24e": ["Last sweep: ok, ", ["time"]],
+  "818bb813d9a71176": "Optional shell command",
+  "bbf1fa931618e2bd": "Skipped",
+  "6e3e3d47fd31911d": ["Last sweep needs attention: ", ["findings"]],
+  "70acc2341681c4d1": "A read-only sweep on a schedule; the server refuses every change. Quiet when all is fine. Change its schedule and precheck on desktop or web.",
+  "ac18bc14f8f6d59c": "Skipped (missed run)",
+  "2313bb30fa3571d4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to update thread groups ", ["count"], " time"],
+        "other": ["Tried to update thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "85d7aae6c9320059": "What to check, such as CI on the fork or container health",
+  "8f884f76c9a89ee7": "Start from",
+  "d85142f35d440007": "Needs a full-access task",
+  "c32c07a3bfa9a9b0": "Działa",
+  "9e77f06708a4bb40": "Tots",
+  "b9cb7142951621d0": [["label"], ": ", ["detail"]],
+  "0933de0aef7789b9": "Idle",
+  "208e762058ec13fd": "Tell it what you want done. It starts, watches and answers the threads in its scope for you.",
+  "c0e9384b86cdbf37": "Runs in the project folder before each scheduled run, for up to 60 seconds. A non-zero exit skips the run without starting an agent.",
+  "36b0308f57859634": [
+    "Around 03:30 a cheap model dedupes and condenses its ",
+    ["memory"],
+    ". The previous copy is kept as ",
+    ["backup"],
+    "."
+  ],
+  "3d6dc93f8b1bb029": "M",
+  "a6db0dc954940163": "A template's suggested routines are created paused.",
+  "95c227def55c45fc": "Deleted group",
+  "755a334601a4c263": "What to check",
+  "d0f3b81a25aedc24": "Skipped (precheck)",
+  "83519732e6149065": "Missed-run grace (minutes)",
+  "0dd2dfaa21365025": ["Enter whole minutes from 0 to ", ["max"], ", or leave it blank."],
+  "56a44ac11612ff45": "S",
+  "8dccbaabff13d49b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to check thread groups ", ["count"], " time"],
+        "other": ["Tried to check thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "bfe26ebd9eb97d4f": "Domyślny",
+  "c335a22bda15f0ed": "W",
+  "23837718fb242737": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Checked thread groups ", ["count"], " time"],
+        "other": ["Checked thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "09a5ad4c943f61f5": "Blank",
+  "c5ffc0c68649287f": "Nightly memory tidy-up",
+  "b3b8cf16203d87ec": "Precheck command",
+  "10ff0c7e170c5541": "Turn the Tot on once to set up its sweep.",
+  "e467b0d770ffeaf4": "No sweep yet.",
+  "5c7cdf719f6b39f4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Updated thread groups ", ["count"], " time"],
+        "other": ["Updated thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "cae7184feb323b7f": "Invalid missed-run grace",
+  "57d579f41159af8f": "Look around",
+  "50bc0f8005903b3b": "This Tot's provider cannot keep a sweep read-only. Pick a Codex or Claude model."
 }
