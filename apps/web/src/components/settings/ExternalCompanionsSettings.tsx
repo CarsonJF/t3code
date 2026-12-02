@@ -130,7 +130,7 @@ function CompanionList(props: { readonly environmentId: EnvironmentId }) {
     if (result._tag === "Success" || isAtomCommandInterrupted(result)) return true;
     toastManager.add({
       type: "error",
-      title: gt("Could not save the companions"),
+      title: gt`Could not save the companions`,
       description: errorText(result),
     });
     return false;
@@ -175,10 +175,7 @@ function CompanionList(props: { readonly environmentId: EnvironmentId }) {
             canWrite={canWrite}
             onEdit={() => setEditing({ config, isNew: false })}
             onRemove={async () => {
-              const message = gt(
-                "Remove {name}?\nIts token is forgotten; add it again to reconnect.",
-                { name: status?.label ?? (config.label || config.id) },
-              );
+              const message = gt`Remove ${{ name: status?.label ?? (config.label || config.id) }}?\nIts token is forgotten; add it again to reconnect.`;
               const confirmed =
                 (await requestConfirmDialog(message, { variant: "destructive" })) ??
                 window.confirm(message);
@@ -323,7 +320,7 @@ function CompanionSettingsRow(props: {
                   if (result._tag === "Success" || isAtomCommandInterrupted(result)) return;
                   toastManager.add({
                     type: "error",
-                    title: gt("Could not revoke the grant"),
+                    title: gt`Could not revoke the grant`,
                     description: errorText(result),
                   });
                 })
@@ -332,13 +329,13 @@ function CompanionSettingsRow(props: {
               <T>Revoke MCP</T>
             </Button>
           )}
-          <Button size="icon-xs" variant="ghost" aria-label={gt("Theme")} onClick={props.onTheme}>
+          <Button size="icon-xs" variant="ghost" aria-label={gt`Theme`} onClick={props.onTheme}>
             <PaletteIcon />
           </Button>
           <Button
             size="icon-xs"
             variant="ghost"
-            aria-label={gt("Edit")}
+            aria-label={gt`Edit`}
             disabled={!props.canWrite}
             onClick={props.onEdit}
           >
@@ -347,7 +344,7 @@ function CompanionSettingsRow(props: {
           <Button
             size="icon-xs"
             variant="ghost"
-            aria-label={gt("Remove")}
+            aria-label={gt`Remove`}
             disabled={!props.canWrite}
             onClick={() => void props.onRemove()}
           >
@@ -443,7 +440,7 @@ function CompanionEditor(props: {
             <div className="flex flex-col gap-1 text-sm">
               <T>Token</T>
               <SecretSourceInput
-                aria-label={gt("Token")}
+                aria-label={gt`Token`}
                 environmentId={props.environmentId}
                 configured={savedToken && token === undefined}
                 value={token === undefined ? "" : token}
@@ -539,7 +536,7 @@ function GrantDialog(props: {
     else if (!isAtomCommandInterrupted(result)) {
       toastManager.add({
         type: "error",
-        title: gt("Could not issue the grant"),
+        title: gt`Could not issue the grant`,
         description: errorText(result),
       });
     }
@@ -572,7 +569,7 @@ function GrantDialog(props: {
                       setAccess(value as AuthMcpClientAccess);
                   }}
                 >
-                  <SelectTrigger size="sm" aria-label={gt("Access")}>
+                  <SelectTrigger size="sm" aria-label={gt`Access`}>
                     <SelectValue>{m(ACCESS_LABELS[access])}</SelectValue>
                   </SelectTrigger>
                   <SelectPopup>
@@ -602,7 +599,7 @@ function GrantDialog(props: {
                   <Button
                     size="icon-xs"
                     variant="outline"
-                    aria-label={gt("Copy")}
+                    aria-label={gt`Copy`}
                     onClick={() => copyToClipboard(issued.setupCode, undefined)}
                   >
                     <CopyIcon />
@@ -675,7 +672,7 @@ export function CompanionThemeDialog(props: {
                 <T>CSS</T>
               </span>
               <Textarea
-                aria-label={gt("Companion theme CSS")}
+                aria-label={gt`Companion theme CSS`}
                 className="min-h-40 resize-y"
                 value={css}
                 disabled={!props.canWrite}
@@ -707,7 +704,7 @@ export function CompanionThemeDialog(props: {
                 <T>Runs in the sandboxed effect layer over the conversation; not here.</T>
               </span>
               <Textarea
-                aria-label={gt("Companion theme effect")}
+                aria-label={gt`Companion theme effect`}
                 className="min-h-28 resize-y"
                 value={effect}
                 disabled={!props.canWrite}

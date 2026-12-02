@@ -1,6 +1,6 @@
 import { companionChannelId } from "@t3tools/client-runtime/companions";
 import { useLocation, useNavigate } from "@tanstack/react-router";
-import { T, useGT } from "gt-react";
+import { T, useGT, plural, part } from "gt-react";
 import { ChevronRightIcon } from "lucide-react";
 import * as Schema from "effect/Schema";
 import { memo, useState } from "react";
@@ -33,9 +33,7 @@ function UnreadCount(props: { readonly count: number }) {
   if (props.count <= 0) return null;
   return (
     <span
-      aria-label={gt("{count, plural, one {{count} unread} other {{count} unread}}", {
-        count: props.count,
-      })}
+      aria-label={gt`${plural({ count: props.count }, { one: part`${{ count: props.count }} unread`, other: part`${{ count: props.count }} unread` })}`}
       className="shrink-0 rounded-full bg-primary px-1.5 text-3xs font-medium leading-4 tabular-nums text-primary-foreground"
     >
       {props.count > 99 ? "99+" : props.count}
@@ -65,10 +63,10 @@ const CompanionRow = memo(function CompanionRow(props: {
     });
   const status =
     companion.connection === "connected"
-      ? gt("Connected")
+      ? gt`Connected`
       : companion.connection === "connecting"
-        ? gt("Connecting")
-        : gt("Offline");
+        ? gt`Connecting`
+        : gt`Offline`;
   return (
     <SidebarMenuItem
       data-testid={`sidebar-companion-${companion.id}`}
@@ -116,7 +114,7 @@ const CompanionRow = memo(function CompanionRow(props: {
             <span className="ms-auto tabular-nums">{children.length}</span>
           </button>
           {props.childrenOpen ? (
-            <SidebarMenuSub aria-label={manifest?.childrenLabel ?? gt("Children")}>
+            <SidebarMenuSub aria-label={manifest?.childrenLabel ?? gt`Children`}>
               {children.map((child) => {
                 const channel = companionChannelId(child.id);
                 return (
@@ -182,7 +180,7 @@ export const ExternalCompanionsSidebarSection = memo(function ExternalCompanions
         </CollapsibleSectionHeader>
       </div>
       {expanded ? (
-        <SidebarMenu aria-label={gt("External Companions")} data-testid="sidebar-companions">
+        <SidebarMenu aria-label={gt`External Companions`} data-testid="sidebar-companions">
           {companions.map((entry) => {
             const key = rowKey(entry);
             const childrenOpen = openChildren.includes(key);
