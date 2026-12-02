@@ -15,7 +15,7 @@ import {
 import { useAtomValue } from "@effect/atom-react";
 import { createModelSelection, pickModelSelection } from "@t3tools/shared/model";
 import { resolveAvatarDesignModelSelection } from "@t3tools/shared/serverSettings";
-import { msg, T, useGT, useMessages, Var } from "gt-react";
+import { msg, T, useGT, useMessages, Var, type Msg } from "gt-react";
 import type { AvatarDefinition } from "open-bot-avatar";
 import { useRef, useState, type ReactNode } from "react";
 
@@ -72,11 +72,11 @@ import { useSettingsScope } from "./SettingsScopeContext";
 import { useScopedModelDisabledReason } from "./useScopedModelAvailability";
 import { useScopedSettings, useUpdateScopedSettings } from "./useScopedSettings";
 
-const FINISHES: ReadonlyArray<{ id: TotOpenBotMaterial; label: string }> = [
-  { id: "flat", label: msg("Flat", { $context: "avatar finish" }) },
-  { id: "fluffy", label: msg("Fluffy", { $context: "avatar finish" }) },
-  { id: "glass", label: msg("Glass", { $context: "avatar finish" }) },
-  { id: "soft", label: msg("Soft", { $context: "avatar finish" }) },
+const FINISHES: ReadonlyArray<{ id: TotOpenBotMaterial; label: string | Msg }> = [
+  { id: "flat", label: msg({ context: "avatar finish" })`Flat` },
+  { id: "fluffy", label: msg({ context: "avatar finish" })`Fluffy` },
+  { id: "glass", label: msg({ context: "avatar finish" })`Glass` },
+  { id: "soft", label: msg({ context: "avatar finish" })`Soft` },
 ];
 
 type Tab = "figures" | "themes";
@@ -194,24 +194,22 @@ export function AvatarLibraryPage(props: {
     const result = await remove({ environmentId, input: { kind, id } });
     if (result._tag === "Success") setAvatarLibrary(environmentId, result.value);
     else if (!isAtomCommandInterrupted(result)) {
-      reportFailure(gt("Could not delete it"), squashAtomCommandFailure(result));
+      reportFailure(gt`Could not delete it`, squashAtomCommandFailure(result));
     }
   };
   const importFile = async (file: File) => {
     const item = parseAvatarExport(await file.text());
     if (item === null) {
       reportFailure(
-        gt("Could not import {name}", { name: file.name }),
-        gt("It is not an avatar library export."),
+        gt`Could not import ${{ name: file.name }}`,
+        gt`It is not an avatar library export.`,
       );
       return;
     }
-    if (await saveItem(item, gt("Could not import {name}", { name: file.name }))) {
+    if (await saveItem(item, gt`Could not import ${{ name: file.name }}`)) {
       toastManager.add({
         type: "success",
-        title: gt("Imported {name}", {
-          name: item.kind === "figure" ? item.figure.name : item.theme.name,
-        }),
+        title: gt`Imported ${{ name: item.kind === "figure" ? item.figure.name : item.theme.name }}`,
       });
     }
   };
@@ -241,7 +239,7 @@ export function AvatarLibraryPage(props: {
               type="file"
               accept="application/json,.json"
               className="hidden"
-              aria-label={gt("Import file")}
+              aria-label={gt`Import file`}
               onChange={(event) => {
                 const file = event.target.files?.[0];
                 event.target.value = "";
@@ -257,7 +255,7 @@ export function AvatarLibraryPage(props: {
     >
       <div className="flex flex-wrap items-center gap-3 px-3 py-3 sm:px-4">
         <ToggleGroup
-          aria-label={gt("Library section")}
+          aria-label={gt`Library section`}
           variant="segmented"
           value={[tab]}
           onValueChange={(next) => {
@@ -273,16 +271,12 @@ export function AvatarLibraryPage(props: {
         </ToggleGroup>
         {tab === "figures" ? (
           <div className="ms-auto flex flex-wrap items-center gap-3">
-            <div
-              className="flex items-center gap-1.5"
-              role="group"
-              aria-label={gt("Preview color")}
-            >
+            <div className="flex items-center gap-1.5" role="group" aria-label={gt`Preview color`}>
               {TOT_FACE_COLORS.map((choice) => (
                 <button
                   key={choice}
                   type="button"
-                  aria-label={gt("Preview color {color}", { color: choice })}
+                  aria-label={gt`Preview color ${{ color: choice }}`}
                   aria-pressed={color === choice}
                   className="size-5 rounded-full border border-border aria-pressed:ring-2 aria-pressed:ring-inset aria-pressed:ring-ring"
                   style={{ backgroundColor: choice }}
@@ -291,7 +285,7 @@ export function AvatarLibraryPage(props: {
               ))}
             </div>
             <ToggleGroup
-              aria-label={gt("Preview finish")}
+              aria-label={gt`Preview finish`}
               variant="segmented"
               value={[finish]}
               onValueChange={(next) => {
@@ -315,7 +309,7 @@ export function AvatarLibraryPage(props: {
               environmentId={environmentId}
               color={color}
               onSave={(figure) =>
-                saveItem({ kind: "figure", figure }, gt("Could not save the shape"))
+                saveItem({ kind: "figure", figure }, gt`Could not save the shape`)
               }
             />
           ) : null}
@@ -335,7 +329,7 @@ export function AvatarLibraryPage(props: {
                       onRename={(name) =>
                         saveItem(
                           { kind: "figure", figure: { ...figure, name } },
-                          gt("Could not rename it"),
+                          gt`Could not rename it`,
                         )
                       }
                       onExport={() => exportItem({ kind: "figure", figure })}
@@ -373,7 +367,7 @@ export function AvatarLibraryPage(props: {
                           onRename: (name: string) =>
                             saveItem(
                               { kind: "theme", theme: { ...theme, name } satisfies AvatarTheme },
-                              gt("Could not rename it"),
+                              gt`Could not rename it`,
                             ),
                           onExport: () => exportItem({ kind: "theme", theme }),
                           onDelete: () => removeItem("theme", theme.id),
@@ -472,13 +466,10 @@ function ItemActions(props: {
     if (result._tag === "Success") {
       toastManager.add({
         type: "success",
-        title: gt("{tot} now uses {name}", { tot: tot.name, name: props.name }),
+        title: gt`${{ tot: tot.name }} now uses ${{ name: props.name }}`,
       });
     } else if (!isAtomCommandInterrupted(result)) {
-      reportFailure(
-        gt("Could not update {tot}", { tot: tot.name }),
-        squashAtomCommandFailure(result),
-      );
+      reportFailure(gt`Could not update ${{ tot: tot.name }}`, squashAtomCommandFailure(result));
     }
   };
 
@@ -490,7 +481,7 @@ function ItemActions(props: {
             <Button
               size="icon-xs"
               variant="ghost"
-              aria-label={gt("Actions for {name}", { name: props.name })}
+              aria-label={gt`Actions for ${{ name: props.name }}`}
             />
           }
         >
@@ -504,7 +495,7 @@ function ItemActions(props: {
           ) : (
             tots.map((tot) => (
               <MenuItem key={tot.id} onClick={() => void apply(tot)}>
-                {gt("Apply to {tot}", { tot: tot.name })}
+                {gt`Apply to ${{ tot: tot.name }}`}
               </MenuItem>
             ))
           )}
@@ -540,7 +531,7 @@ function ItemActions(props: {
             </AlertDialogHeader>
             <div className="px-6 pb-2">
               <Input
-                aria-label={gt("Name")}
+                aria-label={gt`Name`}
                 maxLength={40}
                 value={renaming ?? ""}
                 onChange={(event) => setRenaming(event.target.value)}
@@ -624,7 +615,7 @@ function DescribeShape(props: {
     setPending(false);
     if (result._tag === "Success") setDraft(result.value.figure);
     else if (!isAtomCommandInterrupted(result)) {
-      reportFailure(gt("Could not design that shape"), squashAtomCommandFailure(result));
+      reportFailure(gt`Could not design that shape`, squashAtomCommandFailure(result));
     }
   };
   const idValid = draft !== null && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(draft.id);
@@ -643,7 +634,7 @@ function DescribeShape(props: {
           className="min-w-64 flex-1"
           rows={2}
           maxLength={500}
-          placeholder={gt("A pink fairy with butterfly wings")}
+          placeholder={gt`A pink fairy with butterfly wings`}
           value={description}
           onChange={(event) => setDescription(event.target.value)}
           onKeyDown={(event) => {
@@ -661,7 +652,7 @@ function DescribeShape(props: {
         <div className="flex flex-col gap-2 rounded-lg border border-border bg-muted/30 p-3">
           <div
             className="flex flex-wrap items-end justify-center gap-3"
-            aria-label={gt("Generated shape")}
+            aria-label={gt`Generated shape`}
           >
             {FINISHES.map((entry) => (
               <div key={entry.id} className="flex flex-col items-center gap-1">
@@ -672,14 +663,14 @@ function DescribeShape(props: {
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <Input
-              aria-label={gt("Shape name")}
+              aria-label={gt`Shape name`}
               className="w-44"
               maxLength={40}
               value={draft.name}
               onChange={(event) => setDraft({ ...draft, name: event.target.value })}
             />
             <Input
-              aria-label={gt("Shape id")}
+              aria-label={gt`Shape id`}
               className="w-44"
               maxLength={48}
               value={draft.id}
@@ -747,21 +738,19 @@ function ShapeModelSection(props: { readonly environmentId: EnvironmentId }) {
   const setModel = (next: ReturnType<typeof createModelSelection>) => {
     const reason = modelDisabledReason(next.instanceId, next.model);
     if (reason) {
-      toastManager.add({ type: "error", title: gt("Shape model not saved"), description: reason });
+      toastManager.add({ type: "error", title: gt`Shape model not saved`, description: reason });
       return;
     }
     updateSettings({ avatarDesignModelSelection: next });
   };
   return (
-    <SettingsSection title={gt("Designing shapes")}>
+    <SettingsSection title={gt`Designing shapes`}>
       <SettingsRow
         serverScoped
         settingKeys={["avatarDesignModelSelection"]}
         {...setting("avatar-design-model")}
-        title={gt("Shape model")}
-        description={gt(
-          "Model for Describe a shape. A capable but inexpensive one is enough. When off, use this environment's text generation model.",
-        )}
+        title={gt`Shape model`}
+        description={gt`Model for Describe a shape. A capable but inexpensive one is enough. When off, use this environment's text generation model.`}
         control={
           <div className="flex min-w-0 flex-wrap items-center gap-2 @min-[32rem]/settings-row:justify-end">
             {dedicated && hasProvider && instanceEntry ? (
@@ -806,7 +795,7 @@ function ShapeModelSection(props: { readonly environmentId: EnvironmentId }) {
                     : null,
                 })
               }
-              aria-label={gt("Use a separate shape model")}
+              aria-label={gt`Use a separate shape model`}
             />
           </div>
         }

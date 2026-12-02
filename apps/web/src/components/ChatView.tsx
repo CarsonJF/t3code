@@ -3822,7 +3822,7 @@ export default function ChatView(props: ChatViewProps) {
     terminalAvailable: activeProject !== null,
     terminalOpen: terminalUiState.terminalOpen,
     terminalShortcutLabel: shortcutLabelForCommand(keybindings, "terminal.toggle"),
-    threadPanelLabel: isTotThread ? gt("Toggle Tot settings") : undefined,
+    threadPanelLabel: isTotThread ? gt`Toggle Tot settings` : undefined,
     threadPanelOpen: isTotThread ? totSettingsPanelOpen : threadPanelOpen,
     threadPanelPresentation: isTotThread ? "inline" : threadPanelPresentation,
     threadPanelPopoverHandle,

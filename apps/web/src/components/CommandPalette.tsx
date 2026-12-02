@@ -2013,7 +2013,7 @@ function OpenCommandPaletteDialog(props: {
     kind: "action",
     value: "action:needs-you",
     searchTerms: ["needs you", "inbox", "approvals", "questions", "snoozed", "dismissed"],
-    title: gt("Open Needs you"),
+    title: gt`Open Needs you`,
     icon: <InboxIcon className={ITEM_ICON_CLASS} />,
     run: async () => {
       await navigate({ to: "/needs-you" });
