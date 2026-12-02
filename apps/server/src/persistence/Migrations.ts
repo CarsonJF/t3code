@@ -138,6 +138,9 @@ import Migration0124 from "./Migrations/124_ScheduledTaskReadOnly.ts";
 import Migration0125 from "./Migrations/125_PeerLinkReachabilityErrors.ts";
 import Migration0126 from "./Migrations/126_AgentFeedbackErrorCode.ts";
 import Migration0127 from "./Migrations/127_WorkflowOpenedRunReceipts.ts";
+import Migration0128 from "./Migrations/128_WorkflowRunTagIndex.ts";
+import Migration0129 from "./Migrations/129_PullRequestThreadIndex.ts";
+import Migration0130 from "./Migrations/130_WorkflowRunReferenceLookup.ts";
 import Migration0126PendingOutcome from "./Migrations/126_ScheduledTaskPendingOutcome.ts";
 
 const migrationEntries = [
@@ -271,6 +274,9 @@ const migrationEntries = [
   [125, "PeerLinkReachabilityErrors", Migration0125],
   [126, "AgentFeedbackErrorCode", Migration0126],
   [127, "WorkflowOpenedRunReceipts", Migration0127],
+  [128, "WorkflowRunTagIndex", Migration0128],
+  [129, "PullRequestThreadIndex", Migration0129],
+  [130, "WorkflowRunReferenceLookup", Migration0130],
   [126, "ScheduledTaskPendingOutcome", Migration0126PendingOutcome],
 ] as const;
 
