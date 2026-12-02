@@ -64,13 +64,13 @@ export const PanelLayoutControls = memo(function PanelLayoutControls({
 }: PanelLayoutControlsProps) {
   const gt = useGT();
   const closeFromPanelByPointer = useRef(false);
-  const resolvedThreadPanelLabel = threadPanelLabel ?? gt("Toggle thread details");
+  const resolvedThreadPanelLabel = threadPanelLabel ?? gt`Toggle thread details`;
   const threadPanelToggle = (
     <Toggle
       className="relative shrink-0 [-webkit-app-region:no-drag]"
       pressed={threadPanelOpen}
       onPressedChange={threadPanelPresentation === "popover" ? undefined : onToggleThreadPanel}
-      aria-label={gt("{label} panel", { label: resolvedThreadPanelLabel })}
+      aria-label={gt`${{ label: resolvedThreadPanelLabel }} panel`}
       variant="ghost"
       size="sm"
     >

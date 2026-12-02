@@ -426,6 +426,11 @@
   "ea21c65daf87e2cb": "Ange ett namn för den här vyn.",
   "e904762129dd1de6": ["Använd högst ", ["max"], " tecken."],
   "171d2bd28d10fcc1": "Det finns redan en vy med det här namnet.",
+  "cae7184feb323b7f": "Ogiltig respittid för missade körningar",
+  "0dd2dfaa21365025": ["Ange hela minuter från 0 till ", ["max"], ", eller lämna tomt."],
+  "d0f3b81a25aedc24": "Hoppades över (förkontroll)",
+  "ac18bc14f8f6d59c": "Hoppades över (missad körning)",
+  "bbf1fa931618e2bd": "Skipped",
   "e72bf3694ce42fdd": "är lika med",
   "128f0ff976464016": "är inte lika med",
   "5b87f053a6eade85": "är en av",
@@ -990,6 +995,46 @@
       {
         "one": ["Försökte glömma ", ["count"], " länkad miljö"],
         "other": ["Försökte glömma ", ["count"], " länkade miljöer"]
+      }
+    ]
+  ],
+  "23837718fb242737": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Checked thread groups ", ["count"], " time"],
+        "other": ["Checked thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "8dccbaabff13d49b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to check thread groups ", ["count"], " time"],
+        "other": ["Tried to check thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "5c7cdf719f6b39f4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Updated thread groups ", ["count"], " time"],
+        "other": ["Updated thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "2313bb30fa3571d4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to update thread groups ", ["count"], " time"],
+        "other": ["Tried to update thread groups ", ["count"], " times"]
       }
     ]
   ],
@@ -5623,6 +5668,9 @@
   "547f96861c267f10": "Läste fil",
   "27b24e3e8eaada60": ["Läste ", ["path"], " +", ["count"], " till"],
   "1eda8f0046341481": ["Läste ", ["path"]],
+  "56a44ac11612ff45": "S",
+  "c335a22bda15f0ed": "W",
+  "3d6dc93f8b1bb029": "M",
   "730cbd27813906fc": [
     [
       "count",
@@ -6606,6 +6654,8 @@
   "8860c743bf0b5088": "Ingen veckogräns rapporterades",
   "ade298c5abfaf274": "Kvar av prenumerationen",
   "b7d2b3e87fd73e81": [["remaining"], " % kvar"],
+  "c32c07a3bfa9a9b0": "Körs",
+  "0933de0aef7789b9": "Inaktiv",
   "a26f876cc8f667d8": [["window"], " · ", ["remaining"], " % kvar"],
   "5e206ced69aaa900": "kvar",
   "8ad66136ad90dd4a": "Saknas",
@@ -7431,6 +7481,7 @@
   "e0b74d6b4e32d3af": "Återställ trådfilter",
   "b4ccae094c938f64": "Klar tråd",
   "a8fc51f0b2663813": "Snoozad tråd",
+  "95c227def55c45fc": "Deleted group",
   "01d4c303ea0528cd": "Lossad tråd",
   "c9d86f68f5e2e61f": "Ångra",
   "f046283284b14165": "Öppnar miljöinställningar",
@@ -9677,6 +9728,7 @@
   "40a6e4f62efd2581": [["days"], " kl. ", ["time"], " ", ["zone"]],
   "d1a4bc08377537c4": "Vardagar",
   "3ee11581d8862b41": "Välj dagar",
+  "b9cb7142951621d0": [["label"], ": ", ["detail"]],
   "767c5d67fe1a1da5": [["label"], ", ", ["value"]],
   "3fd00c81db91d7e3": ["Ta bort filter ", ["number"]],
   "b44a17a397f721fb": "Sökväg",
@@ -9750,6 +9802,11 @@
   "098016eeb5240d42": "Mall för sammanslagningsnyckel",
   "5984e018661f9cab": "Sammanslagningsfönster (sekunder, 10–3600)",
   "c5e83111413c49b7": "Minuter mellan körningar",
+  "b3b8cf16203d87ec": "Förkontrollkommando",
+  "818bb813d9a71176": "Valfritt skalkommando",
+  "d85142f35d440007": "Kräver en uppgift med full åtkomst",
+  "83519732e6149065": "Respittid för missade körningar (minuter)",
+  "bfe26ebd9eb97d4f": "Standard",
   "c1f15438a2629bc7": "Aktiverad",
   "6fd2a4b4beb6fdc4": "Uppgiften är aktiverad",
   "bfea440b9c1f4c9d": "Spara ändringar",
@@ -11046,6 +11103,7 @@
   "e068ab7312d3a55a": "Kontextöverlämning väntar",
   "6852a074969dc277": "Ingen konversation än",
   "6b6c65f2ed1d5b86": "Be agenten granska repot, köra ett kommando eller fortsätta den aktiva tråden.",
+  "208e762058ec13fd": "Tell it what you want done. It starts, watches and answers the threads in its scope for you.",
   "0eacc25529bfcee6": "Läser in överhoppad aktivitet…",
   "b305d7ec9afe74c5": "Läs in överhoppad aktivitet",
   "c00fece8b9e39d92": "Läser in tidigare aktivitet…",
@@ -11750,6 +11808,26 @@
   "dccefaab6417df17": "Utdata från konfigurationsskriptet",
   "b90e87f4b7125237": "Detaljer",
   "6f4b0e797341e214": "Konfiguration i bakgrunden",
+  "8f884f76c9a89ee7": "Utgå från",
+  "a6db0dc954940163": "En malls föreslagna rutiner skapas pausade.",
+  "09a5ad4c943f61f5": "Tom",
+  "36b0308f57859634": [
+    "Runt 03:30 tar en billig modell bort dubbletter i ",
+    ["memory"],
+    " och kortar den. Den förra kopian sparas som ",
+    ["backup"],
+    "."
+  ],
+  "c5ffc0c68649287f": "Nattlig minnesstädning",
+  "e467b0d770ffeaf4": "Ingen runda än.",
+  "156fbf581624b24e": ["Senaste rundan: ok, ", ["time"]],
+  "6e3e3d47fd31911d": ["Senaste rundan behöver uppmärksamhet: ", ["findings"]],
+  "57d579f41159af8f": "Titta runt",
+  "50bc0f8005903b3b": "Den här Totens leverantör kan inte hålla rundan skrivskyddad. Välj en Codex- eller Claude-modell.",
+  "70acc2341681c4d1": "En skrivskyddad runda enligt schema; servern nekar alla ändringar. Tyst när allt är bra. Ändra schema och förkontroll på datorn eller webben.",
+  "10ff0c7e170c5541": "Slå på Toten en gång för att ställa in rundan.",
+  "85d7aae6c9320059": "Vad som ska kollas, till exempel CI på forken eller containrarnas hälsa",
+  "755a334601a4c263": "Vad som ska kollas",
   "5d3ec9d6b326fe06": "Kunde inte starta felsökningen",
   "38f9abb166d8185b": [
     ["message"],
@@ -12237,6 +12315,7 @@
   "a7d580b66c9dff55": [["product"], ", ", ["title"]],
   "a959d634705a5dc5": "Ny chatt",
   "d818bb7d6e141dec": "Trådar",
+  "9e77f06708a4bb40": "Tots",
   "266afba0a5935799": "PR",
   "307416b42698c471": "Ärenden",
   "7fff1526d95995cd": "Arbetsflöden",
@@ -12689,42 +12768,5 @@
   "2df76011417604dd": "Tråden fortsätter i en tom mapp. Konversationen finns kvar här.",
   "9ed416604a3e6a5f": "Konversationen följer med tråden. Filerna ligger kvar i den nuvarande mappen.",
   "6837963e9a802a65": "Nuvarande mapp",
-  "bf46f2af2d5cc173": "{count, plural, one {Checked thread groups {count} time} other {Checked thread groups {count} times}}",
-  "b237c0cbf553bd58": "{count, plural, one {Tried to check thread groups {count} time} other {Tried to check thread groups {count} times}}",
-  "181021e1c877777a": "{count, plural, one {Updated thread groups {count} time} other {Updated thread groups {count} times}}",
-  "2d6c8f24c6b2262d": "{count, plural, one {Tried to update thread groups {count} time} other {Tried to update thread groups {count} times}}",
-  "6fb4edd760679da7": "S",
-  "4ce03694e870b0de": "W",
-  "a7a5e6d4db8f4e6d": "M",
-  "8810d0d4f6034375": "Running",
-  "c89f9a3e9e89efc0": "Idle",
-  "267bd2982a153996": "Deleted group",
-  "f68ebd9661469c87": "Tell it what you want done. It starts, watches and answers the threads in its scope for you.",
-  "c900815e1a139742": "Tots",
-  "5781cb3bcb8fedb8": "Ogiltig respittid för missade körningar",
-  "c460b71d67ca48af": "Ange hela minuter från 0 till {max}, eller lämna tomt.",
-  "8ca0ed2936c6f7bb": "Hoppades över (förkontroll)",
-  "08a88c17c1b27751": "Hoppades över (missad körning)",
-  "61f41d071cbfb786": "Hoppades över",
-  "2db247c57d9f0085": "{label}: {detail}",
-  "f9454e5383f18094": "Förkontrollkommando",
-  "f1d077b23b6f98cc": "Valfritt skalkommando",
-  "43fe3696205a7dcd": "Kräver en uppgift med full åtkomst",
-  "21e2cabc339e6ee1": "Respittid för missade körningar (minuter)",
-  "e40e6d4ec89b5365": "Standard",
-  "c0e9384b86cdbf37": "Körs i projektmappen före varje schemalagd körning, i högst 60 sekunder. En nollskild avslutningskod hoppar över körningen utan att starta en agent.",
-  "03732d87be62dd2a": "Utgå från",
-  "25bdaed653d3d2c3": "En malls föreslagna rutiner skapas pausade.",
-  "fc72809a59128290": "Tom",
-  "6eb33caef72a98a1": "Runt 03:30 tar en billig modell bort dubbletter i {memory} och kortar den. Den förra kopian sparas som {backup}.",
-  "4b3694d90784a5be": "Nattlig minnesstädning",
-  "8b84d7ff5492dd87": "Ingen runda än.",
-  "43ed1e8b6f94d851": "Senaste rundan: ok, {time}",
-  "bc1a710d973c4857": "Senaste rundan behöver uppmärksamhet: {findings}",
-  "94c00ff3d1c9116e": "Titta runt",
-  "8f71572fc417cde3": "Den här Totens leverantör kan inte hålla rundan skrivskyddad. Välj en Codex- eller Claude-modell.",
-  "e5cc1c6a5c6457cf": "En skrivskyddad runda enligt schema; servern nekar alla ändringar. Tyst när allt är bra. Ändra schema och förkontroll på datorn eller webben.",
-  "cd79fe8de4c658c9": "Slå på Toten en gång för att ställa in rundan.",
-  "f4e1531edae9a180": "Vad som ska kollas, till exempel CI på forken eller containrarnas hälsa",
-  "deeeb2f9f7e0f73e": "Vad som ska kollas"
+  "c0e9384b86cdbf37": "Körs i projektmappen före varje schemalagd körning, i högst 60 sekunder. En nollskild avslutningskod hoppar över körningen utan att starta en agent."
 }

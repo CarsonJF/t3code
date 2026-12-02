@@ -1,11 +1,11 @@
-import { msg } from "gt-react-native";
+import { msg, type Msg } from "gt-react-native";
 
 import type { AppSymbolName } from "../../components/ui/AppSymbol";
 import type { ThreadListV2Status } from "./threadListV2";
 
 export interface ThreadStatusPresentation {
   // Null when the icon and timer carry the status on their own.
-  readonly label: string | null;
+  readonly label: string | Msg | null;
   readonly icon: AppSymbolName;
   readonly className: string;
   readonly iconTintClassName: string;
@@ -16,37 +16,37 @@ export const THREAD_STATUS_PRESENTATION: Record<
   ThreadStatusPresentation
 > = {
   connecting: {
-    label: msg("Connecting", { $context: "connection status" }),
+    label: msg({ context: "connection status" })`Connecting`,
     icon: "wifi.slash",
     className: "text-foreground-muted",
     iconTintClassName: "accent-foreground-muted",
   },
   reconnecting: {
-    label: msg("Reconnecting", { $context: "connection status" }),
+    label: msg({ context: "connection status" })`Reconnecting`,
     icon: "wifi.slash",
     className: "text-foreground-muted",
     iconTintClassName: "accent-foreground-muted",
   },
   offline: {
-    label: msg("Offline", { $context: "connection status" }),
+    label: msg({ context: "connection status" })`Offline`,
     icon: "wifi.slash",
     className: "text-foreground-muted",
     iconTintClassName: "accent-foreground-muted",
   },
   approval: {
-    label: msg("Approval", { $context: "thread status, waiting for approval" }),
+    label: msg({ context: "thread status, waiting for approval" })`Approval`,
     icon: "exclamationmark.shield",
     className: "text-warning-foreground",
     iconTintClassName: "accent-warning-foreground",
   },
   input: {
-    label: msg("Input", { $context: "thread status, waiting for user input" }),
+    label: msg({ context: "thread status, waiting for user input" })`Input`,
     icon: "questionmark.bubble",
     className: "text-adaptive-indigo-600-300",
     iconTintClassName: "accent-adaptive-indigo-600-300",
   },
   request: {
-    label: msg("Request", { $context: "thread status, a guest request is waiting" }),
+    label: msg({ context: "thread status, a guest request is waiting" })`Request`,
     icon: "person.crop.circle",
     className: "text-adaptive-fuchsia-600-300",
     iconTintClassName: "accent-adaptive-fuchsia-600-300",
@@ -64,13 +64,13 @@ export const THREAD_STATUS_PRESENTATION: Record<
     iconTintClassName: "accent-foreground-muted",
   },
   failed: {
-    label: msg("Failed", { $context: "thread status" }),
+    label: msg({ context: "thread status" })`Failed`,
     icon: "exclamationmark.circle",
     className: "text-danger-foreground",
     iconTintClassName: "accent-danger-foreground",
   },
   limited: {
-    label: msg("Limited", { $context: "thread status, usage limit reached" }),
+    label: msg({ context: "thread status, usage limit reached" })`Limited`,
     icon: "exclamationmark.circle",
     className: "text-warning-foreground",
     iconTintClassName: "accent-warning-foreground",
@@ -78,7 +78,7 @@ export const THREAD_STATUS_PRESENTATION: Record<
 };
 
 export const DONE_STATUS_PRESENTATION: ThreadStatusPresentation = {
-  label: msg("Done", { $context: "thread status, turn finished" }),
+  label: msg({ context: "thread status, turn finished" })`Done`,
   icon: "checkmark.circle",
   className: "text-adaptive-emerald-700-300",
   iconTintClassName: "accent-adaptive-emerald-700-300",

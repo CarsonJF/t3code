@@ -453,6 +453,11 @@
   "ea21c65daf87e2cb": "Podaj nazwę tego widoku.",
   "e904762129dd1de6": ["Użyj co najwyżej ", ["max"], " znaków."],
   "171d2bd28d10fcc1": "Widok o tej nazwie już istnieje.",
+  "cae7184feb323b7f": "Invalid missed-run grace",
+  "0dd2dfaa21365025": ["Enter whole minutes from 0 to ", ["max"], ", or leave it blank."],
+  "d0f3b81a25aedc24": "Skipped (precheck)",
+  "ac18bc14f8f6d59c": "Skipped (missed run)",
+  "bbf1fa931618e2bd": "Skipped",
   "e72bf3694ce42fdd": "równa się",
   "128f0ff976464016": "nie równa się",
   "5b87f053a6eade85": "jest jednym z",
@@ -1121,6 +1126,46 @@
         "many": ["Próbowano odłączyć ", ["count"], " powiązanych środowisk"],
         "one": ["Próbowano odłączyć ", ["count"], " powiązane środowisko"],
         "other": ["Próbowano odłączyć ", ["count"], " powiązanych środowisk"]
+      }
+    ]
+  ],
+  "23837718fb242737": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Checked thread groups ", ["count"], " time"],
+        "other": ["Checked thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "8dccbaabff13d49b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to check thread groups ", ["count"], " time"],
+        "other": ["Tried to check thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "5c7cdf719f6b39f4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Updated thread groups ", ["count"], " time"],
+        "other": ["Updated thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "2313bb30fa3571d4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to update thread groups ", ["count"], " time"],
+        "other": ["Tried to update thread groups ", ["count"], " times"]
       }
     ]
   ],
@@ -6287,6 +6332,12 @@
   "547f96861c267f10": "Przeczytano plik",
   "27b24e3e8eaada60": ["Przeczytano ", ["path"], " +", ["count"], " więcej"],
   "1eda8f0046341481": ["Przeczytano ", ["path"]],
+  "56a44ac11612ff45": "S",
+  "c335a22bda15f0ed": "W",
+  "3d6dc93f8b1bb029": "M",
+  "b7d2b3e87fd73e81": ["pozostało ", ["remaining"], "%"],
+  "c32c07a3bfa9a9b0": "Działa",
+  "0933de0aef7789b9": "Idle",
   "730cbd27813906fc": [
     [
       "count",
@@ -7506,7 +7557,6 @@
   "b41df0905d0e909e": "Brak zgłoszonego limitu sesji",
   "8860c743bf0b5088": "Brak zgłoszonego limitu tygodniowego",
   "ade298c5abfaf274": "Pozostało w subskrypcji",
-  "b7d2b3e87fd73e81": ["pozostało ", ["remaining"], "%"],
   "a26f876cc8f667d8": [["window"], " · pozostało ", ["remaining"], "%"],
   "5e206ced69aaa900": "pozostało",
   "8ad66136ad90dd4a": "N/D",
@@ -8390,6 +8440,7 @@
   "e0b74d6b4e32d3af": "Resetuj filtry wątków",
   "b4ccae094c938f64": "Wątek dokończony",
   "a8fc51f0b2663813": "Wątek uśpiony",
+  "95c227def55c45fc": "Deleted group",
   "01d4c303ea0528cd": "Wątek odpięty",
   "c9d86f68f5e2e61f": "Cofnij",
   "f046283284b14165": "Otwiera ustawienia środowiska",
@@ -8655,6 +8706,7 @@
   "e5303c69b96c06dc": "Przejrzyj zmiany",
   "d06b4f34bb41ab30": "Skopiuj link PR lub wątek",
   "ee6c5844f9bfa854": "Udostępnij gościowi",
+  "37217296b2d03faf": "Przenieś do projektu…",
   "338147cdb95ab166": "Kontynuuj na innym komputerze",
   "4e5476e3ca5fb3ab": ["Nowy wątek · ", ["environment"]],
   "f101ed3586e8039c": "Zamknij paletę poleceń",
@@ -8697,6 +8749,7 @@
   "b7dc7d87177ab427": "Projekt został utworzony, ale jeszcze nie dotarł na to urządzenie. Pojawi się na liście projektów, gdy połączenie nadgoni.",
   "f547f83be0bbe900": "Utworzono bez pierwszego commita",
   "9311d191093f2b50": ["Nie udało się utworzyć repozytorium ", ["provider"]],
+  "3b89afbe41e33667": "Ścieżka folderu",
   "ea5758af01cd62b9": "Uruchom albo połącz ponownie środowisko przed dodaniem projektu.",
   "e0d8f72e5eb2c0a9": ["Repozytorium ", ["provider"]],
   "50202720d8a9c7b6": "Klonuj ze zdalnego adresu URL",
@@ -8720,6 +8773,9 @@
   "47d6ff1f1ce9259b": "Utwórz projekt",
   "773b27e0db18f18e": "Dodaj istniejący projekt",
   "ba013365eeb16a3c": "Otwórz folder albo sklonuj repozytorium",
+  "a2b6a9bf7a33afb7": "Zmień folder projektu",
+  "e7bd97e7e42f893c": "Wybierz folder roboczy",
+  "39db243430e8a76e": "Użyj folderu",
   "a0f6a0dbc5d114e1": "Wiadomość z tego urządzenia nadal czeka na wysłanie. Najpierw ją wyślij lub odrzuć.",
   "36ece9a6a959f73c": "Nie udało się rozpocząć klonowania.",
   "314c0ce228e82d6e": "Miejsce docelowe klonowania",
@@ -10730,6 +10786,7 @@
   "40a6e4f62efd2581": [["days"], " o ", ["time"], " ", ["zone"]],
   "d1a4bc08377537c4": "Dni robocze",
   "3ee11581d8862b41": "Wybierz dni",
+  "b9cb7142951621d0": [["label"], ": ", ["detail"]],
   "767c5d67fe1a1da5": [["label"], ", ", ["value"]],
   "3fd00c81db91d7e3": ["Usuń filtr ", ["number"]],
   "b44a17a397f721fb": "Ścieżka",
@@ -10800,6 +10857,11 @@
   "098016eeb5240d42": "Szablon klucza scalania",
   "5984e018661f9cab": "Okno scalania (sekundy, 10–3600)",
   "c5e83111413c49b7": "Minuty między uruchomieniami",
+  "b3b8cf16203d87ec": "Precheck command",
+  "818bb813d9a71176": "Optional shell command",
+  "d85142f35d440007": "Needs a full-access task",
+  "83519732e6149065": "Missed-run grace (minutes)",
+  "bfe26ebd9eb97d4f": "Domyślny",
   "c1f15438a2629bc7": "Włączone",
   "6fd2a4b4beb6fdc4": "Zadanie włączone",
   "bfea440b9c1f4c9d": "Zapisz zmiany",
@@ -10854,6 +10916,7 @@
   "a5bbe09b0c89d86c": "Scalanie uruchamia najnowszy ładunek, gdy zamyka się okno od pierwszej dostawy. Puste klucze uruchamiają się normalnie.",
   "0e2233fb297f7c07": "Interwały muszą wynosić co najmniej 1 minutę. Zaktualizuj ten interwał przed zapisaniem.",
   "5910fee0e62286fd": "To zadanie wcześniej uruchamiało się częściej niż raz na minutę. Zapisanie wymaga interwału co najmniej 1 minuty.",
+  "c0e9384b86cdbf37": "Runs in the project folder before each scheduled run, for up to 60 seconds. A non-zero exit skips the run without starting an agent.",
   "831c6136a8c83755": "Czas używa strefy czasowej środowiska, która może różnić się od strefy Twojego telefonu.",
   "377aa4ea24aa0c3b": "Zapisz zadanie, aby otrzymać jego adres URL webhooka.",
   "b10990191d5d5b76": "Sprawdzanie podpisu skonfigurowane na desktopie/webie.",
@@ -11838,9 +11901,6 @@
   "c8167d85aa7c6334": "Nie udało się zmienić projektu",
   "37f13f7bf80e0cb6": "Nie udało się zaktualizować rezerwacji udostępnionej treści.",
   "65981672e5826f72": "Nie udało się załadować zapisanych szkiców. Spróbuj ponownie.",
-  "b9a1a613925b45ad": "Rozpocznij zadanie bez projektu",
-  "331454758e2521c6": "Dodaj nowy projekt",
-  "63c57b7d07576ea9": "Rozpocznij bez projektu",
   "57068f635a61dfa4": [
     [
       "count",
@@ -11853,6 +11913,9 @@
       }
     ]
   ],
+  "b9a1a613925b45ad": "Rozpocznij zadanie bez projektu",
+  "331454758e2521c6": "Dodaj nowy projekt",
+  "63c57b7d07576ea9": "Rozpocznij bez projektu",
   "cf13d3cec58613fb": "Brak projektu",
   "f2114d3e53c54952": "Rozpocznij zadanie bez projektu",
   "7299e21472c048ce": "Brak pasujących projektów",
@@ -12098,6 +12161,7 @@
   "2d70e3b344c65591": "Nie udało się wyświetlić rozmowy",
   "84f4cf2931251360": "Wyślij feedback, aby odrzucić to żądanie",
   "071b8c1c6ac06f60": "Wyślij wiadomość, aby odrzucić i przekierować agenta",
+  "4cf9f622f256004d": "Brak folderu roboczego",
   "3931dd33281646aa": "Uruchamianie zadania…",
   "1e4799a24780496c": "Kopiuj link do promptu",
   "c8b554791f39f200": [["title"], " ", ["before"], " → ", ["after"], " tokenów"],
@@ -12144,6 +12208,7 @@
   "e068ab7312d3a55a": "Oczekuje na przekazanie kontekstu",
   "6852a074969dc277": "Brak rozmowy",
   "6b6c65f2ed1d5b86": "Poproś agenta o zbadanie repo, uruchomienie polecenia lub kontynuowanie aktywnego wątku.",
+  "208e762058ec13fd": "Tell it what you want done. It starts, watches and answers the threads in its scope for you.",
   "0eacc25529bfcee6": "Wczytywanie pominiętej aktywności…",
   "b305d7ec9afe74c5": "Wczytaj pominiętą aktywność",
   "c00fece8b9e39d92": "Ładowanie wcześniejszej aktywności…",
@@ -12462,6 +12527,16 @@
   ],
   "ad759f5617a56aad": "Jego wątek nie jest jeszcze dostępny",
   "2a61b633ec5035a5": "Brak agentów",
+  "16b4c53c12aac779": "Wybierz folder",
+  "73ec94623d406aa9": "Kontynuuj bez projektu",
+  "82bae19370780d87": "Sprawdź ponownie",
+  "498701a5b08b60f0": "Przenieś wątek do projektu",
+  "fcd156036dc2d6e9": "Nie udało się zmienić obszaru roboczego.",
+  "6984eaf8ef935d1e": "Przenieś wątek",
+  "0ee67c40e79362f8": "Brak folderu roboczego",
+  "2df76011417604dd": "Ten wątek będzie kontynuowany w pustym folderze. Historia rozmowy zostanie tutaj.",
+  "9ed416604a3e6a5f": "Historia rozmowy zostanie w wątku. Pliki pozostaną w bieżącym folderze.",
+  "6837963e9a802a65": "Bieżący folder",
   "d78f456d2f703d4b": ["Wznawia ", ["date"], "."],
   "d9bd02973d2041d5": ["Resetuj ", ["date"], "."],
   "08dda9f2f412fd4b": ["Resetuje ", ["date"], "."],
@@ -12583,12 +12658,6 @@
   "fcbb0fb807f28ffe": "Pokaż konto dostawcy",
   "ee1504893044fff8": "Maksymalizuj wątek",
   "97ef817cf428fd96": "Zamknij wątek",
-  "eaea9892f463184a": "Zatwierdzenie",
-  "6e1d559a3856612e": "Dane",
-  "9c1bd163f5d267d7": "Żądanie",
-  "f2c2d92538d121a6": "Niepowodzenie",
-  "9a8534c8e2ca9b28": "Ograniczone",
-  "52faf41995975ee3": "Gotowe",
   "ceaaa8a697aee9fd": "Cel",
   "768276567a03861e": "Dokończ",
   "52bae2226f9ab016": "Usuń",
@@ -12692,6 +12761,12 @@
   "9fcf43f2644e7fe9": "Obsługiwani dostawcy zatwierdzają rutynowe działania; pozostali nadal pytają.",
   "782f53e41d8cb118": "Pełny dostęp",
   "6420d1b544e25bc0": "Zezwalaj na polecenia i edycje bez promptów.",
+  "eaea9892f463184a": "Zatwierdzenie",
+  "6e1d559a3856612e": "Dane",
+  "9c1bd163f5d267d7": "Żądanie",
+  "f2c2d92538d121a6": "Niepowodzenie",
+  "9a8534c8e2ca9b28": "Ograniczone",
+  "52faf41995975ee3": "Gotowe",
   "e42976095384db57": [["label"], ", ", ["summary"]],
   "ae34c537dfc5679e": "Agent zarządzany przez dostawcę",
   "3c857a9759c68dc6": "Ponowne generowanie…",
@@ -12878,6 +12953,26 @@
   "dccefaab6417df17": "Wyjście skryptu konfiguracji",
   "b90e87f4b7125237": "Szczegóły",
   "6f4b0e797341e214": "Konfiguracja w tle",
+  "8f884f76c9a89ee7": "Start from",
+  "a6db0dc954940163": "A template's suggested routines are created paused.",
+  "09a5ad4c943f61f5": "Blank",
+  "36b0308f57859634": [
+    "Around 03:30 a cheap model dedupes and condenses its ",
+    ["memory"],
+    ". The previous copy is kept as ",
+    ["backup"],
+    "."
+  ],
+  "c5ffc0c68649287f": "Nightly memory tidy-up",
+  "e467b0d770ffeaf4": "No sweep yet.",
+  "156fbf581624b24e": ["Last sweep: ok, ", ["time"]],
+  "6e3e3d47fd31911d": ["Last sweep needs attention: ", ["findings"]],
+  "57d579f41159af8f": "Look around",
+  "50bc0f8005903b3b": "This Tot's provider cannot keep a sweep read-only. Pick a Codex or Claude model.",
+  "70acc2341681c4d1": "A read-only sweep on a schedule; the server refuses every change. Quiet when all is fine. Change its schedule and precheck on desktop or web.",
+  "10ff0c7e170c5541": "Turn the Tot on once to set up its sweep.",
+  "85d7aae6c9320059": "What to check, such as CI on the fork or container health",
+  "755a334601a4c263": "What to check",
   "5d3ec9d6b326fe06": "Nie udało się uruchomić triage",
   "38f9abb166d8185b": [["message"], " Uruchom ", ["command"], " w terminalu na tej maszynie."],
   "53aa3165c34a2082": "Kopiuj polecenie",
@@ -13394,6 +13489,7 @@
   "a7d580b66c9dff55": [["product"], ", ", ["title"]],
   "a959d634705a5dc5": "Nowy czat",
   "d818bb7d6e141dec": "Wątki",
+  "9e77f06708a4bb40": "Tots",
   "266afba0a5935799": "Pulle",
   "307416b42698c471": "Zgłoszenia",
   "7fff1526d95995cd": "Workflows",
@@ -13843,21 +13939,5 @@
   "729aee320c60dae6": "Ukryj wszystko",
   "85e05be6a9ae3c23": "Zen",
   "9ef3a733ac26bb62": "Wywołania narzędzi na czacie",
-  "8d545d54c0a9e950": "Ukrywa polecenia, edycje i wyszukiwania uruchamiane przez agentów. Ukryj udane zachowuje niepowodzenia. Zen pokazuje tylko końcowe odpowiedzi. Zatwierdzenia, pytania i błędy są zawsze widoczne.",
-  "37217296b2d03faf": "Przenieś do projektu…",
-  "3b89afbe41e33667": "Ścieżka folderu",
-  "a2b6a9bf7a33afb7": "Zmień folder projektu",
-  "e7bd97e7e42f893c": "Wybierz folder roboczy",
-  "39db243430e8a76e": "Użyj folderu",
-  "4cf9f622f256004d": "Brak folderu roboczego",
-  "16b4c53c12aac779": "Wybierz folder",
-  "73ec94623d406aa9": "Kontynuuj bez projektu",
-  "82bae19370780d87": "Sprawdź ponownie",
-  "498701a5b08b60f0": "Przenieś wątek do projektu",
-  "fcd156036dc2d6e9": "Nie udało się zmienić obszaru roboczego.",
-  "6984eaf8ef935d1e": "Przenieś wątek",
-  "0ee67c40e79362f8": "Brak folderu roboczego",
-  "2df76011417604dd": "Ten wątek będzie kontynuowany w pustym folderze. Historia rozmowy zostanie tutaj.",
-  "9ed416604a3e6a5f": "Historia rozmowy zostanie w wątku. Pliki pozostaną w bieżącym folderze.",
-  "6837963e9a802a65": "Bieżący folder"
+  "8d545d54c0a9e950": "Ukrywa polecenia, edycje i wyszukiwania uruchamiane przez agentów. Ukryj udane zachowuje niepowodzenia. Zen pokazuje tylko końcowe odpowiedzi. Zatwierdzenia, pytania i błędy są zawsze widoczne."
 }

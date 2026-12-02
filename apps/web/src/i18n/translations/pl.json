@@ -450,6 +450,11 @@
   "ea21c65daf87e2cb": "Podaj nazwę dla tego widoku.",
   "e904762129dd1de6": ["Użyj maksymalnie ", ["max"], " znaków."],
   "171d2bd28d10fcc1": "Widok o tej nazwie już istnieje.",
+  "cae7184feb323b7f": "Invalid missed-run grace",
+  "0dd2dfaa21365025": ["Enter whole minutes from 0 to ", ["max"], ", or leave it blank."],
+  "d0f3b81a25aedc24": "Skipped (precheck)",
+  "ac18bc14f8f6d59c": "Skipped (missed run)",
+  "bbf1fa931618e2bd": "Pominięte",
   "e72bf3694ce42fdd": "równa się",
   "128f0ff976464016": "nie równa się",
   "5b87f053a6eade85": "należy do",
@@ -1118,6 +1123,46 @@
         "many": ["Próbowano zapomnieć ", ["count"], " powiązanych środowisk"],
         "one": ["Próbowano zapomnieć ", ["count"], " powiązane środowisko"],
         "other": ["Próbowano zapomnieć ", ["count"], " powiązanych środowisk"]
+      }
+    ]
+  ],
+  "23837718fb242737": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Checked thread groups ", ["count"], " time"],
+        "other": ["Checked thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "8dccbaabff13d49b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to check thread groups ", ["count"], " time"],
+        "other": ["Tried to check thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "5c7cdf719f6b39f4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Updated thread groups ", ["count"], " time"],
+        "other": ["Updated thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "2313bb30fa3571d4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to update thread groups ", ["count"], " time"],
+        "other": ["Tried to update thread groups ", ["count"], " times"]
       }
     ]
   ],
@@ -6344,6 +6389,9 @@
   "547f96861c267f10": "Odczytano plik",
   "27b24e3e8eaada60": ["Odczytano ", ["path"], " +", ["count"], " więcej"],
   "1eda8f0046341481": ["Odczytano ", ["path"]],
+  "56a44ac11612ff45": "S",
+  "c335a22bda15f0ed": "W",
+  "3d6dc93f8b1bb029": "M",
   "730cbd27813906fc": [
     [
       "count",
@@ -7100,6 +7148,7 @@
       }
     ]
   ],
+  "5616ec2ae109413d": "Toggle Tot settings",
   "e45dcf348dd8213e": "To połączenie nie może zmieniać wątków.",
   "4a57287a5c4bd4c6": "Przygotowywanie komputera",
   "0d6d366bbbfd7ebe": "Cofanie rozmowy",
@@ -7172,6 +7221,7 @@
   "c239ef746faef305": "Użyj T3 Code w innej aplikacji (MCP)",
   "c4a57796810f295b": "Otwórz przepływy pracy",
   "cb786d50180baabf": "Otwórz użycie",
+  "985cb9b4cadc73c1": "Open Needs you",
   "43bf8f748f083289": "Przejdź do następnego obszaru workspace",
   "b67bb846c01caafa": "Przejdź do poprzedniego obszaru workspace",
   "534ca1f3a56c84db": "Otwórz ustawienia",
@@ -8214,6 +8264,7 @@
   "c3117cc485d775d5": "Oglądaj symulator iOS lub emulator Android.",
   "e00d3a5841d2ccdc": "Zadaj poboczne pytanie, podczas gdy ten wątek dalej pracuje.",
   "39727ba5f67a4a40": ["Wątek na ", ["label"]],
+  "5e9564611cf4d9e3": "Tot settings",
   "f95dc5670367329e": "wymaga zatwierdzenia",
   "89d8a5ccb300286d": "wymaga danych wejściowych",
   "d619870e078d6648": "uruchomiony",
@@ -10236,7 +10287,7 @@
   "8af18b4dc099e213": ["Język kodu: ", ["language"]],
   "62e73a0258ffec13": "Szukaj języków",
   "71d8b593668d2106": "Brak pasujących języków.",
-  "f7801b67d901b54d": "Pliki i foldery",
+  "f7ac5250636f5042": "Mentions",
   "b6bcd5a674924f68": "Pull requesty",
   "a1959ad320a84f28": "Polecenia",
   "3625049ca3119da9": "Umiejętności",
@@ -10253,7 +10304,7 @@
   "6f176bfd1cc995af": "Dostawca",
   "a0723eefb9a880c7": "Umiejętność dostawcy",
   "cd358c393d027b01": "Nie znaleziono umiejętności. Wpisz /, aby przeglądać polecenia dostawcy.",
-  "9b58ae686ab3c847": "Brak pasujących plików lub folderów.",
+  "4be158f9c86c2b99": "No matching mentions.",
   "c073826b4a985c97": "Brak pasującego polecenia.",
   "4d6e99a8f2d89906": "Otwórz ustawienia dostawcy",
   "4a2910e1cc245da8": "Brak dostępnego dostawcy",
@@ -10893,9 +10944,8 @@
   ],
   "d951cb8c12ccd52e": "Otwórz w…",
   "88c91fd12cf0f7d7": "Wybierz edytor",
-  "cdda050d769e26c1": "Przełącz panel szczegółów wątku",
-  "635f510f4af6bde9": ["Przełącz szczegóły wątku (", ["shortcut"], ")"],
   "5dbd0ec36daececc": "Przełącz szczegóły wątku",
+  "c70ff4e12644c733": [["label"], " panel"],
   "767a05d136c8f38e": ["Przełącz panel terminala (", ["shortcut"], ")"],
   "9d058a18b3bf4322": "Przełącz panel terminala",
   "69605e01d600b453": "Panel terminala jest niedostępny",
@@ -11794,8 +11844,10 @@
   "80dfbd830cae1af9": "Czas resetu niedostępny; ponów ręcznie",
   "79a3055f03746fc2": "Osiągnięto limit użycia ChatGPT",
   "17c5901350cb0438": "Osiągnąłeś limit obszaru roboczego na używanie planu ChatGPT w innych aplikacjach.",
+  "0ccce3c8dfab697c": "Could not retry on that account",
   "c91d9833437dbf90": "Czas resetu minął. Ponów wątek ręcznie.",
   "47e24e1cc965deb3": "Nie udało się zmienić automatycznego wznawiania",
+  "be96337ea65fe95c": ["Retry on ", ["account"]],
   "a1e2aa31871695e4": "Anuluj automatyczne wznawianie",
   "35caf7a3c7b51ac3": "Wznów teraz",
   "a6fa2e924e9b2ab2": "Wznów przy resecie",
@@ -12656,6 +12708,13 @@
   "923433741e1c10a2": "Połączono",
   "55deb73d09aefc3a": "Oczekiwanie na zatwierdzenie…",
   "54749e4dbf685fcb": "Ponowne łączenie…",
+  "34b53aaa3965cd3a": "Could not load older messages",
+  "d9829ff416cd9e16": "Could not send the message",
+  "420495e182c8f41c": ["Message ", ["name"]],
+  "3c1b66a2c683daa3": "Wyślij",
+  "d4a50d7c02a35383": "This companion is not registered",
+  "9bec74fe0017bac6": "Add it in Settings → External Companions.",
+  "c5e19e2d69c5207f": "Łączenie",
   "98d972592024c01a": "Nie udało się otworzyć linku",
   "66c2203e8ec53f5e": "Nie udało się dodać backendu",
   "54012076139dd46f": "Nie udało się dodać backendu.",
@@ -13784,6 +13843,79 @@
   "c437138069a08cb9": "Ten obraz jest zbyt duży lub nie ma użytecznych wymiarów. Spróbuj go zapisać.",
   "4f4ef19ac038646d": "Kopiowanie obrazów jest niedostępne w tej przeglądarce.",
   "d884ad0270324bcf": "Nie udało się przekonwertować obrazu na PNG.",
+  "965ebb412a84dc2f": "Could not hide it",
+  "a400c4040bb2a105": "Zatwierdzenie",
+  "cd510d9826cff631": "Question",
+  "eaff6eb062d73baf": "Failed run",
+  "e6ece3806c13ef84": "Stopped run",
+  "7bbb0bf834fe2124": "Scheduled run failed",
+  "d995f36ed2f1c86f": "Companion",
+  "426721bdaa86f39e": "Look around found something",
+  "8b479c9f1ead0a51": "Could not send the decision",
+  "11ff1c84a8ab14fe": "Could not bring it back",
+  "1b7c524fccf06537": "Potrzebuje Ciebie",
+  "7c5a3071fb7d9f14": "Nothing needs you",
+  "adf5eb437f367152": "Approvals, questions and failed runs from every Tot, companion and linked machine show up here.",
+  "2df485ee15283e6b": "Could not read this machine:",
+  "5eb5603f5b29900d": "Wątki",
+  "b3c8e21b5dfc586d": "Open companion",
+  "df1fb90eb9a77fbf": "Zaplanowane zadania",
+  "39b4070d872d2028": "Snooze",
+  "a30ccddf9846901f": "For an hour",
+  "05c315b2aeaf837c": "For four hours",
+  "2ac68b6da5c86403": "Until tomorrow morning",
+  "1d813a4067e418a9": [
+    "Connect this app to ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " to answer its companions here."
+  ],
+  "99f2ce4421512955": [
+    "Connect this app to ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " to approve here, or open the thread there."
+  ],
+  "d5002f56848f157d": [
+    "Connect this app to ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " to retry on another account here, or open the thread there."
+  ],
+  "a946e3e37782c1f5": [
+    "Retry on ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "77ada50f836c7878": "Suggested",
+  "cfea388d49c84ed1": "Thinking of replies…",
+  "5536b6ffc0e02e95": "Send answer",
+  "5e9f24d255c0b27b": [
+    "Snoozed and dismissed (",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ")"
+  ],
+  "6e96ce482c3d701e": "Odrzucone",
+  "9bd31b8911a11607": "Bring back",
+  "b2a5f93b70e1aff9": [
+    "See all ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "d6c5494cf45ad5e7": "Open Needs you",
   "4c55f95d7bf70897": "Nie udało się odczytać ustawień",
   "a88b5d1676f9a308": "Nadal trwa łączenie",
   "a57764994115b134": "Nie udało się wczytać zapisanych ustawień.",
@@ -16784,6 +16916,9 @@
   "b39959839820cb3f": "Składaj matematykę LaTeX, taką jak $x^2$ albo \\[x^2\\], w wiadomościach i podglądach Markdown. Edytor zachowuje edytowalne źródło TeX.",
   "fbf55f7b88a7ed01": "Przywróć domyślne renderowanie matematyki",
   "742e09370bcf1022": "Renderowanie matematyki",
+  "509ce336ffcdeee5": "Tot avatar animation",
+  "c771c70ebd199ee8": "theme effects",
+  "14ddaa7a7795419d": "Tot toasts",
   "d63c0bde4186681f": "Ustaw, jak szybko panele się otwierają i zamykają.",
   "a7bf434e6b31c8fd": "Czas trwania animacji paneli",
   "2d88cd7fbd517a40": "Przywróć domyślne animacje paneli",
@@ -16883,6 +17018,25 @@
   "cbff27b770de81c2": "Wymagana konfiguracja",
   "1c5879d287821457": "Ustaw jako domyślne",
   "4082cde5252183e6": "Osiągalny pod",
+  "b7465cfca29a0fca": "Płaski",
+  "6c6ba44123ece3f9": "Fluffy",
+  "aade184ba96a5307": "Glass",
+  "e75848a2e5b5555d": "Soft",
+  "7527989fbbc8b89a": "Could not delete it",
+  "b9c29d7a0dd37862": ["Could not import ", ["name"]],
+  "a5a181992a057f86": "It is not an avatar library export.",
+  "d091099a0d9420a1": ["Imported ", ["name"]],
+  "345d770bbe56e60e": "Import file",
+  "39068f8c106a7a76": "Library section",
+  "18338b73cd17c537": "Preview color",
+  "3500d45c786d4f0c": ["Preview color ", ["color"]],
+  "a4b207f9cc510102": "Preview finish",
+  "faf65b94cc0bbb35": "Could not save the shape",
+  "fd1e21ec1b3bedb1": "Could not rename it",
+  "f9f97c6b9f1286f3": [["tot"], " now uses ", ["name"]],
+  "c370b980bd5bff9d": ["Could not update ", ["tot"]],
+  "263a68303cccdf1c": ["Actions for ", ["name"]],
+  "734288b5d7fc06ee": ["Apply to ", ["tot"]],
   "61918b75e76d6335": "Zrównoważony",
   "60be730d7d5032dc": "Wydajność",
   "1cf82eac83527dee": "Oszczędzanie baterii",
@@ -17581,6 +17735,27 @@
   "b11c890761d84354": "Lista",
   "493685e264877b13": "Pokazywanie dostępu dla",
   "5b2287f7b10cfa2f": "Offline",
+  "3974a1c8d27fb8b9": "Load older messages",
+  "6c8cf04cdc23eaba": "The conversation could not be read. It loads again when the companion is back.",
+  "f4f70c2edcacbeee": [
+    "No messages with ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " yet."
+  ],
+  "868cf870dcb75675": "Answered",
+  "2a2b0dfe9794a241": [
+    "Answered: ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "d5c3087874b4aaba": "Could not send the answer",
+  "2809aeaf6482b9b8": "Your answer",
+  "a7a134dc8f88fe27": "Type an answer",
   "03f150efa96ec728": "Przełącz na Windows",
   "afc05571f465a89b": [
     "Backend WSL nie mógł wystartować: ",
@@ -18245,6 +18420,8 @@
     ]
   ],
   "fef2638aa5e797f4": "Pokaż pełny błąd",
+  "ae5612aca359d787": "Ask before acting",
+  "00b5a5174c190c9a": "Accept edits",
   "66900542779613c5": ["Czcionka \"", ["font"], "\" nie jest o stałej szerokości"],
   "dda62607690bac8e": "Kod i terminal wymagają czcionki o stałej szerokości, dlatego bieżąca czcionka została zachowana.",
   "6a328224de0502b9": "domyślna",
@@ -18788,6 +18965,11 @@
   "ef17f1556922239b": "Powiadomienia są niedostępne w tej przeglądarce. Sam dźwięk nadal jest dostępny.",
   "9ee6f063bf6f5ed6": "Zezwól na powiadomienia w ustawieniach przeglądarki lub systemu, a potem wybierz tę opcję ponownie. Sam dźwięk nadal jest dostępny.",
   "492e983fffbd2d95": "Powiadomienia wątków",
+  "6727992b79ba0379": "The sound played for thread alerts. Preview uses the current volume.",
+  "4cac6649910eb479": "Notification sound",
+  "a375dcd0b23c850d": "Podgląd",
+  "71b6159157d32a76": "How loud thread alert sounds are. 0 is silent.",
+  "973cd66b28c72d40": "Notification volume",
   "6fecb28c9edcca49": ["Żądanie manifestu licencji nie powiodło się ze statusem ", ["status"], "."],
   "3da7bd7eaf07f4f9": "Nie udało się wczytać manifestu licencji.",
   "fde6363e9a175991": "Wczytywanie manifestu licencji trwało zbyt długo.",
@@ -18901,10 +19083,11 @@
   "226f216d4807b637": "Własny emoji",
   "38961df1c9b91935": "Wklej emoji",
   "19fd1473d84aba97": "Wybierz ikonę projektu",
-  "c2bc67f3ce7ee110": "Wybierz ikonę, emoji lub monogram.",
+  "27b045aad49cf03c": "Choose an icon, emoji, monogram, or your own image.",
   "9aea02b654162049": "Ikony",
   "78f6d1e1dbb5b986": "Emoji",
   "094ddd39c2536c8d": "Monogram",
+  "58c9024be4791706": "Image",
   "b0cbc9acb4698e63": "Kolor",
   "91547f3c1c36c209": "Nie znaleziono ikon.",
   "236f83dec2ef4eba": "Litery",
@@ -18948,8 +19131,25 @@
   "93b7ec1b229a1891": "Ustawienia współdzielone wymagają uprawnienia do zmiany każdego checkoutu w tej grupie.",
   "89d42b4f72b4fa15": "To połączenie nie może zmieniać tego projektu.",
   "1381f649a54865d2": "Nazwa",
+  "4acf85dff5d63825": "Could not design that shape",
+  "da8630c16ab3d853": "A pink fairy with butterfly wings",
+  "25b5a5f7f421ba16": "Generated shape",
+  "dad913bd99fce846": "Shape name",
+  "5f0520f480ad0fd3": "Shape id",
+  "de869ccbb6ce2f25": "Shape model not saved",
+  "ad332220568a37a5": "Designing shapes",
+  "9c676fe6dc3b1857": "Shape model",
+  "35719f30ecf3fbe3": "Model for Describe a shape. A capable but inexpensive one is enough. When off, use this environment's text generation model.",
+  "94b1bd636c6a9873": "Use a separate shape model",
+  "1311c4dff1561b4c": "Avatar library",
+  "23f4e196815c50a0": "Connect an environment to manage its shapes and face themes.",
+  "9c0f379c2345a2b0": "Import…",
+  "5fd1585100726d48": "Figures",
+  "80ade215a16e4c29": "Face themes",
+  "1df56d17af3d818b": "Mine",
   "82b10d50406f35b8": "Współdzielona nazwa tej grupy projektów w panelu bocznym i listach wątków.",
   "5c0bce378e4ca231": "Resetuj nazwę projektu do wartości domyślnej",
+  "1d448c24b9cd71a3": "Custom image",
   "6776ca527dd2a19f": "Resetuj ikonę projektu do wartości domyślnej",
   "5529e66f8d55eb10": "Wybierz ikonę projektu",
   "93e0eb836924340b": "Wybierz plik ikony projektu",
@@ -19005,6 +19205,20 @@
   "f6a91589456cca50": "Zatwierdzone",
   "c92657bb7f2293ff": "Wymaga zatwierdzenia",
   "f1e5c1be1ac92361": "Zatwierdź",
+  "91128d97e7f7dcd9": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " unread"],
+        "other": [["count"], " unread"]
+      }
+    ]
+  ],
+  "829ef7e899dc712e": "Children",
+  "1deb1e5025dd8d90": "External Companions",
+  "017954af6e4e5255": "Children",
+  "50385e4a29e78714": "External Companions",
   "fcb5f3c4d4753326": "To połączenie nie może zatwierdzać poleceń. Użyj klienta, który może korzystać z terminala.",
   "8e312c92e9aaa529": "Wybierz projekt, aby zarządzać jego nazwą, ikoną, checkoutami i akcjami.",
   "067beea7d8f6e2c9": "Pokaż wszystkie środowiska",
@@ -19633,6 +19847,29 @@
   "381a8aa201ad37bb": "Kliknij „Dodaj środowisko”, aby sparować inne środowisko, albo połącz je z T3 Connect.",
   "65bd4de1da736b95": "Kliknij „Dodaj środowisko”, aby sparować inne środowisko.",
   "a7f525695195f5b3": "Zmień nazwę…",
+  "dd86f63001e4f608": "Export to a file",
+  "b90bdbf5c6672fec": "Delete…",
+  "f4b351b7716bc741": [
+    "Rename ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "9b20df3e21a3d401": "Zmień nazwę",
+  "5c46a49040e096a0": [
+    "Delete ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "?"
+  ],
+  "a7cd2f60607d45f4": "It leaves this environment's library. A Tot still wearing it draws the default figure instead. Export it first to keep a copy.",
+  "aba29e77e52bca46": "Usuń",
+  "c8daa988a59fa160": "Describe a shape",
+  "4e4e02dbf9ef2a97": "Designing…",
+  "2e8dc1a28fe488bf": "Design it",
   "579a261154e2db62": "Skopiuj adres URL MCP",
   "4a1e6124e121d54f": "Skopiuj Trace ID",
   "ffd3cdd328e21c9d": "Kopiuj",
@@ -19789,6 +20026,11 @@
       }
     ]
   ],
+  "b3b8cf16203d87ec": "Precheck command",
+  "985bd6b84f2e2d95": "shell, optional",
+  "b48e28df9906229c": "Runs in the project folder before each scheduled run, for up to 60 seconds. A non-zero exit skips the run without starting an agent.",
+  "c212287c24040f04": "A precheck runs a shell command, so it needs a full-access task.",
+  "b19adcac8bcd87b0": "Missed-run grace",
   "663236966ce34e4c": "Zapisz zadanie",
   "732147fca729ea83": "Utwórz zadanie",
   "5baf27d764acc26d": "Uruchamiaj tylko, gdy wszystkie filtry pasują. Pozostałe żądania są rejestrowane jako odfiltrowane. Oddziel wartości „należy do” przecinkami; wartość nie może zawierać przecinka.",
@@ -19841,6 +20083,7 @@
   "aceef99b454c3fd2": "Uruchom o",
   "06c1387ed52a09c7": "w",
   "c252355a8f2e8f2d": "Uruchamiaj co",
+  "029c2f2195e902c9": "After the server was down, run one late occurrence if it is at most this late, and skip older ones.",
   "a64cd4ce499fb678": "Włączone",
   "a8fad08ceff4e04f": "Wyłączone zadania pozostają zapisane, ale się nie uruchamiają.",
   "defe064067aaf23a": "Zapisany sekret, wprowadź nową wartość, aby go zastąpić",
@@ -20041,6 +20284,40 @@
   "22ebda96e6e5d30b": "Kanał aktualizacji",
   "8e331bd08e2e005e": "Przełącza kanał wydań aplikacji hostowanej.",
   "660d62a2c17be79f": "Motyw",
+  "be53fcb88a74fd09": "Edytuj",
+  "795f6b613f378165": "Usuń",
+  "2f73fb93ee16e015": "Token",
+  "63524f84ce8d2e85": "Could not issue the grant",
+  "0010f5e691c73936": "Dostęp",
+  "4ae4ab965e202adf": "Companion theme CSS",
+  "b366985ec106fd70": "Companion theme effect",
+  "74202565bb77aaf0": "Connect an environment to manage its companions.",
+  "a6b7d9df094eb2f8": "Add companion",
+  "09b910ec70f5ee9e": "Agent services you run elsewhere that speak External Companion Protocol v1. This server talks to them, so their tokens stay here.",
+  "63db50d72e72da95": "No companions yet",
+  "b451ef0e311a63c2": "Start one with Add companion: its URL and token.",
+  "262bf3d8c7cc46d9": "Themed",
+  "a2e0608132bb3156": [
+    "MCP grant issued (",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "), waiting for the companion to exchange its setup code."
+  ],
+  "343f3ba2f605c8e4": [
+    "MCP access: ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ". Renews itself while used."
+  ],
+  "7982df88795fbe87": "MCP grant",
+  "bed9d3e3cecc6be7": "Revoke MCP",
+  "4e856401b998933c": "Add a companion",
+  "cd21c76abe888449": "Edit companion",
+  "3f71baf70aad6a38": "T3 reads its manifest from the base URL and sends the token as a bearer token.",
   "0acdabe0cc54abe7": "Zgodnie z systemem",
   "a0e2f0f6d62630a3": "Miks motywu",
   "7be755d463d8e89c": "Kolory diffów",
@@ -20994,6 +21271,51 @@
   ],
   "c3b322e041dd88da": "Utwórz token",
   "ded875ce84c22d60": "Token",
+  "95df1da03d0347d1": "A new origin needs the token again: a saved token only goes where it was saved for.",
+  "f167618b6b15e74e": [
+    "MCP grant for ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "8d4ca23f01876a58": "The companion trades a setup code for one-hour MCP access that it renews itself, only from this machine. Revoke it here at any time.",
+  "f0578e109081ffe8": "Dostęp",
+  "27979116f8b1fcd8": "Give the companion this setup code. It works once, within ten minutes, and is not shown again.",
+  "c851cde8a524f926": "Copied.",
+  "7a8677489fabed40": "Token endpoint:",
+  "652118d78a932e2a": "Issue setup code",
+  "d12a281d1215d6bb": [
+    "Theme for ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "4723ae40e33d47bb": "Styles this companion's conversation and its children's, here only. It is set in T3, never by the companion.",
+  "a7ecf0ead2942b8d": "CSS",
+  "f9a5c41aa2c2e88a": [
+    "Scoped to",
+    " ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": {
+        "i": 2,
+        "v": "v"
+      }
+    },
+    "; child channels also carry ",
+    {
+      "t": "code",
+      "i": 3,
+      "c": "data-companion-channel"
+    },
+    ". A Tot theme's CSS works unchanged."
+  ],
+  "ce68d284623646c0": "Effect",
+  "40e0c7efbd4045d3": "Runs in the sandboxed effect layer over the conversation; not here.",
+  "b9c4fa741561b5f4": "Clear theme",
   "64f07bc30640ed5c": "Komunikaty commitów oraz tytuły i opisy pull requestów pasują do historii każdego projektu.",
   "ca81a81ea1106af9": "Prefiksy Conventional Commits, z krótkimi tytułami i opisami pull requestów.",
   "7a065a0adc81854f": "Twoje instrukcje kształtują komunikaty commitów oraz tytuły i opisy pull requestów.",
@@ -21264,6 +21586,7 @@
     }
   ],
   "97585565390197f6": "Odrzuć",
+  "9c0716c87ecbf161": "Save to library",
   "9d751177d2dfe094": "Połącz",
   "1be0173cb31a7f78": "Użyj tego",
   "55691ca2a2110600": "Tytuły wątków i inny generowany tekst",
@@ -21672,6 +21995,105 @@
   "101fae6e491fcc9e": "Dołączane do promptu przy nowych i ponownie generowanych tytułach wątków.",
   "c8d5543577ecec87": "Zresetuj instrukcje tytułów wątków do domyślnych",
   "4a1a459e284d0d3e": "Ograniczaj tytuły do kilku słów. Zaczynaj od głównego tematu.",
+  "204e779f69d7a3f0": "Tidy-up model not saved",
+  "1c2c15a1c72cc65b": "Size cap not saved",
+  "0726e1a414340e17": "Enter whole kilobytes from 1 to 256.",
+  "8c849e0175b86948": "Memory tidy-up",
+  "78232a219860fb84": "Tidy-up model",
+  "0c7c64872be47af9": "Model for each Tot's nightly memory tidy-up. A cheap one is enough. When off, use this environment's text generation model.",
+  "2b3ee654b4426cc6": "Use a separate tidy-up model",
+  "551d4e475f77c199": "Memory size cap",
+  "eb87c5770106c85e": [
+    "A tidy-up keeps each Tot's ",
+    ["memory"],
+    " under this size and moves older lines to dated logs."
+  ],
+  "ed6b9af42dd51f47": "Memory size cap in kilobytes",
+  "2a58960bd78b9160": "All Tots",
+  "51d2e822cfbdfbfe": "Tot not found",
+  "713fa3ad7cb12e9b": "This Tot is no longer available.",
+  "1b8929dac0c2fc81": "It may have been deleted or moved to another machine.",
+  "b90f5e864feda026": "Open AGENTS.md",
+  "f414a262d92484df": "Start fresh",
+  "dda0b75fc5854fda": "Usuń",
+  "c2dda9742f452914": "The Touch Bar strip is off.",
+  "16b68ded970d0ad7": "No provider reports usage limits yet.",
+  "ad8d57b60d4dd692": "Hidden while the thread is running.",
+  "df75c0ce59db0417": "Hidden until a limit passes the threshold.",
+  "cb8a06cc1b36d11b": "Touch Bar preview",
+  "ec4a0bb90254d6db": ["Reset ", ["color"], " to default"],
+  "442583dccc36acaa": "Touch Bar",
+  "f44d596b6f30e878": "Shows the open thread's usage limits on a MacBook Pro Touch Bar while T3 Code is the frontmost app.",
+  "9308824f775ac8a2": "Applies to the desktop app on a Mac with a Touch Bar. Here you can only preview it.",
+  "ccff29a2a7df0acd": "Reset all Touch Bar settings to default",
+  "c08123355dd1b5d8": "Show usage limits on the Touch Bar",
+  "24682ef64d010f0d": "Preview with your current limits, as if a thread were running.",
+  "218d9c568f13a53e": "Preview with sample limits until a provider reports some.",
+  "16d6e342035b38b3": "Always visible",
+  "1ed8ecaa7160e808": "Keep the strip in the Control Strip when another app is in front. macOS offers this only through a private API, so it is not available yet.",
+  "532e7fdbaa98ed9b": "Content",
+  "0a5df37990e36fff": "Default provider",
+  "0d46f1568c0f2d5d": "Which provider's limits show first. Swiping on the Touch Bar picks another.",
+  "d8cd3f411858501d": "Follow the focused thread",
+  "57d8044d716d2202": "Last used",
+  "ecb14ba2750c5b22": "Providers and limits",
+  "c15e8b3c7a17f25d": "Choose the order of providers and which of their limits appear.",
+  "8ecb821f8562b937": ["Show ", ["name"], " on the Touch Bar"],
+  "d3ffebc65713cb70": ["Show ", ["limit"], " for ", ["name"]],
+  "2b41f662374bc4ac": "Percent shown",
+  "c7544b1b91c150cf": "Used",
+  "8566079a9b29c819": "Remaining",
+  "b56f8aa608e67c48": "Reset time",
+  "a5308c71ef7d2f7f": "Relative (3h)",
+  "7036165e23b9baac": "Absolute (Mon 9 PM)",
+  "508d3945d6f62b00": "Ukryte",
+  "61cea1f52e767af9": "Limit labels",
+  "dbb9037afdecdce9": "Pełne",
+  "d6b78e759a045250": "Short",
+  "03efb826532aa02f": "Show provider name",
+  "972334b269bdd611": "Skompaktuj",
+  "4926ef13a988ed7e": "Fold each limit into one key so more fit.",
+  "60a079084257d23e": "Compact Touch Bar",
+  "9984b2fd1af5909d": "Bar style",
+  "0a2262d95e0d61e9": "Filled bar",
+  "8818d558a0a2ee30": "Segmented blocks",
+  "0f60f9f8894acbb5": "Text only",
+  "a3b9c31d3c5027a9": "Bar width",
+  "04399c533a5c7499": ["In points, from ", ["min"], " to ", ["max"], "."],
+  "dfbaf45827590dfe": "Kolory",
+  "020eeb5c117bb195": "Warning at",
+  "f1b9cd7aa1122757": "Percent used where a limit turns to the warning color.",
+  "2a744d15d0f1e5c1": "Warning at percent used",
+  "250f49a6b331e48b": "Critical at",
+  "38471ca863666a5c": "Percent used where a limit turns to the critical color.",
+  "b0868f2d0057b876": "Critical at percent used",
+  "746f715a84f38823": "Match theme accent",
+  "6b693e900871fa78": "Use the theme's accent color below the warning threshold.",
+  "6690da4bd7c93b9a": "Normal color",
+  "166f826f4c921217": "Warning color",
+  "c6c9c9593855446a": "Critical color",
+  "1836dd3666028039": "Behavior",
+  "9cce47a15f0e2871": "Switch providers with",
+  "eb87f0e6ce7fe455": "Swipe (scrubber)",
+  "33a5c45c476267e4": "Segmented control",
+  "b4949a7024aeaef2": "Both",
+  "b5722bb64bc9aa28": "Tapping a limit",
+  "847d908114ed26b7": "Opens the Limits page",
+  "1fdab356037b6b95": "Shows the next provider",
+  "804dce628791589a": "Does nothing",
+  "1a0874e4533e0da7": "Cycle providers",
+  "1c8be299506c5480": "Show the next provider every few seconds.",
+  "e5e5604e7599933a": "Seconds between providers",
+  "6d63ced27895add0": "Hide while a thread is running",
+  "951519f6511058ad": "Only when a limit is high",
+  "b83adb76ddd5f29a": "Show the strip only once some limit is above this percent used.",
+  "b582a4135822cd3f": "Show above percent used",
+  "a299fb19caea288d": "Extras",
+  "256148f1a73c1d67": "Thread status",
+  "b3d2ac765a42cffa": "Show whether the open thread is running or idle.",
+  "c6a664086b4d1c6f": "Show thread status",
+  "89b9b99b47f4d85b": "New thread button",
+  "56ec3df4c4491664": "Show a new thread button",
   "885c3f0f158e54e3": "Systemowy monospace",
   "fcb3d30a4941a9ff": "Zresetuj czcionkę interfejsu do domyślnej",
   "cd06083d34011f56": "Wszystko poza blokami kodu i terminalem.",
@@ -21795,6 +22217,13 @@
   "8ba0ddb6979fa0a7": "Nie udało się zmienić sprzętu transkrypcji",
   "b39569de40146057": "Sprzęt transkrypcji",
   "bad8d825cfbc6c4c": "Auto",
+  "f9845b017d21601a": "Could not save the companions",
+  "33048ce8b440de62": [
+    "Remove ",
+    ["name"],
+    "?\nIts token is forgotten; add it again to reconnect."
+  ],
+  "0a2dd9660976005e": "Could not revoke the grant",
   "5c46bffea2df776d": "Wybrane GPU",
   "41672160686ac197": "Zwolnij model",
   "df473787d3255703": "Zwalnia pamięć modelu na środowisku po okresie bezczynności.",
@@ -21910,6 +22339,7 @@
   ],
   "625f25278bc683ba": "Wybrane środowisko (niedostępne)",
   "e69e34d4f44d4136": "Wbudowane",
+  "cbdae45cd8fd313a": "No Tots to apply to",
   "cddc988a3dec56bf": "Używa najnowszego commita gałęzi zdalnej śledzonej przez gałąź bazową, nawet gdy jej nazwa się różni. W przeciwnym razie używa gałęzi o tej samej nazwie na origin. Jeśli takiej gałęzi zdalnej nie ma, używa Twojej gałęzi lokalnej.",
   "16c4d5f3c37666d0": "Zresetuj początek nowych worktree od zdalnego repo do domyślnego",
   "d013fecdabd3c75f": "Domyślnie zaczynaj nowe worktree od zdalnego repo",
@@ -22004,6 +22434,7 @@
   "2b216db27a077978": ["Jednorazowo, ", ["time"]],
   "40373ae98a848e74": ["Co ", ["minutes"], " min"],
   "e072db7a156409f6": ["Co ", ["seconds"], " s"],
+  "3a38300b49708382": "weekdays",
   "6b3d4217064fa954": ["Codziennie o ", ["time"]],
   "362df710a2391084": ["Codziennie o ", ["time"], " ", ["zone"]],
   "9b383f94f8f2773c": ["W dni robocze o ", ["time"]],
@@ -22063,6 +22494,8 @@
   "057b5e3a90013be0": "Diffy i pull requesty",
   "6cc80e231e32f6d3": "Skróty klawiszowe",
   "c1d65ff684515b18": "Zaplanowane zadania",
+  "ab50ee218c21bf5d": "Tots",
+  "30547efef3c01237": "Avatar library",
   "d539069ef50b4453": "Kontrola wersji i zgłoszenia",
   "e3c934558953f8ae": "Udostępnianie i dostęp",
   "cb42df13dee0dc91": "Sekrety",
@@ -22201,6 +22634,7 @@
   "ed563ada609c0b4a": "logi trace'y procesy historia zasobów awarie spany cpu pamięć",
   "6d39b0ef101b8992": "zgłoś błąd problem zespół t3 wyślij opinię agenci narzędzia automatycznie kiedy poproszę",
   "5201b8c26ff58c79": "skróty klawiszowe skróty komendy powiązania json",
+  "c188e6e658aae085": "macbook pro touch bar usage limits strip control",
   "fd99201d73f2bd1d": "okno przechwytywanie zrzut ekranu",
   "e3a45cb8f4591ace": "Dołącz tekst aplikacji",
   "ef7d949a7115d9aa": "przechwytywanie dane dostępności tekst struktura UI elementy prywatność pomiń kontekst agenta",
@@ -22215,6 +22649,11 @@
   "4789486105d5b4aa": "model api klucz api openai openrouter anthropic ollama lm studio własny punkt końcowy bazowy url tytuły wątków komunikaty commitów",
   "ba742ef27be1950e": "Interwał sprawdzania stanu",
   "17705d2a5c2f4986": "odśwież dostępność wersje stan uwierzytelniania modele sondy w tle sekundy wyłączone",
+  "3b164b0430f9203a": "tot face open bot figure shape theme describe import export",
+  "e3393ba179abd6cf": "companion agent service bearer token mcp grant children",
+  "fcd7a7dff413f3ff": "describe a shape avatar figure model",
+  "b585493d1eb6cb2d": "tot memory tidy nightly cleanup model",
+  "4423bae42ab0ab6c": "tot memory tidy size limit kilobytes",
   "9218dce2812c9f0d": "zezwól wyłącz włącz otwórz steruj podgląd narzędzia sesje nadpisanie projektu",
   "81aca3de1b2118ca": "hosty urządzeń ssh zdalny mac mini tożsamość klucz połączenie eas expo cloud simlock pula brama lokalne symulatory",
   "13af20be1cca2a7e": "Agenci mogą używać urządzeń",
@@ -23059,6 +23498,152 @@
     " ponownie z przycisku aktualizacji."
   ],
   "9e415f0ae5ad30e1": "Aktualizacja dostawcy przerwana",
+  "40a8bee627d714a7": "Choose a template",
+  "09a5ad4c943f61f5": "Blank",
+  "93829906c018fb71": [
+    "Adds ",
+    [
+      "count",
+      "plural",
+      {
+        "=1": "a suggested routine",
+        "other": [["count"], " suggested routines"]
+      }
+    ],
+    ", paused. Turn them on in Settings → Scheduled tasks."
+  ],
+  "b886153a3cdc90e4": "Start from",
+  "dca6d357a704c070": [
+    "A read-only sweep on a schedule. It can read files, run read-only commands and use T3 Code's read tools; the server refuses every change. It stays quiet when everything is fine and tells ",
+    ["name"],
+    " when something needs attention."
+  ],
+  "46e074c0259e7f22": ["Turn ", ["name"], " on once to set up its sweep."],
+  "17bea03c31b17a5e": [
+    ["name"],
+    "'s provider cannot keep a sweep read-only, so it cannot be turned on. Pick a Codex or Claude model for this Tot."
+  ],
+  "ec61a5e4e74685b8": "Could not save Look around",
+  "6c92628f2aa943f9": "Look around saved",
+  "e8e724951b7f99e0": ["Look around for ", ["name"]],
+  "952e7f18503bf0c4": "Check CI on the fork, stale PRs, container health",
+  "58ed033cca5d7eb0": "Z",
+  "31391221849533b5": "To",
+  "ed6b911ec2f98c49": "Enter a whole number of hours, at least 1.",
+  "ac6ced84f04c5423": "Enter both times as HH:MM, or leave both empty for any time.",
+  "2ab5056dcb3a21f5": "Save Look around",
+  "29f7bcd26c599316": ["Last sweep failed: ", ["error"]],
+  "e467b0d770ffeaf4": "No sweep yet.",
+  "83064617889d8d83": "Last sweep: ok",
+  "a248b7362b23f373": "Last sweep: needs attention",
+  "35d8b050770731d9": "Look around",
+  "5f413c2fb91806a6": "Sweeping on a schedule",
+  "01a139d89276430f": "What to check",
+  "8f1a3dd56f4ff902": "Every (hours)",
+  "090ae1c0253f99c3": "Between",
+  "ea0097edaa06817b": "Weekdays only",
+  "e7e9762bbb8514c4": "Precheck (optional)",
+  "4e4eca8f36ff7d92": "A shell command run first in the Tot's folder; a non-zero exit skips that sweep.",
+  "001d4cac314136ed": "Lives on",
+  "620cdaf90a77beeb": [
+    ["machine"],
+    ". Moving starts a new thread on the other machine and brings its memory along."
+  ],
+  "c550e0a81c4ddeaf": "Move…",
+  "712fe4c24610472f": ["What ", ["name"], " runs with. A change applies from its next turn."],
+  "7244f96c2b818e8a": "No providers available.",
+  "c672101b87fc3e66": "App theme",
+  "809f11dc4cfc556d": "Saved on this device right away.",
+  "7a572d6ed06b8ba1": "Same as the project",
+  "b31b6e5c51b54177": "Describe a face",
+  "846015271eaddd38": ["Ask ", ["name"], " to design its own face…"],
+  "f8962773eb6a6afc": "Ask",
+  "778ddd6a7e84dbcc": ["Turn ", ["name"], " on to ask it for a face."],
+  "e5f1458adf88e1d8": "Asked. Its design shows up below when it answers.",
+  "275f1f90a16b885a": "Could not revert the tidy-up",
+  "50dc5f8f62989bc5": "Last memory tidy-up reverted",
+  "b3b3b7b5d5451305": [
+    "Around 03:30 a cheap model dedupes and condenses its ",
+    ["memory"],
+    ", keeping lines you deleted out. The previous copy is kept as ",
+    ["backup"],
+    " and the diff in ",
+    ["diff"],
+    "."
+  ],
+  "140814450d008943": ["Nightly memory tidy-up for ", ["name"]],
+  "8ec25c36f5836bb2": "Reverting…",
+  "047a98ac1cb0dd81": "Revert last tidy-up",
+  "81a0dfe96d155888": "Nightly memory tidy-up",
+  "c76b8275be3915d1": "External Companion",
+  "12afa5688902cade": "Companion id or client name",
+  "bf6c100fcd96624d": "Another Tot",
+  "b4466a7361f96d56": "Tot id",
+  "958e416e95908873": "Linked environment",
+  "495885878856fcd8": "Environment id",
+  "7230018479b32834": "Webhook",
+  "2b3c8a1a47da02e5": "Webhook task id",
+  "dbb3c96e8bba4f00": "Discord user",
+  "3f34f3d4c07edf3f": "Discord user id",
+  "af72647a40943a95": "Agent thread",
+  "1a5d65832fb5c365": "Thread id",
+  "75adf3c5863c0592": "Ask before changes",
+  "9609fdc247bef7f1": [
+    "Callers other than you that can start turns in ",
+    ["name"],
+    ". You always have full access; anyone not listed is refused."
+  ],
+  "9960c99f61ba597c": ["Only you can start turns in ", ["name"], "."],
+  "f236ee0aa87cb421": "Callers",
+  "e6dbb84f852d6d81": "Caller type",
+  "feb95d35461c639f": "Caller",
+  "3d2872aa2e331e6a": "Anyone of this type",
+  "3d7bc70eca4dba95": "Enter an id…",
+  "ea90601131f798e0": "Remove caller",
+  "09bb903bbb72cabd": "Who can ask",
+  "0de95b8d10482cf9": "Add caller",
+  "dc99153b08bdaa53": "Trusted by default",
+  "74f2628d9930a092": "Planned",
+  "8bb84205501066b1": "Working",
+  "0ad30213d6758ba9": "Waiting",
+  "4ceff8be1097fd54": "Potrzebuje Ciebie",
+  "096a81c65c602d80": "Gotowe",
+  "3e4333db7779c4fe": "Failed",
+  "3f98b81cb887fa54": "Cancelled",
+  "0edf36485da05b1e": ["Could not update ", ["title"]],
+  "966a37a10315a633": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " attempt"],
+        "other": [["count"], " attempts"]
+      }
+    ]
+  ],
+  "76818c655a36a8a7": [["failed"], " failed, the limit is ", ["cap"]],
+  "2713e2918ae87fcc": "Work",
+  "5808bcbf893c0df3": [
+    "Objectives ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " started work for. Status follows its threads."
+  ],
+  "af70fa60e76b9b5f": "Could not load work:",
+  "5f0519a313d37c8d": "Loading work…",
+  "31664706cb74d21b": [
+    "Nothing yet. Work ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " launches with an objective shows here."
+  ],
+  "182049c015041be2": "Otwórz ponownie",
+  "b58e74f61e48ef30": "Reset attempts",
+  "d196bbded33998b4": "Mark done",
   "aed147971ae54e39": "Nie udało się skopiować",
   "6f1987ad33d55517": ["Nasycenie i jasność: ", ["label"]],
   "7370efcc114209eb": ["Nasycenie: ", ["label"]],
@@ -23120,6 +23705,8 @@
   ],
   "6977df3fb154ad9c": ["Zostało ", ["remaining"], "% · okna zostało ", ["timeLeft"], "%"],
   "b7d2b3e87fd73e81": ["Zostało ", ["remaining"], "%"],
+  "c32c07a3bfa9a9b0": "Running",
+  "0933de0aef7789b9": "Idle",
   "8916271b7399914a": ["Resetuje się ", ["resetsAt"], " · ", ["resetsIn"]],
   "655e5ff47f47156c": ["Resetuje się ", ["resetsAt"]],
   "c517732cc9303a51": "Używanie…",

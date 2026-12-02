@@ -436,6 +436,15 @@
   "ea21c65daf87e2cb": "Saisissez un nom pour cette vue.",
   "e904762129dd1de6": ["Utilisez ", ["max"], " caractères au maximum."],
   "171d2bd28d10fcc1": "Une vue portant ce nom existe déjà.",
+  "cae7184feb323b7f": "Délai de rattrapage non valide",
+  "0dd2dfaa21365025": [
+    "Saisissez un nombre entier de minutes entre 0 et ",
+    ["max"],
+    ", ou laissez vide."
+  ],
+  "d0f3b81a25aedc24": "Ignorée (vérification préalable)",
+  "ac18bc14f8f6d59c": "Ignorée (exécution manquée)",
+  "bbf1fa931618e2bd": "Ignorée",
   "e72bf3694ce42fdd": "est égal à",
   "128f0ff976464016": "est différent de",
   "5b87f053a6eade85": "fait partie de",
@@ -1000,6 +1009,46 @@
       {
         "one": ["Tentative d’oubli de ", ["count"], " environnement associé"],
         "other": ["Tentative d’oubli de ", ["count"], " environnements associés"]
+      }
+    ]
+  ],
+  "23837718fb242737": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Checked thread groups ", ["count"], " time"],
+        "other": ["Checked thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "8dccbaabff13d49b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to check thread groups ", ["count"], " time"],
+        "other": ["Tried to check thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "5c7cdf719f6b39f4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Updated thread groups ", ["count"], " time"],
+        "other": ["Updated thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "2313bb30fa3571d4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to update thread groups ", ["count"], " time"],
+        "other": ["Tried to update thread groups ", ["count"], " times"]
       }
     ]
   ],
@@ -5681,6 +5730,9 @@
   "547f96861c267f10": "Fichier lu",
   "27b24e3e8eaada60": ["Lecture de ", ["path"], " +", ["count"], " autres"],
   "1eda8f0046341481": ["Lecture de ", ["path"]],
+  "56a44ac11612ff45": "S",
+  "c335a22bda15f0ed": "W",
+  "3d6dc93f8b1bb029": "M",
   "730cbd27813906fc": [
     [
       "count",
@@ -6688,6 +6740,8 @@
   "8860c743bf0b5088": "Aucune limite hebdomadaire signalée",
   "ade298c5abfaf274": "Abonnement restant",
   "b7d2b3e87fd73e81": [["remaining"], " % restant"],
+  "c32c07a3bfa9a9b0": "En cours",
+  "0933de0aef7789b9": "Inactif",
   "a26f876cc8f667d8": [["window"], " · ", ["remaining"], " % restants"],
   "5e206ced69aaa900": "restant",
   "8ad66136ad90dd4a": "N/D",
@@ -7530,6 +7584,7 @@
   "e0b74d6b4e32d3af": "Réinitialiser les filtres de fils",
   "b4ccae094c938f64": "Fil clos",
   "a8fc51f0b2663813": "Fil reporté",
+  "95c227def55c45fc": "Deleted group",
   "01d4c303ea0528cd": "Fil désépinglé",
   "c9d86f68f5e2e61f": "Annuler",
   "f046283284b14165": "Ouvre les paramètres de l’environnement",
@@ -9804,6 +9859,7 @@
   "40a6e4f62efd2581": [["days"], " à ", ["time"], " ", ["zone"]],
   "d1a4bc08377537c4": "En semaine",
   "3ee11581d8862b41": "Choisir les jours",
+  "b9cb7142951621d0": [["label"], " : ", ["detail"]],
   "767c5d67fe1a1da5": [["label"], ", ", ["value"]],
   "3fd00c81db91d7e3": ["Supprimer le filtre ", ["number"]],
   "b44a17a397f721fb": "Chemin",
@@ -9881,6 +9937,11 @@
   "098016eeb5240d42": "Modèle de clé de regroupement",
   "5984e018661f9cab": "Fenêtre de regroupement (secondes, 10–3600)",
   "c5e83111413c49b7": "Minutes entre les exécutions",
+  "b3b8cf16203d87ec": "Commande de vérification préalable",
+  "818bb813d9a71176": "Commande shell facultative",
+  "d85142f35d440007": "Nécessite une tâche en accès complet",
+  "83519732e6149065": "Délai de rattrapage (minutes)",
+  "bfe26ebd9eb97d4f": "Par défaut",
   "c1f15438a2629bc7": "Activée",
   "6fd2a4b4beb6fdc4": "Tâche activée",
   "bfea440b9c1f4c9d": "Enregistrer les modifications",
@@ -11185,6 +11246,7 @@
   "e068ab7312d3a55a": "Transfert de contexte en attente",
   "6852a074969dc277": "Aucune conversation pour l’instant",
   "6b6c65f2ed1d5b86": "Demandez à l’agent d’inspecter le dépôt, de lancer une commande ou de poursuivre le fil actif.",
+  "208e762058ec13fd": "Tell it what you want done. It starts, watches and answers the threads in its scope for you.",
   "0eacc25529bfcee6": "Chargement de l’activité ignorée…",
   "b305d7ec9afe74c5": "Charger l’activité ignorée",
   "c00fece8b9e39d92": "Chargement de l’activité antérieure…",
@@ -11897,6 +11959,26 @@
   "dccefaab6417df17": "Sortie du script de configuration",
   "b90e87f4b7125237": "Détails",
   "6f4b0e797341e214": "Configuration en arrière-plan",
+  "8f884f76c9a89ee7": "Partir de",
+  "a6db0dc954940163": "Les routines suggérées d'un modèle sont créées en pause.",
+  "09a5ad4c943f61f5": "Vide",
+  "36b0308f57859634": [
+    "Vers 03:30, un modèle peu coûteux dédoublonne et condense son ",
+    ["memory"],
+    ". La copie précédente est conservée dans ",
+    ["backup"],
+    "."
+  ],
+  "c5ffc0c68649287f": "Rangement nocturne de la mémoire",
+  "e467b0d770ffeaf4": "Aucune ronde pour l'instant.",
+  "156fbf581624b24e": ["Dernière ronde : ok, ", ["time"]],
+  "6e3e3d47fd31911d": ["La dernière ronde demande de l'attention : ", ["findings"]],
+  "57d579f41159af8f": "Faire un tour",
+  "50bc0f8005903b3b": "Le fournisseur de ce Tot ne peut pas garder une ronde en lecture seule. Choisissez un modèle Codex ou Claude.",
+  "70acc2341681c4d1": "Une ronde en lecture seule planifiée ; le serveur refuse toute modification. Silencieuse quand tout va bien. Modifiez sa planification et sa vérification préalable sur ordinateur ou sur le web.",
+  "10ff0c7e170c5541": "Activez le Tot une fois pour configurer sa ronde.",
+  "85d7aae6c9320059": "Quoi vérifier, comme la CI du fork ou l'état des conteneurs",
+  "755a334601a4c263": "Quoi vérifier",
   "5d3ec9d6b326fe06": "Impossible de lancer le tri",
   "38f9abb166d8185b": [
     ["message"],
@@ -12409,6 +12491,7 @@
   "a7d580b66c9dff55": [["product"], ", ", ["title"]],
   "a959d634705a5dc5": "Nouvelle discussion",
   "d818bb7d6e141dec": "Conversations",
+  "9e77f06708a4bb40": "Tots",
   "266afba0a5935799": "PR",
   "307416b42698c471": "Tickets",
   "7fff1526d95995cd": "Workflows",
@@ -12869,42 +12952,5 @@
   "2df76011417604dd": "Cette conversation continuera dans un dossier vide. Son historique reste ici.",
   "9ed416604a3e6a5f": "L’historique de la conversation est conservé. Les fichiers restent dans leur dossier actuel.",
   "6837963e9a802a65": "Dossier actuel",
-  "bf46f2af2d5cc173": "{count, plural, one {Checked thread groups {count} time} other {Checked thread groups {count} times}}",
-  "b237c0cbf553bd58": "{count, plural, one {Tried to check thread groups {count} time} other {Tried to check thread groups {count} times}}",
-  "181021e1c877777a": "{count, plural, one {Updated thread groups {count} time} other {Updated thread groups {count} times}}",
-  "2d6c8f24c6b2262d": "{count, plural, one {Tried to update thread groups {count} time} other {Tried to update thread groups {count} times}}",
-  "6fb4edd760679da7": "S",
-  "4ce03694e870b0de": "W",
-  "a7a5e6d4db8f4e6d": "M",
-  "8810d0d4f6034375": "Running",
-  "c89f9a3e9e89efc0": "Idle",
-  "267bd2982a153996": "Deleted group",
-  "f68ebd9661469c87": "Tell it what you want done. It starts, watches and answers the threads in its scope for you.",
-  "c900815e1a139742": "Tots",
-  "5781cb3bcb8fedb8": "Délai de rattrapage non valide",
-  "c460b71d67ca48af": "Saisissez un nombre entier de minutes entre 0 et {max}, ou laissez vide.",
-  "8ca0ed2936c6f7bb": "Ignorée (vérification préalable)",
-  "08a88c17c1b27751": "Ignorée (exécution manquée)",
-  "61f41d071cbfb786": "Ignorée",
-  "2db247c57d9f0085": "{label} : {detail}",
-  "f9454e5383f18094": "Commande de vérification préalable",
-  "f1d077b23b6f98cc": "Commande shell facultative",
-  "43fe3696205a7dcd": "Nécessite une tâche en accès complet",
-  "21e2cabc339e6ee1": "Délai de rattrapage (minutes)",
-  "e40e6d4ec89b5365": "Par défaut",
-  "c0e9384b86cdbf37": "S'exécute dans le dossier du projet avant chaque exécution planifiée, pendant 60 secondes au plus. Un code de sortie non nul ignore l'exécution sans démarrer d'agent.",
-  "03732d87be62dd2a": "Partir de",
-  "25bdaed653d3d2c3": "Les routines suggérées d'un modèle sont créées en pause.",
-  "fc72809a59128290": "Vide",
-  "6eb33caef72a98a1": "Vers 03:30, un modèle peu coûteux dédoublonne et condense son {memory}. La copie précédente est conservée dans {backup}.",
-  "4b3694d90784a5be": "Rangement nocturne de la mémoire",
-  "8b84d7ff5492dd87": "Aucune ronde pour l'instant.",
-  "43ed1e8b6f94d851": "Dernière ronde : ok, {time}",
-  "bc1a710d973c4857": "La dernière ronde demande de l'attention : {findings}",
-  "94c00ff3d1c9116e": "Faire un tour",
-  "8f71572fc417cde3": "Le fournisseur de ce Tot ne peut pas garder une ronde en lecture seule. Choisissez un modèle Codex ou Claude.",
-  "e5cc1c6a5c6457cf": "Une ronde en lecture seule planifiée ; le serveur refuse toute modification. Silencieuse quand tout va bien. Modifiez sa planification et sa vérification préalable sur ordinateur ou sur le web.",
-  "cd79fe8de4c658c9": "Activez le Tot une fois pour configurer sa ronde.",
-  "f4e1531edae9a180": "Quoi vérifier, comme la CI du fork ou l'état des conteneurs",
-  "deeeb2f9f7e0f73e": "Quoi vérifier"
+  "c0e9384b86cdbf37": "S'exécute dans le dossier du projet avant chaque exécution planifiée, pendant 60 secondes au plus. Un code de sortie non nul ignore l'exécution sans démarrer d'agent."
 }
