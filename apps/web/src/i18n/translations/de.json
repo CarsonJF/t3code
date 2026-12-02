@@ -22947,7 +22947,6 @@
   "868cf870dcb75675": "Beantwortet",
   "63db50d72e72da95": "Noch keine Begleiter",
   "017954af6e4e5255": "Kinder",
-  "50385e4a29e78714": "Externe Begleiter",
   "9bec74fe0017bac6": "Füge ihn unter Einstellungen → Externe Begleiter hinzu.",
   "d4a50d7c02a35383": "Dieser Begleiter ist nicht registriert",
   "27979116f8b1fcd8": "Gib dem Begleiter diesen Einrichtungscode. Er funktioniert einmal, innerhalb von zehn Minuten, und wird nicht erneut angezeigt.",
@@ -23232,16 +23231,6 @@
   "a4b207f9cc510102": "Preview finish",
   "c15e8b3c7a17f25d": "Choose the order of providers and which of their limits appear.",
   "75adf3c5863c0592": "Vor Änderungen fragen",
-  "91128d97e7f7dcd9": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " ungelesen"],
-        "other": [["count"], " ungelesen"]
-      }
-    ]
-  ],
   "ad8d57b60d4dd692": "Hidden while the thread is running.",
   "8566079a9b29c819": "Remaining",
   "966a37a10315a633": [
@@ -23491,6 +23480,49 @@
   ],
   "d6b78e759a045250": "Short",
   "532e7fdbaa98ed9b": "Content",
+  "e9d8228a3fbbfdc8": "Oben anheften",
+  "6a90cfa8f7a0c8b2": "Begleiter anheften",
+  "98304e95d4865598": "Benachrichtigungen einschalten",
+  "801e21fa5929625b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " mit Neuigkeiten"],
+        "other": [["count"], " mit Neuigkeiten"]
+      }
+    ]
+  ],
+  "b9257da65ef7153a": [["count"], " weitere: ", ["names"]],
+  "4c071a606319ed2d": "ausgewählt",
+  "00719f250618e841": [
+    ["name"],
+    ", ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " ungelesen"],
+        "other": [["count"], " ungelesen"]
+      }
+    ]
+  ],
+  "58defdfd09739811": "Öffnen",
+  "c21f5df9f1e9c46d": "Benachrichtigungen stummschalten",
+  "c1d0667eb8f090ab": "stummgeschaltet",
+  "9c8fdcaab9658f5c": "Alles ruhig",
+  "709c52f644d0a54d": "aus",
+  "6f983a6a14fb8040": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " Benachrichtigung"],
+        "other": [["count"], " Benachrichtigungen"]
+      }
+    ]
+  ],
+  "ce029cb8889e909d": [["name"], ", angeheftet, ", ["note"]],
   "60b223a4ed49fb07": "Der Schlüssel dieses Rechners hat sich geändert. Aktualisiere und vergleiche den Code erneut.",
   "93cd1976850fed52": ["Relay hat die Rechneranfrage abgelehnt (", ["reason"], ")."],
   "2bd26446508bc312": "Diese Rechneranfrage existiert nicht mehr.",

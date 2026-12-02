@@ -3,9 +3,8 @@ import { msg, T, useGT, useMessages, plural, part } from "gt-react";
 import { m } from "../i18n/messages";
 import { useSearchQueryHistoryStore } from "../searchQueryHistoryStore";
 import { attachSidebarTree } from "../lib/sidebarTree";
-import { TotsSidebarSection } from "./tots/TotsSidebarSection";
+import { SidebarRoster } from "./tots/SidebarRoster";
 import { NeedsYouSidebarSection } from "./needsYou/NeedsYouSidebarSection";
-import { ExternalCompanionsSidebarSection } from "./companions/ExternalCompanionsSidebarSection";
 import { useTots } from "../state/tots";
 import { type EnvironmentId, type ScopedProjectRef } from "@t3tools/contracts";
 import type { EnvironmentServerConfig } from "@t3tools/client-runtime/connection";
@@ -3580,8 +3579,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
               onClearSearch={clearThreadSearch}
             />
             <NeedsYouSidebarSection />
-            <TotsSidebarSection />
-            <ExternalCompanionsSidebarSection />
+            <SidebarRoster />
           </SidebarGroup>
         }
       >
