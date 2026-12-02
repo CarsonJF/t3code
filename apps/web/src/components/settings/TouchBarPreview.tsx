@@ -84,18 +84,18 @@ export function TouchBarPreview({
   const gt = useGT();
   const hiddenText =
     view.hidden === "disabled"
-      ? gt("The Touch Bar strip is off.")
+      ? gt`The Touch Bar strip is off.`
       : view.hidden === "noData"
-        ? gt("No provider reports usage limits yet.")
+        ? gt`No provider reports usage limits yet.`
         : view.hidden === "running"
-          ? gt("Hidden while the thread is running.")
+          ? gt`Hidden while the thread is running.`
           : view.hidden === "belowThreshold"
-            ? gt("Hidden until a limit passes the threshold.")
+            ? gt`Hidden until a limit passes the threshold.`
             : null;
   return (
     <div
       role="img"
-      aria-label={gt("Touch Bar preview")}
+      aria-label={gt`Touch Bar preview`}
       className="flex h-11 w-full items-center gap-2 overflow-x-auto rounded-lg px-3 text-sm leading-none whitespace-nowrap"
       style={{ backgroundColor: STRIP, color: LABEL }}
     >

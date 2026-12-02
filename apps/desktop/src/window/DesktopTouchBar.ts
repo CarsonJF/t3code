@@ -8,7 +8,6 @@ import {
 } from "@t3tools/shared/touchBar";
 import * as Electron from "electron";
 import { msg } from "gt-i18n";
-import type { MFunctionType } from "gt-i18n/types";
 
 import { m } from "../i18n/messages.ts";
 import { TOUCH_BAR_IMAGE_SCALE, touchBarBarPng } from "./TouchBarBarImage.ts";
@@ -19,18 +18,6 @@ const RUNNING_COLOR = "#34c759";
 const IDLE_COLOR = "#8e8e93";
 // Relative and absolute reset text change at most once a minute.
 const TICK_MS = 60_000;
-
-const resolve = ((message: string | null | undefined, options?: Record<string, unknown>) =>
-  typeof message !== "string"
-    ? message
-    : m(
-        message,
-        Object.fromEntries(
-          Object.entries(options ?? {}).flatMap(([key, value]) =>
-            key.startsWith("$") ? [] : [[key, String(value)]],
-          ),
-        ),
-      )) as MFunctionType;
 
 /** Holds the renderer's last state and redraws the main window's Touch Bar from it. */
 export function createTouchBarController(options: {
@@ -184,7 +171,7 @@ export function createTouchBarController(options: {
 
   function render() {
     if (!state || !window || window.isDestroyed()) return;
-    view = buildTouchBarView({ ...state, selectedDriver, now: now() }, resolve);
+    view = buildTouchBarView({ ...state, selectedDriver, now: now() }, m);
     // Callbacks close over the view, so an unchanged view keeps its native bar.
     const key = JSON.stringify(view);
     if (key !== drawnKey) {

@@ -1120,7 +1120,8 @@ export const layer = Layer.effect(
       });
       if (run === null || !ThreadManagementService.isTerminalRunStatus(run.status)) return null;
       const terminal = { ...run, status: run.status };
-      if (run.status === "completed") return { run: terminal, failure: null, joinedActiveRun: false };
+      if (run.status === "completed")
+        return { run: terminal, failure: null, joinedActiveRun: false };
       // Only the run's failed errors feed latestRootProviderFailure; a long-lived task
       // thread holds tens of thousands of items.
       const { turnItems, messages } = yield* threadManagement.getProjectThreadRecords(
