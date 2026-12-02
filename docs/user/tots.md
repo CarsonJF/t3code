@@ -77,7 +77,7 @@ A Tot is one conversation. Its project holds only its own thread, so Tots never 
 
 Each Tot remembers in its own folder. `MEMORY.md` holds short lines about you, your machines and projects, your preferences, decisions and work in flight; longer notes go in a `memory` folder beside it. The Tot reads it when a new thread starts and keeps it up to date as it learns. Ask a Tot what it remembers, or tell it to forget something. Home can read every Tot's memory.
 
-Open a Tot's memory from **Settings → Tots → Memory**, or right-click it in the sidebar. You can edit its files there. **Shared memory** shows what every Tot knows about you; it is read-only there.
+Open a Tot's memory from **Settings → Tots → Memory**. You can edit its files there. **Shared memory** shows what every Tot knows about you; it is read-only there.
 
 ### Nightly tidy-up
 
@@ -94,9 +94,11 @@ A Tot lives on one machine. To move it, open **Edit**, choose another machine un
 
 ## In the sidebar
 
-Tots sit under the search bar. Each row shows what the Tot is doing (working, needs you, failed, off) and a filled dot when it has replied since you last looked. Right-click a Tot to open, edit, open its memory, start fresh, turn it off or delete it. **Settings → Tots** holds the rest of their settings.
+Tots sit under the search bar as a roster. One pinned Tot or External Companion sits on top with a line saying whether anyone has news; the rest of your Tots share a dock of faces under it. Tots with news move to the front of the dock with a count, highest first; an off Tot is drawn faded. When the sidebar is too narrow, quiet Tots fold into a **+N** tile that lists them; a Tot with news is never folded away.
 
-Click the section header to fold the list; its count stays visible while folded. Drag a Tot onto another Tot to reorder the section. The order is saved on that device rather than on the server, so each device can arrange the list differently, and rearranging never moves a Tot between machines. Group chats share the section and stay below the Tots.
+Right-click a face, long-press it, or press Shift+F10 on it for **Pin to top**, **Mute notifications** and **Open**. Pinning swaps the pinned Tot back into the dock. Right-click the pinned face to mute it or to pin an External Companion instead. Muting hides that Tot's count and keeps it in its usual place; **Unmute notifications** in the same menu brings them back. With nothing pinned, Home is pinned. The pin, mutes and dock order are saved on that device. Arrow keys move between faces, and Enter opens one. Drag a face onto another to reorder the dock. Group chats are listed under the roster.
+
+A Tot's count is the **Needs you** items from its thread and the threads it launched, plus one for a reply you have not opened. Settings, memory, turning a Tot on or off and deleting it are in **Settings → Tots**.
 
 Turn on **Tot toasts** in Appearance settings to get a toast when a Tot replies, needs you or fails while you are in another thread.
 
