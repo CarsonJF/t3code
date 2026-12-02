@@ -322,13 +322,13 @@ function TotEditorForm(props: {
     <>
       {editing !== null ? null : (
         <ListSection
-          title={gt("Start from")}
-          footer={gt("A template's suggested routines are created paused.")}
+          title={gt`Start from`}
+          footer={gt`A template's suggested routines are created paused.`}
         >
           {TOT_TEMPLATES.map((entry) => (
             <ListChoiceRow
               key={entry.id}
-              label={entry.id === "blank" ? gt("Blank") : entry.name}
+              label={entry.id === "blank" ? gt`Blank` : entry.name}
               description={entry.description}
               selected={template?.id === entry.id}
               onPress={() => pickTemplate(entry.id)}
@@ -384,13 +384,10 @@ function TotEditorForm(props: {
       </ListSection>
 
       <ListSection
-        footer={gt(
-          "Around 03:30 a cheap model dedupes and condenses its {memory}. The previous copy is kept as {backup}.",
-          { memory: "MEMORY.md", backup: "MEMORY.md.pre-tidy" },
-        )}
+        footer={gt`Around 03:30 a cheap model dedupes and condenses its ${{ memory: "MEMORY.md" }}. The previous copy is kept as ${{ backup: "MEMORY.md.pre-tidy" }}.`}
       >
         <ListToggleRow
-          label={gt("Nightly memory tidy-up")}
+          label={gt`Nightly memory tidy-up`}
           value={memoryTidy}
           onValueChange={setMemoryTidy}
         />

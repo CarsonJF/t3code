@@ -206,7 +206,7 @@ function AccountRetryActions({
           disabled={pending}
           onClick={() => void retry(account.instanceId)}
         >
-          {gt("Retry on {account}", { account: account.label })}
+          {gt`Retry on ${{ account: account.label }}`}
         </InlineButton>
       ))}
     </span>

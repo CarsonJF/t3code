@@ -424,7 +424,7 @@ export function AppearanceSettingsPanel() {
           resetAction={
             settings.animateTotAvatars !== DEFAULT_UNIFIED_SETTINGS.animateTotAvatars ? (
               <SettingResetButton
-                ariaLabel={gt("Tot avatar animation")}
+                ariaLabel={gt`Tot avatar animation`}
                 onClick={() =>
                   updateSettings({ animateTotAvatars: DEFAULT_UNIFIED_SETTINGS.animateTotAvatars })
                 }
@@ -445,7 +445,7 @@ export function AppearanceSettingsPanel() {
           resetAction={
             settings.totThemeEffects !== DEFAULT_UNIFIED_SETTINGS.totThemeEffects ? (
               <SettingResetButton
-                ariaLabel={gt("theme effects")}
+                ariaLabel={gt`theme effects`}
                 onClick={() =>
                   updateSettings({ totThemeEffects: DEFAULT_UNIFIED_SETTINGS.totThemeEffects })
                 }
@@ -466,7 +466,7 @@ export function AppearanceSettingsPanel() {
           resetAction={
             settings.totToasts !== DEFAULT_UNIFIED_SETTINGS.totToasts ? (
               <SettingResetButton
-                ariaLabel={gt("Tot toasts")}
+                ariaLabel={gt`Tot toasts`}
                 onClick={() => updateSettings({ totToasts: DEFAULT_UNIFIED_SETTINGS.totToasts })}
               />
             ) : null
