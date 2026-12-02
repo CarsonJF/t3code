@@ -21,7 +21,7 @@ import {
   type TotTemplate,
 } from "@t3tools/contracts";
 import { findTotTemplate, TOT_TEMPLATES } from "@t3tools/shared/totTemplates";
-import { T, useGT } from "gt-react";
+import { T, useGT, plural, part } from "gt-react";
 import { useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 
@@ -319,13 +319,13 @@ function TotEditorDialog(props: { readonly target: TotEditorTarget }) {
                     }}
                   >
                     <SelectTrigger size="sm" id="tot-template">
-                      <SelectValue>{template?.name ?? gt("Choose a template")}</SelectValue>
+                      <SelectValue>{template?.name ?? gt`Choose a template`}</SelectValue>
                     </SelectTrigger>
                     <SelectPopup alignItemWithTrigger={false}>
                       {TOT_TEMPLATES.map((entry) => (
                         <SelectItem key={entry.id} value={entry.id}>
                           <span className="flex flex-col">
-                            <span>{entry.id === "blank" ? gt("Blank") : entry.name}</span>
+                            <span>{entry.id === "blank" ? gt`Blank` : entry.name}</span>
                             <span className="text-muted-foreground text-xs">
                               {entry.description}
                             </span>
@@ -336,10 +336,7 @@ function TotEditorDialog(props: { readonly target: TotEditorTarget }) {
                   </Select>
                   {template !== undefined && template.scheduledTasks.length > 0 ? (
                     <p className="text-muted-foreground text-xs">
-                      {gt(
-                        "Adds {count, plural, =1 {a suggested routine} other {{count} suggested routines}}, paused. Turn them on in Settings → Scheduled tasks.",
-                        { count: template.scheduledTasks.length },
-                      )}
+                      {gt`Adds ${plural({ count: template.scheduledTasks.length }, { "=1": "a suggested routine", other: part`${{ count: template.scheduledTasks.length }} suggested routines` })}, paused. Turn them on in Settings → Scheduled tasks.`}
                     </p>
                   ) : null}
                 </div>

@@ -66,7 +66,7 @@ function ConnectedTotMemoryTidySettings(props: { readonly environmentId: Environ
     if (reason) {
       toastManager.add({
         type: "error",
-        title: gt("Tidy-up model not saved"),
+        title: gt`Tidy-up model not saved`,
         description: reason,
       });
       return;
@@ -82,23 +82,21 @@ function ConnectedTotMemoryTidySettings(props: { readonly environmentId: Environ
     if (bytes === null) {
       toastManager.add({
         type: "error",
-        title: gt("Size cap not saved"),
-        description: gt("Enter whole kilobytes from 1 to 256."),
+        title: gt`Size cap not saved`,
+        description: gt`Enter whole kilobytes from 1 to 256.`,
       });
       return;
     }
     if (bytes !== settings.totMemoryTidyMaxBytes) updateSettings({ totMemoryTidyMaxBytes: bytes });
   };
   return (
-    <SettingsSection title={gt("Memory tidy-up")}>
+    <SettingsSection title={gt`Memory tidy-up`}>
       <SettingsRow
         serverScoped
         settingKeys={["totMemoryTidyModelSelection"]}
         {...setting("tot-memory-tidy-model")}
-        title={gt("Tidy-up model")}
-        description={gt(
-          "Model for each Tot's nightly memory tidy-up. A cheap one is enough. When off, use this environment's text generation model.",
-        )}
+        title={gt`Tidy-up model`}
+        description={gt`Model for each Tot's nightly memory tidy-up. A cheap one is enough. When off, use this environment's text generation model.`}
         control={
           <div className="flex min-w-0 flex-wrap items-center gap-2 @min-[32rem]/settings-row:justify-end">
             {dedicated && hasProvider && instanceEntry ? (
@@ -143,7 +141,7 @@ function ConnectedTotMemoryTidySettings(props: { readonly environmentId: Environ
                     : null,
                 })
               }
-              aria-label={gt("Use a separate tidy-up model")}
+              aria-label={gt`Use a separate tidy-up model`}
             />
           </div>
         }
@@ -152,11 +150,8 @@ function ConnectedTotMemoryTidySettings(props: { readonly environmentId: Environ
         serverScoped
         settingKeys={["totMemoryTidyMaxBytes"]}
         {...setting("tot-memory-tidy-size")}
-        title={gt("Memory size cap")}
-        description={gt(
-          "A tidy-up keeps each Tot's {memory} under this size and moves older lines to dated logs.",
-          { memory: "MEMORY.md" },
-        )}
+        title={gt`Memory size cap`}
+        description={gt`A tidy-up keeps each Tot's ${{ memory: "MEMORY.md" }} under this size and moves older lines to dated logs.`}
         control={
           <div className="flex items-center gap-2">
             <Input
@@ -165,7 +160,7 @@ function ConnectedTotMemoryTidySettings(props: { readonly environmentId: Environ
               min={1}
               max={256}
               className="w-24"
-              aria-label={gt("Memory size cap in kilobytes")}
+              aria-label={gt`Memory size cap in kilobytes`}
               value={sizeDraft ?? savedKb}
               onChange={(event) => setSizeDraft(event.target.value)}
               onBlur={commitSize}
