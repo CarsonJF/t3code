@@ -782,16 +782,10 @@ export function summarizeT3ToolCalls(
       const count = selected.length;
       label = done
         ? resolve(
-            msg(
-              "{count, plural, one {Checked thread groups {count} time} other {Checked thread groups {count} times}}",
-              { count },
-            ),
+            msg`${plural({ count }, { one: part`Checked thread groups ${{ count }} time`, other: part`Checked thread groups ${{ count }} times` })}`,
           )
         : resolve(
-            msg(
-              "{count, plural, one {Tried to check thread groups {count} time} other {Tried to check thread groups {count} times}}",
-              { count },
-            ),
+            msg`${plural({ count }, { one: part`Tried to check thread groups ${{ count }} time`, other: part`Tried to check thread groups ${{ count }} times` })}`,
           );
       break;
     }
@@ -799,16 +793,10 @@ export function summarizeT3ToolCalls(
       const count = selected.length;
       label = done
         ? resolve(
-            msg(
-              "{count, plural, one {Updated thread groups {count} time} other {Updated thread groups {count} times}}",
-              { count },
-            ),
+            msg`${plural({ count }, { one: part`Updated thread groups ${{ count }} time`, other: part`Updated thread groups ${{ count }} times` })}`,
           )
         : resolve(
-            msg(
-              "{count, plural, one {Tried to update thread groups {count} time} other {Tried to update thread groups {count} times}}",
-              { count },
-            ),
+            msg`${plural({ count }, { one: part`Tried to update thread groups ${{ count }} time`, other: part`Tried to update thread groups ${{ count }} times` })}`,
           );
       break;
     }

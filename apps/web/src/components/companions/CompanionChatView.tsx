@@ -169,7 +169,7 @@ function ConnectedChat(props: {
         cursor: page.value.nextCursor,
       });
     } else if (!isAtomCommandInterrupted(page)) {
-      reportFailure(gt("Could not load older messages"), page);
+      reportFailure(gt`Could not load older messages`, page);
     }
   };
   return (
@@ -565,7 +565,7 @@ function Composer(props: {
       setText("");
       setClientMessageId(randomUUID());
     } else if (!isAtomCommandInterrupted(result)) {
-      reportFailure(gt("Could not send the message"), result);
+      reportFailure(gt`Could not send the message`, result);
     }
   };
   const onKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
@@ -589,8 +589,8 @@ function Composer(props: {
           value={text}
           rows={2}
           disabled={!canSend}
-          aria-label={gt("Message {name}", { name: props.name })}
-          placeholder={gt("Message {name}", { name: props.name })}
+          aria-label={gt`Message ${{ name: props.name }}`}
+          placeholder={gt`Message ${{ name: props.name }}`}
           onChange={(event) => {
             setText(event.target.value);
           }}
@@ -600,7 +600,7 @@ function Composer(props: {
           type="submit"
           size="icon"
           disabled={!canSend || sending || text.trim() === ""}
-          aria-label={gt("Send")}
+          aria-label={gt`Send`}
         >
           <SendIcon />
         </Button>

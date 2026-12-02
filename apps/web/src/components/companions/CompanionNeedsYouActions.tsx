@@ -44,7 +44,7 @@ export function CompanionNeedsYouActions(props: {
     const error = squashAtomCommandFailure(result);
     toastManager.add({
       type: "error",
-      title: gt("Could not send the answer"),
+      title: gt`Could not send the answer`,
       description: error instanceof Error ? error.message : String(error),
     });
   };
@@ -96,8 +96,8 @@ export function CompanionNeedsYouActions(props: {
           size="sm"
           value={answer}
           disabled={disabled}
-          aria-label={gt("Your answer")}
-          placeholder={gt("Type an answer")}
+          aria-label={gt`Your answer`}
+          placeholder={gt`Type an answer`}
           onChange={(event) => setAnswer(event.target.value)}
         />
         <Button size="compact" type="submit" disabled={disabled || answer.trim() === ""}>
