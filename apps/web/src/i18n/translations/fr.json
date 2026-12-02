@@ -11802,20 +11802,6 @@
   "2809aeaf6482b9b8": "Votre réponse",
   "a7a134dc8f88fe27": "Saisissez une réponse",
   "f1e5c1be1ac92361": "Approuver",
-  "91128d97e7f7dcd9": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " non lu"],
-        "other": [["count"], " non lus"]
-      }
-    ]
-  ],
-  "829ef7e899dc712e": "Enfants",
-  "1deb1e5025dd8d90": "Compagnons externes",
-  "017954af6e4e5255": "Enfants",
-  "50385e4a29e78714": "Compagnons externes",
   "98d972592024c01a": "Impossible d’ouvrir le lien",
   "66c2203e8ec53f5e": "Impossible d’ajouter le backend",
   "54012076139dd46f": "Échec de l’ajout du backend.",
@@ -21088,6 +21074,7 @@
   "c1d65ff684515b18": "Tâches planifiées",
   "ab50ee218c21bf5d": "Tots",
   "30547efef3c01237": "Avatar library",
+  "1deb1e5025dd8d90": "Compagnons externes",
   "d539069ef50b4453": "Gestion de versions et tickets",
   "e3c934558953f8ae": "Partage et accès",
   "cb42df13dee0dc91": "Secrets",
@@ -21957,6 +21944,51 @@
     " depuis le bouton de mise à jour."
   ],
   "9e415f0ae5ad30e1": "Mise à jour du fournisseur interrompue",
+  "9c8fdcaab9658f5c": "Tout est calme",
+  "801e21fa5929625b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " avec du nouveau"],
+        "other": [["count"], " avec du nouveau"]
+      }
+    ]
+  ],
+  "ce029cb8889e909d": [["name"], ", épinglé, ", ["note"]],
+  "6f983a6a14fb8040": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " notification"],
+        "other": [["count"], " notifications"]
+      }
+    ]
+  ],
+  "4c071a606319ed2d": "sélectionné",
+  "709c52f644d0a54d": "éteint",
+  "c1d0667eb8f090ab": "en sourdine",
+  "b9257da65ef7153a": [["count"], " de plus : ", ["names"]],
+  "829ef7e899dc712e": "Enfants",
+  "00719f250618e841": [
+    ["name"],
+    ", ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " non lu"],
+        "other": [["count"], " non lus"]
+      }
+    ]
+  ],
+  "017954af6e4e5255": "Enfants",
+  "e9d8228a3fbbfdc8": "Épingler en haut",
+  "98304e95d4865598": "Réactiver les notifications",
+  "c21f5df9f1e9c46d": "Couper les notifications",
+  "58defdfd09739811": "Ouvrir",
+  "6a90cfa8f7a0c8b2": "Épingler un compagnon",
   "40a8bee627d714a7": "Choisir un modèle",
   "09a5ad4c943f61f5": "Vide",
   "93829906c018fb71": [
