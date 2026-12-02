@@ -11872,20 +11872,6 @@
   "2809aeaf6482b9b8": "Deine Antwort",
   "a7a134dc8f88fe27": "Antwort eingeben",
   "f1e5c1be1ac92361": "Genehmigen",
-  "91128d97e7f7dcd9": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " ungelesen"],
-        "other": [["count"], " ungelesen"]
-      }
-    ]
-  ],
-  "829ef7e899dc712e": "Kinder",
-  "1deb1e5025dd8d90": "Externe Begleiter",
-  "017954af6e4e5255": "Kinder",
-  "50385e4a29e78714": "Externe Begleiter",
   "98d972592024c01a": "Der Link konnte nicht geöffnet werden",
   "66c2203e8ec53f5e": "Backend konnte nicht hinzugefügt werden",
   "54012076139dd46f": "Backend konnte nicht hinzugefügt werden.",
@@ -21073,6 +21059,7 @@
   "c1d65ff684515b18": "Geplante Aufgaben",
   "ab50ee218c21bf5d": "Tots",
   "30547efef3c01237": "Avatar library",
+  "1deb1e5025dd8d90": "Externe Begleiter",
   "d539069ef50b4453": "Versionskontrolle & Issues",
   "e3c934558953f8ae": "Freigabe & Zugriff",
   "cb42df13dee0dc91": "Geheimnisse",
@@ -21956,6 +21943,51 @@
     " erneut über die Update-Schaltfläche."
   ],
   "9e415f0ae5ad30e1": "Anbieter-Update unterbrochen",
+  "9c8fdcaab9658f5c": "Alles ruhig",
+  "801e21fa5929625b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " mit Neuigkeiten"],
+        "other": [["count"], " mit Neuigkeiten"]
+      }
+    ]
+  ],
+  "ce029cb8889e909d": [["name"], ", angeheftet, ", ["note"]],
+  "6f983a6a14fb8040": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " Benachrichtigung"],
+        "other": [["count"], " Benachrichtigungen"]
+      }
+    ]
+  ],
+  "4c071a606319ed2d": "ausgewählt",
+  "709c52f644d0a54d": "aus",
+  "c1d0667eb8f090ab": "stummgeschaltet",
+  "b9257da65ef7153a": [["count"], " weitere: ", ["names"]],
+  "829ef7e899dc712e": "Kinder",
+  "00719f250618e841": [
+    ["name"],
+    ", ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " ungelesen"],
+        "other": [["count"], " ungelesen"]
+      }
+    ]
+  ],
+  "017954af6e4e5255": "Kinder",
+  "e9d8228a3fbbfdc8": "Oben anheften",
+  "98304e95d4865598": "Benachrichtigungen einschalten",
+  "c21f5df9f1e9c46d": "Benachrichtigungen stummschalten",
+  "58defdfd09739811": "Öffnen",
+  "6a90cfa8f7a0c8b2": "Begleiter anheften",
   "40a8bee627d714a7": "Vorlage wählen",
   "09a5ad4c943f61f5": "Leer",
   "93829906c018fb71": [
