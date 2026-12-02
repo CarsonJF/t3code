@@ -13531,44 +13531,86 @@
   "24acaf6376f08666": ["Tema ", ["theme"]],
   "fc81bc22e1922b68": ["Apariencia ", ["mode"]],
   "8d545d54c0a9e950": "Oculta los comandos, ediciones y búsquedas que ejecutan los agentes. Ocultar las correctas mantiene los fallos. Zen solo muestra las respuestas finales. Las aprobaciones, preguntas y errores siempre se muestran.",
-  "f68ebd9661469c87": "Tell it what you want done. It starts, watches and answers the threads in its scope for you.",
-  "8810d0d4f6034375": "Running",
-  "c900815e1a139742": "Tots",
-  "bf46f2af2d5cc173": "{count, plural, one {Checked thread groups {count} time} other {Checked thread groups {count} times}}",
-  "2d6c8f24c6b2262d": "{count, plural, one {Tried to update thread groups {count} time} other {Tried to update thread groups {count} times}}",
-  "4ce03694e870b0de": "W",
-  "181021e1c877777a": "{count, plural, one {Updated thread groups {count} time} other {Updated thread groups {count} times}}",
-  "6fb4edd760679da7": "S",
-  "267bd2982a153996": "Deleted group",
-  "b237c0cbf553bd58": "{count, plural, one {Tried to check thread groups {count} time} other {Tried to check thread groups {count} times}}",
-  "a7a5e6d4db8f4e6d": "M",
-  "c89f9a3e9e89efc0": "Idle",
-  "c460b71d67ca48af": "Introduce minutos enteros de 0 a {max}, o déjalo vacío.",
-  "f1d077b23b6f98cc": "Comando de shell opcional",
-  "8ca0ed2936c6f7bb": "Omitida (comprobación previa)",
-  "43fe3696205a7dcd": "Necesita una tarea con acceso completo",
-  "2db247c57d9f0085": "{label}: {detail}",
-  "e40e6d4ec89b5365": "Predeterminado",
-  "25bdaed653d3d2c3": "Las rutinas sugeridas de una plantilla se crean en pausa.",
-  "08a88c17c1b27751": "Omitida (ejecución perdida)",
   "c0e9384b86cdbf37": "Se ejecuta en la carpeta del proyecto antes de cada ejecución programada, durante 60 segundos como máximo. Una salida distinta de cero omite la ejecución sin iniciar un agente.",
-  "f9454e5383f18094": "Comando de comprobación previa",
-  "21e2cabc339e6ee1": "Margen para ejecuciones perdidas (minutos)",
-  "fc72809a59128290": "En blanco",
-  "03732d87be62dd2a": "Empezar desde",
-  "4b3694d90784a5be": "Limpieza nocturna de memoria",
-  "6eb33caef72a98a1": "Hacia las 03:30 un modelo económico elimina duplicados y condensa su {memory}. La copia anterior se guarda como {backup}.",
-  "61f41d071cbfb786": "Omitida",
-  "5781cb3bcb8fedb8": "Margen de ejecución perdida no válido",
-  "8b84d7ff5492dd87": "Aún no hay revisiones.",
-  "94c00ff3d1c9116e": "Echar un vistazo",
-  "deeeb2f9f7e0f73e": "Qué revisar",
-  "43ed1e8b6f94d851": "Última revisión: ok, {time}",
-  "8f71572fc417cde3": "El proveedor de este Tot no puede mantener la revisión en solo lectura. Elige un modelo de Codex o Claude.",
-  "cd79fe8de4c658c9": "Activa el Tot una vez para configurar su revisión.",
-  "bc1a710d973c4857": "La última revisión necesita atención: {findings}",
-  "e5cc1c6a5c6457cf": "Una revisión de solo lectura programada; el servidor rechaza cualquier cambio. No dice nada si todo va bien. Cambia su programación y comprobación previa en escritorio o web.",
-  "f4e1531edae9a180": "Qué revisar, como el CI del fork o el estado de los contenedores",
+  "156fbf581624b24e": ["Última revisión: ok, ", ["time"]],
+  "818bb813d9a71176": "Comando de shell opcional",
+  "bbf1fa931618e2bd": "Omitida",
+  "6e3e3d47fd31911d": ["La última revisión necesita atención: ", ["findings"]],
+  "70acc2341681c4d1": "Una revisión de solo lectura programada; el servidor rechaza cualquier cambio. No dice nada si todo va bien. Cambia su programación y comprobación previa en escritorio o web.",
+  "ac18bc14f8f6d59c": "Omitida (ejecución perdida)",
+  "2313bb30fa3571d4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to update thread groups ", ["count"], " time"],
+        "other": ["Tried to update thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "85d7aae6c9320059": "Qué revisar, como el CI del fork o el estado de los contenedores",
+  "8f884f76c9a89ee7": "Empezar desde",
+  "d85142f35d440007": "Necesita una tarea con acceso completo",
+  "c32c07a3bfa9a9b0": "En ejecución",
+  "9e77f06708a4bb40": "Tots",
+  "b9cb7142951621d0": [["label"], ": ", ["detail"]],
+  "0933de0aef7789b9": "Inactivo",
+  "208e762058ec13fd": "Tell it what you want done. It starts, watches and answers the threads in its scope for you.",
+  "36b0308f57859634": [
+    "Hacia las 03:30 un modelo económico elimina duplicados y condensa su ",
+    ["memory"],
+    ". La copia anterior se guarda como ",
+    ["backup"],
+    "."
+  ],
+  "3d6dc93f8b1bb029": "M",
+  "a6db0dc954940163": "Las rutinas sugeridas de una plantilla se crean en pausa.",
+  "95c227def55c45fc": "Deleted group",
+  "755a334601a4c263": "Qué revisar",
+  "d0f3b81a25aedc24": "Omitida (comprobación previa)",
+  "83519732e6149065": "Margen para ejecuciones perdidas (minutos)",
+  "0dd2dfaa21365025": ["Introduce minutos enteros de 0 a ", ["max"], ", o déjalo vacío."],
+  "56a44ac11612ff45": "S",
+  "8dccbaabff13d49b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to check thread groups ", ["count"], " time"],
+        "other": ["Tried to check thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "bfe26ebd9eb97d4f": "Predeterminado",
+  "c335a22bda15f0ed": "W",
+  "23837718fb242737": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Checked thread groups ", ["count"], " time"],
+        "other": ["Checked thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "09a5ad4c943f61f5": "En blanco",
+  "c5ffc0c68649287f": "Limpieza nocturna de memoria",
+  "b3b8cf16203d87ec": "Comando de comprobación previa",
+  "10ff0c7e170c5541": "Activa el Tot una vez para configurar su revisión.",
+  "e467b0d770ffeaf4": "Aún no hay revisiones.",
+  "5c7cdf719f6b39f4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Updated thread groups ", ["count"], " time"],
+        "other": ["Updated thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "cae7184feb323b7f": "Margen de ejecución perdida no válido",
+  "57d579f41159af8f": "Echar un vistazo",
+  "50bc0f8005903b3b": "El proveedor de este Tot no puede mantener la revisión en solo lectura. Elige un modelo de Codex o Claude.",
   "206e7ded56e57bd0": "Guardado en Fotos",
   "3ddbe29369a0f958": "El video es demasiado grande para compartirlo como archivo",
   "83eb023509d8d7e6": "Los videos de más de 50 MB no se pueden compartir directamente. Guárdalo en Fotos o comparte un enlace temporal (los destinatarios deben poder acceder a este servidor).",

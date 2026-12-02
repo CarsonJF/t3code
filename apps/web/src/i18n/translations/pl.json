@@ -10524,7 +10524,6 @@
   "8af18b4dc099e213": ["Język kodu: ", ["language"]],
   "62e73a0258ffec13": "Szukaj języków",
   "71d8b593668d2106": "Brak pasujących języków.",
-  "f7801b67d901b54d": "Pliki i foldery",
   "a1959ad320a84f28": "Polecenia",
   "3625049ca3119da9": "Umiejętności",
   "8f8e68974908693e": "Aplikacja",
@@ -10540,7 +10539,6 @@
   "6f176bfd1cc995af": "Dostawca",
   "a0723eefb9a880c7": "Umiejętność dostawcy",
   "cd358c393d027b01": "Nie znaleziono umiejętności. Wpisz /, aby przeglądać polecenia dostawcy.",
-  "9b58ae686ab3c847": "Brak pasujących plików lub folderów.",
   "c073826b4a985c97": "Brak pasującego polecenia.",
   "4d6e99a8f2d89906": "Otwórz ustawienia dostawcy",
   "4a2910e1cc245da8": "Brak dostępnego dostawcy",
@@ -11166,8 +11164,6 @@
   ],
   "d951cb8c12ccd52e": "Otwórz w…",
   "88c91fd12cf0f7d7": "Wybierz edytor",
-  "cdda050d769e26c1": "Przełącz panel szczegółów wątku",
-  "635f510f4af6bde9": ["Przełącz szczegóły wątku (", ["shortcut"], ")"],
   "5dbd0ec36daececc": "Przełącz szczegóły wątku",
   "767a05d136c8f38e": ["Przełącz panel terminala (", ["shortcut"], ")"],
   "9d058a18b3bf4322": "Przełącz panel terminala",
@@ -19283,7 +19279,6 @@
   "226f216d4807b637": "Własny emoji",
   "38961df1c9b91935": "Wklej emoji",
   "19fd1473d84aba97": "Wybierz ikonę projektu",
-  "c2bc67f3ce7ee110": "Wybierz ikonę, emoji lub monogram.",
   "9aea02b654162049": "Ikony",
   "78f6d1e1dbb5b986": "Emoji",
   "094ddd39c2536c8d": "Monogram",
@@ -24470,6 +24465,598 @@
   "6d7f7e9d1c304fbf": "Przewodnik przeglądu nie powiódł się",
   "3c0251c48f1b09b1": "Otwórz przewodnik",
   "f105ebba00bd4f07": "Nie udało się rozpocząć przewodnika przeglądu",
+  "972334b269bdd611": "Skompaktuj",
+  "57d8044d716d2202": "Last used",
+  "9cce47a15f0e2871": "Switch providers with",
+  "734288b5d7fc06ee": ["Apply to ", ["tot"]],
+  "020eeb5c117bb195": "Warning at",
+  "61cea1f52e767af9": "Limit labels",
+  "eb87c5770106c85e": [
+    "A tidy-up keeps each Tot's ",
+    ["memory"],
+    " under this size and moves older lines to dated logs."
+  ],
+  "7c5a3071fb7d9f14": "Nothing needs you",
+  "bbf1fa931618e2bd": "Pominięte",
+  "ed6b9af42dd51f47": "Memory size cap in kilobytes",
+  "973cd66b28c72d40": "Notification volume",
+  "da8630c16ab3d853": "A pink fairy with butterfly wings",
+  "63524f84ce8d2e85": "Could not issue the grant",
+  "a400c4040bb2a105": "Zatwierdzenie",
+  "78232a219860fb84": "Tidy-up model",
+  "9984b2fd1af5909d": "Bar style",
+  "4423bae42ab0ab6c": "tot memory tidy size limit kilobytes",
+  "35d8b050770731d9": "Look around",
+  "a7a134dc8f88fe27": "Type an answer",
+  "74202565bb77aaf0": "Connect an environment to manage its companions.",
+  "63db50d72e72da95": "No companions yet",
+  "1b8929dac0c2fc81": "It may have been deleted or moved to another machine.",
+  "ac18bc14f8f6d59c": "Skipped (missed run)",
+  "275f1f90a16b885a": "Could not revert the tidy-up",
+  "182049c015041be2": "Otwórz ponownie",
+  "2a744d15d0f1e5c1": "Warning at percent used",
+  "8f1a3dd56f4ff902": "Every (hours)",
+  "27979116f8b1fcd8": "Give the companion this setup code. It works once, within ten minutes, and is not shown again.",
+  "12afa5688902cade": "Companion id or client name",
+  "d5002f56848f157d": [
+    "Connect this app to ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " to retry on another account here, or open the thread there."
+  ],
+  "5e9f24d255c0b27b": [
+    "Snoozed and dismissed (",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ")"
+  ],
+  "3f98b81cb887fa54": "Cancelled",
+  "35719f30ecf3fbe3": "Model for Describe a shape. A capable but inexpensive one is enough. When off, use this environment's text generation model.",
+  "a375dcd0b23c850d": "Podgląd",
+  "2713e2918ae87fcc": "Work",
+  "dbb3c96e8bba4f00": "Discord user",
+  "b7465cfca29a0fca": "Płaski",
+  "2b3c8a1a47da02e5": "Webhook task id",
+  "09b910ec70f5ee9e": "Agent services you run elsewhere that speak External Companion Protocol v1. This server talks to them, so their tokens stay here.",
+  "f7ac5250636f5042": "Mentions",
+  "77ada50f836c7878": "Suggested",
+  "cbdae45cd8fd313a": "No Tots to apply to",
+  "3974a1c8d27fb8b9": "Load older messages",
+  "809f11dc4cfc556d": "Saved on this device right away.",
+  "1df56d17af3d818b": "Mine",
+  "7982df88795fbe87": "MCP grant",
+  "74f2628d9930a092": "Planned",
+  "420495e182c8f41c": ["Message ", ["name"]],
+  "b83adb76ddd5f29a": "Show the strip only once some limit is above this percent used.",
+  "e7e9762bbb8514c4": "Precheck (optional)",
+  "4ae4ab965e202adf": "Companion theme CSS",
+  "2313bb30fa3571d4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to update thread groups ", ["count"], " time"],
+        "other": ["Tried to update thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "c08123355dd1b5d8": "Show usage limits on the Touch Bar",
+  "1d448c24b9cd71a3": "Custom image",
+  "a7cd2f60607d45f4": "It leaves this environment's library. A Tot still wearing it draws the default figure instead. Export it first to keep a copy.",
+  "140814450d008943": ["Nightly memory tidy-up for ", ["name"]],
+  "2ab5056dcb3a21f5": "Save Look around",
+  "b5722bb64bc9aa28": "Tapping a limit",
+  "a946e3e37782c1f5": [
+    "Retry on ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "03efb826532aa02f": "Show provider name",
+  "1deb1e5025dd8d90": "External Companions",
+  "c188e6e658aae085": "macbook pro touch bar usage limits strip control",
+  "0ad30213d6758ba9": "Waiting",
+  "cb8a06cc1b36d11b": "Touch Bar preview",
+  "c6c9c9593855446a": "Critical color",
+  "c7544b1b91c150cf": "Used",
+  "ac6ced84f04c5423": "Enter both times as HH:MM, or leave both empty for any time.",
+  "c212287c24040f04": "A precheck runs a shell command, so it needs a full-access task.",
+  "c6a664086b4d1c6f": "Show thread status",
+  "ea0097edaa06817b": "Weekdays only",
+  "c2dda9742f452914": "The Touch Bar strip is off.",
+  "262bf3d8c7cc46d9": "Themed",
+  "4e856401b998933c": "Add a companion",
+  "1fdab356037b6b95": "Shows the next provider",
+  "60a079084257d23e": "Compact Touch Bar",
+  "ce68d284623646c0": "Effect",
+  "652118d78a932e2a": "Issue setup code",
+  "952e7f18503bf0c4": "Check CI on the fork, stale PRs, container health",
+  "33048ce8b440de62": [
+    "Remove ",
+    ["name"],
+    "?\nIts token is forgotten; add it again to reconnect."
+  ],
+  "1c2c15a1c72cc65b": "Size cap not saved",
+  "9b20df3e21a3d401": "Zmień nazwę",
+  "b4949a7024aeaef2": "Both",
+  "6b693e900871fa78": "Use the theme's accent color below the warning threshold.",
+  "8b479c9f1ead0a51": "Could not send the decision",
+  "b2a5f93b70e1aff9": [
+    "See all ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "0933de0aef7789b9": "Idle",
+  "a3b9c31d3c5027a9": "Bar width",
+  "ed6b911ec2f98c49": "Enter a whole number of hours, at least 1.",
+  "38471ca863666a5c": "Percent used where a limit turns to the critical color.",
+  "40e0c7efbd4045d3": "Runs in the sandboxed effect layer over the conversation; not here.",
+  "f4b351b7716bc741": [
+    "Rename ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "d4a50d7c02a35383": "This companion is not registered",
+  "9c0716c87ecbf161": "Save to library",
+  "620cdaf90a77beeb": [
+    ["machine"],
+    ". Moving starts a new thread on the other machine and brings its memory along."
+  ],
+  "c370b980bd5bff9d": ["Could not update ", ["tot"]],
+  "31391221849533b5": "To",
+  "3b164b0430f9203a": "tot face open bot figure shape theme describe import export",
+  "24682ef64d010f0d": "Preview with your current limits, as if a thread were running.",
+  "adf5eb437f367152": "Approvals, questions and failed runs from every Tot, companion and linked machine show up here.",
+  "eb87f0e6ce7fe455": "Swipe (scrubber)",
+  "7a8677489fabed40": "Token endpoint:",
+  "0edf36485da05b1e": ["Could not update ", ["title"]],
+  "090ae1c0253f99c3": "Between",
+  "f4f70c2edcacbeee": [
+    "No messages with ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " yet."
+  ],
+  "f167618b6b15e74e": [
+    "MCP grant for ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "b31b6e5c51b54177": "Describe a face",
+  "9bd31b8911a11607": "Bring back",
+  "3d6dc93f8b1bb029": "M",
+  "ae5612aca359d787": "Ask before acting",
+  "00b5a5174c190c9a": "Accept edits",
+  "89b9b99b47f4d85b": "New thread button",
+  "34b53aaa3965cd3a": "Could not load older messages",
+  "846015271eaddd38": ["Ask ", ["name"], " to design its own face…"],
+  "746f715a84f38823": "Match theme accent",
+  "e5f1458adf88e1d8": "Asked. Its design shows up below when it answers.",
+  "8ec25c36f5836bb2": "Reverting…",
+  "be96337ea65fe95c": ["Retry on ", ["account"]],
+  "c70ff4e12644c733": [["label"], " panel"],
+  "5c46a49040e096a0": [
+    "Delete ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "?"
+  ],
+  "05c315b2aeaf837c": "For four hours",
+  "dbb9037afdecdce9": "Pełne",
+  "80ade215a16e4c29": "Face themes",
+  "2b41f662374bc4ac": "Percent shown",
+  "f414a262d92484df": "Start fresh",
+  "8dccbaabff13d49b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to check thread groups ", ["count"], " time"],
+        "other": ["Tried to check thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "6e96ce482c3d701e": "Odrzucone",
+  "7a572d6ed06b8ba1": "Same as the project",
+  "a6b7d9df094eb2f8": "Add companion",
+  "ea90601131f798e0": "Remove caller",
+  "23837718fb242737": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Checked thread groups ", ["count"], " time"],
+        "other": ["Checked thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "1a0874e4533e0da7": "Cycle providers",
+  "a5308c71ef7d2f7f": "Relative (3h)",
+  "d8cd3f411858501d": "Follow the focused thread",
+  "508d3945d6f62b00": "Ukryte",
+  "39068f8c106a7a76": "Library section",
+  "a7ecf0ead2942b8d": "CSS",
+  "b9c4fa741561b5f4": "Clear theme",
+  "dca6d357a704c070": [
+    "A read-only sweep on a schedule. It can read files, run read-only commands and use T3 Code's read tools; the server refuses every change. It stays quiet when everything is fine and tells ",
+    ["name"],
+    " when something needs attention."
+  ],
+  "09a5ad4c943f61f5": "Blank",
+  "f9f97c6b9f1286f3": [["tot"], " now uses ", ["name"]],
+  "cd21c76abe888449": "Edit companion",
+  "2ac68b6da5c86403": "Until tomorrow morning",
+  "ecb14ba2750c5b22": "Providers and limits",
+  "017954af6e4e5255": "Children",
+  "551d4e475f77c199": "Memory size cap",
+  "dc99153b08bdaa53": "Trusted by default",
+  "04399c533a5c7499": ["In points, from ", ["min"], " to ", ["max"], "."],
+  "442583dccc36acaa": "Touch Bar",
+  "e3393ba179abd6cf": "companion agent service bearer token mcp grant children",
+  "faf65b94cc0bbb35": "Could not save the shape",
+  "b3b8cf16203d87ec": "Precheck command",
+  "4e4e02dbf9ef2a97": "Designing…",
+  "ad332220568a37a5": "Designing shapes",
+  "a299fb19caea288d": "Extras",
+  "b3b3b7b5d5451305": [
+    "Around 03:30 a cheap model dedupes and condenses its ",
+    ["memory"],
+    ", keeping lines you deleted out. The previous copy is kept as ",
+    ["backup"],
+    " and the diff in ",
+    ["diff"],
+    "."
+  ],
+  "1a5d65832fb5c365": "Thread id",
+  "096a81c65c602d80": "Gotowe",
+  "11ff1c84a8ab14fe": "Could not bring it back",
+  "b90bdbf5c6672fec": "Delete…",
+  "3f34f3d4c07edf3f": "Discord user id",
+  "f1b9cd7aa1122757": "Percent used where a limit turns to the warning color.",
+  "fcd7a7dff413f3ff": "describe a shape avatar figure model",
+  "d9829ff416cd9e16": "Could not send the message",
+  "829ef7e899dc712e": "Children",
+  "3f71baf70aad6a38": "T3 reads its manifest from the base URL and sends the token as a bearer token.",
+  "5c7cdf719f6b39f4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Updated thread groups ", ["count"], " time"],
+        "other": ["Updated thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "cae7184feb323b7f": "Invalid missed-run grace",
+  "b3c8e21b5dfc586d": "Open companion",
+  "868cf870dcb75675": "Answered",
+  "7230018479b32834": "Webhook",
+  "9c676fe6dc3b1857": "Shape model",
+  "2f73fb93ee16e015": "Token",
+  "d091099a0d9420a1": ["Imported ", ["name"]],
+  "1c8be299506c5480": "Show the next provider every few seconds.",
+  "e5e5604e7599933a": "Seconds between providers",
+  "3c1b66a2c683daa3": "Wyślij",
+  "bf6c100fcd96624d": "Another Tot",
+  "495885878856fcd8": "Environment id",
+  "a4b207f9cc510102": "Preview finish",
+  "c15e8b3c7a17f25d": "Choose the order of providers and which of their limits appear.",
+  "75adf3c5863c0592": "Ask before changes",
+  "91128d97e7f7dcd9": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " unread"],
+        "other": [["count"], " unread"]
+      }
+    ]
+  ],
+  "ad8d57b60d4dd692": "Hidden while the thread is running.",
+  "8566079a9b29c819": "Remaining",
+  "966a37a10315a633": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " attempt"],
+        "other": [["count"], " attempts"]
+      }
+    ]
+  ],
+  "83064617889d8d83": "Last sweep: ok",
+  "de869ccbb6ce2f25": "Shape model not saved",
+  "d6c5494cf45ad5e7": "Open Needs you",
+  "426721bdaa86f39e": "Look around found something",
+  "b58e74f61e48ef30": "Reset attempts",
+  "0726e1a414340e17": "Enter whole kilobytes from 1 to 256.",
+  "f8962773eb6a6afc": "Ask",
+  "dd86f63001e4f608": "Export to a file",
+  "3d7bc70eca4dba95": "Enter an id…",
+  "50385e4a29e78714": "External Companions",
+  "dfbaf45827590dfe": "Kolory",
+  "345d770bbe56e60e": "Import file",
+  "cd510d9826cff631": "Question",
+  "50dc5f8f62989bc5": "Last memory tidy-up reverted",
+  "5536b6ffc0e02e95": "Send answer",
+  "6c8cf04cdc23eaba": "The conversation could not be read. It loads again when the companion is back.",
+  "f44d596b6f30e878": "Shows the open thread's usage limits on a MacBook Pro Touch Bar while T3 Code is the frontmost app.",
+  "5eb5603f5b29900d": "Wątki",
+  "df75c0ce59db0417": "Hidden until a limit passes the threshold.",
+  "58ed033cca5d7eb0": "Z",
+  "71b6159157d32a76": "How loud thread alert sounds are. 0 is silent.",
+  "aba29e77e52bca46": "Usuń",
+  "18338b73cd17c537": "Preview color",
+  "b366985ec106fd70": "Companion theme effect",
+  "795f6b613f378165": "Usuń",
+  "0010f5e691c73936": "Dostęp",
+  "509ce336ffcdeee5": "Tot avatar animation",
+  "b886153a3cdc90e4": "Start from",
+  "9308824f775ac8a2": "Applies to the desktop app on a Mac with a Touch Bar. Here you can only preview it.",
+  "e6dbb84f852d6d81": "Caller type",
+  "f236ee0aa87cb421": "Callers",
+  "4acf85dff5d63825": "Could not design that shape",
+  "b585493d1eb6cb2d": "tot memory tidy nightly cleanup model",
+  "7036165e23b9baac": "Absolute (Mon 9 PM)",
+  "40a8bee627d714a7": "Choose a template",
+  "218d9c568f13a53e": "Preview with sample limits until a provider reports some.",
+  "847d908114ed26b7": "Opens the Limits page",
+  "c8daa988a59fa160": "Describe a shape",
+  "af70fa60e76b9b5f": "Could not load work:",
+  "713fa3ad7cb12e9b": "This Tot is no longer available.",
+  "2b3ee654b4426cc6": "Use a separate tidy-up model",
+  "33a5c45c476267e4": "Segmented control",
+  "f0578e109081ffe8": "Dostęp",
+  "1311c4dff1561b4c": "Avatar library",
+  "0de95b8d10482cf9": "Add caller",
+  "27b045aad49cf03c": "Choose an icon, emoji, monogram, or your own image.",
+  "2809aeaf6482b9b8": "Your answer",
+  "93829906c018fb71": [
+    "Adds ",
+    [
+      "count",
+      "plural",
+      {
+        "=1": "a suggested routine",
+        "other": [["count"], " suggested routines"]
+      }
+    ],
+    ", paused. Turn them on in Settings → Scheduled tasks."
+  ],
+  "dad913bd99fce846": "Shape name",
+  "a30ccddf9846901f": "For an hour",
+  "d995f36ed2f1c86f": "Companion",
+  "c32c07a3bfa9a9b0": "Running",
+  "5808bcbf893c0df3": [
+    "Objectives ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " started work for. Status follows its threads."
+  ],
+  "3e4333db7779c4fe": "Failed",
+  "aade184ba96a5307": "Glass",
+  "6727992b79ba0379": "The sound played for thread alerts. Preview uses the current volume.",
+  "1d813a4067e418a9": [
+    "Connect this app to ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " to answer its companions here."
+  ],
+  "b56f8aa608e67c48": "Reset time",
+  "fd1e21ec1b3bedb1": "Could not rename it",
+  "a2e0608132bb3156": [
+    "MCP grant issued (",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "), waiting for the companion to exchange its setup code."
+  ],
+  "0a2262d95e0d61e9": "Filled bar",
+  "4be158f9c86c2b99": "No matching mentions.",
+  "d5c3087874b4aaba": "Could not send the answer",
+  "29f7bcd26c599316": ["Last sweep failed: ", ["error"]],
+  "3a38300b49708382": "weekdays",
+  "0d46f1568c0f2d5d": "Which provider's limits show first. Swiping on the Touch Bar picks another.",
+  "804dce628791589a": "Does nothing",
+  "e75848a2e5b5555d": "Soft",
+  "985bd6b84f2e2d95": "shell, optional",
+  "feb95d35461c639f": "Caller",
+  "7527989fbbc8b89a": "Could not delete it",
+  "9609fdc247bef7f1": [
+    "Callers other than you that can start turns in ",
+    ["name"],
+    ". You always have full access; anyone not listed is refused."
+  ],
+  "6c92628f2aa943f9": "Look around saved",
+  "0a2dd9660976005e": "Could not revoke the grant",
+  "985cb9b4cadc73c1": "Open Needs you",
+  "4926ef13a988ed7e": "Fold each limit into one key so more fit.",
+  "5f413c2fb91806a6": "Sweeping on a schedule",
+  "8bb84205501066b1": "Working",
+  "e6ece3806c13ef84": "Stopped run",
+  "7244f96c2b818e8a": "No providers available.",
+  "5616ec2ae109413d": "Toggle Tot settings",
+  "56ec3df4c4491664": "Show a new thread button",
+  "b48e28df9906229c": "Runs in the project folder before each scheduled run, for up to 60 seconds. A non-zero exit skips the run without starting an agent.",
+  "958e416e95908873": "Linked environment",
+  "a248b7362b23f373": "Last sweep: needs attention",
+  "b451ef0e311a63c2": "Start one with Add companion: its URL and token.",
+  "a5a181992a057f86": "It is not an avatar library export.",
+  "9c0f379c2345a2b0": "Import…",
+  "f9a5c41aa2c2e88a": [
+    "Scoped to",
+    " ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": {
+        "i": 2,
+        "v": "v"
+      }
+    },
+    "; child channels also carry ",
+    {
+      "t": "code",
+      "i": 3,
+      "c": "data-companion-channel"
+    },
+    ". A Tot theme's CSS works unchanged."
+  ],
+  "b4466a7361f96d56": "Tot id",
+  "94b1bd636c6a9873": "Use a separate shape model",
+  "17bea03c31b17a5e": [
+    ["name"],
+    "'s provider cannot keep a sweep read-only, so it cannot be turned on. Pick a Codex or Claude model for this Tot."
+  ],
+  "250f49a6b331e48b": "Critical at",
+  "1ed8ecaa7160e808": "Keep the strip in the Control Strip when another app is in front. macOS offers this only through a private API, so it is not available yet.",
+  "99f2ce4421512955": [
+    "Connect this app to ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " to approve here, or open the thread there."
+  ],
+  "2a58960bd78b9160": "All Tots",
+  "047a98ac1cb0dd81": "Revert last tidy-up",
+  "b3d2ac765a42cffa": "Show whether the open thread is running or idle.",
+  "bed9d3e3cecc6be7": "Revoke MCP",
+  "9bec74fe0017bac6": "Add it in Settings → External Companions.",
+  "3d2872aa2e331e6a": "Anyone of this type",
+  "d0f3b81a25aedc24": "Skipped (precheck)",
+  "0f60f9f8894acbb5": "Text only",
+  "b582a4135822cd3f": "Show above percent used",
+  "0c7c64872be47af9": "Model for each Tot's nightly memory tidy-up. A cheap one is enough. When off, use this environment's text generation model.",
+  "6c6ba44123ece3f9": "Fluffy",
+  "001d4cac314136ed": "Lives on",
+  "778ddd6a7e84dbcc": ["Turn ", ["name"], " on to ask it for a face."],
+  "8ecb821f8562b937": ["Show ", ["name"], " on the Touch Bar"],
+  "0dd2dfaa21365025": ["Enter whole minutes from 0 to ", ["max"], ", or leave it blank."],
+  "4723ae40e33d47bb": "Styles this companion's conversation and its children's, here only. It is set in T3, never by the companion.",
+  "56a44ac11612ff45": "S",
+  "8818d558a0a2ee30": "Segmented blocks",
+  "c851cde8a524f926": "Copied.",
+  "e8e724951b7f99e0": ["Look around for ", ["name"]],
+  "5fd1585100726d48": "Figures",
+  "51d2e822cfbdfbfe": "Tot not found",
+  "9960c99f61ba597c": ["Only you can start turns in ", ["name"], "."],
+  "8d4ca23f01876a58": "The companion trades a setup code for one-hour MCP access that it renews itself, only from this machine. Revoke it here at any time.",
+  "5e9564611cf4d9e3": "Tot settings",
+  "b0868f2d0057b876": "Critical at percent used",
+  "ec4a0bb90254d6db": ["Reset ", ["color"], " to default"],
+  "ec61a5e4e74685b8": "Could not save Look around",
+  "31664706cb74d21b": [
+    "Nothing yet. Work ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " launches with an objective shows here."
+  ],
+  "14ddaa7a7795419d": "Tot toasts",
+  "76818c655a36a8a7": [["failed"], " failed, the limit is ", ["cap"]],
+  "029c2f2195e902c9": "After the server was down, run one late occurrence if it is at most this late, and skip older ones.",
+  "c335a22bda15f0ed": "W",
+  "39b4070d872d2028": "Snooze",
+  "0a5df37990e36fff": "Default provider",
+  "b90f5e864feda026": "Open AGENTS.md",
+  "166f826f4c921217": "Warning color",
+  "3500d45c786d4f0c": ["Preview color ", ["color"]],
+  "343f3ba2f605c8e4": [
+    "MCP access: ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ". Renews itself while used."
+  ],
+  "6690da4bd7c93b9a": "Normal color",
+  "58c9024be4791706": "Image",
+  "2df485ee15283e6b": "Could not read this machine:",
+  "712fe4c24610472f": ["What ", ["name"], " runs with. A change applies from its next turn."],
+  "25b5a5f7f421ba16": "Generated shape",
+  "2e8dc1a28fe488bf": "Design it",
+  "5f0520f480ad0fd3": "Shape id",
+  "d3ffebc65713cb70": ["Show ", ["limit"], " for ", ["name"]],
+  "01a139d89276430f": "What to check",
+  "951519f6511058ad": "Only when a limit is high",
+  "30547efef3c01237": "Avatar library",
+  "8c849e0175b86948": "Memory tidy-up",
+  "be53fcb88a74fd09": "Edytuj",
+  "6d63ced27895add0": "Hide while a thread is running",
+  "f9845b017d21601a": "Could not save the companions",
+  "1836dd3666028039": "Behavior",
+  "0ccce3c8dfab697c": "Could not retry on that account",
+  "c771c70ebd199ee8": "theme effects",
+  "c5e19e2d69c5207f": "Łączenie",
+  "b19adcac8bcd87b0": "Missed-run grace",
+  "965ebb412a84dc2f": "Could not hide it",
+  "4e4eca8f36ff7d92": "A shell command run first in the Tot's folder; a non-zero exit skips that sweep.",
+  "c672101b87fc3e66": "App theme",
+  "b9c29d7a0dd37862": ["Could not import ", ["name"]],
+  "263a68303cccdf1c": ["Actions for ", ["name"]],
+  "46e074c0259e7f22": ["Turn ", ["name"], " on once to set up its sweep."],
+  "95df1da03d0347d1": "A new origin needs the token again: a saved token only goes where it was saved for.",
+  "eaff6eb062d73baf": "Failed run",
+  "16b68ded970d0ad7": "No provider reports usage limits yet.",
+  "7bbb0bf834fe2124": "Scheduled run failed",
+  "e467b0d770ffeaf4": "No sweep yet.",
+  "256148f1a73c1d67": "Thread status",
+  "c76b8275be3915d1": "External Companion",
+  "23f4e196815c50a0": "Connect an environment to manage its shapes and face themes.",
+  "1b7c524fccf06537": "Potrzebuje Ciebie",
+  "09bb903bbb72cabd": "Who can ask",
+  "df1fb90eb9a77fbf": "Zaplanowane zadania",
+  "c550e0a81c4ddeaf": "Move…",
+  "af72647a40943a95": "Agent thread",
+  "d12a281d1215d6bb": [
+    "Theme for ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "cfea388d49c84ed1": "Thinking of replies…",
+  "204e779f69d7a3f0": "Tidy-up model not saved",
+  "d196bbded33998b4": "Mark done",
+  "4ceff8be1097fd54": "Potrzebuje Ciebie",
+  "ab50ee218c21bf5d": "Tots",
+  "81a0dfe96d155888": "Nightly memory tidy-up",
+  "4cac6649910eb479": "Notification sound",
+  "16d6e342035b38b3": "Always visible",
+  "dda0b75fc5854fda": "Usuń",
+  "5f0519a313d37c8d": "Loading work…",
+  "ccff29a2a7df0acd": "Reset all Touch Bar settings to default",
+  "2a2b0dfe9794a241": [
+    "Answered: ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "d6b78e759a045250": "Short",
+  "532e7fdbaa98ed9b": "Content",
   "60b223a4ed49fb07": "Klucz tego komputera się zmienił. Odśwież i ponownie porównaj kod.",
   "93cd1976850fed52": ["Relay odrzucił żądanie komputera (", ["reason"], ")."],
   "2bd26446508bc312": "To żądanie komputera już nie istnieje.",
