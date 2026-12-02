@@ -24438,16 +24438,6 @@
   "a4b207f9cc510102": "Preview finish",
   "c15e8b3c7a17f25d": "Choose the order of providers and which of their limits appear.",
   "75adf3c5863c0592": "Ask before changes",
-  "91128d97e7f7dcd9": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " unread"],
-        "other": [["count"], " unread"]
-      }
-    ]
-  ],
   "ad8d57b60d4dd692": "Hidden while the thread is running.",
   "8566079a9b29c819": "Remaining",
   "966a37a10315a633": [
@@ -24469,7 +24459,6 @@
   "f8962773eb6a6afc": "Ask",
   "dd86f63001e4f608": "Export to a file",
   "3d7bc70eca4dba95": "Enter an id…",
-  "50385e4a29e78714": "External Companions",
   "dfbaf45827590dfe": "Kolory",
   "345d770bbe56e60e": "Import file",
   "cd510d9826cff631": "Question",
@@ -24738,6 +24727,55 @@
   ],
   "d6b78e759a045250": "Short",
   "532e7fdbaa98ed9b": "Content",
+  "e9d8228a3fbbfdc8": "Przypnij na górze",
+  "6a90cfa8f7a0c8b2": "Przypnij towarzysza",
+  "98304e95d4865598": "Włącz powiadomienia",
+  "801e21fa5929625b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " z nowościami"],
+        "few": [["count"], " z nowościami"],
+        "many": [["count"], " z nowościami"],
+        "other": [["count"], " z nowościami"]
+      }
+    ]
+  ],
+  "b9257da65ef7153a": [["count"], " więcej: ", ["names"]],
+  "4c071a606319ed2d": "wybrany",
+  "00719f250618e841": [
+    ["name"],
+    ", ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " nieprzeczytana"],
+        "few": [["count"], " nieprzeczytane"],
+        "many": [["count"], " nieprzeczytanych"],
+        "other": [["count"], " nieprzeczytanej"]
+      }
+    ]
+  ],
+  "58defdfd09739811": "Otwórz",
+  "c21f5df9f1e9c46d": "Wycisz powiadomienia",
+  "c1d0667eb8f090ab": "wyciszony",
+  "9c8fdcaab9658f5c": "Cisza",
+  "709c52f644d0a54d": "wyłączony",
+  "6f983a6a14fb8040": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " powiadomienie"],
+        "few": [["count"], " powiadomienia"],
+        "many": [["count"], " powiadomień"],
+        "other": [["count"], " powiadomienia"]
+      }
+    ]
+  ],
+  "ce029cb8889e909d": [["name"], ", przypięty, ", ["note"]],
   "4674823505f89562": "Agenci łączą się z serwerami HTTP MCP przez T3 Code, który się na nich loguje i trzyma logowanie poza konfiguracją agenta. Serwery zalogowane gdzie indziej logują się tu ponownie. Otwarte wątki przełączają się po ponownym uruchomieniu agenta.",
   "889c35cc22f62748": "Brama MCP",
   "68cb5aca87d53d1d": "beta mcp serwer brama gateway logowanie oauth token claude codex konektor proxy",
