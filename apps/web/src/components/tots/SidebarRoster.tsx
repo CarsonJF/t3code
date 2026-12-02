@@ -1,0 +1,856 @@
+import { companionChannelId } from "@t3tools/client-runtime/companions";
+import { scopeThreadRef } from "@t3tools/client-runtime/environment";
+import {
+  resolveTotAnimation,
+  totFaceInputFromShell,
+  totFaceState,
+  type EnvironmentTot,
+} from "@t3tools/client-runtime/tots";
+import type { ScopedThreadRef, TotFaceState } from "@t3tools/contracts";
+import { useLocation, useNavigate } from "@tanstack/react-router";
+import { T, part, plural, useGT } from "gt-react";
+import {
+  ChevronRightIcon,
+  ExternalLinkIcon,
+  PinIcon,
+  Volume2Icon,
+  VolumeXIcon,
+} from "lucide-react";
+import * as Schema from "effect/Schema";
+import {
+  Fragment,
+  memo,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
+
+import { useLocalStorage } from "~/hooks/useLocalStorage";
+import { useMediaQuery } from "~/hooks/useMediaQuery";
+import { useShownThreadRouteTarget } from "~/hooks/useShownThreadRouteTarget";
+import { useClientSettings } from "~/hooks/useSettings";
+import { useQuietThreadShells, useThreadShell } from "~/state/entities";
+import { useTots } from "~/state/tots";
+import { observeResize } from "../../lib/observeResize";
+import { cn } from "../../lib/utils";
+import { useCompanions, type EnvironmentCompanion } from "../../state/companions";
+import { buildThreadRouteParams } from "../../threadRoutes";
+import { useUiStateStore } from "../../uiStateStore";
+import { CompanionFace } from "../companions/CompanionFace";
+import { useNeedsYou } from "../needsYou/useNeedsYou";
+import { Menu, MenuGroup, MenuGroupLabel, MenuItem, MenuPopup, MenuSeparator } from "../ui/menu";
+import { useSidebar } from "../ui/sidebar";
+import { toastManager } from "../ui/toast";
+import { GroupChatsSidebarList } from "./GroupChatsSidebarList";
+import {
+  companionRosterKey,
+  layoutDock,
+  resolveRosterHero,
+  totNewsCount,
+} from "./sidebarRoster.logic";
+import { TotAvatar } from "./TotAvatar";
+import { moveTotOrder, orderTots, totOrderKey, withVisibleTotKeys } from "./totsSidebarOrder";
+import { useAvatarLibrarySync } from "./useAvatarLibrarySync";
+import "./sidebarRoster.css";
+
+/** Hero, tiles and `+N` carry `data-roster-key`; handlers find them there instead of in refs. */
+function rosterItem(root: HTMLElement | null, key: string): HTMLElement | null {
+  return root?.querySelector<HTMLElement>(`[data-roster-key="${CSS.escape(key)}"]`) ?? null;
+}
+
+const PIN_KEY = "t3code:sidebar:roster-pin";
+const MUTED_KEY = "t3code:sidebar:roster-muted";
+const CHILDREN_EXPANDED_KEY = "t3code:sidebar:companion-children-expanded";
+const StringList = Schema.Array(Schema.String);
+const PinSchema = Schema.NullOr(Schema.String);
+const DRAG_TYPE = "application/x-t3-tot";
+const HERO = "hero";
+const OVERFLOW = "overflow";
+const LONG_PRESS_MS = 500;
+
+interface DockTot {
+  readonly key: string;
+  readonly entry: EnvironmentTot;
+  readonly state: TotFaceState;
+  readonly count: number;
+  readonly muted: boolean;
+}
+
+/** `edge` is the roster's right edge when the menu opened; tile and hero menus open beside it. */
+type RosterMenu = { readonly anchor: HTMLElement; readonly edge: number } & (
+  | { readonly kind: "tile"; readonly key: string }
+  | { readonly kind: "hero" }
+  | { readonly kind: "overflow" }
+);
+
+const shellKey = (environmentId: string, threadId: string) => `${environmentId}:${threadId}`;
+
+/** A Tot's thread, or its settings while it is off. */
+function useOpenTot() {
+  const navigate = useNavigate();
+  const { isMobile, setOpenMobile } = useSidebar();
+  return (entry: EnvironmentTot) => {
+    if (isMobile) setOpenMobile(false);
+    if (entry.tot.threadId === null) {
+      void navigate({ to: "/settings/tots" });
+      return;
+    }
+    void navigate({
+      to: "/$environmentId/$threadId",
+      params: buildThreadRouteParams(scopeThreadRef(entry.environmentId, entry.tot.threadId)),
+    });
+  };
+}
+
+function useOpenCompanion() {
+  const navigate = useNavigate();
+  const { isMobile, setOpenMobile } = useSidebar();
+  return (entry: EnvironmentCompanion, channel: string) => {
+    if (isMobile) setOpenMobile(false);
+    void navigate({
+      to: "/companions/$environmentId/$companionId",
+      params: { environmentId: entry.environmentId, companionId: entry.companion.id },
+      search: { channel },
+    });
+  };
+}
+
+/** Toasts a Tot's reply, request or failure while the user is elsewhere; renders nothing. */
+const TotToasts = memo(function TotToasts(props: {
+  readonly entry: EnvironmentTot;
+  readonly active: boolean;
+}) {
+  const { environmentId, tot } = props.entry;
+  const navigate = useNavigate();
+  const ref = tot.threadId === null ? null : scopeThreadRef(environmentId, tot.threadId);
+  const shell = useThreadShell(ref);
+  const state = totFaceState(totFaceInputFromShell(tot, shell));
+  const toastsOn = useClientSettings((settings) => settings.totToasts);
+  const previous = useRef(state);
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- raises a toast when a Tot's state changes outside React
+  useEffect(() => {
+    const before = previous.current;
+    previous.current = state;
+    if (!toastsOn || props.active || before === state) return;
+    if (state !== "success" && state !== "needs-you" && state !== "failure") return;
+    const id = toastManager.add({
+      type: state === "failure" ? "error" : "info",
+      title:
+        state === "success"
+          ? `${tot.name} replied`
+          : state === "needs-you"
+            ? `${tot.name} needs you`
+            : `${tot.name} hit a problem`,
+      ...(ref === null
+        ? {}
+        : {
+            actionProps: {
+              children: "Open",
+              onClick: () => {
+                toastManager.close(id);
+                void navigate({
+                  to: "/$environmentId/$threadId",
+                  params: buildThreadRouteParams(ref),
+                });
+              },
+            },
+          }),
+    });
+  }, [state, toastsOn, props.active, tot.name, ref, navigate]);
+  return null;
+});
+
+function CountBadge(props: { readonly count: number }) {
+  if (props.count <= 0) return null;
+  return (
+    <span
+      aria-hidden
+      data-testid="roster-badge"
+      className="pointer-events-none absolute -right-0.75 -bottom-0.75 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-(--roster-badge) px-0.75 font-mono font-semibold text-(--roster-badge-ink) text-4xs tabular-nums leading-none ring-2 ring-(--roster-bg)"
+    >
+      {props.count > 99 ? "99+" : props.count}
+    </span>
+  );
+}
+
+const focusRing =
+  "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-(--roster-accent)";
+
+/** The pinned Tots and companions roster that replaces the Tots and External Companions lists. */
+export const SidebarRoster = memo(function SidebarRoster() {
+  const gt = useGT();
+  const tots = useTots();
+  useAvatarLibrarySync(
+    tots.map((entry) => entry.environmentId),
+    tots.map((entry) => JSON.stringify(entry.tot.avatar)).join(),
+  );
+  const companions = useCompanions();
+  const shells = useQuietThreadShells();
+  const inbox = useNeedsYou();
+  const location = useLocation();
+  const shown = useShownThreadRouteTarget().shownTarget;
+  const shownThread: ScopedThreadRef | null = shown?.kind === "server" ? shown.threadRef : null;
+  const totOrder = useUiStateStore((state) => state.totOrder);
+  const setTotOrder = useUiStateStore((state) => state.setTotOrder);
+  const [pin, setPin] = useLocalStorage<string | null, string | null>(PIN_KEY, null, PinSchema);
+  const [mutedKeys, setMutedKeys] = useLocalStorage(
+    MUTED_KEY,
+    [] as ReadonlyArray<string>,
+    StringList,
+  );
+  const [openChildren, setOpenChildren] = useLocalStorage(
+    CHILDREN_EXPANDED_KEY,
+    [] as ReadonlyArray<string>,
+    StringList,
+  );
+  const animate = useClientSettings((settings) => settings.animateTotAvatars);
+  const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const animation = resolveTotAnimation("sidebar-row", animate, reducedMotion);
+  const openTot = useOpenTot();
+  const openCompanion = useOpenCompanion();
+
+  const [menu, setMenu] = useState<RosterMenu | null>(null);
+  const [focusKey, setFocusKey] = useState<string>(HERO);
+  const [focusedKey, setFocusedKey] = useState<string | null>(null);
+  const [hoverKey, setHoverKey] = useState<string | null>(null);
+  const [shelfWidth, setShelfWidth] = useState<number | null>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const shelfRef = useRef<HTMLDivElement>(null);
+  const tileLefts = useRef(new Map<string, number>());
+
+  const shellByKey = new Map(
+    shells.map((shell) => [shellKey(shell.environmentId, shell.id), shell]),
+  );
+  const needsYouByKey = new Map<string, number>();
+  for (const machine of inbox.machines) {
+    for (const section of machine.sections) {
+      const key =
+        section.companionId !== null
+          ? `companion:${machine.environmentId}:${section.companionId}`
+          : section.totId !== null
+            ? `${machine.environmentId}:${section.totId}`
+            : null;
+      if (key !== null)
+        needsYouByKey.set(key, (needsYouByKey.get(key) ?? 0) + section.items.length);
+    }
+  }
+  const muted = new Set(mutedKeys);
+  const ordered = orderTots(tots, totOrder);
+  const dockTots: ReadonlyArray<DockTot> = ordered.map((entry) => {
+    const key = totOrderKey(entry);
+    const shell =
+      entry.tot.threadId === null
+        ? null
+        : (shellByKey.get(shellKey(entry.environmentId, entry.tot.threadId)) ?? null);
+    const state = totFaceState(totFaceInputFromShell(entry.tot, shell));
+    const isMuted = muted.has(key);
+    return {
+      key,
+      entry,
+      state,
+      muted: isMuted,
+      count: isMuted ? 0 : totNewsCount(state, needsYouByKey.get(key) ?? 0),
+    };
+  });
+  const hero = resolveRosterHero(pin, ordered, companions);
+  const heroKey = hero?.key ?? null;
+  const heroCount = (() => {
+    if (hero === null || muted.has(hero.key)) return 0;
+    if (hero.kind === "tot") return dockTots.find((tile) => tile.key === hero.key)?.count ?? 0;
+    const unread = (hero.entry.companion.manifest?.children ?? []).reduce(
+      (total, child) => total + child.unreadCount,
+      0,
+    );
+    return unread + (needsYouByKey.get(hero.key) ?? 0);
+  })();
+  const dock = layoutDock(
+    dockTots.filter((tile) => tile.key !== heroKey),
+    shelfWidth ?? Number.POSITIVE_INFINITY,
+  );
+  const withNews = dock.notified.length + (heroCount > 0 ? 1 : 0);
+  const visible = [...dock.notified, ...dock.quiet];
+  const navKeys = [
+    ...(hero === null ? [] : [HERO]),
+    ...visible.map((tile) => tile.key),
+    ...(dock.hidden.length > 0 ? [OVERFLOW] : []),
+  ];
+  const rovingKey = navKeys.includes(focusKey) ? focusKey : (navKeys[0] ?? HERO);
+  const selectedKey =
+    shownThread === null
+      ? null
+      : (visible.find(
+          (tile) =>
+            tile.entry.environmentId === shownThread.environmentId &&
+            tile.entry.tot.threadId === shownThread.threadId,
+        )?.key ?? null);
+  const menuTileKey = menu?.kind === "tile" ? menu.key : null;
+  const captionKey = hoverKey ?? menuTileKey ?? focusedKey ?? selectedKey;
+
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- measures the shelf, which the resizable sidebar sizes
+  useLayoutEffect(() => {
+    const shelf = shelfRef.current;
+    if (shelf === null) return;
+    const measure = () => {
+      const style = getComputedStyle(shelf);
+      const inner =
+        shelf.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      setShelfWidth(Math.max(0, Math.floor(inner)));
+    };
+    measure();
+    return observeResize(shelf, measure);
+  }, [hero === null]);
+
+  const orderSignature = visible.map((tile) => tile.key).join("|");
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- slides reordered tiles from their old place once (FLIP)
+  useLayoutEffect(() => {
+    const previous = tileLefts.current;
+    const next = new Map<string, number>();
+    for (const key of orderSignature.split("|")) {
+      const element = rosterItem(rootRef.current, key);
+      if (element === null) continue;
+      const left = element.getBoundingClientRect().left;
+      next.set(key, left);
+      const before = previous.get(key);
+      if (reducedMotion || before === undefined || before === left) continue;
+      element.animate([{ translate: `${before - left}px 0` }, { translate: "0 0" }], {
+        duration: 150,
+        easing: "ease",
+      });
+    }
+    tileLefts.current = next;
+  }, [orderSignature, reducedMotion]);
+
+  if (hero === null) return <GroupChatsSidebarList shownThread={shownThread} />;
+
+  const toggleMute = (key: string) =>
+    setMutedKeys((current) =>
+      current.includes(key) ? current.filter((item) => item !== key) : [...current, key],
+    );
+  const focusItem = (key: string) => {
+    setFocusKey(key);
+    rosterItem(rootRef.current, key)?.focus();
+  };
+  const openMenuFor = (key: string) => {
+    const anchor = rosterItem(rootRef.current, key);
+    if (anchor === null) return;
+    const edge = rootRef.current?.getBoundingClientRect().right ?? 0;
+    if (key === HERO) setMenu({ kind: "hero", anchor, edge });
+    else if (key === OVERFLOW) setMenu({ kind: "overflow", anchor, edge });
+    else setMenu({ kind: "tile", key, anchor, edge });
+  };
+  const handleKeyDown = (event: ReactKeyboardEvent) => {
+    const index = navKeys.indexOf(rovingKey);
+    if (event.key === "ContextMenu" || (event.key === "F10" && event.shiftKey)) {
+      event.preventDefault();
+      openMenuFor(rovingKey);
+      return;
+    }
+    const target =
+      event.key === "ArrowRight" || event.key === "ArrowDown"
+        ? navKeys[Math.min(index + 1, navKeys.length - 1)]
+        : event.key === "ArrowLeft" || event.key === "ArrowUp"
+          ? navKeys[Math.max(index - 1, 0)]
+          : event.key === "Home"
+            ? navKeys[0]
+            : event.key === "End"
+              ? navKeys.at(-1)
+              : undefined;
+    if (target === undefined) return;
+    event.preventDefault();
+    focusItem(target);
+  };
+  const reorder = (draggedKey: string, targetKey: string, edge: "before" | "after") => {
+    const current = withVisibleTotKeys(totOrder, ordered.map(totOrderKey));
+    const next = moveTotOrder(current, draggedKey, targetKey, edge);
+    if (next !== current) setTotOrder(next);
+  };
+
+  const noteText =
+    withNews === 0
+      ? gt`All quiet`
+      : gt`${plural({ count: withNews }, { one: part`${{ count: withNews }} with news`, other: part`${{ count: withNews }} with news` })}`;
+  const heroName = hero.kind === "tot" ? hero.entry.tot.name : hero.entry.companion.label;
+  const heroLabel = gt`${{ name: heroName }}, pinned, ${{ note: noteText }}`;
+  const companionHero = hero.kind === "companion" ? hero.entry : null;
+  const children = companionHero?.companion.manifest?.children ?? [];
+  const childrenKey =
+    companionHero === null ? null : `${companionHero.environmentId}:${companionHero.companion.id}`;
+  const childrenOpen = childrenKey !== null && openChildren.includes(childrenKey);
+  const search = location.search as { readonly channel?: unknown };
+  const activeChannel =
+    companionHero !== null &&
+    location.pathname ===
+      `/companions/${encodeURIComponent(companionHero.environmentId)}/${encodeURIComponent(companionHero.companion.id)}`
+      ? typeof search.channel === "string"
+        ? search.channel
+        : "main"
+      : null;
+
+  const tileLabel = (tile: DockTot) => {
+    const parts = [tile.entry.tot.name];
+    if (tile.count > 0) {
+      parts.push(
+        gt`${plural({ count: tile.count }, { one: part`${{ count: tile.count }} notification`, other: part`${{ count: tile.count }} notifications` })}`,
+      );
+    }
+    if (tile.key === selectedKey) parts.push(gt`selected`);
+    if (tile.state === "sleep") parts.push(gt`off`);
+    if (tile.muted) parts.push(gt`muted`);
+    return parts.join(", ");
+  };
+  const hiddenNames = dock.hidden.map((tile) => tile.entry.tot.name).join(", ");
+  const overflowLabel = gt`${{ count: dock.hidden.length }} more: ${{ names: hiddenNames }}`;
+  const menuTile = menuTileKey === null ? null : dockTots.find((tile) => tile.key === menuTileKey);
+  const menuMuteKey = menu?.kind === "hero" ? hero.key : (menuTile?.key ?? null);
+  const pinCandidates = companions.filter((entry) => companionRosterKey(entry) !== hero.key);
+  const menuAnchor =
+    menu === null
+      ? null
+      : menu.kind === "overflow"
+        ? menu.anchor
+        : {
+            getBoundingClientRect: () => {
+              const target = menu.anchor.getBoundingClientRect();
+              return new DOMRect(menu.edge, target.top - 4, 0, target.height);
+            },
+          };
+
+  return (
+    <div className="mt-1 mb-1">
+      <div
+        ref={rootRef}
+        data-sidebar-roster=""
+        data-testid="sidebar-roster"
+        role="group"
+        aria-label={gt`Tots`}
+        onKeyDown={handleKeyDown}
+        className="flex flex-col items-center gap-3 border-(--roster-line) border-b px-1 pt-3 pb-3 text-(--roster-ink)"
+      >
+        {Array.from(dockTots, (tile) => (
+          <TotToasts key={tile.key} entry={tile.entry} active={tile.key === selectedKey} />
+        ))}
+        <div className="flex w-full flex-col items-center">
+          <button
+            type="button"
+            data-roster-key={HERO}
+            data-testid="roster-hero"
+            aria-label={heroLabel}
+            tabIndex={rovingKey === HERO ? 0 : -1}
+            onFocus={() => setFocusKey(HERO)}
+            onClick={() =>
+              hero.kind === "tot" ? openTot(hero.entry) : openCompanion(hero.entry, "main")
+            }
+            onContextMenu={(event) => {
+              event.preventDefault();
+              openMenuFor(HERO);
+            }}
+            onPointerEnter={() => setHoverKey(HERO)}
+            onPointerLeave={() => setHoverKey(null)}
+            className={cn(
+              "flex max-w-full cursor-pointer flex-col items-center rounded-lg px-2",
+              focusRing,
+            )}
+          >
+            <span className="relative size-11">
+              {hero.kind === "tot" ? (
+                <TotAvatar
+                  avatar={hero.entry.tot.avatar}
+                  state={dockTots.find((tile) => tile.key === hero.key)?.state ?? "idle"}
+                  animation={animation}
+                  size={44}
+                  hovered={hoverKey === HERO}
+                />
+              ) : (
+                <CompanionFace
+                  avatar={hero.entry.companion.manifest?.avatar}
+                  seed={hero.entry.companion.id}
+                  state={hero.entry.companion.avatarStates.main}
+                  online={hero.entry.companion.connection === "connected"}
+                  size={44}
+                  hovered={hoverKey === HERO}
+                />
+              )}
+              <CountBadge count={heroCount} />
+            </span>
+            <span data-roster-hero-name="" className="mt-2 max-w-full truncate leading-4">
+              {heroName}
+            </span>
+            <span
+              data-testid="roster-note"
+              className="mt-1 text-(--roster-muted) text-2xs leading-3"
+            >
+              {noteText}
+            </span>
+          </button>
+          {childrenKey === null || children.length === 0 ? null : (
+            <div className="mt-2 flex w-full flex-col items-center">
+              <button
+                type="button"
+                aria-expanded={childrenOpen}
+                data-testid="roster-children-toggle"
+                onClick={() =>
+                  setOpenChildren((current) =>
+                    current.includes(childrenKey)
+                      ? current.filter((item) => item !== childrenKey)
+                      : [...current, childrenKey],
+                  )
+                }
+                className={cn(
+                  "flex h-6 cursor-pointer items-center gap-1 rounded-lg px-2 text-(--roster-muted) text-2xs leading-3 hover:bg-(--roster-fill-strong) hover:text-(--roster-ink)",
+                  focusRing,
+                )}
+              >
+                <ChevronRightIcon
+                  aria-hidden
+                  className={cn("size-3 shrink-0", childrenOpen && "rotate-90")}
+                />
+                <span>
+                  {companionHero?.companion.manifest?.childrenLabel ?? (
+                    <T context="a companion's sub-agents">Children</T>
+                  )}
+                </span>
+                <span className="tabular-nums">{children.length}</span>
+              </button>
+              {childrenOpen && companionHero !== null ? (
+                <ul
+                  aria-label={companionHero.companion.manifest?.childrenLabel ?? gt`Children`}
+                  data-testid="roster-children"
+                  className="mt-1 flex w-full flex-col gap-px rounded-xl bg-(--roster-fill) p-1 inset-ring inset-ring-(--roster-line)"
+                >
+                  {children.map((child) => {
+                    const channel = companionChannelId(child.id);
+                    const active = activeChannel === channel;
+                    return (
+                      <li key={child.id}>
+                        <button
+                          type="button"
+                          data-testid={`roster-child-${child.id}`}
+                          data-roster-row=""
+                          aria-current={active ? "page" : undefined}
+                          aria-label={
+                            child.unreadCount > 0
+                              ? gt`${{ name: child.name }}, ${plural({ count: child.unreadCount }, { one: part`${{ count: child.unreadCount }} unread`, other: part`${{ count: child.unreadCount }} unread` })}`
+                              : child.name
+                          }
+                          onClick={() => openCompanion(companionHero, channel)}
+                          className={cn(
+                            "flex h-8 w-full cursor-pointer items-center gap-2 rounded-lg px-2 text-left leading-4 hover:bg-(--roster-fill-strong)",
+                            active && "bg-(--roster-fill-strong)",
+                            focusRing,
+                          )}
+                        >
+                          <span className="relative size-4 shrink-0">
+                            <CompanionFace
+                              avatar={child.avatar ?? companionHero.companion.manifest?.avatar}
+                              seed={`${companionHero.companion.id}:${child.id}`}
+                              state={companionHero.companion.avatarStates[child.id]}
+                              online={companionHero.companion.connection === "connected"}
+                              size={16}
+                            />
+                          </span>
+                          <span className="min-w-0 flex-1 truncate">{child.name}</span>
+                          {child.unreadCount > 0 ? (
+                            <span
+                              aria-hidden
+                              className="flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-(--roster-badge) px-0.75 font-mono font-semibold text-(--roster-badge-ink) text-4xs tabular-nums leading-none"
+                            >
+                              {child.unreadCount > 99 ? "99+" : child.unreadCount}
+                            </span>
+                          ) : null}
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              ) : null}
+            </div>
+          )}
+        </div>
+        <div
+          ref={shelfRef}
+          data-testid="roster-shelf"
+          hidden={visible.length === 0 && dock.hidden.length === 0}
+          onDragEnd={() => setHoverKey(null)}
+          className="flex w-full flex-wrap items-start justify-center gap-2 rounded-xl bg-(--roster-fill) px-2 pt-3 pb-5 inset-ring inset-ring-(--roster-line)"
+        >
+          {visible.map((tile, index) => (
+            <Fragment key={tile.key}>
+              {index === dock.notified.length && dock.notified.length > 0 ? <NewsRule /> : null}
+              <DockTile
+                tile={tile}
+                label={tileLabel(tile)}
+                selected={tile.key === selectedKey}
+                caption={tile.key === captionKey}
+                lifted={tile.key === menuTileKey}
+                hovered={tile.key === hoverKey}
+                animation={animation}
+                tabIndex={rovingKey === tile.key ? 0 : -1}
+                onFocus={() => {
+                  setFocusKey(tile.key);
+                  setFocusedKey(tile.key);
+                }}
+                onBlur={() => setFocusedKey((current) => (current === tile.key ? null : current))}
+                onHover={(hovered) =>
+                  setHoverKey((current) =>
+                    hovered ? tile.key : current === tile.key ? null : current,
+                  )
+                }
+                onOpen={() => openTot(tile.entry)}
+                onMenu={() => openMenuFor(tile.key)}
+                onReorder={reorder}
+              />
+            </Fragment>
+          ))}
+          {dock.hidden.length > 0 ? (
+            <>
+              {dock.notified.length > 0 && dock.quiet.length === 0 ? <NewsRule /> : null}
+              <button
+                type="button"
+                data-roster-key={OVERFLOW}
+                data-testid="roster-overflow"
+                aria-label={overflowLabel}
+                aria-haspopup="menu"
+                aria-expanded={menu?.kind === "overflow"}
+                tabIndex={rovingKey === OVERFLOW ? 0 : -1}
+                onFocus={() => setFocusKey(OVERFLOW)}
+                onClick={() => openMenuFor(OVERFLOW)}
+                className={cn(
+                  "flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-(--roster-fill-strong) font-medium font-mono text-(--roster-muted) text-2xs leading-3 hover:text-(--roster-ink)",
+                  focusRing,
+                )}
+              >
+                +{dock.hidden.length}
+              </button>
+            </>
+          ) : null}
+        </div>
+      </div>
+      <GroupChatsSidebarList shownThread={shownThread} />
+      <Menu
+        open={menu !== null}
+        onOpenChange={(open) => {
+          if (!open) setMenu(null);
+        }}
+      >
+        {menuAnchor === null ? null : (
+          <MenuPopup
+            anchor={menuAnchor}
+            side={menu?.kind === "overflow" ? "bottom" : "right"}
+            align={menu?.kind === "overflow" ? "end" : "start"}
+            sideOffset={menu?.kind === "overflow" ? 8 : 16}
+            className="w-47"
+            data-testid="roster-menu"
+          >
+            {menu?.kind === "overflow" ? (
+              dock.hidden.map((tile) => (
+                <MenuItem key={tile.key} onClick={() => openTot(tile.entry)}>
+                  <span className="relative size-4 shrink-0">
+                    <TotAvatar
+                      avatar={tile.entry.tot.avatar}
+                      state={tile.state}
+                      animation="still"
+                      size={16}
+                    />
+                  </span>
+                  <span className="min-w-0 flex-1 truncate">{tile.entry.tot.name}</span>
+                </MenuItem>
+              ))
+            ) : (
+              <>
+                {menuTile === null || menuTile === undefined ? null : (
+                  <MenuItem onClick={() => setPin(menuTile.key)}>
+                    <PinIcon />
+                    <T>Pin to top</T>
+                  </MenuItem>
+                )}
+                {menuMuteKey === null ? null : (
+                  <MenuItem onClick={() => toggleMute(menuMuteKey)}>
+                    {muted.has(menuMuteKey) ? <Volume2Icon /> : <VolumeXIcon />}
+                    {muted.has(menuMuteKey) ? (
+                      <T>Unmute notifications</T>
+                    ) : (
+                      <T>Mute notifications</T>
+                    )}
+                  </MenuItem>
+                )}
+                <MenuSeparator />
+                <MenuItem
+                  onClick={() => {
+                    if (menu?.kind === "hero") {
+                      if (hero.kind === "tot") openTot(hero.entry);
+                      else openCompanion(hero.entry, "main");
+                    } else if (menuTile !== null && menuTile !== undefined) {
+                      openTot(menuTile.entry);
+                    }
+                  }}
+                >
+                  <ExternalLinkIcon />
+                  <T context="verb, opens a Tot">Open</T>
+                </MenuItem>
+                {menu?.kind === "hero" && pinCandidates.length > 0 ? (
+                  <>
+                    <MenuSeparator />
+                    <MenuGroup>
+                      <MenuGroupLabel>
+                        <T>Pin a companion</T>
+                      </MenuGroupLabel>
+                      {pinCandidates.map((entry) => (
+                        <MenuItem
+                          key={companionRosterKey(entry)}
+                          onClick={() => setPin(companionRosterKey(entry))}
+                        >
+                          <span className="relative size-4 shrink-0">
+                            <CompanionFace
+                              avatar={entry.companion.manifest?.avatar}
+                              seed={entry.companion.id}
+                              state={entry.companion.avatarStates.main}
+                              online={entry.companion.connection === "connected"}
+                              size={16}
+                            />
+                          </span>
+                          <span className="min-w-0 flex-1 truncate">{entry.companion.label}</span>
+                        </MenuItem>
+                      ))}
+                    </MenuGroup>
+                  </>
+                ) : null}
+              </>
+            )}
+          </MenuPopup>
+        )}
+      </Menu>
+    </div>
+  );
+});
+
+function NewsRule() {
+  return (
+    <span
+      aria-hidden
+      data-testid="roster-news-rule"
+      className="flex h-8 w-2 shrink-0 justify-center"
+    >
+      <span className="my-2 w-px bg-(--roster-line-strong)" />
+    </span>
+  );
+}
+
+function DockTile(props: {
+  readonly tile: DockTot;
+  readonly label: string;
+  readonly selected: boolean;
+  readonly caption: boolean;
+  readonly lifted: boolean;
+  readonly hovered: boolean;
+  readonly animation: ReturnType<typeof resolveTotAnimation>;
+  readonly tabIndex: number;
+  readonly onFocus: () => void;
+  readonly onBlur: () => void;
+  readonly onHover: (hovered: boolean) => void;
+  readonly onOpen: () => void;
+  readonly onMenu: () => void;
+  readonly onReorder: (draggedKey: string, targetKey: string, edge: "before" | "after") => void;
+}) {
+  const { tile } = props;
+  const longPress = useRef<{ timer: number; fired: boolean } | null>(null);
+  const cancelLongPress = () => {
+    if (longPress.current !== null) window.clearTimeout(longPress.current.timer);
+  };
+  const edgeOf = (event: { clientX: number; currentTarget: HTMLElement }) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    return event.clientX < rect.left + rect.width / 2 ? "before" : "after";
+  };
+  const dimmed = tile.state === "sleep" && tile.count === 0;
+  return (
+    <button
+      type="button"
+      data-testid={`roster-tile-${tile.entry.tot.id}`}
+      data-roster-key={tile.key}
+      aria-label={props.label}
+      aria-current={props.selected ? "page" : undefined}
+      aria-haspopup="menu"
+      tabIndex={props.tabIndex}
+      draggable
+      onFocus={props.onFocus}
+      onBlur={props.onBlur}
+      onPointerEnter={() => props.onHover(true)}
+      onPointerLeave={() => {
+        props.onHover(false);
+        cancelLongPress();
+      }}
+      onPointerDown={(event: ReactPointerEvent) => {
+        if (event.pointerType !== "touch") return;
+        const state = { fired: false, timer: 0 };
+        state.timer = window.setTimeout(() => {
+          state.fired = true;
+          props.onMenu();
+        }, LONG_PRESS_MS);
+        longPress.current = state;
+      }}
+      onPointerUp={cancelLongPress}
+      onPointerCancel={cancelLongPress}
+      onClick={() => {
+        if (longPress.current?.fired === true) {
+          longPress.current = null;
+          return;
+        }
+        props.onOpen();
+      }}
+      onContextMenu={(event) => {
+        event.preventDefault();
+        cancelLongPress();
+        props.onMenu();
+      }}
+      onDragStart={(event) => {
+        event.dataTransfer.effectAllowed = "move";
+        event.dataTransfer.setData(DRAG_TYPE, tile.key);
+      }}
+      onDragOver={(event) => {
+        if (!event.dataTransfer.types.includes(DRAG_TYPE)) return;
+        event.preventDefault();
+        event.dataTransfer.dropEffect = "move";
+      }}
+      onDrop={(event) => {
+        const draggedKey = event.dataTransfer.getData(DRAG_TYPE);
+        if (draggedKey === "") return;
+        event.preventDefault();
+        props.onReorder(draggedKey, tile.key, edgeOf(event));
+      }}
+      className={cn(
+        "group/tile relative size-8 shrink-0 cursor-pointer rounded-lg hover:-translate-y-1 motion-safe:transition-transform motion-safe:duration-150 motion-safe:ease-out",
+        props.lifted && "-translate-y-1 ring ring-(--roster-line-strong)",
+        focusRing,
+      )}
+    >
+      <span className={cn("block size-8", dimmed && "opacity-42")}>
+        <TotAvatar
+          avatar={tile.entry.tot.avatar}
+          state={tile.state}
+          animation={props.animation}
+          size={32}
+          hovered={props.hovered}
+        />
+      </span>
+      <CountBadge count={tile.count} />
+      {props.selected ? (
+        <span
+          aria-hidden
+          data-testid="roster-selected"
+          className="pointer-events-none absolute top-9 left-1/2 h-0.5 w-4 -translate-x-1/2 rounded-full bg-(--roster-accent)"
+        />
+      ) : null}
+      {props.caption ? (
+        <span
+          aria-hidden
+          data-testid="roster-caption"
+          className="pointer-events-none absolute top-10 left-1/2 max-w-24 -translate-x-1/2 truncate whitespace-nowrap font-medium text-2xs leading-3"
+        >
+          {tile.entry.tot.name}
+        </span>
+      ) : null}
+    </button>
+  );
+}
