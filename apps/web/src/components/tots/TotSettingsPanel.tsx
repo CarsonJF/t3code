@@ -162,6 +162,7 @@ function TotSettingsEditor(props: {
 }) {
   const { environmentId, tot } = props;
   const gt = useGT();
+  const thisMachineLabel = gt`This machine`;
   const [libraryOpen, setLibraryOpen] = useState(false);
   const animate = useClientSettings((settings) => settings.animateTotAvatars);
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
@@ -290,11 +291,8 @@ function TotSettingsEditor(props: {
 
           {hosts.length > 1 ? (
             <TotSettingsSection
-              title={gt("Lives on")}
-              description={gt(
-                "{machine}. Moving starts a new thread on the other machine and brings its memory along.",
-                { machine: host?.label ?? gt("This machine") },
-              )}
+              title={gt`Lives on`}
+              description={gt`${{ machine: host?.label ?? thisMachineLabel }}. Moving starts a new thread on the other machine and brings its memory along.`}
               action={
                 <Button
                   size="sm"
@@ -302,7 +300,7 @@ function TotSettingsEditor(props: {
                   disabled={!canEdit}
                   onClick={() => openTotEditor({ mode: "edit", environmentId, tot })}
                 >
-                  {gt("Move…")}
+                  {gt`Move…`}
                 </Button>
               }
             />
@@ -327,15 +325,11 @@ function TotSettingsEditor(props: {
           <Separator />
 
           <TotSettingsSection
-            title={gt("Model")}
-            description={gt("What {name} runs with. A change applies from its next turn.", {
-              name: tot.name,
-            })}
+            title={gt`Model`}
+            description={gt`What ${{ name: tot.name }} runs with. A change applies from its next turn.`}
             action={
               modelSelection === null ? (
-                <span className="text-muted-foreground text-xs">
-                  {gt("No providers available.")}
-                </span>
+                <span className="text-muted-foreground text-xs">{gt`No providers available.`}</span>
               ) : (
                 <ProviderModelPicker
                   environmentId={environmentId}
@@ -419,15 +413,15 @@ function TotSettingsEditor(props: {
           >
             <div className="flex items-center justify-between gap-3">
               <div className="min-w-0">
-                <p className="font-medium text-xs">{gt("App theme")}</p>
+                <p className="font-medium text-xs">{gt`App theme`}</p>
                 <p className="text-muted-foreground text-xs">
-                  {gt("Saved on this device right away.")}
+                  {gt`Saved on this device right away.`}
                 </p>
               </div>
               <ScopedThemeSelect
-                label={gt("App theme")}
+                label={gt`App theme`}
                 value={themeId}
-                inheritLabel={gt("Same as the project")}
+                inheritLabel={gt`Same as the project`}
                 onChange={(next) => scopedThemes.set("tots", environmentId, tot.id, next)}
               />
             </div>
@@ -601,10 +595,10 @@ function TotDesignAsk(props: {
       <div className="flex items-center gap-1.5">
         <Input
           size="sm"
-          aria-label={gt("Describe a face")}
+          aria-label={gt`Describe a face`}
           value={prompt}
           disabled={off}
-          placeholder={gt("Ask {name} to design its own face…", { name: props.tot.name })}
+          placeholder={gt`Ask ${{ name: props.tot.name }} to design its own face…`}
           onChange={(event) => {
             setPrompt(event.target.value);
             setState("idle");
@@ -616,16 +610,16 @@ function TotDesignAsk(props: {
           disabled={off || state === "asking" || prompt.trim() === ""}
           onClick={() => void ask()}
         >
-          {gt("Ask")}
+          {gt`Ask`}
         </Button>
       </div>
       {off ? (
         <p className="text-muted-foreground text-xs">
-          {gt("Turn {name} on to ask it for a face.", { name: props.tot.name })}
+          {gt`Turn ${{ name: props.tot.name }} on to ask it for a face.`}
         </p>
       ) : state === "asked" ? (
         <p className="text-muted-foreground text-xs">
-          {gt("Asked. Its design shows up below when it answers.")}
+          {gt`Asked. Its design shows up below when it answers.`}
         </p>
       ) : null}
       {failure ? <p className="text-destructive-foreground text-xs">{failure}</p> : null}
@@ -671,28 +665,21 @@ function TotMemoryTidySection(props: {
     setReverting(false);
     if (result._tag === "Failure") {
       if (!isAtomCommandInterrupted(result)) {
-        reportFailure(gt("Could not revert the tidy-up"), squashAtomCommandFailure(result));
+        reportFailure(gt`Could not revert the tidy-up`, squashAtomCommandFailure(result));
       }
       return;
     }
-    toastManager.add({ type: "success", title: gt("Last memory tidy-up reverted") });
+    toastManager.add({ type: "success", title: gt`Last memory tidy-up reverted` });
   };
   return (
     <TotSettingsSection
       title={<T>Nightly memory tidy-up</T>}
-      description={gt(
-        "Around 03:30 a cheap model dedupes and condenses its {memory}, keeping lines you deleted out. The previous copy is kept as {backup} and the diff in {diff}.",
-        {
-          memory: "MEMORY.md",
-          backup: "MEMORY.md.pre-tidy",
-          diff: "memory/tidy/last.diff",
-        },
-      )}
+      description={gt`Around 03:30 a cheap model dedupes and condenses its ${{ memory: "MEMORY.md" }}, keeping lines you deleted out. The previous copy is kept as ${{ backup: "MEMORY.md.pre-tidy" }} and the diff in ${{ diff: "memory/tidy/last.diff" }}.`}
       action={
         <Switch
           checked={props.value}
           disabled={props.disabled}
-          aria-label={gt("Nightly memory tidy-up for {name}", { name: props.tot.name })}
+          aria-label={gt`Nightly memory tidy-up for ${{ name: props.tot.name }}`}
           onCheckedChange={props.onChange}
         />
       }
@@ -704,7 +691,7 @@ function TotMemoryTidySection(props: {
         disabled={props.disabled || reverting}
         onClick={() => void revertLast()}
       >
-        {reverting ? gt("Reverting…") : gt("Revert last tidy-up")}
+        {reverting ? gt`Reverting…` : gt`Revert last tidy-up`}
       </Button>
     </TotSettingsSection>
   );
