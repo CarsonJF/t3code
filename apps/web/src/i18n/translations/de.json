@@ -17782,7 +17782,10 @@
   "f6a91589456cca50": "Genehmigt",
   "c92657bb7f2293ff": "Genehmigung nötig",
   "f1e5c1be1ac92361": "Genehmigen",
-  "91128d97e7f7dcd9": [
+  "829ef7e899dc712e": "Kinder",
+  "00719f250618e841": [
+    ["name"],
+    ", ",
     [
       "count",
       "plural",
@@ -17792,7 +17795,6 @@
       }
     ]
   ],
-  "829ef7e899dc712e": "Kinder",
   "1deb1e5025dd8d90": "Externe Begleiter",
   "fcb5f3c4d4753326": "Über diese Verbindung lassen sich keine Befehle genehmigen. Verwende einen Client, der das Terminal verwenden darf.",
   "8e312c92e9aaa529": "Wähle ein Projekt, um Name, Symbol, Checkouts und Aktionen zu verwalten.",
@@ -21769,6 +21771,32 @@
     " erneut über die Update-Schaltfläche."
   ],
   "9e415f0ae5ad30e1": "Anbieter-Update unterbrochen",
+  "9c8fdcaab9658f5c": "Alles ruhig",
+  "801e21fa5929625b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " mit Neuigkeiten"],
+        "other": [["count"], " mit Neuigkeiten"]
+      }
+    ]
+  ],
+  "ce029cb8889e909d": [["name"], ", angeheftet, ", ["note"]],
+  "6f983a6a14fb8040": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " Benachrichtigung"],
+        "other": [["count"], " Benachrichtigungen"]
+      }
+    ]
+  ],
+  "4c071a606319ed2d": "ausgewählt",
+  "709c52f644d0a54d": "aus",
+  "c1d0667eb8f090ab": "stummgeschaltet",
+  "b9257da65ef7153a": [["count"], " weitere: ", ["names"]],
   "40a8bee627d714a7": "Vorlage wählen",
   "09a5ad4c943f61f5": "Leer",
   "93829906c018fb71": [
@@ -22821,7 +22849,11 @@
   "2809aeaf6482b9b8": "Deine Antwort",
   "a7a134dc8f88fe27": "Antwort eingeben",
   "017954af6e4e5255": "Kinder",
-  "50385e4a29e78714": "Externe Begleiter",
+  "e9d8228a3fbbfdc8": "Oben anheften",
+  "98304e95d4865598": "Benachrichtigungen einschalten",
+  "c21f5df9f1e9c46d": "Benachrichtigungen stummschalten",
+  "58defdfd09739811": "Öffnen",
+  "6a90cfa8f7a0c8b2": "Begleiter anheften",
   "adf5eb437f367152": "Freigaben, Fragen und fehlgeschlagene Läufe von jedem Tot, Begleiter und verknüpften Rechner erscheinen hier.",
   "b3c8e21b5dfc586d": "Begleiter öffnen",
   "74202565bb77aaf0": "Verbinde eine Umgebung, um ihre Begleiter zu verwalten.",

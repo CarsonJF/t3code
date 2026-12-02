@@ -17489,7 +17489,10 @@
   "f6a91589456cca50": "Approved",
   "c92657bb7f2293ff": "Needs approval",
   "f1e5c1be1ac92361": "Approve",
-  "91128d97e7f7dcd9": [
+  "829ef7e899dc712e": "Children",
+  "00719f250618e841": [
+    ["name"],
+    ", ",
     [
       "count",
       "plural",
@@ -17499,7 +17502,6 @@
       }
     ]
   ],
-  "829ef7e899dc712e": "Children",
   "1deb1e5025dd8d90": "External Companions",
   "fcb5f3c4d4753326": "This connection cannot approve commands. Use a client that can use the terminal.",
   "8e312c92e9aaa529": "Choose a project to manage its name, icon, checkouts and actions.",
@@ -21415,6 +21417,32 @@
     " again from the update button."
   ],
   "9e415f0ae5ad30e1": "Provider update interrupted",
+  "9c8fdcaab9658f5c": "All quiet",
+  "801e21fa5929625b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " with news"],
+        "other": [["count"], " with news"]
+      }
+    ]
+  ],
+  "ce029cb8889e909d": [["name"], ", pinned, ", ["note"]],
+  "6f983a6a14fb8040": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " notification"],
+        "other": [["count"], " notifications"]
+      }
+    ]
+  ],
+  "4c071a606319ed2d": "selected",
+  "709c52f644d0a54d": "off",
+  "c1d0667eb8f090ab": "muted",
+  "b9257da65ef7153a": [["count"], " more: ", ["names"]],
   "40a8bee627d714a7": "Choose a template",
   "09a5ad4c943f61f5": "Blank",
   "93829906c018fb71": [
@@ -22461,7 +22489,11 @@
   "2809aeaf6482b9b8": "Your answer",
   "a7a134dc8f88fe27": "Type an answer",
   "017954af6e4e5255": "Children",
-  "50385e4a29e78714": "External Companions",
+  "e9d8228a3fbbfdc8": "Pin to top",
+  "98304e95d4865598": "Unmute notifications",
+  "c21f5df9f1e9c46d": "Mute notifications",
+  "58defdfd09739811": "Open",
+  "6a90cfa8f7a0c8b2": "Pin a companion",
   "adf5eb437f367152": "Approvals, questions and failed runs from every Tot, companion and linked machine show up here.",
   "b3c8e21b5dfc586d": "Open companion",
   "74202565bb77aaf0": "Connect an environment to manage its companions.",

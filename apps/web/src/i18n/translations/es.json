@@ -17702,7 +17702,10 @@
   "f6a91589456cca50": "Aprobado",
   "c92657bb7f2293ff": "Necesita aprobación",
   "f1e5c1be1ac92361": "Aprobar",
-  "91128d97e7f7dcd9": [
+  "829ef7e899dc712e": "Hijos",
+  "00719f250618e841": [
+    ["name"],
+    ", ",
     [
       "count",
       "plural",
@@ -17712,7 +17715,6 @@
       }
     ]
   ],
-  "829ef7e899dc712e": "Hijos",
   "1deb1e5025dd8d90": "Acompañantes externos",
   "fcb5f3c4d4753326": "Esta conexión no puede aprobar comandos. Usa un cliente que pueda usar el terminal.",
   "8e312c92e9aaa529": "Elige un proyecto para gestionar su nombre, icono, checkouts y acciones.",
@@ -21682,6 +21684,32 @@
     " desde el botón de actualizar."
   ],
   "9e415f0ae5ad30e1": "Actualización del proveedor interrumpida",
+  "9c8fdcaab9658f5c": "Todo tranquilo",
+  "801e21fa5929625b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " con novedades"],
+        "other": [["count"], " con novedades"]
+      }
+    ]
+  ],
+  "ce029cb8889e909d": [["name"], ", fijado, ", ["note"]],
+  "6f983a6a14fb8040": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " notificación"],
+        "other": [["count"], " notificaciones"]
+      }
+    ]
+  ],
+  "4c071a606319ed2d": "seleccionado",
+  "709c52f644d0a54d": "apagado",
+  "c1d0667eb8f090ab": "silenciado",
+  "b9257da65ef7153a": [["count"], " más: ", ["names"]],
   "40a8bee627d714a7": "Elige una plantilla",
   "09a5ad4c943f61f5": "En blanco",
   "93829906c018fb71": [
@@ -22754,7 +22782,11 @@
   "2809aeaf6482b9b8": "Tu respuesta",
   "a7a134dc8f88fe27": "Escribe una respuesta",
   "017954af6e4e5255": "Hijos",
-  "50385e4a29e78714": "Acompañantes externos",
+  "e9d8228a3fbbfdc8": "Fijar arriba",
+  "98304e95d4865598": "Activar notificaciones",
+  "c21f5df9f1e9c46d": "Silenciar notificaciones",
+  "58defdfd09739811": "Abrir",
+  "6a90cfa8f7a0c8b2": "Fijar un acompañante",
   "adf5eb437f367152": "Las aprobaciones, preguntas y ejecuciones fallidas de cada Tot, acompañante y máquina vinculada aparecen aquí.",
   "b3c8e21b5dfc586d": "Abrir acompañante",
   "74202565bb77aaf0": "Conecta un entorno para gestionar sus acompañantes.",

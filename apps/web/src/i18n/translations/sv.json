@@ -17596,7 +17596,10 @@
   "f6a91589456cca50": "Godkänt",
   "c92657bb7f2293ff": "Behöver godkännande",
   "f1e5c1be1ac92361": "Godkänn",
-  "91128d97e7f7dcd9": [
+  "829ef7e899dc712e": "Barn",
+  "00719f250618e841": [
+    ["name"],
+    ", ",
     [
       "count",
       "plural",
@@ -17606,7 +17609,6 @@
       }
     ]
   ],
-  "829ef7e899dc712e": "Barn",
   "1deb1e5025dd8d90": "Externa följeslagare",
   "fcb5f3c4d4753326": "Den här anslutningen kan inte godkänna kommandon. Använd en klient som får använda terminalen.",
   "8e312c92e9aaa529": "Välj ett projekt för att hantera dess namn, ikon, utcheckningar och åtgärder.",
@@ -21563,6 +21565,32 @@
     " igen med uppdateringsknappen."
   ],
   "9e415f0ae5ad30e1": "Leverantörsuppdateringen avbröts",
+  "9c8fdcaab9658f5c": "Allt lugnt",
+  "801e21fa5929625b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " med nyheter"],
+        "other": [["count"], " med nyheter"]
+      }
+    ]
+  ],
+  "ce029cb8889e909d": [["name"], ", fäst, ", ["note"]],
+  "6f983a6a14fb8040": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " avisering"],
+        "other": [["count"], " aviseringar"]
+      }
+    ]
+  ],
+  "4c071a606319ed2d": "vald",
+  "709c52f644d0a54d": "av",
+  "c1d0667eb8f090ab": "tystad",
+  "b9257da65ef7153a": [["count"], " till: ", ["names"]],
   "40a8bee627d714a7": "Välj en mall",
   "09a5ad4c943f61f5": "Tom",
   "93829906c018fb71": [
@@ -22593,7 +22621,11 @@
   "2809aeaf6482b9b8": "Ditt svar",
   "a7a134dc8f88fe27": "Skriv ett svar",
   "017954af6e4e5255": "Barn",
-  "50385e4a29e78714": "Externa följeslagare",
+  "e9d8228a3fbbfdc8": "Fäst högst upp",
+  "98304e95d4865598": "Slå på aviseringar",
+  "c21f5df9f1e9c46d": "Stäng av aviseringar",
+  "58defdfd09739811": "Öppna",
+  "6a90cfa8f7a0c8b2": "Fäst en följeslagare",
   "adf5eb437f367152": "Godkännanden, frågor och misslyckade körningar från varje Tot, följeslagare och länkad maskin visas här.",
   "b3c8e21b5dfc586d": "Öppna följeslagare",
   "74202565bb77aaf0": "Anslut en miljö för att hantera dess följeslagare.",
