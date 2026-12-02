@@ -197,7 +197,7 @@ function addGlassPart(field, part, x0, y0, z0, stepXY, stepZ, nxy, nz, firstPart
     }
 }
 /** Bake a Volume into a mirror-symmetric 3D R16F signed-distance texture (positive inside). */
-function bakeVolume3D(vol, nxy, nz) {
+export function bakeVolume3D(vol, nxy, nz) {
     const b = vol.bounds;
     const maxHalfZ = Math.max(2, ...vol.parts.map((p) => p.depth / 2)) + 1.0;
     const spanX = b.maxX - b.minX + 2 * VOL_PAD;
@@ -270,7 +270,7 @@ function bakeVolume3D(vol, nxy, nz) {
         bottomY: b.maxY,
     };
 }
-function link(gl, vertex, fragment) {
+export function link(gl, vertex, fragment) {
     const program = gl.createProgram();
     for (const [kind, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]]) {
         const shader = gl.createShader(kind);

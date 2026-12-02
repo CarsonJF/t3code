@@ -171,7 +171,7 @@ describe("TotAvatar styles", () => {
 
   it("draws every finish, flat where its canvas or WebGL is missing", async () => {
     await loadOpenBot();
-    for (const material of ["fluffy", "glass", "soft"] as const) {
+    for (const material of ["fluffy", "glass", "soft", "galaxy"] as const) {
       await using screen = await render(
         <TotAvatar
           avatar={{ ...avatar, style: "open-bot", openBot: { figure: "mug", material } }}
