@@ -109,10 +109,7 @@ export function TotWhoCanAskSection(props: {
     <TotSettingsSection
       id="who-can-ask"
       title={<T>Who can ask</T>}
-      description={gt(
-        "Callers other than you that can start turns in {name}. You always have full access; anyone not listed is refused.",
-        { name: props.totName },
-      )}
+      description={gt`Callers other than you that can start turns in ${{ name: props.totName }}. You always have full access; anyone not listed is refused.`}
       action={
         <Button size="sm" variant="outline" disabled={props.disabled} onClick={addCaller}>
           <PlusIcon />
@@ -122,10 +119,10 @@ export function TotWhoCanAskSection(props: {
     >
       {props.value.length === 0 ? (
         <TotSettingsEmpty>
-          {gt("Only you can start turns in {name}.", { name: props.totName })}
+          {gt`Only you can start turns in ${{ name: props.totName }}.`}
         </TotSettingsEmpty>
       ) : (
-        <ul className="@container flex flex-col gap-2" aria-label={gt("Callers")}>
+        <ul className="@container flex flex-col gap-2" aria-label={gt`Callers`}>
           {props.value.map((entry, index) => {
             const known = choices[entry.origin];
             const choice = totCallerChoiceOf(entry, known);
@@ -148,7 +145,7 @@ export function TotWhoCanAskSection(props: {
                     });
                   }}
                 >
-                  <SelectTrigger size="sm" aria-label={gt("Caller type")} disabled={props.disabled}>
+                  <SelectTrigger size="sm" aria-label={gt`Caller type`} disabled={props.disabled}>
                     <SelectValue>{m(ORIGINS[entry.origin].label)}</SelectValue>
                   </SelectTrigger>
                   <SelectPopup alignItemWithTrigger={false}>
@@ -175,23 +172,23 @@ export function TotWhoCanAskSection(props: {
                     change(index, totCallerPick(String(value), known));
                   }}
                 >
-                  <SelectTrigger size="sm" aria-label={gt("Caller")} disabled={props.disabled}>
+                  <SelectTrigger size="sm" aria-label={gt`Caller`} disabled={props.disabled}>
                     <SelectValue>
                       {choice.kind === "known"
                         ? choice.choice.label
                         : choice.kind === "anyone"
-                          ? gt("Anyone of this type")
-                          : entry.label || entry.id || gt("Enter an id…")}
+                          ? gt`Anyone of this type`
+                          : entry.label || entry.id || gt`Enter an id…`}
                     </SelectValue>
                   </SelectTrigger>
                   <SelectPopup alignItemWithTrigger={false}>
-                    <SelectItem value={ANYONE}>{gt("Anyone of this type")}</SelectItem>
+                    <SelectItem value={ANYONE}>{gt`Anyone of this type`}</SelectItem>
                     {known.map((candidate) => (
                       <SelectItem key={candidate.id} value={candidate.id}>
                         {candidate.label}
                       </SelectItem>
                     ))}
-                    <SelectItem value={OTHER}>{gt("Enter an id…")}</SelectItem>
+                    <SelectItem value={OTHER}>{gt`Enter an id…`}</SelectItem>
                   </SelectPopup>
                 </Select>
                 <div className="min-w-0 @xs:col-span-2 @xl:col-span-1">
@@ -199,7 +196,7 @@ export function TotWhoCanAskSection(props: {
                     value={entry.mode}
                     onValueChange={(mode) => change(index, { mode: mode as TotAskMode })}
                   >
-                    <SelectTrigger size="sm" aria-label={gt("Access")} disabled={props.disabled}>
+                    <SelectTrigger size="sm" aria-label={gt`Access`} disabled={props.disabled}>
                       <SelectValue>{m(MODES[entry.mode])}</SelectValue>
                     </SelectTrigger>
                     <SelectPopup alignItemWithTrigger={false}>
@@ -216,7 +213,7 @@ export function TotWhoCanAskSection(props: {
                     size="icon-sm"
                     variant="ghost"
                     disabled={props.disabled}
-                    aria-label={gt("Remove caller")}
+                    aria-label={gt`Remove caller`}
                     onClick={() => props.onChange(props.value.filter((_, at) => at !== index))}
                   >
                     <Trash2Icon />
