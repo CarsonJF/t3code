@@ -1,6 +1,6 @@
 # External Companion Protocol v1
 
-A companion is an agent service you run yourself, such as an assistant that also answers on chat or voice. T3 Code shows each registered companion in its own sidebar section, lets you chat with it and its children, and puts what it asks you in **Needs you**. This page is the contract a companion implements. To connect one, see [External Companions](./external-companions.md).
+A companion is an agent service you run yourself, such as an assistant that also answers on chat or voice. T3 Code can pin a registered companion to the sidebar roster, lets you chat with it and its children, and puts what it asks you in **Needs you**. This page is the contract a companion implements. To connect one, see [External Companions](./external-companions.md).
 
 The T3 Code server is the only client. It sends the token you saved in Settings as `Authorization: Bearer <token>` on every request and on the WebSocket handshake. Browsers and phones never talk to the companion and never see the token.
 
