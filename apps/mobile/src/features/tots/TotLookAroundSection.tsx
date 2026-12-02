@@ -58,24 +58,22 @@ export function TotLookAroundSection(props: {
   const sweep = task?.lastSweep;
   const status =
     sweep === undefined
-      ? gt("No sweep yet.")
+      ? gt`No sweep yet.`
       : sweep.status === "ok"
-        ? gt("Last sweep: ok, {time}", { time: new Date(sweep.at).toLocaleString() })
-        : gt("Last sweep needs attention: {findings}", { findings: sweep.findings.join("; ") });
+        ? gt`Last sweep: ok, ${{ time: new Date(sweep.at).toLocaleString() }}`
+        : gt`Last sweep needs attention: ${{ findings: sweep.findings.join("; ") }}`;
   return (
     <ListSection
-      title={gt("Look around")}
+      title={gt`Look around`}
       footer={
         support === "unsupported"
-          ? gt("This Tot's provider cannot keep a sweep read-only. Pick a Codex or Claude model.")
-          : gt(
-              "A read-only sweep on a schedule; the server refuses every change. Quiet when all is fine. Change its schedule and precheck on desktop or web.",
-            )
+          ? gt`This Tot's provider cannot keep a sweep read-only. Pick a Codex or Claude model.`
+          : gt`A read-only sweep on a schedule; the server refuses every change. Quiet when all is fine. Change its schedule and precheck on desktop or web.`
       }
     >
       <ListToggleRow
-        label={gt("Look around")}
-        description={ready ? status : gt("Turn the Tot on once to set up its sweep.")}
+        label={gt`Look around`}
+        description={ready ? status : gt`Turn the Tot on once to set up its sweep.`}
         value={task?.enabled ?? false}
         disabled={
           !ready || !canOperate || saving || (task?.enabled !== true && support !== "supported")
@@ -85,14 +83,14 @@ export function TotLookAroundSection(props: {
       <AppTextInput
         className="px-4 py-3 text-base text-foreground"
         value={focus ?? task?.prompt ?? ""}
-        placeholder={gt("What to check, such as CI on the fork or container health")}
+        placeholder={gt`What to check, such as CI on the fork or container health`}
         editable={ready && canOperate && !saving}
         multiline
         onChangeText={setFocus}
         onEndEditing={() => {
           if (focus !== null && task !== undefined) void save(task.enabled);
         }}
-        accessibilityLabel={gt("What to check")}
+        accessibilityLabel={gt`What to check`}
       />
       {failure === null ? null : (
         <AppText className="px-4 pb-3 text-sm text-destructive">{failure}</AppText>

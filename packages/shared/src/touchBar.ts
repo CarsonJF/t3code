@@ -8,7 +8,7 @@ import type {
   TouchBarTapAction,
 } from "@t3tools/contracts";
 import { mFallback, msg } from "gt-i18n";
-import type { MFunctionType } from "gt-i18n/types";
+import type { M } from "gt-i18n";
 
 export type TouchBarTone = "normal" | "warning" | "critical";
 
@@ -121,9 +121,9 @@ export function touchBarTone(
 }
 
 const SHORT_KIND_LABELS = {
-  session: msg("S", { $context: "one-letter abbreviation of a session usage limit" }),
-  weekly: msg("W", { $context: "one-letter abbreviation of a weekly usage limit" }),
-  monthly: msg("M", { $context: "one-letter abbreviation of a monthly usage limit" }),
+  session: msg({ context: "one-letter abbreviation of a session usage limit" })`S`,
+  weekly: msg({ context: "one-letter abbreviation of a weekly usage limit" })`W`,
+  monthly: msg({ context: "one-letter abbreviation of a monthly usage limit" })`M`,
 } as const;
 const KIND_ICONS = { session: "⏱", weekly: "📅", monthly: "🗓", other: "•" } as const;
 
@@ -136,7 +136,7 @@ function modelSuffix(label: string): string | null {
 export function touchBarWindowLabel(
   window: Pick<TouchBarLimitWindow, "kind" | "label">,
   style: TouchBarSettings["labelStyle"],
-  resolve: MFunctionType = mFallback,
+  resolve: M = mFallback,
 ): string {
   if (style === "full") return window.label;
   const suffix = modelSuffix(window.label);
@@ -203,7 +203,7 @@ function safeIntl(locale: string, format: (tag: string) => string): string {
 function windowItem(
   window: TouchBarLimitWindow,
   input: TouchBarViewInput,
-  resolve: MFunctionType,
+  resolve: M,
 ): TouchBarWindowItem {
   const { settings } = input;
   const used = clampPercent(window.usedPercent);
@@ -220,7 +220,7 @@ function windowItem(
     percent,
     percentText:
       settings.percentMode === "remaining" && !settings.compact
-        ? resolve(msg("{remaining}% left", { remaining: percent }))
+        ? resolve(msg`${{ remaining: percent }}% left`)
         : `${percent}%`,
     fill: percent / 100,
     tone,
@@ -239,10 +239,7 @@ function windowItem(
 }
 
 /** Everything the Touch Bar and its settings preview draw, from the renderer's state. */
-export function buildTouchBarView(
-  input: TouchBarViewInput,
-  resolve: MFunctionType = mFallback,
-): TouchBarView {
+export function buildTouchBarView(input: TouchBarViewInput, resolve: M = mFallback): TouchBarView {
   const { settings } = input;
   const ordered = orderTouchBarProviders(input.providers, settings);
   const options = ordered.map(({ driver, name }) => ({ driver, name }));
@@ -287,8 +284,8 @@ export function buildTouchBarView(
             status: input.threadStatus,
             label:
               input.threadStatus === "running"
-                ? resolve(msg("Running", { $context: "a thread's agent is working" }))
-                : resolve(msg("Idle", { $context: "a thread's agent is not working" })),
+                ? resolve(msg({ context: "a thread's agent is working" })`Running`)
+                : resolve(msg({ context: "a thread's agent is not working" })`Idle`),
           }
         : null,
     newThreadButton: settings.showNewThreadButton,
