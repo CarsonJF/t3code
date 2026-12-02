@@ -1,6 +1,6 @@
 # External Companions
 
-An External Companion is an agent service you run outside T3 Code that speaks [External Companion Protocol v1](./external-companion-protocol.md). Once registered, it gets its own **External Companions** section in the sidebar, apart from Tots, with its children as a dropdown under it. Chat with it there, see its tool calls and the threads it started, and answer what it asks, either inline or from **Needs you**.
+An External Companion is an agent service you run outside T3 Code that speaks [External Companion Protocol v1](./external-companion-protocol.md). Once registered, you can pin it to the top of the sidebar roster: right-click the pinned face and pick it under **Pin a companion**. A pinned companion shows its face and unread count, with its children in a dropdown under it. Chat with it there, see its tool calls and the threads it started, and answer what it asks, either inline or from **Needs you**.
 
 ## Add a companion
 
@@ -14,7 +14,7 @@ While a companion is offline, its face sleeps and its row says so. T3 Code keeps
 
 ## Chat
 
-Select the companion, or one of its children, in the sidebar. Messages from every surface the companion listens on show up here with a badge for where they were written, such as `discord` or `voice`. Replies stream in. Tool calls show as compact cards that update as they run, and threads the companion started open with a click, on this machine or a linked one. **Load older messages** pages back through history.
+Select the pinned companion, or one of its children, in the sidebar. Messages from every surface the companion listens on show up here with a badge for where they were written, such as `discord` or `voice`. Replies stream in. Tool calls show as compact cards that update as they run, and threads the companion started open with a click, on this machine or a linked one. **Load older messages** pages back through history.
 
 Answer a question or approval in the chat, or from **Needs you**, where each companion has its own section. Dismissing or snoozing an item there hides it only in T3 Code; the companion still waits for an answer.
 
