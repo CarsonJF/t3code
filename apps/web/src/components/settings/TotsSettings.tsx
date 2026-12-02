@@ -54,14 +54,14 @@ function TotSettingsPage(props: { readonly environmentId: EnvironmentId; readonl
       <div className="-mb-4 px-1">
         <Button size="sm" variant="ghost" onClick={back}>
           <ChevronLeftIcon />
-          {gt("All Tots")}
+          {gt`All Tots`}
         </Button>
       </div>
       {tot === undefined ? (
-        <SettingsSection title={gt("Tot not found")}>
+        <SettingsSection title={gt`Tot not found`}>
           <SettingsRow
-            title={gt("This Tot is no longer available.")}
-            description={gt("It may have been deleted or moved to another machine.")}
+            title={gt`This Tot is no longer available.`}
+            description={gt`It may have been deleted or moved to another machine.`}
           />
         </SettingsSection>
       ) : (
@@ -102,15 +102,15 @@ function TotSettingsPageSection(props: {
               variant="outline"
               onClick={() => void actions.openThread(tot.threadId!)}
             >
-              {gt("Open thread")}
+              {gt`Open thread`}
             </Button>
           )}
           <Button size="xs" variant="outline" onClick={actions.openMemory}>
-            {gt("Memory")}
+            {gt`Memory`}
           </Button>
           {actions.hasInstructionsFile ? (
             <Button size="xs" variant="outline" onClick={() => void actions.editInstructions()}>
-              {gt("Open AGENTS.md")}
+              {gt`Open AGENTS.md`}
             </Button>
           ) : null}
           {tot.threadId === null ? null : (
@@ -120,7 +120,7 @@ function TotSettingsPageSection(props: {
               disabled={actions.pending}
               onClick={() => void actions.startFresh()}
             >
-              {gt("Start fresh")}
+              {gt`Start fresh`}
             </Button>
           )}
           {tot.id === HOME_TOT_ID ? null : (
@@ -130,7 +130,7 @@ function TotSettingsPageSection(props: {
               disabled={actions.pending}
               onClick={() => void actions.remove()}
             >
-              {gt("Delete")}
+              {gt`Delete`}
             </Button>
           )}
         </div>

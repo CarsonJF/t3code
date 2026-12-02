@@ -436,6 +436,11 @@
   "ea21c65daf87e2cb": "Gib einen Namen für diese Ansicht ein.",
   "e904762129dd1de6": ["Verwende höchstens ", ["max"], " Zeichen."],
   "171d2bd28d10fcc1": "Eine Ansicht mit diesem Namen existiert bereits.",
+  "cae7184feb323b7f": "Ungültige Nachholfrist",
+  "0dd2dfaa21365025": ["Gib ganze Minuten von 0 bis ", ["max"], " ein oder lass das Feld leer."],
+  "d0f3b81a25aedc24": "Übersprungen (Vorabprüfung)",
+  "ac18bc14f8f6d59c": "Übersprungen (verpasster Lauf)",
+  "bbf1fa931618e2bd": "Übersprungen",
   "e72bf3694ce42fdd": "ist gleich",
   "128f0ff976464016": "ist ungleich",
   "5b87f053a6eade85": "ist einer von",
@@ -1000,6 +1005,46 @@
       {
         "one": ["Versucht, ", ["count"], " verknüpfte Umgebung zu entfernen"],
         "other": ["Versucht, ", ["count"], " verknüpfte Umgebungen zu entfernen"]
+      }
+    ]
+  ],
+  "23837718fb242737": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Checked thread groups ", ["count"], " time"],
+        "other": ["Checked thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "8dccbaabff13d49b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to check thread groups ", ["count"], " time"],
+        "other": ["Tried to check thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "5c7cdf719f6b39f4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Updated thread groups ", ["count"], " time"],
+        "other": ["Updated thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "2313bb30fa3571d4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to update thread groups ", ["count"], " time"],
+        "other": ["Tried to update thread groups ", ["count"], " times"]
       }
     ]
   ],
@@ -5713,6 +5758,9 @@
   "547f96861c267f10": "Datei gelesen",
   "27b24e3e8eaada60": [["path"], " gelesen +", ["count"], " weitere"],
   "1eda8f0046341481": [["path"], " gelesen"],
+  "56a44ac11612ff45": "S",
+  "c335a22bda15f0ed": "W",
+  "3d6dc93f8b1bb029": "M",
   "730cbd27813906fc": [
     [
       "count",
@@ -6711,6 +6759,8 @@
   "8860c743bf0b5088": "Kein Wochenlimit gemeldet",
   "ade298c5abfaf274": "Verbleibendes Abonnement",
   "b7d2b3e87fd73e81": [["remaining"], " % übrig"],
+  "c32c07a3bfa9a9b0": "Läuft",
+  "0933de0aef7789b9": "Inaktiv",
   "a26f876cc8f667d8": [["window"], " · noch ", ["remaining"], " %"],
   "5e206ced69aaa900": "übrig",
   "8ad66136ad90dd4a": "k. A.",
@@ -7552,6 +7602,7 @@
   "e0b74d6b4e32d3af": "Thread-Filter zurücksetzen",
   "b4ccae094c938f64": "Erledigter Thread",
   "a8fc51f0b2663813": "Zurückgestellter Thread",
+  "95c227def55c45fc": "Deleted group",
   "01d4c303ea0528cd": "Losgelöster Thread",
   "c9d86f68f5e2e61f": "Rückgängig",
   "f046283284b14165": "Öffnet die Umgebungseinstellungen",
@@ -9776,6 +9827,7 @@
   "40a6e4f62efd2581": [["days"], " um ", ["time"], " ", ["zone"]],
   "d1a4bc08377537c4": "Werktags",
   "3ee11581d8862b41": "Tage wählen",
+  "b9cb7142951621d0": [["label"], ": ", ["detail"]],
   "767c5d67fe1a1da5": [["label"], ", ", ["value"]],
   "3fd00c81db91d7e3": ["Filter ", ["number"], " entfernen"],
   "b44a17a397f721fb": "Pfad",
@@ -9849,6 +9901,11 @@
   "098016eeb5240d42": "Vorlage für Zusammenfassungsschlüssel",
   "5984e018661f9cab": "Zusammenfassungsfenster (Sekunden, 10–3600)",
   "c5e83111413c49b7": "Minuten zwischen Ausführungen",
+  "b3b8cf16203d87ec": "Vorabprüfungsbefehl",
+  "818bb813d9a71176": "Optionaler Shell-Befehl",
+  "d85142f35d440007": "Braucht eine Aufgabe mit Vollzugriff",
+  "83519732e6149065": "Nachholfrist (Minuten)",
+  "bfe26ebd9eb97d4f": "Standard",
   "c1f15438a2629bc7": "Aktiviert",
   "6fd2a4b4beb6fdc4": "Aufgabe aktiviert",
   "bfea440b9c1f4c9d": "Änderungen speichern",
@@ -11177,6 +11234,7 @@
   "e068ab7312d3a55a": "Kontextübergabe ausstehend",
   "6852a074969dc277": "Noch keine Unterhaltung",
   "6b6c65f2ed1d5b86": "Bitte den Agenten, das Repository zu untersuchen, einen Befehl auszuführen oder den aktiven Thread fortzusetzen.",
+  "208e762058ec13fd": "Tell it what you want done. It starts, watches and answers the threads in its scope for you.",
   "0eacc25529bfcee6": "Übersprungene Aktivität wird geladen…",
   "b305d7ec9afe74c5": "Übersprungene Aktivität laden",
   "c00fece8b9e39d92": "Frühere Aktivität wird geladen…",
@@ -11889,6 +11947,26 @@
   "dccefaab6417df17": "Ausgabe des Setup-Skripts",
   "b90e87f4b7125237": "Details",
   "6f4b0e797341e214": "Einrichtung im Hintergrund",
+  "8f884f76c9a89ee7": "Ausgangspunkt",
+  "a6db0dc954940163": "Die vorgeschlagenen Routinen einer Vorlage werden pausiert angelegt.",
+  "09a5ad4c943f61f5": "Leer",
+  "36b0308f57859634": [
+    "Gegen 03:30 entfernt ein günstiges Modell Doppeltes aus ",
+    ["memory"],
+    " und fasst es zusammen. Die vorige Fassung bleibt als ",
+    ["backup"],
+    "."
+  ],
+  "c5ffc0c68649287f": "Nächtliches Aufräumen des Gedächtnisses",
+  "e467b0d770ffeaf4": "Noch kein Rundgang.",
+  "156fbf581624b24e": ["Letzter Rundgang: ok, ", ["time"]],
+  "6e3e3d47fd31911d": ["Letzter Rundgang braucht Aufmerksamkeit: ", ["findings"]],
+  "57d579f41159af8f": "Umschauen",
+  "50bc0f8005903b3b": "Der Anbieter dieses Tot kann einen Rundgang nicht schreibgeschützt halten. Wähle ein Codex- oder Claude-Modell.",
+  "70acc2341681c4d1": "Ein schreibgeschützter Rundgang nach Zeitplan; der Server lehnt jede Änderung ab. Still, wenn alles in Ordnung ist. Zeitplan und Vorabprüfung änderst du am Desktop oder im Web.",
+  "10ff0c7e170c5541": "Schalte den Tot einmal ein, um den Rundgang einzurichten.",
+  "85d7aae6c9320059": "Was geprüft wird, etwa CI im Fork oder Zustand der Container",
+  "755a334601a4c263": "Was geprüft wird",
   "5d3ec9d6b326fe06": "Einordnung konnte nicht gestartet werden",
   "38f9abb166d8185b": [
     ["message"],
@@ -12401,6 +12479,7 @@
   "a7d580b66c9dff55": [["product"], ", ", ["title"]],
   "a959d634705a5dc5": "Neuer Chat",
   "d818bb7d6e141dec": "Threads",
+  "9e77f06708a4bb40": "Tots",
   "266afba0a5935799": "Pulls",
   "307416b42698c471": "Issues",
   "7fff1526d95995cd": "Workflows",
@@ -12860,42 +12939,5 @@
   "2df76011417604dd": "Dieser Thread wird in einem leeren Ordner fortgesetzt. Der Gesprächsverlauf bleibt erhalten.",
   "9ed416604a3e6a5f": "Der Gesprächsverlauf bleibt im Thread. Die Dateien bleiben in ihrem aktuellen Ordner.",
   "6837963e9a802a65": "Aktueller Ordner",
-  "bf46f2af2d5cc173": "{count, plural, one {Checked thread groups {count} time} other {Checked thread groups {count} times}}",
-  "b237c0cbf553bd58": "{count, plural, one {Tried to check thread groups {count} time} other {Tried to check thread groups {count} times}}",
-  "181021e1c877777a": "{count, plural, one {Updated thread groups {count} time} other {Updated thread groups {count} times}}",
-  "2d6c8f24c6b2262d": "{count, plural, one {Tried to update thread groups {count} time} other {Tried to update thread groups {count} times}}",
-  "6fb4edd760679da7": "S",
-  "4ce03694e870b0de": "W",
-  "a7a5e6d4db8f4e6d": "M",
-  "8810d0d4f6034375": "Running",
-  "c89f9a3e9e89efc0": "Idle",
-  "267bd2982a153996": "Deleted group",
-  "f68ebd9661469c87": "Tell it what you want done. It starts, watches and answers the threads in its scope for you.",
-  "c900815e1a139742": "Tots",
-  "5781cb3bcb8fedb8": "Ungültige Nachholfrist",
-  "c460b71d67ca48af": "Gib ganze Minuten von 0 bis {max} ein oder lass das Feld leer.",
-  "8ca0ed2936c6f7bb": "Übersprungen (Vorabprüfung)",
-  "08a88c17c1b27751": "Übersprungen (verpasster Lauf)",
-  "61f41d071cbfb786": "Übersprungen",
-  "2db247c57d9f0085": "{label}: {detail}",
-  "f9454e5383f18094": "Vorabprüfungsbefehl",
-  "f1d077b23b6f98cc": "Optionaler Shell-Befehl",
-  "43fe3696205a7dcd": "Braucht eine Aufgabe mit Vollzugriff",
-  "21e2cabc339e6ee1": "Nachholfrist (Minuten)",
-  "e40e6d4ec89b5365": "Standard",
-  "c0e9384b86cdbf37": "Läuft vor jedem geplanten Lauf bis zu 60 Sekunden im Projektordner. Ein Exit-Code ungleich null überspringt den Lauf, ohne einen Agenten zu starten.",
-  "03732d87be62dd2a": "Ausgangspunkt",
-  "25bdaed653d3d2c3": "Die vorgeschlagenen Routinen einer Vorlage werden pausiert angelegt.",
-  "fc72809a59128290": "Leer",
-  "6eb33caef72a98a1": "Gegen 03:30 entfernt ein günstiges Modell Doppeltes aus {memory} und fasst es zusammen. Die vorige Fassung bleibt als {backup}.",
-  "4b3694d90784a5be": "Nächtliches Aufräumen des Gedächtnisses",
-  "8b84d7ff5492dd87": "Noch kein Rundgang.",
-  "43ed1e8b6f94d851": "Letzter Rundgang: ok, {time}",
-  "bc1a710d973c4857": "Letzter Rundgang braucht Aufmerksamkeit: {findings}",
-  "94c00ff3d1c9116e": "Umschauen",
-  "8f71572fc417cde3": "Der Anbieter dieses Tot kann einen Rundgang nicht schreibgeschützt halten. Wähle ein Codex- oder Claude-Modell.",
-  "e5cc1c6a5c6457cf": "Ein schreibgeschützter Rundgang nach Zeitplan; der Server lehnt jede Änderung ab. Still, wenn alles in Ordnung ist. Zeitplan und Vorabprüfung änderst du am Desktop oder im Web.",
-  "cd79fe8de4c658c9": "Schalte den Tot einmal ein, um den Rundgang einzurichten.",
-  "f4e1531edae9a180": "Was geprüft wird, etwa CI im Fork oder Zustand der Container",
-  "deeeb2f9f7e0f73e": "Was geprüft wird"
+  "c0e9384b86cdbf37": "Läuft vor jedem geplanten Lauf bis zu 60 Sekunden im Projektordner. Ein Exit-Code ungleich null überspringt den Lauf, ohne einen Agenten zu starten."
 }

@@ -431,6 +431,11 @@
   "ea21c65daf87e2cb": "Digite um nome para esta visualização.",
   "e904762129dd1de6": ["Use no máximo ", ["max"], " caracteres."],
   "171d2bd28d10fcc1": "Já existe uma visualização com este nome.",
+  "cae7184feb323b7f": "Tolerância de execução perdida inválida",
+  "0dd2dfaa21365025": ["Insira minutos inteiros de 0 a ", ["max"], " ou deixe em branco."],
+  "d0f3b81a25aedc24": "Ignorada (pré-verificação)",
+  "ac18bc14f8f6d59c": "Ignorada (execução perdida)",
+  "bbf1fa931618e2bd": "Skipped",
   "e72bf3694ce42fdd": "é igual a",
   "128f0ff976464016": "é diferente de",
   "5b87f053a6eade85": "é um de",
@@ -995,6 +1000,46 @@
       {
         "one": ["Tentou esquecer ", ["count"], " ambiente vinculado"],
         "other": ["Tentou esquecer ", ["count"], " ambientes vinculados"]
+      }
+    ]
+  ],
+  "23837718fb242737": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Checked thread groups ", ["count"], " time"],
+        "other": ["Checked thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "8dccbaabff13d49b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to check thread groups ", ["count"], " time"],
+        "other": ["Tried to check thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "5c7cdf719f6b39f4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Updated thread groups ", ["count"], " time"],
+        "other": ["Updated thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "2313bb30fa3571d4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to update thread groups ", ["count"], " time"],
+        "other": ["Tried to update thread groups ", ["count"], " times"]
       }
     ]
   ],
@@ -5658,6 +5703,9 @@
   "547f96861c267f10": "Leu o arquivo",
   "27b24e3e8eaada60": ["Leu ", ["path"], " e mais ", ["count"]],
   "1eda8f0046341481": ["Leu ", ["path"]],
+  "56a44ac11612ff45": "S",
+  "c335a22bda15f0ed": "W",
+  "3d6dc93f8b1bb029": "M",
   "730cbd27813906fc": [
     [
       "count",
@@ -6648,6 +6696,8 @@
   "8860c743bf0b5088": "Nenhum limite semanal informado",
   "ade298c5abfaf274": "Restante da assinatura",
   "b7d2b3e87fd73e81": [["remaining"], "% restante"],
+  "c32c07a3bfa9a9b0": "Em execução",
+  "0933de0aef7789b9": "Ocioso",
   "a26f876cc8f667d8": [["window"], " · ", ["remaining"], "% restante"],
   "5e206ced69aaa900": "restante",
   "8ad66136ad90dd4a": "N/D",
@@ -7478,6 +7528,7 @@
   "e0b74d6b4e32d3af": "Redefinir filtros de threads",
   "b4ccae094c938f64": "Thread concluída",
   "a8fc51f0b2663813": "Thread adiada",
+  "95c227def55c45fc": "Deleted group",
   "01d4c303ea0528cd": "Thread desafixada",
   "c9d86f68f5e2e61f": "Desfazer",
   "f046283284b14165": "Abre as configurações do ambiente",
@@ -9756,6 +9807,7 @@
   "40a6e4f62efd2581": [["days"], " às ", ["time"], " ", ["zone"]],
   "d1a4bc08377537c4": "Dias úteis",
   "3ee11581d8862b41": "Escolher dias",
+  "b9cb7142951621d0": [["label"], ": ", ["detail"]],
   "767c5d67fe1a1da5": [["label"], ", ", ["value"]],
   "3fd00c81db91d7e3": ["Remover filtro ", ["number"]],
   "b44a17a397f721fb": "Caminho",
@@ -9826,6 +9878,11 @@
   "098016eeb5240d42": "Template da chave de agrupamento",
   "5984e018661f9cab": "Janela de agrupamento (segundos, 10–3600)",
   "c5e83111413c49b7": "Minutos entre execuções",
+  "b3b8cf16203d87ec": "Comando de pré-verificação",
+  "818bb813d9a71176": "Comando de shell opcional",
+  "d85142f35d440007": "Precisa de uma tarefa com acesso total",
+  "83519732e6149065": "Tolerância para execuções perdidas (minutos)",
+  "bfe26ebd9eb97d4f": "Padrão",
   "c1f15438a2629bc7": "Ativada",
   "6fd2a4b4beb6fdc4": "Tarefa ativada",
   "bfea440b9c1f4c9d": "Salvar alterações",
@@ -11141,6 +11198,7 @@
   "e068ab7312d3a55a": "Transferência de contexto pendente",
   "6852a074969dc277": "Nenhuma conversa ainda",
   "6b6c65f2ed1d5b86": "Peça ao agente para inspecionar o repositório, executar um comando ou continuar a thread ativa.",
+  "208e762058ec13fd": "Tell it what you want done. It starts, watches and answers the threads in its scope for you.",
   "0eacc25529bfcee6": "Carregando atividade ignorada…",
   "b305d7ec9afe74c5": "Carregar atividade ignorada",
   "c00fece8b9e39d92": "Carregando atividade anterior…",
@@ -11848,6 +11906,26 @@
   "dccefaab6417df17": "Saída do script de setup",
   "b90e87f4b7125237": "Detalhes",
   "6f4b0e797341e214": "Configuração em segundo plano",
+  "8f884f76c9a89ee7": "Começar de",
+  "a6db0dc954940163": "As rotinas sugeridas de um modelo são criadas em pausa.",
+  "09a5ad4c943f61f5": "Em branco",
+  "36b0308f57859634": [
+    "Por volta das 03:30, um modelo barato remove duplicatas e condensa o ",
+    ["memory"],
+    ". A cópia anterior fica em ",
+    ["backup"],
+    "."
+  ],
+  "c5ffc0c68649287f": "Organização noturna da memória",
+  "e467b0d770ffeaf4": "Nenhuma varredura ainda.",
+  "156fbf581624b24e": ["Última varredura: ok, ", ["time"]],
+  "6e3e3d47fd31911d": ["A última varredura precisa de atenção: ", ["findings"]],
+  "57d579f41159af8f": "Dar uma olhada",
+  "50bc0f8005903b3b": "O provedor deste Tot não consegue manter a varredura somente leitura. Escolha um modelo Codex ou Claude.",
+  "70acc2341681c4d1": "Uma varredura somente leitura agendada; o servidor recusa qualquer alteração. Fica em silêncio quando está tudo bem. Altere a agenda e a pré-verificação no desktop ou na web.",
+  "10ff0c7e170c5541": "Ative o Tot uma vez para configurar a varredura.",
+  "85d7aae6c9320059": "O que verificar, como o CI do fork ou a saúde dos contêineres",
+  "755a334601a4c263": "O que verificar",
   "5d3ec9d6b326fe06": "Não foi possível iniciar a triagem",
   "38f9abb166d8185b": [["message"], " Execute ", ["command"], " em um terminal naquela máquina."],
   "53aa3165c34a2082": "Copiar comando",
@@ -12363,6 +12441,7 @@
   "a7d580b66c9dff55": [["product"], ", ", ["title"]],
   "a959d634705a5dc5": "Novo chat",
   "d818bb7d6e141dec": "Threads",
+  "9e77f06708a4bb40": "Tots",
   "266afba0a5935799": "PRs",
   "307416b42698c471": "Issues",
   "7fff1526d95995cd": "Workflows",
@@ -12815,42 +12894,5 @@
   "2df76011417604dd": "Esta conversa continuará em uma pasta vazia. O histórico permanece aqui.",
   "9ed416604a3e6a5f": "O histórico da conversa é mantido. Os arquivos ficam na pasta atual.",
   "6837963e9a802a65": "Pasta atual",
-  "bf46f2af2d5cc173": "{count, plural, one {Checked thread groups {count} time} other {Checked thread groups {count} times}}",
-  "b237c0cbf553bd58": "{count, plural, one {Tried to check thread groups {count} time} other {Tried to check thread groups {count} times}}",
-  "181021e1c877777a": "{count, plural, one {Updated thread groups {count} time} other {Updated thread groups {count} times}}",
-  "2d6c8f24c6b2262d": "{count, plural, one {Tried to update thread groups {count} time} other {Tried to update thread groups {count} times}}",
-  "6fb4edd760679da7": "S",
-  "4ce03694e870b0de": "W",
-  "a7a5e6d4db8f4e6d": "M",
-  "8810d0d4f6034375": "Running",
-  "c89f9a3e9e89efc0": "Idle",
-  "267bd2982a153996": "Deleted group",
-  "f68ebd9661469c87": "Tell it what you want done. It starts, watches and answers the threads in its scope for you.",
-  "c900815e1a139742": "Tots",
-  "5781cb3bcb8fedb8": "Tolerância de execução perdida inválida",
-  "c460b71d67ca48af": "Insira minutos inteiros de 0 a {max} ou deixe em branco.",
-  "8ca0ed2936c6f7bb": "Ignorada (pré-verificação)",
-  "08a88c17c1b27751": "Ignorada (execução perdida)",
-  "61f41d071cbfb786": "Ignorada",
-  "2db247c57d9f0085": "{label}: {detail}",
-  "f9454e5383f18094": "Comando de pré-verificação",
-  "f1d077b23b6f98cc": "Comando de shell opcional",
-  "43fe3696205a7dcd": "Precisa de uma tarefa com acesso total",
-  "21e2cabc339e6ee1": "Tolerância para execuções perdidas (minutos)",
-  "e40e6d4ec89b5365": "Padrão",
-  "c0e9384b86cdbf37": "É executado na pasta do projeto antes de cada execução agendada, por até 60 segundos. Uma saída diferente de zero ignora a execução sem iniciar um agente.",
-  "03732d87be62dd2a": "Começar de",
-  "25bdaed653d3d2c3": "As rotinas sugeridas de um modelo são criadas em pausa.",
-  "fc72809a59128290": "Em branco",
-  "6eb33caef72a98a1": "Por volta das 03:30, um modelo barato remove duplicatas e condensa o {memory}. A cópia anterior fica em {backup}.",
-  "4b3694d90784a5be": "Organização noturna da memória",
-  "8b84d7ff5492dd87": "Nenhuma varredura ainda.",
-  "43ed1e8b6f94d851": "Última varredura: ok, {time}",
-  "bc1a710d973c4857": "A última varredura precisa de atenção: {findings}",
-  "94c00ff3d1c9116e": "Dar uma olhada",
-  "8f71572fc417cde3": "O provedor deste Tot não consegue manter a varredura somente leitura. Escolha um modelo Codex ou Claude.",
-  "e5cc1c6a5c6457cf": "Uma varredura somente leitura agendada; o servidor recusa qualquer alteração. Fica em silêncio quando está tudo bem. Altere a agenda e a pré-verificação no desktop ou na web.",
-  "cd79fe8de4c658c9": "Ative o Tot uma vez para configurar a varredura.",
-  "f4e1531edae9a180": "O que verificar, como o CI do fork ou a saúde dos contêineres",
-  "deeeb2f9f7e0f73e": "O que verificar"
+  "c0e9384b86cdbf37": "É executado na pasta do projeto antes de cada execução agendada, por até 60 segundos. Uma saída diferente de zero ignora a execução sem iniciar um agente."
 }
