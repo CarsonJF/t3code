@@ -1,0 +1,24 @@
+/* Roster v5 tokens, scoped to the roster. Derived from the sidebar's own theme tokens so light,
+   dark and custom themes keep the same structure and contrast. The accent is the app's primary. */
+[data-sidebar-roster] {
+  --roster-bg: var(--sidebar);
+  --roster-ink: var(--sidebar-foreground);
+  --roster-muted: var(--sidebar-muted-foreground);
+  --roster-line: color-mix(in srgb, var(--sidebar-foreground) 10%, transparent);
+  --roster-line-strong: color-mix(in srgb, var(--sidebar-foreground) 16%, transparent);
+  --roster-fill: color-mix(in srgb, var(--sidebar-foreground) 4%, transparent);
+  --roster-fill-strong: color-mix(in srgb, var(--sidebar-foreground) 6%, transparent);
+  --roster-accent: var(--primary);
+  /* Darkened a step so white counts stay at 4.5:1 on the lighter dark-theme primary. */
+  --roster-badge: color-mix(in srgb, var(--primary) 82%, black);
+  --roster-badge-ink: var(--primary-foreground);
+}
+
+/* Off the type scale on purpose: the spec's 13px names sit between text-xs and text-sm. */
+[data-sidebar-roster] [data-roster-hero-name] {
+  font-size: 13px;
+  font-weight: 550;
+}
+[data-sidebar-roster] [data-roster-row] {
+  font-size: 13px;
+}

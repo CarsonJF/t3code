@@ -17796,7 +17796,10 @@
   "f6a91589456cca50": "Approuvée",
   "c92657bb7f2293ff": "Approbation requise",
   "f1e5c1be1ac92361": "Approuver",
-  "91128d97e7f7dcd9": [
+  "829ef7e899dc712e": "Enfants",
+  "00719f250618e841": [
+    ["name"],
+    ", ",
     [
       "count",
       "plural",
@@ -17806,7 +17809,6 @@
       }
     ]
   ],
-  "829ef7e899dc712e": "Enfants",
   "1deb1e5025dd8d90": "Compagnons externes",
   "fcb5f3c4d4753326": "Cette connexion ne peut pas approuver de commandes. Utilisez un client qui peut utiliser le terminal.",
   "8e312c92e9aaa529": "Choisissez un projet pour gérer son nom, son icône, ses checkouts et ses actions.",
@@ -21807,6 +21809,32 @@
     " depuis le bouton de mise à jour."
   ],
   "9e415f0ae5ad30e1": "Mise à jour du fournisseur interrompue",
+  "9c8fdcaab9658f5c": "Tout est calme",
+  "801e21fa5929625b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " avec du nouveau"],
+        "other": [["count"], " avec du nouveau"]
+      }
+    ]
+  ],
+  "ce029cb8889e909d": [["name"], ", épinglé, ", ["note"]],
+  "6f983a6a14fb8040": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " notification"],
+        "other": [["count"], " notifications"]
+      }
+    ]
+  ],
+  "4c071a606319ed2d": "sélectionné",
+  "709c52f644d0a54d": "éteint",
+  "c1d0667eb8f090ab": "en sourdine",
+  "b9257da65ef7153a": [["count"], " de plus : ", ["names"]],
   "40a8bee627d714a7": "Choisir un modèle",
   "09a5ad4c943f61f5": "Vide",
   "93829906c018fb71": [
@@ -22867,7 +22895,11 @@
   "2809aeaf6482b9b8": "Votre réponse",
   "a7a134dc8f88fe27": "Saisissez une réponse",
   "017954af6e4e5255": "Enfants",
-  "50385e4a29e78714": "Compagnons externes",
+  "e9d8228a3fbbfdc8": "Épingler en haut",
+  "98304e95d4865598": "Réactiver les notifications",
+  "c21f5df9f1e9c46d": "Couper les notifications",
+  "58defdfd09739811": "Ouvrir",
+  "6a90cfa8f7a0c8b2": "Épingler un compagnon",
   "adf5eb437f367152": "Les approbations, questions et exécutions échouées de chaque Tot, compagnon et machine liée apparaissent ici.",
   "b3c8e21b5dfc586d": "Ouvrir le compagnon",
   "74202565bb77aaf0": "Connectez un environnement pour gérer ses compagnons.",

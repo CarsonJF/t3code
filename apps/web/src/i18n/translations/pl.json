@@ -19205,20 +19205,28 @@
   "f6a91589456cca50": "Zatwierdzone",
   "c92657bb7f2293ff": "Wymaga zatwierdzenia",
   "f1e5c1be1ac92361": "Zatwierdź",
-  "91128d97e7f7dcd9": [
+  "829ef7e899dc712e": "Children",
+  "00719f250618e841": [
+    ["name"],
+    ", ",
     [
       "count",
       "plural",
       {
-        "one": [["count"], " unread"],
-        "other": [["count"], " unread"]
+        "one": [["count"], " nieprzeczytana"],
+        "few": [["count"], " nieprzeczytane"],
+        "many": [["count"], " nieprzeczytanych"],
+        "other": [["count"], " nieprzeczytanej"]
       }
     ]
   ],
-  "829ef7e899dc712e": "Children",
   "1deb1e5025dd8d90": "External Companions",
   "017954af6e4e5255": "Children",
-  "50385e4a29e78714": "External Companions",
+  "e9d8228a3fbbfdc8": "Przypnij na górze",
+  "98304e95d4865598": "Włącz powiadomienia",
+  "c21f5df9f1e9c46d": "Wycisz powiadomienia",
+  "58defdfd09739811": "Otwórz",
+  "6a90cfa8f7a0c8b2": "Przypnij towarzysza",
   "fcb5f3c4d4753326": "To połączenie nie może zatwierdzać poleceń. Użyj klienta, który może korzystać z terminala.",
   "8e312c92e9aaa529": "Wybierz projekt, aby zarządzać jego nazwą, ikoną, checkoutami i akcjami.",
   "067beea7d8f6e2c9": "Pokaż wszystkie środowiska",
@@ -23498,6 +23506,36 @@
     " ponownie z przycisku aktualizacji."
   ],
   "9e415f0ae5ad30e1": "Aktualizacja dostawcy przerwana",
+  "9c8fdcaab9658f5c": "Cisza",
+  "801e21fa5929625b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " z nowościami"],
+        "few": [["count"], " z nowościami"],
+        "many": [["count"], " z nowościami"],
+        "other": [["count"], " z nowościami"]
+      }
+    ]
+  ],
+  "ce029cb8889e909d": [["name"], ", przypięty, ", ["note"]],
+  "6f983a6a14fb8040": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " powiadomienie"],
+        "few": [["count"], " powiadomienia"],
+        "many": [["count"], " powiadomień"],
+        "other": [["count"], " powiadomienia"]
+      }
+    ]
+  ],
+  "4c071a606319ed2d": "wybrany",
+  "709c52f644d0a54d": "wyłączony",
+  "c1d0667eb8f090ab": "wyciszony",
+  "b9257da65ef7153a": [["count"], " więcej: ", ["names"]],
   "40a8bee627d714a7": "Choose a template",
   "09a5ad4c943f61f5": "Blank",
   "93829906c018fb71": [
