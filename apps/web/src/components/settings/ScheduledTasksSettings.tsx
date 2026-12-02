@@ -2354,8 +2354,8 @@ function ScheduledTaskEditorForm({
           {draft.scheduleMode === "webhook" ? null : (
             <div className="space-y-4">
               <Field
-                label={gt("Precheck command")}
-                hint={gt("shell, optional")}
+                label={gt`Precheck command`}
+                hint={gt`shell, optional`}
                 htmlFor="scheduled-task-precheck"
               >
                 <Input
@@ -2372,14 +2372,12 @@ function ScheduledTaskEditorForm({
               </Field>
               <p id="scheduled-task-precheck-description" className="text-xs text-muted-foreground">
                 {precheckAllowed
-                  ? gt(
-                      "Runs in the project folder before each scheduled run, for up to 60 seconds. A non-zero exit skips the run without starting an agent.",
-                    )
-                  : gt("A precheck runs a shell command, so it needs a full-access task.")}
+                  ? gt`Runs in the project folder before each scheduled run, for up to 60 seconds. A non-zero exit skips the run without starting an agent.`
+                  : gt`A precheck runs a shell command, so it needs a full-access task.`}
               </p>
               <Field
-                label={gt("Missed-run grace")}
-                hint={gt("minutes, optional")}
+                label={gt`Missed-run grace`}
+                hint={gt`minutes, optional`}
                 htmlFor="scheduled-task-missed-run-grace"
               >
                 <Input
@@ -2389,7 +2387,7 @@ function ScheduledTaskEditorForm({
                   min={0}
                   max={MAX_MISSED_RUN_GRACE_MINUTES}
                   className="w-32"
-                  placeholder={gt("Default")}
+                  placeholder={gt`Default`}
                   value={draft.missedRunGraceMinutes}
                   onChange={(event) =>
                     setDraft((current) => ({

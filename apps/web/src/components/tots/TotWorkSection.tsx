@@ -13,7 +13,7 @@ import type {
   TotWorkAction,
 } from "@t3tools/contracts";
 import { Link } from "@tanstack/react-router";
-import { msg, T, useGT, useMessages, Var } from "gt-react";
+import { msg, T, useGT, useMessages, Var, plural, part, type Msg } from "gt-react";
 import { useState } from "react";
 
 import { useQuietThreadShell } from "../../state/entities";
@@ -28,14 +28,14 @@ import { toastManager } from "../ui/toast";
 import { TotSettingsEmpty, TotSettingsSection } from "./TotSettingsSection";
 import { workListGroups } from "./totWorkSection.logic";
 
-const STATUS_LABELS: Record<TotObjectiveStatus, string> = {
-  planned: msg("Planned", { $context: "status of a Tot objective" }),
-  working: msg("Working", { $context: "status of a Tot objective" }),
-  waiting: msg("Waiting", { $context: "status of a Tot objective" }),
-  needs_you: msg("Needs you", { $context: "status of a Tot objective" }),
-  done: msg("Done", { $context: "status of a Tot objective" }),
-  failed: msg("Failed", { $context: "status of a Tot objective" }),
-  cancelled: msg("Cancelled", { $context: "status of a Tot objective" }),
+const STATUS_LABELS: Record<TotObjectiveStatus, string | Msg> = {
+  planned: msg({ context: "status of a Tot objective" })`Planned`,
+  working: msg({ context: "status of a Tot objective" })`Working`,
+  waiting: msg({ context: "status of a Tot objective" })`Waiting`,
+  needs_you: msg({ context: "status of a Tot objective" })`Needs you`,
+  done: msg({ context: "status of a Tot objective" })`Done`,
+  failed: msg({ context: "status of a Tot objective" })`Failed`,
+  cancelled: msg({ context: "status of a Tot objective" })`Cancelled`,
 };
 
 const STATUS_VARIANTS: Record<
@@ -142,7 +142,7 @@ function TotObjectiveRow(props: {
       const error = squashAtomCommandFailure(result);
       toastManager.add({
         type: "error",
-        title: gt("Could not update {title}", { title: objective.title }),
+        title: gt`Could not update ${{ title: objective.title }}`,
         description: error instanceof Error ? error.message : String(error),
       });
     }
@@ -156,18 +156,13 @@ function TotObjectiveRow(props: {
         </Badge>
       </div>
       <p className="text-muted-foreground text-xs">
-        {gt("{count, plural, one {{count} attempt} other {{count} attempts}}", {
-          count: objective.attempts.length,
-        })}
+        {gt`${plural({ count: objective.attempts.length }, { one: part`${{ count: objective.attempts.length }} attempt`, other: part`${{ count: objective.attempts.length }} attempts` })}`}
         {objective.failedAttempts === 0
           ? ""
           : ` · ${
               capped
-                ? gt("{failed} failed, the limit is {cap}", {
-                    failed: objective.failedAttempts,
-                    cap: objective.retryCap,
-                  })
-                : gt("{failed} failed", { failed: objective.failedAttempts })
+                ? gt`${{ failed: objective.failedAttempts }} failed, the limit is ${{ cap: objective.retryCap }}`
+                : gt`${{ failed: objective.failedAttempts }} failed`
             }`}
         {" · "}
         <ScheduledRelativeLabel value={objective.updatedAt} />
@@ -232,7 +227,7 @@ function AttemptThreadLink(props: { readonly attempt: TotObjectiveAttempt }) {
       params={buildThreadRouteParams(ref)}
       className="max-w-48 truncate underline underline-offset-2 hover:text-foreground"
     >
-      {title || gt("Open thread")}
+      {title || gt`Open thread`}
     </Link>
   );
 }

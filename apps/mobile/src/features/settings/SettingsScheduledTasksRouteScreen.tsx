@@ -215,7 +215,7 @@ function ScheduledTaskSkipLine(props: { readonly task: ScheduledTask }) {
   const label = lastSkipLabel(skip.reason, m);
   return (
     <Text className="text-sm text-foreground-muted" numberOfLines={2}>
-      {skip.detail ? gt("{label}: {detail}", { label, detail: skip.detail }) : label}
+      {skip.detail ? gt`${{ label }}: ${{ detail: skip.detail }}` : label}
     </Text>
   );
 }
@@ -1467,10 +1467,10 @@ function TaskForm({
           {draft.schedule.mode === "webhook" ? null : (
             <>
               <FormField
-                label={gt("Precheck command")}
+                label={gt`Precheck command`}
                 value={draft.precheck}
                 placeholder={
-                  precheckAllowed ? gt("Optional shell command") : gt("Needs a full-access task")
+                  precheckAllowed ? gt`Optional shell command` : gt`Needs a full-access task`
                 }
                 disabled={saving || !precheckAllowed}
                 borderTop
@@ -1483,9 +1483,9 @@ function TaskForm({
                 </T>
               </Text>
               <FormField
-                label={gt("Missed-run grace (minutes)")}
+                label={gt`Missed-run grace (minutes)`}
                 value={draft.missedRunGraceMinutes}
-                placeholder={gt("Default")}
+                placeholder={gt`Default`}
                 keyboardType="number-pad"
                 disabled={saving}
                 borderTop
