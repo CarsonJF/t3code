@@ -74,11 +74,11 @@ export function CompanionRouteScreen({ route }: StaticScreenProps<CompanionRoute
   if (companion === undefined) {
     return (
       <View className="flex-1 bg-screen">
-        <AppBar title={gt("External Companion")} onBack={() => navigation.goBack()} />
+        <AppBar title={gt`External Companion`} onBack={() => navigation.goBack()} />
         <EmptyState
           variant="plain"
-          title={gt("This companion is not registered")}
-          detail={gt("Add it in Settings → External Companions.")}
+          title={gt`This companion is not registered`}
+          detail={gt`Add it in Settings → External Companions.`}
         />
       </View>
     );
@@ -128,7 +128,7 @@ function CompanionChat(props: {
     readonly cursor: string | null;
   } | null>(null);
   const loadHistory = useAtomCommand(serverEnvironment.companionHistory, {
-    label: gt("Load older messages"),
+    label: gt`Load older messages`,
   });
   const [loadingOlder, setLoadingOlder] = useState(false);
   const cursor = older === null ? view.nextCursor : older.cursor;
@@ -174,11 +174,7 @@ function CompanionChat(props: {
       <AppBar
         title={name}
         subtitle={
-          online
-            ? subtitle
-            : companion.connection === "connecting"
-              ? gt("Connecting")
-              : gt("Offline")
+          online ? subtitle : companion.connection === "connecting" ? gt`Connecting` : gt`Offline`
         }
         onBack={() => navigation.goBack()}
       />
@@ -218,7 +214,7 @@ function CompanionChat(props: {
               <Button
                 size="compact"
                 tone="text"
-                label={loadingOlder ? gt("Loading…") : gt("Load older messages")}
+                label={loadingOlder ? gt`Loading…` : gt`Load older messages`}
                 disabled={loadingOlder}
                 onPress={() => void loadOlder()}
               />
@@ -236,7 +232,7 @@ function CompanionChat(props: {
           ) : null}
           {!loading && !loadFailed && messages.length === 0 ? (
             <Text className="text-center text-sm text-foreground-muted">
-              {gt("No messages with {name} yet.", { name })}
+              {gt`No messages with ${{ name }} yet.`}
             </Text>
           ) : null}
           {messages.map((message) => (
@@ -396,7 +392,7 @@ function MessageRow(props: {
         </View>
       )}
       {props.streaming ? (
-        <Text className="text-2xs text-foreground-tertiary">{gt("Replying…")}</Text>
+        <Text className="text-2xs text-foreground-tertiary">{gt`Replying…`}</Text>
       ) : null}
     </View>
   );
@@ -571,7 +567,7 @@ function NeedsYouCard(props: {
         />
       ) : (
         <Text className="text-xs text-foreground-muted">
-          {resolved === null ? gt("Answered") : gt("Answered: {answer}", { answer: resolved })}
+          {resolved === null ? gt`Answered` : gt`Answered: ${{ answer: resolved }}`}
         </Text>
       )}
     </View>
@@ -586,7 +582,7 @@ function NeedsYouActions(props: {
 }) {
   const gt = useGT();
   const respond = useAtomCommand(serverEnvironment.respondToCompanion, {
-    label: gt("Could not send the answer"),
+    label: gt`Could not send the answer`,
   });
   const canRespond = useAtomValue(
     serverEnvironment.respondToCompanion.permissionAtom(props.environmentId),
@@ -614,14 +610,14 @@ function NeedsYouActions(props: {
         <Button
           size="compact"
           tone="primary"
-          label={gt("Approve")}
+          label={gt`Approve`}
           disabled={disabled}
           onPress={() => void send("accept")}
         />
         <Button
           size="compact"
           tone="secondary"
-          label={gt("Decline")}
+          label={gt`Decline`}
           disabled={disabled}
           onPress={() => void send("decline")}
         />
@@ -646,8 +642,8 @@ function NeedsYouActions(props: {
         </View>
       )}
       <TextInput
-        accessibilityLabel={gt("Your answer")}
-        placeholder={gt("Type an answer")}
+        accessibilityLabel={gt`Your answer`}
+        placeholder={gt`Type an answer`}
         placeholderTextColorClassName="accent-foreground-muted"
         value={answer}
         onChangeText={setAnswer}
@@ -658,14 +654,14 @@ function NeedsYouActions(props: {
         <Button
           size="compact"
           tone="primary"
-          label={gt("Send")}
+          label={gt`Send`}
           disabled={disabled || answer.trim() === ""}
           onPress={() => void send("accept", answer.trim())}
         />
         <Button
           size="compact"
           tone="text"
-          label={gt("Decline")}
+          label={gt`Decline`}
           disabled={disabled}
           onPress={() => void send("decline")}
         />
@@ -689,7 +685,7 @@ function Composer(props: {
 }) {
   const gt = useGT();
   const send = useAtomCommand(serverEnvironment.sendToCompanion, {
-    label: gt("Could not send the message"),
+    label: gt`Could not send the message`,
   });
   const canSend = useAtomValue(
     serverEnvironment.sendToCompanion.permissionAtom(props.environmentId),
@@ -717,7 +713,7 @@ function Composer(props: {
     setClientMessageId(uuidv4());
     props.onSent();
   };
-  const placeholder = gt("Message {name}", { name: props.name });
+  const placeholder = gt`Message ${{ name: props.name }}`;
   return (
     <View
       className="absolute inset-x-4 bottom-0"
@@ -742,7 +738,7 @@ function Composer(props: {
         />
         <View>
           <Button
-            label={gt("Send")}
+            label={gt`Send`}
             tone="contrast"
             disabled={!canSend || sending || text.trim() === ""}
             onPress={() => void submit()}

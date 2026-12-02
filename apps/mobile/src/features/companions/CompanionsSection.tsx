@@ -6,7 +6,7 @@ import {
 } from "@t3tools/client-runtime/companions";
 import type { CompanionAvatar } from "@t3tools/contracts";
 import { useNavigation } from "@react-navigation/native";
-import { useGT } from "gt-react-native";
+import { part, plural, useGT } from "gt-react-native";
 import { Platform, Pressable, View } from "react-native";
 import { useResolveClassNames } from "uniwind";
 
@@ -45,9 +45,7 @@ function UnreadBadge(props: { readonly count: number }) {
   if (props.count <= 0) return null;
   return (
     <View
-      accessibilityLabel={gt("{count, plural, one {{count} unread} other {{count} unread}}", {
-        count: props.count,
-      })}
+      accessibilityLabel={gt`${plural({ count: props.count }, { one: part`${{ count: props.count }} unread`, other: part`${{ count: props.count }} unread` })}`}
       className="min-w-5 items-center rounded-full bg-primary px-1.5 py-0.5"
     >
       <Text className="text-[11px] font-t3-semibold tabular-nums text-primary-foreground">
@@ -71,14 +69,14 @@ function CompanionCard(props: {
   const children = manifest?.children ?? [];
   const status =
     companion.connection === "connected"
-      ? gt("Connected")
+      ? gt`Connected`
       : companion.connection === "connecting"
-        ? gt("Connecting")
-        : gt("Offline");
+        ? gt`Connecting`
+        : gt`Offline`;
   const open = (channel: string) =>
     navigation.navigate("Companion", { environmentId, companionId: companion.id, channel });
   const childrenLabel =
-    manifest?.childrenLabel ?? gt("Children", { $context: "a companion's sub-agents" });
+    manifest?.childrenLabel ?? gt({ context: "a companion's sub-agents" })`Children`;
   return (
     <View
       testID={`companion-${companion.id}`}
@@ -125,10 +123,7 @@ function CompanionCard(props: {
         <Pressable
           testID={`companion-children-${companion.id}`}
           accessibilityRole="button"
-          accessibilityLabel={gt("{label}, {count}", {
-            label: childrenLabel,
-            count: children.length,
-          })}
+          accessibilityLabel={gt`${{ label: childrenLabel }}, ${{ count: children.length }}`}
           accessibilityState={{ expanded: props.childrenOpen }}
           onPress={props.onToggleChildren}
           className="flex-row items-center gap-1.5 border-t border-separator px-4 py-2.5"
@@ -197,7 +192,7 @@ export function CompanionsSection() {
     <View className="mt-6">
       <TotsTabSectionHeader
         testID="tots-tab-companions-toggle"
-        label={gt("External Companions")}
+        label={gt`External Companions`}
         count={companions.length}
         expanded={expanded}
         onToggle={() => disclosure.toggleSection("companions")}

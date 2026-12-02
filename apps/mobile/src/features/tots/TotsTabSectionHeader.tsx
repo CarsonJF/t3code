@@ -17,10 +17,8 @@ export function TotsTabSectionHeader(props: {
     <Pressable
       testID={props.testID}
       accessibilityRole="button"
-      accessibilityLabel={gt("{label}, {count}", { label: props.label, count: props.count })}
-      accessibilityHint={
-        props.expanded ? gt("Collapses this section.") : gt("Expands this section.")
-      }
+      accessibilityLabel={gt`${{ label: props.label }}, ${{ count: props.count }}`}
+      accessibilityHint={props.expanded ? gt`Collapses this section.` : gt`Expands this section.`}
       accessibilityState={{ expanded: props.expanded }}
       onPress={props.onToggle}
       hitSlop={{ top: 8, bottom: 8 }}
