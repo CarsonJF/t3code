@@ -234,7 +234,7 @@ export function TouchBarSettings() {
       resetAction={
         settings.colors[tone] !== DEFAULT_TOUCH_BAR_COLORS[tone] ? (
           <SettingResetButton
-            ariaLabel={gt("Reset {color} to default", { color: title })}
+            ariaLabel={gt`Reset ${{ color: title }} to default`}
             onClick={() =>
               save({ colors: { ...settings.colors, [tone]: DEFAULT_TOUCH_BAR_COLORS[tone] } })
             }
@@ -258,31 +258,27 @@ export function TouchBarSettings() {
 
   return (
     <SettingsPageContainer>
-      <SettingsSection id="touch-bar" title={gt("Touch Bar")}>
+      <SettingsSection id="touch-bar" title={gt`Touch Bar`}>
         <SettingsRow
           {...setting("touch-bar-enabled")}
           devicePreference
-          description={gt(
-            "Shows the open thread's usage limits on a MacBook Pro Touch Bar while T3 Code is the frontmost app.",
-          )}
+          description={gt`Shows the open thread's usage limits on a MacBook Pro Touch Bar while T3 Code is the frontmost app.`}
           status={
             available
               ? undefined
-              : gt(
-                  "Applies to the desktop app on a Mac with a Touch Bar. Here you can only preview it.",
-                )
+              : gt`Applies to the desktop app on a Mac with a Touch Bar. Here you can only preview it.`
           }
           resetAction={
             JSON.stringify(settings) !== JSON.stringify(DEFAULT_TOUCH_BAR_SETTINGS) ? (
               <SettingResetButton
-                ariaLabel={gt("Reset all Touch Bar settings to default")}
+                ariaLabel={gt`Reset all Touch Bar settings to default`}
                 onClick={() => save(DEFAULT_TOUCH_BAR_SETTINGS)}
               />
             ) : null
           }
           control={
             <Toggle
-              label={gt("Show usage limits on the Touch Bar")}
+              label={gt`Show usage limits on the Touch Bar`}
               checked={settings.enabled}
               onChange={(enabled) => save({ enabled })}
             />
@@ -298,35 +294,31 @@ export function TouchBarSettings() {
           />
           <span className="text-xs text-muted-foreground">
             {live.length > 0
-              ? gt("Preview with your current limits, as if a thread were running.")
-              : gt("Preview with sample limits until a provider reports some.")}
+              ? gt`Preview with your current limits, as if a thread were running.`
+              : gt`Preview with sample limits until a provider reports some.`}
           </span>
         </div>
         <SettingsRow
-          title={gt("Always visible")}
-          description={gt(
-            "Keep the strip in the Control Strip when another app is in front. macOS offers this only through a private API, so it is not available yet.",
-          )}
+          title={gt`Always visible`}
+          description={gt`Keep the strip in the Control Strip when another app is in front. macOS offers this only through a private API, so it is not available yet.`}
           control={
-            <Toggle label={gt("Always visible")} checked={false} disabled onChange={() => {}} />
+            <Toggle label={gt`Always visible`} checked={false} disabled onChange={() => {}} />
           }
         />
       </SettingsSection>
 
-      <SettingsSection id="touch-bar-content" title={gt("Content")}>
+      <SettingsSection id="touch-bar-content" title={gt`Content`}>
         <SettingsRow
-          title={gt("Default provider")}
-          description={gt(
-            "Which provider's limits show first. Swiping on the Touch Bar picks another.",
-          )}
+          title={gt`Default provider`}
+          description={gt`Which provider's limits show first. Swiping on the Touch Bar picks another.`}
           control={
             <Choice
-              label={gt("Default provider")}
+              label={gt`Default provider`}
               disabled={off}
               value={defaultProviderValue}
               options={[
-                ["focused", gt("Follow the focused thread")],
-                ["lastUsed", gt("Last used")],
+                ["focused", gt`Follow the focused thread`],
+                ["lastUsed", gt`Last used`],
                 ...entries.map(({ driver }) => [`fixed:${driver}`, providerName(driver)] as const),
               ]}
               onChange={(value) =>
@@ -338,8 +330,8 @@ export function TouchBarSettings() {
           }
         />
         <SettingsRow
-          title={gt("Providers and limits")}
-          description={gt("Choose the order of providers and which of their limits appear.")}
+          title={gt`Providers and limits`}
+          description={gt`Choose the order of providers and which of their limits appear.`}
         >
           <ol className="mt-3 divide-y divide-border/60 rounded-lg border border-border/60">
             {entries.map((entry, index) => {
@@ -357,7 +349,7 @@ export function TouchBarSettings() {
                       size="icon-xs"
                       variant="ghost-muted"
                       disabled={off || index === 0}
-                      aria-label={gt("Move {name} up", { name })}
+                      aria-label={gt`Move ${{ name }} up`}
                       onClick={() => moveProvider(index, -1)}
                     >
                       <ArrowUpIcon />
@@ -367,13 +359,13 @@ export function TouchBarSettings() {
                       size="icon-xs"
                       variant="ghost-muted"
                       disabled={off || index === entries.length - 1}
-                      aria-label={gt("Move {name} down", { name })}
+                      aria-label={gt`Move ${{ name }} down`}
                       onClick={() => moveProvider(index, 1)}
                     >
                       <ArrowDownIcon />
                     </Button>
                     <Toggle
-                      label={gt("Show {name} on the Touch Bar", { name })}
+                      label={gt`Show ${{ name }} on the Touch Bar`}
                       checked={entry.enabled}
                       disabled={off}
                       onChange={(enabled) => toggleProvider(entry.driver, enabled)}
@@ -387,7 +379,7 @@ export function TouchBarSettings() {
                           className="flex items-center gap-2 text-xs text-muted-foreground"
                         >
                           <Toggle
-                            label={gt("Show {limit} for {name}", { limit: window.label, name })}
+                            label={gt`Show ${{ limit: window.label }} for ${{ name }}`}
                             checked={!hidden.has(window.id)}
                             disabled={off}
                             onChange={(shown) => toggleWindow(entry.driver, window.id, shown)}
@@ -404,59 +396,59 @@ export function TouchBarSettings() {
         </SettingsRow>
       </SettingsSection>
 
-      <SettingsSection id="touch-bar-display" title={gt("Display")}>
+      <SettingsSection id="touch-bar-display" title={gt`Display`}>
         <SettingsRow
-          title={gt("Percent shown")}
+          title={gt`Percent shown`}
           control={
             <Choice
-              label={gt("Percent shown")}
+              label={gt`Percent shown`}
               disabled={off}
               value={settings.percentMode}
               options={[
-                ["used", gt("Used")],
-                ["remaining", gt("Remaining")],
+                ["used", gt`Used`],
+                ["remaining", gt`Remaining`],
               ]}
               onChange={(percentMode) => save({ percentMode })}
             />
           }
         />
         <SettingsRow
-          title={gt("Reset time")}
+          title={gt`Reset time`}
           control={
             <Choice
-              label={gt("Reset time")}
+              label={gt`Reset time`}
               disabled={off}
               value={settings.resetFormat}
               options={[
-                ["relative", gt("Relative (3h)")],
-                ["absolute", gt("Absolute (Mon 9 PM)")],
-                ["hidden", gt("Hidden", { $context: "reset time is not shown" })],
+                ["relative", gt`Relative (3h)`],
+                ["absolute", gt`Absolute (Mon 9 PM)`],
+                ["hidden", gt({ context: "reset time is not shown" })`Hidden`],
               ]}
               onChange={(resetFormat) => save({ resetFormat })}
             />
           }
         />
         <SettingsRow
-          title={gt("Limit labels")}
+          title={gt`Limit labels`}
           control={
             <Choice
-              label={gt("Limit labels")}
+              label={gt`Limit labels`}
               disabled={off}
               value={settings.labelStyle}
               options={[
-                ["full", gt("Full")],
-                ["short", gt("Short")],
-                ["icon", gt("Icon only")],
+                ["full", gt`Full`],
+                ["short", gt`Short`],
+                ["icon", gt`Icon only`],
               ]}
               onChange={(labelStyle) => save({ labelStyle })}
             />
           }
         />
         <SettingsRow
-          title={gt("Show provider name")}
+          title={gt`Show provider name`}
           control={
             <Toggle
-              label={gt("Show provider name")}
+              label={gt`Show provider name`}
               disabled={off}
               checked={settings.showProvider}
               onChange={(showProvider) => save({ showProvider })}
@@ -464,11 +456,11 @@ export function TouchBarSettings() {
           }
         />
         <SettingsRow
-          title={gt("Compact")}
-          description={gt("Fold each limit into one key so more fit.")}
+          title={gt`Compact`}
+          description={gt`Fold each limit into one key so more fit.`}
           control={
             <Toggle
-              label={gt("Compact Touch Bar")}
+              label={gt`Compact Touch Bar`}
               disabled={off}
               checked={settings.compact}
               onChange={(compact) => save({ compact })}
@@ -476,30 +468,27 @@ export function TouchBarSettings() {
           }
         />
         <SettingsRow
-          title={gt("Bar style")}
+          title={gt`Bar style`}
           control={
             <Choice
-              label={gt("Bar style")}
+              label={gt`Bar style`}
               disabled={off}
               value={settings.barStyle}
               options={[
-                ["filled", gt("Filled bar")],
-                ["segmented", gt("Segmented blocks")],
-                ["text", gt("Text only")],
+                ["filled", gt`Filled bar`],
+                ["segmented", gt`Segmented blocks`],
+                ["text", gt`Text only`],
               ]}
               onChange={(barStyle) => save({ barStyle })}
             />
           }
         />
         <SettingsRow
-          title={gt("Bar width")}
-          description={gt("In points, from {min} to {max}.", {
-            min: TOUCH_BAR_BAR_WIDTH.min,
-            max: TOUCH_BAR_BAR_WIDTH.max,
-          })}
+          title={gt`Bar width`}
+          description={gt`In points, from ${{ min: TOUCH_BAR_BAR_WIDTH.min }} to ${{ max: TOUCH_BAR_BAR_WIDTH.max }}.`}
           control={
             <IntegerField
-              label={gt("Bar width")}
+              label={gt`Bar width`}
               disabled={off || settings.barStyle === "text"}
               value={settings.barWidth}
               min={TOUCH_BAR_BAR_WIDTH.min}
@@ -510,13 +499,13 @@ export function TouchBarSettings() {
         />
       </SettingsSection>
 
-      <SettingsSection id="touch-bar-colors" title={gt("Colors")}>
+      <SettingsSection id="touch-bar-colors" title={gt`Colors`}>
         <SettingsRow
-          title={gt("Warning at")}
-          description={gt("Percent used where a limit turns to the warning color.")}
+          title={gt`Warning at`}
+          description={gt`Percent used where a limit turns to the warning color.`}
           control={
             <IntegerField
-              label={gt("Warning at percent used")}
+              label={gt`Warning at percent used`}
               disabled={off}
               value={settings.warningAt}
               min={0}
@@ -526,11 +515,11 @@ export function TouchBarSettings() {
           }
         />
         <SettingsRow
-          title={gt("Critical at")}
-          description={gt("Percent used where a limit turns to the critical color.")}
+          title={gt`Critical at`}
+          description={gt`Percent used where a limit turns to the critical color.`}
           control={
             <IntegerField
-              label={gt("Critical at percent used")}
+              label={gt`Critical at percent used`}
               disabled={off}
               value={settings.criticalAt}
               min={0}
@@ -540,63 +529,63 @@ export function TouchBarSettings() {
           }
         />
         <SettingsRow
-          title={gt("Match theme accent")}
-          description={gt("Use the theme's accent color below the warning threshold.")}
+          title={gt`Match theme accent`}
+          description={gt`Use the theme's accent color below the warning threshold.`}
           control={
             <Toggle
-              label={gt("Match theme accent")}
+              label={gt`Match theme accent`}
               disabled={off}
               checked={settings.matchThemeAccent}
               onChange={(matchThemeAccent) => save({ matchThemeAccent })}
             />
           }
         />
-        {colorRow("normal", gt("Normal color"))}
-        {colorRow("warning", gt("Warning color"))}
-        {colorRow("critical", gt("Critical color"))}
+        {colorRow("normal", gt`Normal color`)}
+        {colorRow("warning", gt`Warning color`)}
+        {colorRow("critical", gt`Critical color`)}
       </SettingsSection>
 
-      <SettingsSection id="touch-bar-behavior" title={gt("Behavior")}>
+      <SettingsSection id="touch-bar-behavior" title={gt`Behavior`}>
         <SettingsRow
-          title={gt("Switch providers with")}
+          title={gt`Switch providers with`}
           control={
             <Choice
-              label={gt("Switch providers with")}
+              label={gt`Switch providers with`}
               disabled={off}
               value={settings.switcher}
               options={[
-                ["scrubber", gt("Swipe (scrubber)")],
-                ["segmented", gt("Segmented control")],
-                ["both", gt("Both")],
+                ["scrubber", gt`Swipe (scrubber)`],
+                ["segmented", gt`Segmented control`],
+                ["both", gt`Both`],
               ]}
               onChange={(switcher) => save({ switcher })}
             />
           }
         />
         <SettingsRow
-          title={gt("Tapping a limit")}
+          title={gt`Tapping a limit`}
           control={
             <Choice
-              label={gt("Tapping a limit")}
+              label={gt`Tapping a limit`}
               disabled={off}
               value={settings.tapAction}
               options={[
-                ["openLimits", gt("Opens the Limits page")],
-                ["cycle", gt("Shows the next provider")],
-                ["none", gt("Does nothing")],
+                ["openLimits", gt`Opens the Limits page`],
+                ["cycle", gt`Shows the next provider`],
+                ["none", gt`Does nothing`],
               ]}
               onChange={(tapAction) => save({ tapAction })}
             />
           }
         />
         <SettingsRow
-          title={gt("Cycle providers")}
-          description={gt("Show the next provider every few seconds.")}
+          title={gt`Cycle providers`}
+          description={gt`Show the next provider every few seconds.`}
           control={
             <div className="flex items-center gap-3">
               {settings.autoCycleSeconds > 0 ? (
                 <IntegerField
-                  label={gt("Seconds between providers")}
+                  label={gt`Seconds between providers`}
                   disabled={off}
                   value={settings.autoCycleSeconds}
                   min={TOUCH_BAR_AUTO_CYCLE_SECONDS.min}
@@ -605,7 +594,7 @@ export function TouchBarSettings() {
                 />
               ) : null}
               <Toggle
-                label={gt("Cycle providers")}
+                label={gt`Cycle providers`}
                 disabled={off}
                 checked={settings.autoCycleSeconds > 0}
                 onChange={(on) => save({ autoCycleSeconds: on ? 10 : 0 })}
@@ -614,10 +603,10 @@ export function TouchBarSettings() {
           }
         />
         <SettingsRow
-          title={gt("Hide while a thread is running")}
+          title={gt`Hide while a thread is running`}
           control={
             <Toggle
-              label={gt("Hide while a thread is running")}
+              label={gt`Hide while a thread is running`}
               disabled={off}
               checked={settings.hideWhileRunning}
               onChange={(hideWhileRunning) => save({ hideWhileRunning })}
@@ -625,13 +614,13 @@ export function TouchBarSettings() {
           }
         />
         <SettingsRow
-          title={gt("Only when a limit is high")}
-          description={gt("Show the strip only once some limit is above this percent used.")}
+          title={gt`Only when a limit is high`}
+          description={gt`Show the strip only once some limit is above this percent used.`}
           control={
             <div className="flex items-center gap-3">
               {settings.showAboveUsedPercent !== null ? (
                 <IntegerField
-                  label={gt("Show above percent used")}
+                  label={gt`Show above percent used`}
                   disabled={off}
                   value={settings.showAboveUsedPercent}
                   min={0}
@@ -640,7 +629,7 @@ export function TouchBarSettings() {
                 />
               ) : null}
               <Toggle
-                label={gt("Only when a limit is high")}
+                label={gt`Only when a limit is high`}
                 disabled={off}
                 checked={settings.showAboveUsedPercent !== null}
                 onChange={(on) => save({ showAboveUsedPercent: on ? 75 : null })}
@@ -650,13 +639,13 @@ export function TouchBarSettings() {
         />
       </SettingsSection>
 
-      <SettingsSection id="touch-bar-extras" title={gt("Extras")}>
+      <SettingsSection id="touch-bar-extras" title={gt`Extras`}>
         <SettingsRow
-          title={gt("Thread status")}
-          description={gt("Show whether the open thread is running or idle.")}
+          title={gt`Thread status`}
+          description={gt`Show whether the open thread is running or idle.`}
           control={
             <Toggle
-              label={gt("Show thread status")}
+              label={gt`Show thread status`}
               disabled={off}
               checked={settings.showThreadStatus}
               onChange={(showThreadStatus) => save({ showThreadStatus })}
@@ -664,10 +653,10 @@ export function TouchBarSettings() {
           }
         />
         <SettingsRow
-          title={gt("New thread button")}
+          title={gt`New thread button`}
           control={
             <Toggle
-              label={gt("Show a new thread button")}
+              label={gt`Show a new thread button`}
               disabled={off}
               checked={settings.showNewThreadButton}
               onChange={(showNewThreadButton) => save({ showNewThreadButton })}
