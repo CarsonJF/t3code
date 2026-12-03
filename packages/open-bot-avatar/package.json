@@ -19,6 +19,10 @@
       "types": "./lib/dom/materials/fluffy.d.ts",
       "default": "./lib/dom/materials/fluffy.js"
     },
+    "./materials/galaxy": {
+      "types": "./lib/dom/materials/galaxy.d.ts",
+      "default": "./lib/dom/materials/galaxy.js"
+    },
     "./materials/glass": {
       "types": "./lib/dom/materials/glass.d.ts",
       "default": "./lib/dom/materials/glass.js"
