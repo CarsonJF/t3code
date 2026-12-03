@@ -114,9 +114,9 @@ export function mountCanvas(el, key, definition, depth) {
 const isMark = (shape) => shape.key.startsWith('mark-');
 /**
  * Paint one frame `size` CSS pixels wide. `fill` and `ink` override the frame's colors with any
- * canvas color. A material falls back to flat where it cannot be drawn.
+ * canvas color. A material falls back to flat where it cannot be drawn. `time` animates an animated material.
  */
-export function paintCanvas(surface, frame, size, fill = frame.color, ink = frame.ink, material = 'flat') {
+export function paintCanvas(surface, frame, size, fill = frame.color, ink = frame.ink, material = 'flat', time = 0) {
     const { canvas, ctx } = surface;
     if (!ctx || size <= 0)
         return;
@@ -159,7 +159,7 @@ export function paintCanvas(surface, frame, size, fill = frame.color, ink = fram
     // The whole body and its eyes as one image, unless it has shrunk away into a mark.
     const { view, scale: bodyScale, eyes } = frame.surface;
     const coat = finish && volume && bodyScale > 0.001
-        ? finish.render(volume(), view, { color: fill, ink, eyes }, scale, surface.outline)
+        ? finish.render(volume(), view, { color: fill, ink, eyes, time }, scale, surface.outline)
         : null;
     let coatPainted = false;
     ctx.lineCap = 'round';
