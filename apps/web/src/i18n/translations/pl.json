@@ -12709,6 +12709,7 @@
   "55deb73d09aefc3a": "Oczekiwanie na zatwierdzenie…",
   "54749e4dbf685fcb": "Ponowne łączenie…",
   "34b53aaa3965cd3a": "Could not load older messages",
+  "92c9598530108b4a": ["od ", ["name"]],
   "d9829ff416cd9e16": "Could not send the message",
   "420495e182c8f41c": ["Message ", ["name"]],
   "3c1b66a2c683daa3": "Wyślij",

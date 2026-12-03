@@ -325,6 +325,37 @@ describe("ExternalCompanions", () => {
     }).pipe(Effect.scoped, Effect.provide(NodeHttpServer.layerTest)),
   );
 
+  it.live("marks an agent's post with its sender, and the companion echoes it once", () =>
+    Effect.gen(function* () {
+      const { mock, companions } = yield* start(
+        (baseUrl, token) => [companionConfig(baseUrl, token)],
+        { replies: true },
+      );
+      yield* waitFor(companions, connected);
+      const sender = {
+        kind: "tot",
+        name: "T3Bot",
+        totId: "t3bot",
+        threadId: "tot:t3bot:1",
+      } as const;
+      const input = {
+        companionId: "demo",
+        channel: "main",
+        text: "status?",
+        clientMessageId: "c-9",
+      };
+      yield* companions.send(input, sender);
+      yield* companions.send(input, sender);
+      const body = { text: "status?", clientMessageId: "c-9", source: "t3", sender };
+      expect((yield* mock.posts).map((post) => post.body)).toEqual([body, body]);
+      const page = yield* companions.history({ companionId: "demo", channel: "main", limit: 10 });
+      expect(page.messages.map((entry) => [entry.id, entry.role, entry.sender])).toEqual([
+        ["m-c-9", "user", sender],
+        ["m-c-9-reply", "assistant", undefined],
+      ]);
+    }).pipe(Effect.scoped, Effect.provide(NodeHttpServer.layerTest)),
+  );
+
   it.live("lists pending needs-you items from history and events until they are resolved", () =>
     Effect.gen(function* () {
       const { mock, companions } = yield* start(

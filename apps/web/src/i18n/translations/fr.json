@@ -11760,6 +11760,7 @@
   "55deb73d09aefc3a": "En attente d’approbation…",
   "54749e4dbf685fcb": "Reconnexion…",
   "34b53aaa3965cd3a": "Impossible de charger les anciens messages",
+  "92c9598530108b4a": ["de ", ["name"]],
   "d9829ff416cd9e16": "Impossible d'envoyer le message",
   "420495e182c8f41c": ["Message à ", ["name"]],
   "3c1b66a2c683daa3": "Envoyer",
