@@ -8,7 +8,7 @@ export interface AvatarOptions {
     /**
      * The body's finish: 'flat' (default), or an imported material object.
      * Materials need canvas; the built-in fluffy and glass finishes also need WebGL2.
-     * Import from open-bot-avatar/materials/fluffy, /materials/glass or /materials/soft (2D canvas only).
+     * Import from open-bot-avatar/materials/fluffy, /materials/glass, /materials/galaxy or /materials/soft (2D canvas only).
      */
     material?: AvatarMaterial;
     /** Volume amount 0..14 (6 = natural depth, 0 = flat). */
@@ -38,6 +38,8 @@ export interface AvatarOptions {
     reducedMotion?: boolean | 'system';
     /** Render one fixed pose and never animate (thumbnails, lists): a static SVG, or for a material one painted canvas. */
     still?: boolean;
+    /** Let an animated material (galaxy) keep moving on a `still` avatar, unless motion is reduced. */
+    animateMaterial?: boolean;
     /**
      * How a live avatar draws. 'canvas' (default) paints each frame to one canvas: one compositor layer
      * per avatar. 'scene' is a CSS 3D scene with a compositor layer per visible slice: more CPU and

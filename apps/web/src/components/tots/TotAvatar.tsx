@@ -79,6 +79,7 @@ export function TotAvatar(props: TotAvatarProps) {
       color={props.avatar.color}
       state={props.state}
       moving={props.animation === "full" || (props.animation === "hover" && props.hovered === true)}
+      animateMaterial={props.animation !== "still"}
       size={props.size}
     />
   );

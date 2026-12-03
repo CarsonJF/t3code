@@ -171,7 +171,7 @@ describe("TotAvatar styles", () => {
 
   it("draws every finish, flat where its canvas or WebGL is missing", async () => {
     await loadOpenBot();
-    for (const material of ["fluffy", "glass", "soft"] as const) {
+    for (const material of ["fluffy", "glass", "soft", "galaxy"] as const) {
       await using screen = await render(
         <TotAvatar
           avatar={{ ...avatar, style: "open-bot", openBot: { figure: "mug", material } }}
@@ -181,8 +181,10 @@ describe("TotAvatar styles", () => {
         />,
         { router: false /* a lone avatar, no routes */ },
       );
-      await vi.waitFor(() =>
-        expect(openBot(screen.container)!.querySelector("canvas, svg")).not.toBeNull(),
+      // Galaxy's shader compiles slowly on the CPU WebGL renderer while sibling browser tests run.
+      await vi.waitFor(
+        () => expect(openBot(screen.container)!.querySelector("canvas, svg")).not.toBeNull(),
+        { timeout: 5000 },
       );
       expect(screen.container.querySelector("boop-face")).toBeNull();
     }
