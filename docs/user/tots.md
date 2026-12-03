@@ -94,7 +94,7 @@ A Tot lives on one machine. To move it, open **Edit**, choose another machine un
 
 ## In the sidebar
 
-Tots sit under the search bar as a roster. One pinned Tot or External Companion sits on top with a line saying whether anyone has news; the rest of your Tots share a dock of faces under it. Tots with news move to the front of the dock with a count, highest first; an off Tot is drawn faded. When the sidebar is too narrow, quiet Tots fold into a **+N** tile that lists them; a Tot with news is never folded away.
+Tots sit under the search bar as a roster. One pinned Tot or External Companion sits on top with a line saying whether anyone has news; the rest of your Tots share a dock of faces under it, followed by your External Companions after a divider. Tots with news move to the front of the dock with a count, highest first; an off Tot is drawn faded. When the sidebar is too narrow, quiet Tots fold into a **+N** tile that lists them; a Tot with news and a companion are never folded away.
 
 Right-click a face, long-press it, or press Shift+F10 on it for **Pin to top**, **Mute notifications** and **Open**. Pinning swaps the pinned Tot back into the dock. Right-click the pinned face to mute it or to pin an External Companion instead. Muting hides that Tot's count and keeps it in its usual place; **Unmute notifications** in the same menu brings them back. With nothing pinned, Home is pinned. The pin, mutes and dock order are saved on that device. Arrow keys move between faces, and Enter opens one. Drag a face onto another to reorder the dock. Group chats are listed under the roster.
 
