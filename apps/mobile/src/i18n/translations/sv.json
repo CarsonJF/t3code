@@ -13469,6 +13469,37 @@
   "cae7184feb323b7f": "Ogiltig respittid för missade körningar",
   "57d579f41159af8f": "Titta runt",
   "50bc0f8005903b3b": "Den här Totens leverantör kan inte hålla rundan skrivskyddad. Välj en Codex- eller Claude-modell.",
+  "d9829ff416cd9e16": "Det gick inte att skicka meddelandet",
+  "d5b67f14b02db986": "Fäller ut det här avsnittet.",
+  "b3b64259d6648e1d": "Avböj",
+  "2809aeaf6482b9b8": "Ditt svar",
+  "6c8cf04cdc23eaba": "Konversationen kunde inte läsas. Den läses in igen när följeslagaren är tillbaka.",
+  "c76b8275be3915d1": "Extern följeslagare",
+  "1deb1e5025dd8d90": "Externa följeslagare",
+  "43c1de0750832200": ["Besvarad: ", ["answer"]],
+  "91128d97e7f7dcd9": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " oläst"],
+        "other": [["count"], " olästa"]
+      }
+    ]
+  ],
+  "81637e5d81ca080e": "Ansluter",
+  "3bff4a8f46aeb986": "Läs in äldre meddelanden",
+  "ea73c4543a783bf3": ["Inga meddelanden med ", ["name"], " än."],
+  "85e1c8246ab171fb": "Underagenter",
+  "a7a134dc8f88fe27": "Skriv ett svar",
+  "cdcbbc84d29c3fdb": "Den här följeslagaren är inte registrerad",
+  "5e527f6232534f11": "Svarar…",
+  "db860318646aedaf": "Fäller ihop det här avsnittet.",
+  "923433741e1c10a2": "Ansluten",
+  "8add4081e25298b3": "Besvarad",
+  "88275480dffe412d": [["label"], ", ", ["count"]],
+  "263a37483ba05aa3": "Lägg till den under Inställningar → Externa följeslagare.",
+  "420495e182c8f41c": ["Meddelande till ", ["name"]],
   "206e7ded56e57bd0": "Sparat i Bilder",
   "3ddbe29369a0f958": "Videon är för stor för att delas som fil",
   "83eb023509d8d7e6": "Videor över 50 MB kan inte delas direkt. Spara den i Bilder i stället eller dela en tillfällig länk (mottagarna måste kunna nå den här servern).",
