@@ -1,4 +1,4 @@
-import { companionChannelId } from "@t3tools/client-runtime/companions";
+import { companionChannelId, companionUnreadCount } from "@t3tools/client-runtime/companions";
 import { scopeThreadRef } from "@t3tools/client-runtime/environment";
 import {
   resolveTotAnimation,
@@ -260,10 +260,7 @@ export const SidebarRoster = memo(function SidebarRoster() {
   const heroCount = (() => {
     if (hero === null || muted.has(hero.key)) return 0;
     if (hero.kind === "tot") return dockTots.find((tile) => tile.key === hero.key)?.count ?? 0;
-    const unread = (hero.entry.companion.manifest?.children ?? []).reduce(
-      (total, child) => total + child.unreadCount,
-      0,
-    );
+    const unread = companionUnreadCount(hero.entry.companion.manifest);
     return unread + (needsYouByKey.get(hero.key) ?? 0);
   })();
   const dock = layoutDock(
