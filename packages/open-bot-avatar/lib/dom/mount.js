@@ -103,6 +103,8 @@ const SMALL_FPS = 30;
 const VIEW_MARGIN = 100;
 /** Slack so a 60 Hz display reliably draws every other frame rather than drifting between 1 and 3. */
 const FRAME_SLACK = 0.004;
+/** How often an animated material redraws a still avatar. */
+const MATERIAL_FPS = 30;
 /**
  * The frame that last painted a material still. They take turns, one a frame: the first paint of a
  * shape prepares its geometry, and a gallery that changes finish asks for all of its stills at once.
@@ -177,7 +179,10 @@ export function mountAvatar(host, initial) {
     const materialFrame = (p) => (typeof p.material === 'object' && p.material !== null ? p.material.frame : undefined);
     /** Imported materials use a painted canvas even for stills. */
     const canvasMaterial = () => typeof opts.material === 'object' && opts.material !== null && opts.renderer !== 'scene' && canvasSupported();
-    const paint = (p, options) => {
+    const reduced = () => (opts.reducedMotion === 'system' || opts.reducedMotion === undefined ? prefersReducedMotion() : opts.reducedMotion);
+    /** A still avatar whose material moves: the pose holds, the finish redraws. */
+    const stillMaterialMoves = () => !!opts.still && !!opts.animateMaterial && canvasMaterial() && !!opts.material.animated && !reduced();
+    const paint = (p, options, materialTime) => {
         if (scene || lastStill)
             clear();
         const flat = liveFrame(p.definition, { ...options, color: p.color, eyeColor: p.eyeColor });
@@ -189,11 +194,11 @@ export function mountAvatar(host, initial) {
         const css = isHex(p.color) && isHex(p.eyeColor) ? null : getComputedStyle(host);
         const fill = css && !isHex(p.color) ? css.color || flat.color : flat.color;
         const ink = css && !isHex(p.eyeColor) ? css.getPropertyValue('--avatar-ink').trim() || flat.ink : flat.ink;
-        paintCanvas(surface, flat, size, fill, ink, p.material);
+        paintCanvas(surface, flat, size, fill, ink, p.material, materialTime);
     };
     const draw = (time, pointer) => {
         const p = opts;
-        const reducedMotion = p.reducedMotion === 'system' || p.reducedMotion === undefined ? prefersReducedMotion() : p.reducedMotion;
+        const reducedMotion = reduced();
         const now = performance.now();
         // `mood: 'idle' | 'thinking'` are the states they were before `state` existed.
         const look = resolveLook({ state: p.state, mood: p.mood, motion: p.mood });
@@ -213,7 +218,7 @@ export function mountAvatar(host, initial) {
                 if (canvasMaterial()) {
                     // Nothing to paint until the host has a size; the resize that gives it one redraws.
                     if (size > 0)
-                        paint(p, { ...options, size });
+                        paint(p, { ...options, size }, stillMaterialMoves() ? time : 0);
                     failed = false;
                     return false;
                 }
@@ -250,7 +255,7 @@ export function mountAvatar(host, initial) {
                 ...materialFrame(p),
             };
             if (p.renderer !== 'scene' && canvasSupported()) {
-                paint(p, options);
+                paint(p, options, reducedMotion ? 0 : time);
                 failed = false;
                 return !reducedMotion || step.moving;
             }
@@ -281,9 +286,10 @@ export function mountAvatar(host, initial) {
         draw: (time, pointer) => {
             // Stills, and live avatars out of view, only redraw after a change; live avatars in view every
             // frame they ask for. A change still draws offscreen, so the content is current when printed.
-            if ((opts.still || !visible) && !dirty)
+            const moves = visible && size > 0 && stillMaterialMoves();
+            if ((opts.still || !visible) && !dirty && !moves)
                 return false;
-            if (opts.still && size > 0 && canvasMaterial()) {
+            if (opts.still && dirty && size > 0 && canvasMaterial()) {
                 if (materialStillAt === time)
                     return true;
                 materialStillAt = time;
@@ -292,6 +298,8 @@ export function mountAvatar(host, initial) {
             const more = draw(time, pointer);
             if (!visible)
                 return false;
+            if (moves)
+                return 1 / MATERIAL_FPS - FRAME_SLACK;
             return more && size > 0 && size < SMALL_SIZE ? 1 / SMALL_FPS - FRAME_SLACK : more;
         },
     });
