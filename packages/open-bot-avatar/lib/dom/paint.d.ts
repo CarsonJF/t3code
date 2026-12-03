@@ -51,6 +51,6 @@ export interface CanvasSurface {
 export declare function mountCanvas(el: HTMLElement, key: string, definition: AvatarDefinition, depth: number | undefined): CanvasSurface;
 /**
  * Paint one frame `size` CSS pixels wide. `fill` and `ink` override the frame's colors with any
- * canvas color. A material falls back to flat where it cannot be drawn.
+ * canvas color. A material falls back to flat where it cannot be drawn. `time` animates an animated material.
  */
-export declare function paintCanvas(surface: CanvasSurface, frame: AvatarFrame, size: number, fill?: string, ink?: string, material?: AvatarMaterial): void;
+export declare function paintCanvas(surface: CanvasSurface, frame: AvatarFrame, size: number, fill?: string, ink?: string, material?: AvatarMaterial, time?: number): void;
