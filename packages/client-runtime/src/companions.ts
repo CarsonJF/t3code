@@ -146,7 +146,7 @@ export const companionChannelId = (childId: string | null) =>
   childId === null ? "main" : `child:${childId}`;
 
 const HEX = /^#[0-9a-fA-F]{6}$/;
-const MATERIALS: ReadonlyArray<TotOpenBotMaterial> = ["flat", "fluffy", "glass", "soft"];
+const MATERIALS: ReadonlyArray<TotOpenBotMaterial> = ["flat", "fluffy", "glass", "soft", "galaxy"];
 const FALLBACK_COLORS = ["#6366f1", "#0ea5e9", "#10b981", "#f59e0b", "#ec4899", "#8b5cf6"];
 const FIGURE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
