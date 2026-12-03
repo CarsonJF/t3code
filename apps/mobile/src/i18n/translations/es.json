@@ -13478,5 +13478,36 @@
   ],
   "cae7184feb323b7f": "Margen de ejecución perdida no válido",
   "57d579f41159af8f": "Echar un vistazo",
-  "50bc0f8005903b3b": "El proveedor de este Tot no puede mantener la revisión en solo lectura. Elige un modelo de Codex o Claude."
+  "50bc0f8005903b3b": "El proveedor de este Tot no puede mantener la revisión en solo lectura. Elige un modelo de Codex o Claude.",
+  "d9829ff416cd9e16": "No se pudo enviar el mensaje",
+  "d5b67f14b02db986": "Expande esta sección.",
+  "b3b64259d6648e1d": "Rechazar",
+  "2809aeaf6482b9b8": "Tu respuesta",
+  "6c8cf04cdc23eaba": "No se pudo leer la conversación. Se cargará de nuevo cuando el acompañante vuelva a estar disponible.",
+  "c76b8275be3915d1": "Acompañante externo",
+  "1deb1e5025dd8d90": "Acompañantes externos",
+  "43c1de0750832200": ["Respondida: ", ["answer"]],
+  "91128d97e7f7dcd9": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " sin leer"],
+        "other": [["count"], " sin leer"]
+      }
+    ]
+  ],
+  "81637e5d81ca080e": "Conectando",
+  "3bff4a8f46aeb986": "Cargar mensajes anteriores",
+  "ea73c4543a783bf3": ["Aún no hay mensajes con ", ["name"], "."],
+  "85e1c8246ab171fb": "Subagentes",
+  "a7a134dc8f88fe27": "Escribe una respuesta",
+  "cdcbbc84d29c3fdb": "Este acompañante no está registrado",
+  "5e527f6232534f11": "Respondiendo…",
+  "db860318646aedaf": "Contrae esta sección.",
+  "923433741e1c10a2": "Conectado",
+  "8add4081e25298b3": "Respondida",
+  "88275480dffe412d": [["label"], ", ", ["count"]],
+  "263a37483ba05aa3": "Agrégalo en Ajustes → Acompañantes externos.",
+  "420495e182c8f41c": ["Mensaje a ", ["name"]]
 }
