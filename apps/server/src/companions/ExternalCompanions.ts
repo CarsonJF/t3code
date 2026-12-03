@@ -11,6 +11,7 @@ import {
   type CompanionMessage,
   type CompanionNeedsYou,
   CompanionPostResult,
+  type CompanionSender,
   type ExternalCompanionChannelEvent,
   type ExternalCompanionChannelRef,
   type ExternalCompanionConfig,
@@ -86,8 +87,10 @@ export class ExternalCompanions extends Context.Service<
     readonly history: (
       input: ExternalCompanionHistoryInput,
     ) => Effect.Effect<ExternalCompanionHistoryResult, ExternalCompanionError>;
+    /** `sender`: the agent posting it; absent for the person's own message. */
     readonly send: (
       input: ExternalCompanionSendInput,
+      sender?: CompanionSender,
     ) => Effect.Effect<CompanionPostResult, ExternalCompanionError>;
     readonly respond: (
       input: ExternalCompanionRespondInput,
@@ -547,7 +550,7 @@ const makeWith = Effect.fn("ExternalCompanions.make")(function* (
     );
 
   const send: ExternalCompanions["Service"]["send"] = Effect.fn("ExternalCompanions.send")(
-    function* (input) {
+    function* (input, sender) {
       return yield* withToken(input.companionId, (config, token) =>
         call(
           config.baseUrl,
@@ -559,6 +562,7 @@ const makeWith = Effect.fn("ExternalCompanions.make")(function* (
               text: input.text,
               clientMessageId: input.clientMessageId,
               source: "t3",
+              ...(sender === undefined ? {} : { sender }),
             }),
           ),
           CompanionPostResult,
