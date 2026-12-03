@@ -28,6 +28,7 @@ uniform vec2 bodyHalf;
 uniform float pixelSize;
 uniform mat3 view;
 uniform float time;
+uniform bool supersample;
 
 const vec3 SKY_TOP = vec3(0.0319, 0.0075, 0.1046);
 const vec3 SKY_MID = vec3(0.0075, 0.0070, 0.0561);
@@ -209,7 +210,7 @@ void main() {
   mat3 invView = transpose(view);
   // Supersample the silhouette only: elsewhere one ray is exact.
   float edge = abs(mapSDF(pivot + invView * vec3(screenXY, 0.0)));
-  if (edge < max(3.5, pixelSize * 3.5)) {
+  if (supersample && edge < max(3.5, pixelSize * 3.5)) {
     result = 0.25 * (
       traceRay(screenXY + vec2(0.375, 0.125) * pixelSize, invView) +
       traceRay(screenXY + vec2(-0.125, 0.375) * pixelSize, invView) +

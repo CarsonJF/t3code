@@ -2,7 +2,7 @@
  * The galaxy finish over glass's baked distance field: one WebGL2 context and program for every
  * galaxy avatar on the page, one front hit per ray, and the eyes left to the painter.
  */
-import { bakeVolume3D, link } from '../glass/renderer.js';
+import { bakedVolume3D, link } from '../glass/renderer.js';
 import { fragmentShader, vertexShader } from './shaders.js';
 const MAX_PIXELS = 1024;
 const MIN_PIXELS = 32;
@@ -22,10 +22,12 @@ function createRenderer(onContextRestored) {
     const software = /swiftshader|llvmpipe|softpipe|software/i.test(info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : '');
     const program = link(gl, vertexShader, fragmentShader);
     gl.useProgram(program);
-    const u = Object.fromEntries(['volumeField', 'boxMin', 'boxSpan', 'voxelStep', 'pivot', 'radius', 'bodyHalf', 'pixelSize', 'view', 'time'].map((name) => [name, gl.getUniformLocation(program, name)]));
+    const u = Object.fromEntries(['volumeField', 'boxMin', 'boxSpan', 'voxelStep', 'pivot', 'radius', 'bodyHalf', 'pixelSize', 'view', 'time', 'supersample'].map((name) => [name, gl.getUniformLocation(program, name)]));
     gl.bindVertexArray(gl.createVertexArray());
     gl.enable(gl.SCISSOR_TEST);
     gl.uniform1i(u.volumeField, 0);
+    // Four rays at the silhouette cost a CPU renderer more than its jagged edge does.
+    gl.uniform1i(u.supersample, software ? 0 : 1);
     gl.activeTexture(gl.TEXTURE0);
     const shapes = new Map();
     const shapeOf = (shape, wantHi) => {
@@ -37,7 +39,7 @@ function createRenderer(onContextRestored) {
             if (baked)
                 gl.deleteTexture(baked.texture);
             const grid = wantHi ? GRID_HI : GRID_LO;
-            const field = bakeVolume3D(shape, grid.xy, grid.z);
+            const field = bakedVolume3D(shape, grid.xy, grid.z);
             const texture = gl.createTexture();
             gl.bindTexture(gl.TEXTURE_3D, texture);
             gl.texImage3D(gl.TEXTURE_3D, 0, gl.R16F, grid.xy, grid.xy, grid.z, 0, gl.RED, gl.HALF_FLOAT, field.data);
