@@ -1,6 +1,6 @@
 # External Companions
 
-An External Companion is an agent service you run outside T3 Code that speaks [External Companion Protocol v1](./external-companion-protocol.md). Once registered, you can pin it to the top of the sidebar roster: right-click the pinned face and pick it under **Pin a companion**. A pinned companion shows its face and unread count, with its children in a dropdown under it. Chat with it there, see its tool calls and the threads it started, and answer what it asks, either inline or from **Needs you**.
+An External Companion is an agent service you run outside T3 Code that speaks [External Companion Protocol v1](./external-companion-protocol.md). Once registered, its face sits in the sidebar roster's dock after your Tots, with its unread count; click it to open its chat. To pin it to the top, right-click its face and pick **Pin to top**, or right-click the pinned face and pick it under **Pin a companion**. A pinned companion also shows its children in a dropdown under it. Chat with it there, see its tool calls and the threads it started, and answer what it asks, either inline or from **Needs you**.
 
 ## Add a companion
 
