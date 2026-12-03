@@ -109,6 +109,7 @@ describe("V2 preview upgrade", () => {
         [128, "WorkflowRunTagIndex"],
         [129, "PullRequestThreadIndex"],
         [130, "WorkflowRunReferenceLookup"],
+        [131, "ScheduledTaskPendingOutcome"],
       ]);
       assert.deepStrictEqual(yield* runMigrations(), []);
       assert.deepStrictEqual(yield* sql`SELECT * FROM orchestration_v2_legacy_imports`, imports);
@@ -262,6 +263,7 @@ describe("V2 preview upgrade", () => {
         [128, "WorkflowRunTagIndex"],
         [129, "PullRequestThreadIndex"],
         [130, "WorkflowRunReferenceLookup"],
+        [131, "ScheduledTaskPendingOutcome"],
       ]);
     }).pipe(Effect.provide(NodeSqliteClient.layer({ filename: ":memory:" }))),
   );
