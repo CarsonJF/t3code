@@ -17,6 +17,8 @@ export interface MaterialLook {
     color: string;
     ink: string;
     eyes: SurfaceEye[];
+    /** Seconds for an animated material; held at 0 while the avatar may not move. */
+    time?: number;
 }
 /** A canvas finish supplied by the caller. Importing DOM mounting never imports a material. */
 export interface CanvasMaterial {
@@ -25,6 +27,8 @@ export interface CanvasMaterial {
     readonly margin?: number;
     /** Render options the material needs in every frame, live or still (e.g. soft's ramp and front-facing pose). */
     readonly frame?: Pick<RenderOptions, 'soft'>;
+    /** Whether the finish changes with `look.time`, so a still avatar that allows it keeps redrawing. */
+    readonly animated?: boolean;
     /**
      * Return null where unavailable; the painter falls back to flat paths and eyes.
      * `outline` is the definition's body path in the 0 0 100 100 viewBox.
