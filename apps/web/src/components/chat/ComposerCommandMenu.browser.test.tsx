@@ -42,7 +42,11 @@ it("closes the highlighted row's description tooltip when the menu scrolls", asy
   await using _screen = await render(<Menu activeItemId="command:0" />);
   await vi.waitFor(() => expect(tooltipText()).toBe(`${LONG} 0`));
 
+  const onScroll = vi.fn();
+  viewport().addEventListener("scroll", onScroll);
   viewport().scrollTop = 40;
+  // Scroll events fire on the next rendering frame, which a loaded runner can delay past 1s.
+  await vi.waitFor(() => expect(onScroll).toHaveBeenCalled(), { timeout: 10_000 });
   await vi.waitFor(() => expect(tooltipText()).toBeNull());
 });
 
