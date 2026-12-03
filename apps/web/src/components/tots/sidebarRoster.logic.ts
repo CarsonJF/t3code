@@ -99,3 +99,7 @@ export function layoutDock<T extends RosterTile>(
   }
   return { notified, quiet: allQuiet.slice(0, shown), hidden: allQuiet.slice(shown) };
 }
+
+/** The shelf width companion tiles take after the Tots, with their divider's slot. */
+export const companionDockWidth = (companions: number) =>
+  companions <= 0 ? 0 : rowWidth(companions, false) + ROSTER_RULE + 2 * ROSTER_TILE_GAP;
