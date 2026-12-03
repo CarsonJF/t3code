@@ -13658,6 +13658,37 @@
   "cae7184feb323b7f": "Délai de rattrapage non valide",
   "57d579f41159af8f": "Faire un tour",
   "50bc0f8005903b3b": "Le fournisseur de ce Tot ne peut pas garder une ronde en lecture seule. Choisissez un modèle Codex ou Claude.",
+  "d9829ff416cd9e16": "Impossible d'envoyer le message",
+  "d5b67f14b02db986": "Déplie cette section.",
+  "b3b64259d6648e1d": "Refuser",
+  "2809aeaf6482b9b8": "Votre réponse",
+  "6c8cf04cdc23eaba": "La conversation n'a pas pu être lue. Elle se rechargera quand le compagnon sera de retour.",
+  "c76b8275be3915d1": "Compagnon externe",
+  "1deb1e5025dd8d90": "Compagnons externes",
+  "43c1de0750832200": ["Répondu : ", ["answer"]],
+  "91128d97e7f7dcd9": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " non lu"],
+        "other": [["count"], " non lus"]
+      }
+    ]
+  ],
+  "81637e5d81ca080e": "Connexion",
+  "3bff4a8f46aeb986": "Charger les messages précédents",
+  "ea73c4543a783bf3": ["Aucun message avec ", ["name"], " pour l'instant."],
+  "85e1c8246ab171fb": "Sous-agents",
+  "a7a134dc8f88fe27": "Saisissez une réponse",
+  "cdcbbc84d29c3fdb": "Ce compagnon n'est pas enregistré",
+  "5e527f6232534f11": "Réponse en cours…",
+  "db860318646aedaf": "Replie cette section.",
+  "923433741e1c10a2": "Connecté",
+  "8add4081e25298b3": "Répondu",
+  "88275480dffe412d": [["label"], ", ", ["count"]],
+  "263a37483ba05aa3": "Ajoutez-le dans Réglages → Compagnons externes.",
+  "420495e182c8f41c": ["Message à ", ["name"]],
   "206e7ded56e57bd0": "Enregistré dans Photos",
   "3ddbe29369a0f958": "La vidéo est trop volumineuse pour être partagée en tant que fichier",
   "83eb023509d8d7e6": "Les vidéos de plus de 50 Mo ne peuvent pas être partagées directement. Enregistrez-la dans Photos ou partagez un lien temporaire (les destinataires doivent pouvoir accéder à ce serveur).",

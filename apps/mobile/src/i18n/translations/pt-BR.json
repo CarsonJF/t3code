@@ -13597,6 +13597,37 @@
   "cae7184feb323b7f": "Tolerância de execução perdida inválida",
   "57d579f41159af8f": "Dar uma olhada",
   "50bc0f8005903b3b": "O provedor deste Tot não consegue manter a varredura somente leitura. Escolha um modelo Codex ou Claude.",
+  "d9829ff416cd9e16": "Não foi possível enviar a mensagem",
+  "d5b67f14b02db986": "Expande esta seção.",
+  "b3b64259d6648e1d": "Recusar",
+  "2809aeaf6482b9b8": "Sua resposta",
+  "6c8cf04cdc23eaba": "Não foi possível ler a conversa. Ela carrega de novo quando o companheiro voltar.",
+  "c76b8275be3915d1": "Companheiro externo",
+  "1deb1e5025dd8d90": "Companheiros externos",
+  "43c1de0750832200": ["Respondida: ", ["answer"]],
+  "91128d97e7f7dcd9": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " não lida"],
+        "other": [["count"], " não lidas"]
+      }
+    ]
+  ],
+  "81637e5d81ca080e": "Conectando",
+  "3bff4a8f46aeb986": "Carregar mensagens anteriores",
+  "ea73c4543a783bf3": ["Ainda não há mensagens com ", ["name"], "."],
+  "85e1c8246ab171fb": "Subagentes",
+  "a7a134dc8f88fe27": "Digite uma resposta",
+  "cdcbbc84d29c3fdb": "Este companheiro não está registrado",
+  "5e527f6232534f11": "Respondendo…",
+  "db860318646aedaf": "Recolhe esta seção.",
+  "923433741e1c10a2": "Conectado",
+  "8add4081e25298b3": "Respondida",
+  "88275480dffe412d": [["label"], ", ", ["count"]],
+  "263a37483ba05aa3": "Adicione-o em Ajustes → Companheiros externos.",
+  "420495e182c8f41c": ["Mensagem para ", ["name"]],
   "206e7ded56e57bd0": "Salvo em Fotos",
   "3ddbe29369a0f958": "O vídeo é grande demais para compartilhar como arquivo",
   "83eb023509d8d7e6": "Vídeos com mais de 50 MB não podem ser compartilhados diretamente. Salve em Fotos ou compartilhe um link temporário (os destinatários precisam conseguir acessar este servidor).",
