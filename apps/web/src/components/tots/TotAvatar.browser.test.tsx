@@ -181,8 +181,10 @@ describe("TotAvatar styles", () => {
         />,
         { router: false /* a lone avatar, no routes */ },
       );
-      await vi.waitFor(() =>
-        expect(openBot(screen.container)!.querySelector("canvas, svg")).not.toBeNull(),
+      // Galaxy's shader compiles slowly on the CPU WebGL renderer while sibling browser tests run.
+      await vi.waitFor(
+        () => expect(openBot(screen.container)!.querySelector("canvas, svg")).not.toBeNull(),
+        { timeout: 5000 },
       );
       expect(screen.container.querySelector("boop-face")).toBeNull();
     }
