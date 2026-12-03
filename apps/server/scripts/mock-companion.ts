@@ -1,7 +1,7 @@
 /**
  * The External Companion Protocol v1 fixture on a fixed port, with demo history:
  * `node apps/server/scripts/mock-companion.ts [--port 4790] [--token mock-token]`.
- * Each stdin line is sent as an event, such as {"type":"avatar.state","state":"working"}.
+ * It stores each post and answers it. Each stdin line is sent as an event, such as {"type":"avatar.state","state":"working"}.
  */
 // @effect-diagnostics-next-line nodeBuiltinImport:off -- NodeHttpServer.layer takes Node's own createServer.
 import * as NodeHttp from "node:http";
@@ -85,7 +85,7 @@ const history = {
 };
 
 const program = Effect.gen(function* () {
-  const mock = yield* makeMockCompanion({ token, history, pageSize: 3 });
+  const mock = yield* makeMockCompanion({ token, history, pageSize: 3, replies: true });
   yield* Effect.logInfo(`Mock companion at ${mock.baseUrl} (token ${mock.token})`);
   const services = yield* Effect.context();
   const lines = NodeReadline.createInterface({ input: process.stdin });
