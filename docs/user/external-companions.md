@@ -16,6 +16,8 @@ While a companion is offline, its face sleeps and its row says so. T3 Code keeps
 
 Select the pinned companion, or one of its children, in the sidebar. Messages from every surface the companion listens on show up here with a badge for where they were written, such as `discord` or `voice`. Replies stream in. Tool calls show as compact cards that update as they run, and threads the companion started open with a click, on this machine or a linked one. **Load older messages** pages back through history.
 
+Your Tots and agent threads can talk to a companion too: ask a Tot to tell your companion something, or to check what it said. Their messages show as **from** the Tot or thread, not as yours, and the companion is told who sent them. Only a full-access or default thread can send; a limited turn can only read.
+
 Answer a question or approval in the chat, or from **Needs you**, where each companion has its own section. Dismissing or snoozing an item there hides it only in T3 Code; the companion still waits for an answer.
 
 ## MCP access for a companion
