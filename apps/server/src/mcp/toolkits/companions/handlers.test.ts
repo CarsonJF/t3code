@@ -6,6 +6,7 @@ import * as Stream from "effect/Stream";
 
 import * as ThreadManagement from "../../../orchestration-v2/ThreadManagementService.ts";
 import * as Settings from "../../../serverSettings.ts";
+import * as TotService from "../../../tots/TotService.ts";
 import * as McpInvocationContext from "../../McpInvocationContext.ts";
 import * as McpToolAccess from "../../McpToolAccess.ts";
 import { liveThreadShell } from "../../McpToolAccess.testkit.ts";
@@ -59,6 +60,7 @@ const run = <A, E, R>(
     Layer.mock(ThreadManagement.ThreadManagementService)({
       getThreadShell: () => Effect.succeed(liveThreadShell(threadId, { runtimeMode })),
     }),
+    Layer.mock(TotService.TotService)({}),
   );
   return Effect.gen(function* () {
     const result = yield* body(yield* callers);
