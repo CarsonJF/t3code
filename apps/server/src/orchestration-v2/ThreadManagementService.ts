@@ -44,6 +44,7 @@ import {
   type ScheduledTaskId,
   ThreadId,
   type RunRestriction,
+  type Tot,
   totAskDecision,
   type TurnCaller,
   type TurnItemId,
@@ -759,6 +760,9 @@ const make = Effect.gen(function* () {
   const serverSettings = yield* ServerSettings.ServerSettingsService;
   const receipts = yield* CommandReceiptStore.CommandReceiptStoreV2;
   const worktreeRestore = yield* ThreadWorktreeRestore;
+  const environmentIdentity = yield* Effect.serviceOption(
+    ServerEnvironment.ServerEnvironmentIdentity,
+  );
 
   const assertProviderInstanceEnabled: ThreadManagementServiceShape["assertProviderInstanceEnabled"] =
     (input) =>
@@ -1010,6 +1014,24 @@ const make = Effect.gen(function* () {
       ),
     );
 
+  /** Whether a local sender thread lives in the Tot's managed project or one its scope lists here. */
+  const senderInOwnProject = Effect.fn("ThreadManagementService.senderInOwnProject")(function* (
+    tot: Tot,
+    senderThreadId: ThreadId,
+  ) {
+    const sender = yield* orchestrator
+      .getThreadShell(senderThreadId)
+      .pipe(Effect.orElseSucceed(() => null));
+    if (sender === null || sender.deletedAt !== null) return false;
+    if (tot.projectId !== null && sender.projectId === tot.projectId) return true;
+    if (tot.scope === "all" || Option.isNone(environmentIdentity)) return false;
+    const environmentId = yield* environmentIdentity.value.getEnvironmentId;
+    return tot.scope.projects.some(
+      (project) =>
+        project.environmentId === environmentId && project.projectId === sender.projectId,
+    );
+  });
+
   // Every send into a Tot's thread passes its "Who can ask" list; the app's own user never does.
   const gateTotSend = Effect.fn("ThreadManagementService.gateTotSend")(function* (
     input: ThreadManagementSendInput,
@@ -1024,7 +1046,11 @@ const make = Effect.gen(function* () {
     const tot = totOwningThread(input.threadId, tots);
     const caller = tot === undefined ? undefined : outsideCallerOf(tot, input, tots);
     if (tot === undefined || caller === undefined) return {};
-    const decision = totAskDecision(tot, caller);
+    const ownProject =
+      caller.origin === "agent" && input.senderThreadId !== undefined
+        ? yield* senderInOwnProject(tot, input.senderThreadId)
+        : false;
+    const decision = totAskDecision(tot, caller, { ownProject });
     if (decision.kind === "refuse") {
       yield* Effect.logWarning("A Tot refused a turn from a caller not on its Who can ask list", {
         totId: tot.id,
