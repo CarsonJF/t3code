@@ -44,7 +44,7 @@ The T3 Code server is the only client. It sends the token you saved in Settings 
 }
 ```
 
-`protocol` must be exactly `companion.v1`. `avatar` is an [open-bot-avatar](../../packages/open-bot-avatar/README.md) look: `figure` is a built-in figure id, `color` a `#rrggbb` color, `material` one of `flat`, `fluffy`, `glass` or `soft`, and `mood` `neutral` or `happy`. Any part that is missing or malformed falls back to a default figure and color. `childrenLabel` names the children's dropdown in the sidebar.
+`protocol` must be exactly `companion.v1`. `avatar` is an [open-bot-avatar](../../packages/open-bot-avatar/README.md) look: `figure` is a built-in figure id, `color` a `#rrggbb` color, `material` one of `flat`, `fluffy`, `glass`, `soft` or `galaxy`, and `mood` `neutral` or `happy`. Any part that is missing or malformed falls back to a default figure and color. `childrenLabel` names the children's dropdown in the sidebar.
 
 ## History
 
