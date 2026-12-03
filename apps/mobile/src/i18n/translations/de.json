@@ -13648,6 +13648,37 @@
   "cae7184feb323b7f": "Ungültige Nachholfrist",
   "57d579f41159af8f": "Umschauen",
   "50bc0f8005903b3b": "Der Anbieter dieses Tot kann einen Rundgang nicht schreibgeschützt halten. Wähle ein Codex- oder Claude-Modell.",
+  "d9829ff416cd9e16": "Die Nachricht konnte nicht gesendet werden",
+  "d5b67f14b02db986": "Klappt diesen Abschnitt auf.",
+  "b3b64259d6648e1d": "Ablehnen",
+  "2809aeaf6482b9b8": "Deine Antwort",
+  "6c8cf04cdc23eaba": "Die Unterhaltung konnte nicht gelesen werden. Sie wird wieder geladen, sobald der Begleiter erreichbar ist.",
+  "c76b8275be3915d1": "Externer Begleiter",
+  "1deb1e5025dd8d90": "Externe Begleiter",
+  "43c1de0750832200": ["Beantwortet: ", ["answer"]],
+  "91128d97e7f7dcd9": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " ungelesen"],
+        "other": [["count"], " ungelesen"]
+      }
+    ]
+  ],
+  "81637e5d81ca080e": "Verbindung wird hergestellt",
+  "3bff4a8f46aeb986": "Ältere Nachrichten laden",
+  "ea73c4543a783bf3": ["Noch keine Nachrichten mit ", ["name"], "."],
+  "85e1c8246ab171fb": "Unteragenten",
+  "a7a134dc8f88fe27": "Antwort eingeben",
+  "cdcbbc84d29c3fdb": "Dieser Begleiter ist nicht registriert",
+  "5e527f6232534f11": "Antwortet…",
+  "db860318646aedaf": "Klappt diesen Abschnitt zu.",
+  "923433741e1c10a2": "Verbunden",
+  "8add4081e25298b3": "Beantwortet",
+  "88275480dffe412d": [["label"], ", ", ["count"]],
+  "263a37483ba05aa3": "Füge ihn unter Einstellungen → Externe Begleiter hinzu.",
+  "420495e182c8f41c": ["Nachricht an ", ["name"]],
   "206e7ded56e57bd0": "In Fotos gesichert",
   "3ddbe29369a0f958": "Video ist zu groß, um es als Datei zu teilen",
   "83eb023509d8d7e6": "Videos über 50 MB können nicht direkt geteilt werden. Sichere es stattdessen in Fotos oder teile einen temporären Link (Empfänger müssen diesen Server erreichen können).",
