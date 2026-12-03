@@ -23167,6 +23167,7 @@
   "ce029cb8889e909d": [["name"], ", fixado, ", ["note"]],
   "92c9598530108b4a": ["de ", ["name"]],
   "920aa427020a332c": "Galáxia",
+  "f1a98f131e72cfba": "offline",
   "4674823505f89562": "Os agentes acessam servidores MCP HTTP pelo T3 Code, que faz o login neles e mantém o login fora da configuração do agente. Servidores conectados em outro lugar fazem login de novo aqui. Threads abertas mudam quando o agente reinicia.",
   "889c35cc22f62748": "Gateway MCP",
   "68cb5aca87d53d1d": "beta mcp servidor gateway login entrar oauth token claude codex conector proxy",
