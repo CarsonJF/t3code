@@ -400,20 +400,22 @@ function nextRunAt(
 }
 
 /**
- * Next run after an interrupted run. A one-time task counts from the run's start
- * (`lastRunAt`), so a manual run that began before its time does not use it up.
+ * Next run after a run that started at `lastRunAt`. A one-time task counts from that
+ * start, so a manual run that began before its time does not use it up. The others
+ * never count from before it: a wall clock that steps back mid-run (WSL2 does) would
+ * otherwise hand out the slot that just fired again.
  */
 function nextRunAfterRun(
   task: Pick<ScheduledTask, "enabled" | "schedule" | "lastRunAt">,
-  now: DateTime.DateTime,
+  now: DateTime.Zoned,
 ): string | null {
-  const startedAt =
-    task.schedule.type === "once" && task.lastRunAt !== null
-      ? DateTime.make(task.lastRunAt)
-      : Option.none();
+  const startedAt = task.lastRunAt === null ? Option.none() : DateTime.make(task.lastRunAt);
+  if (Option.isNone(startedAt)) return nextRunAt(task, now);
   return nextRunAt(
     task,
-    Option.getOrElse(startedAt, () => now),
+    task.schedule.type === "once"
+      ? startedAt.value
+      : DateTime.max(DateTime.setZone(startedAt.value, now.zone), now),
   );
 }
 
@@ -956,7 +958,9 @@ export const layer = Layer.effect(
             last_run_at = ${startedAtIso},
             last_run_webhook_delivery_id = ${webhookDeliveryId ?? null},
             last_run_status = 'running',
-            last_run_error = NULL
+            last_run_error = NULL,
+            pending_outcome_thread_id = NULL,
+            pending_outcome_message_id = NULL
         WHERE task_id = ${id}
         RETURNING task_id
       `.pipe(
@@ -976,6 +980,10 @@ export const layer = Layer.effect(
       readonly error: string | null;
       readonly startedAtIso: string;
       readonly disable: boolean;
+      readonly pendingOutcome: {
+        readonly threadId: ThreadId;
+        readonly messageId: MessageId;
+      } | null;
     }) =>
       sql`
         UPDATE scheduled_tasks
@@ -983,6 +991,8 @@ export const layer = Layer.effect(
             next_run_at = ${input.nextRunAtIso},
             last_run_status = ${input.status},
             last_run_error = ${input.error},
+            pending_outcome_thread_id = ${input.pendingOutcome?.threadId ?? null},
+            pending_outcome_message_id = ${input.pendingOutcome?.messageId ?? null},
             enabled = CASE WHEN ${input.disable ? 1 : 0} = 1
               OR (${input.status} = 'failed' AND ${input.nextRunAtIso} IS NULL
                 AND json_extract(schedule_json, '$.type') = 'once') THEN 0 ELSE enabled END,
@@ -1130,7 +1140,8 @@ export const layer = Layer.effect(
         runId: dispatched.id,
         timeoutMs: RUN_OUTCOME_WAIT_MS,
       });
-      if (run === null || !ThreadManagementService.isTerminalRunStatus(run.status)) return null;
+      if (run === null) return null;
+      if (!ThreadManagementService.isTerminalRunStatus(run.status)) return "unfinished" as const;
       const terminal = { ...run, status: run.status };
       if (run.status === "completed")
         return { run: terminal, failure: null, joinedActiveRun: false };
@@ -1190,7 +1201,8 @@ export const layer = Layer.effect(
     // The provider can still reject an accepted dispatch, so follow the run. A usage limit gets
     // one fallback retry, whose outcome stands for the occurrence. A spent one-time task is
     // removed on success and turned off on failure. A paused task also has a NULL next_run_at.
-    const recordRunOutcome = Effect.fn("ScheduledTaskService.recordRunOutcome")(function* (
+    // "unfinished" leaves the pending_outcome columns set so a restart watches the run again.
+    const followRunOutcome = Effect.fnUntraced(function* (
       task: ScheduledTask,
       startedAtIso: string,
       threadId: ThreadId,
@@ -1209,6 +1221,7 @@ export const layer = Layer.effect(
           RETURNING task_id
         `;
       let outcome = yield* awaitRunOutcome(thread, messageId);
+      if (outcome === "unfinished") return outcome;
       if (outcome === null) return;
       if (outcome.joinedActiveRun) {
         const cleared = yield* clearHeldWarning();
@@ -1221,8 +1234,10 @@ export const layer = Layer.effect(
           runId: outcome.run.id,
           totId: task.createdByTotId ?? null,
         });
-        if (retried !== null)
-          outcome = (yield* awaitRunOutcome(thread, retried.messageId)) ?? outcome;
+        if (retried !== null) {
+          const retriedOutcome = yield* awaitRunOutcome(thread, retried.messageId);
+          if (retriedOutcome !== null && retriedOutcome !== "unfinished") outcome = retriedOutcome;
+        }
       }
       // An unpinned bound run uses its thread's model, not the stored one, so keep the stored one
       // true. A pinned task's stored model is what its runs send, so it is never overwritten.
@@ -1281,6 +1296,35 @@ export const layer = Layer.effect(
         threadId,
       });
     });
+
+    const recordRunOutcome = Effect.fn("ScheduledTaskService.recordRunOutcome")(function* (
+      task: ScheduledTask,
+      startedAtIso: string,
+      threadId: ThreadId,
+      messageId: MessageId,
+    ) {
+      const result = yield* followRunOutcome(task, startedAtIso, threadId, messageId);
+      if (result === "unfinished") return;
+      yield* sql`
+        UPDATE scheduled_tasks
+        SET pending_outcome_thread_id = NULL, pending_outcome_message_id = NULL
+        WHERE task_id = ${task.id} AND pending_outcome_message_id = ${messageId}
+      `;
+    });
+
+    const watchRunOutcome = (
+      task: ScheduledTask,
+      startedAtIso: string,
+      threadId: ThreadId,
+      messageId: MessageId,
+    ) =>
+      recordRunOutcome(task, startedAtIso, threadId, messageId).pipe(
+        Effect.catchCause((cause) =>
+          Effect.logWarning("Could not record scheduled run outcome", { taskId: task.id, cause }),
+        ),
+        Effect.forkIn(serviceScope),
+        Effect.asVoid,
+      );
 
     const runTask = Effect.fn("ScheduledTaskService.runTask")(function* (
       task: ScheduledTask,
@@ -1525,13 +1569,9 @@ export const layer = Layer.effect(
           const scheduleSource = current ?? task;
           // A save that pointed the task at another thread mid-run is not refused by this move.
           const movedOff = moved && scheduleSource.threadId === active.threadId;
-          // A manual run that starts before a one-time run must not use it up.
           const next = movedOff
             ? null
-            : nextRunAt(
-                scheduleSource,
-                scheduleSource.schedule.type === "once" ? startedAt : completedAt,
-              );
+            : nextRunAfterRun({ ...scheduleSource, lastRunAt: startedAtIso }, completedAt);
           const completed: ScheduledTask = {
             ...scheduleSource,
             enabled:
@@ -1557,6 +1597,7 @@ export const layer = Layer.effect(
             error: lastRunError,
             startedAtIso,
             disable: movedOff,
+            pendingOutcome: threadId === null ? null : { threadId, messageId },
           });
           let written = false;
           if (webhook === undefined) written = yield* completion;
@@ -1601,15 +1642,7 @@ export const layer = Layer.effect(
           });
         }
         if (written && threadId !== null) {
-          yield* recordRunOutcome(active, startedAtIso, threadId, messageId).pipe(
-            Effect.catchCause((cause) =>
-              Effect.logWarning("Could not record scheduled run outcome", {
-                taskId: active.id,
-                cause,
-              }),
-            ),
-            Effect.forkIn(serviceScope),
-          );
+          yield* watchRunOutcome(active, startedAtIso, threadId, messageId);
         }
         // The stored row can belong to a replacement, so report this dispatch separately.
         return { task: recorded, threadId, dispatchFailed: !runSucceeded };
@@ -1880,6 +1913,47 @@ export const layer = Layer.effect(
     }).pipe(
       Effect.catch((cause) =>
         Effect.logWarning("Could not reset interrupted schedule task runs", { cause }),
+      ),
+    );
+
+    // Resume outcome watches for turns a restart left unfinished.
+    yield* sql<{
+      task_id: ScheduledTaskId;
+      last_run_at: string;
+      pending_outcome_thread_id: ThreadId;
+      pending_outcome_message_id: MessageId;
+    }>`
+      SELECT task_id, last_run_at, pending_outcome_thread_id, pending_outcome_message_id
+      FROM scheduled_tasks
+      WHERE pending_outcome_message_id IS NOT NULL AND last_run_at IS NOT NULL
+    `.pipe(
+      Effect.flatMap((rows) =>
+        Effect.forEach(
+          rows,
+          (row) =>
+            findTask(row.task_id).pipe(
+              Effect.flatMap((task) =>
+                task === null
+                  ? Effect.void
+                  : watchRunOutcome(
+                      task,
+                      row.last_run_at,
+                      row.pending_outcome_thread_id,
+                      row.pending_outcome_message_id,
+                    ),
+              ),
+              Effect.catchCause((cause) =>
+                Effect.logWarning("Could not resume a scheduled run outcome watch", {
+                  taskId: row.task_id,
+                  cause,
+                }),
+              ),
+            ),
+          { discard: true },
+        ),
+      ),
+      Effect.catch((cause) =>
+        Effect.logWarning("Could not resume scheduled run outcome watches", { cause }),
       ),
     );
 
