@@ -191,7 +191,7 @@ describe("Tot avatar styles", () => {
   });
 
   it("takes every open-bot finish", () => {
-    for (const material of ["flat", "fluffy", "glass", "soft"] as const) {
+    for (const material of ["flat", "fluffy", "glass", "soft", "galaxy"] as const) {
       const face = { color: "#0A7EA4", style: "open-bot", openBot: { figure: "mug", material } };
       expect(decodeAvatar(face)).toEqual(face);
     }
