@@ -147,12 +147,27 @@ export const CompanionNeedsYou = Schema.Struct({
 });
 export type CompanionNeedsYou = typeof CompanionNeedsYou.Type;
 
+/**
+ * Who wrote a message T3 posted for an agent rather than the person: a Tot, or another agent
+ * thread. Absent on the person's own messages. A companion echoes it on the stored message.
+ */
+export const CompanionSender = Schema.Struct({
+  kind: Schema.Literals(["tot", "agent"]),
+  /** Shown as "from <name>". */
+  name: Text(120).check(Schema.isMinLength(1)),
+  totId: Schema.optional(Text(64)),
+  threadId: Schema.optional(Text(200)),
+});
+export type CompanionSender = typeof CompanionSender.Type;
+
 export const CompanionMessage = Schema.Struct({
   id: Id,
   role: Schema.Literals(["user", "assistant", "system"]),
   createdAt: IsoDateTime,
   /** Where the message was written, such as t3, discord or voice. */
   sourceSurface: Schema.optional(Text(40)),
+  /** Set when an agent, not the person, wrote it through T3. */
+  sender: Schema.optional(CompanionSender),
   /** Markdown. Rendered without raw HTML. */
   text: Text(200_000).pipe(Schema.withDecodingDefaultKey(Effect.succeed(""))),
   toolCalls: defaultList(CompanionToolCall, 100),

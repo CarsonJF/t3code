@@ -81,6 +81,7 @@ Messages come oldest first. `limit` is at most 100 (T3 Code asks for 50). `nextC
 
 - `role`: `user`, `assistant` or `system`.
 - `sourceSurface`: where the message was written, such as `t3`, `discord` or `voice`. Shown as a badge.
+- `sender`: optional. Set on a `user` message an agent wrote through T3 Code rather than the person; echo the `sender` T3 Code posted with it (see [Sending a message](#sending-a-message)). T3 Code shows it as "from <name>" instead of as the person's message.
 - `toolCalls[].status`: `running`, `done` or `error`; other values show as given.
 - `linkedThreads[]`: T3 Code threads the message is about. `link` is a T3 thread link, as `t3_thread_launch` and Copy thread produce; without one, `threadId` is looked up on the server the companion is registered with. A thread on a machine that server is linked to opens through that server.
 - `needsYou[]`: things the user must answer. `kind` is `question` or `approval`; `options` offers answers for a question; `status` is `pending` until answered; `resolution` may be a string or `{ "decision", "answer" }`.
@@ -94,6 +95,23 @@ Messages come oldest first. `limit` is at most 100 (T3 Code asks for 50). `nextC
 ```
 
 Answer `202` with `{ "messageId": "…" }`. A retry after a failure sends the same `clientMessageId`; drop a duplicate rather than posting it twice. The message itself arrives through the events socket (`message.created`), like every other message.
+
+When a Tot or another agent posts with `t3_companion_send`, the body also carries `sender`. A message without it is from the person.
+
+```json
+{
+  "text": "The nightly build is green again.",
+  "clientMessageId": "6f1c…",
+  "source": "t3",
+  "sender": { "kind": "tot", "name": "T3Bot", "totId": "t3bot", "threadId": "tot:t3bot:…" }
+}
+```
+
+- `kind`: `tot` for a Tot, `agent` for any other agent thread or client.
+- `name`: who to show it as.
+- `totId`, `threadId`: optional; the Tot and the T3 Code thread that sent it.
+
+Store `sender` on the message and send it back in history and events, so every viewer can tell the agent's message from the person's. Companions that ignore it keep working; the message then looks like the person's.
 
 ## Answering a needs-you item
 
@@ -129,4 +147,8 @@ A companion cannot style its own conversation: T3 ignores any CSS or script in i
 
 ## MCP access back into T3 Code
 
-A companion can also call T3 Code's own MCP server, for example to start threads. See [MCP access for a companion](./external-companions.md#mcp-access-for-a-companion).
+A companion can also call T3 Code's own MCP server, for example to start threads. See [MCP access for a companion](./external-companions.md#mcp-access-for-a-companion). It cannot use `t3_companion_send`, so two companions cannot loop through T3 Code.
+
+## Tots and agents talking to a companion
+
+Tots and agent threads use `t3_companion_list`, `t3_companion_history` and `t3_companion_send`. Sending needs a full-access or default thread; a limited (Ask or read-only) turn can only list and read. A send returns the `messageId` at once; the companion's reply arrives through its events like any other message.

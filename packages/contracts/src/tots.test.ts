@@ -330,6 +330,27 @@ describe("totAskDecision", () => {
     expect(totAskDecision({}, caller)).toEqual(expected);
   });
 
+  it.each([
+    [{}, { kind: "allow", restriction: undefined }],
+    [
+      { whoCanAsk: [{ origin: "tot", id: "*", mode: "ask" }] },
+      { kind: "allow", restriction: "ask" },
+    ],
+    [
+      {
+        whoCanAsk: [
+          { origin: "tot", id: "*", mode: "full" },
+          { origin: "agent", id: "thread:x", mode: "read-only" },
+        ],
+      },
+      { kind: "allow", restriction: "read-only" },
+    ],
+    [{ whoCanAsk: [{ origin: "linked", id: "*", mode: "full" }] }, { kind: "refuse" }],
+  ] as const)("trusts an own-project agent thread like a Tot under %o", (tot, expected) => {
+    const caller = { origin: "agent", id: "thread:x" } as const;
+    expect(totAskDecision(tot, caller, { ownProject: true })).toEqual(expected);
+  });
+
   it("decodes a Tot saved before the list existed", () => {
     const decoded = decodeTot(DEFAULT_HOME_TOT);
     expect(decoded.whoCanAsk).toBeUndefined();
