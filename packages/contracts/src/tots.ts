@@ -230,15 +230,26 @@ export type TotAskDecision =
 /**
  * Whether a Tot takes a turn from an outside caller, and how limited it runs. An exact entry
  * wins over `*`; a caller on no entry is refused. The local user never reaches this.
+ * `ownProject`: the caller is an agent thread in a project this Tot owns here, such as its
+ * nightly monitor's. With no agent entry for it, it is trusted like the Tot's other Tots.
  */
 export const totAskDecision = (
   tot: Pick<Tot, "whoCanAsk">,
   caller: Pick<TurnCaller, "origin" | "id">,
+  options?: { readonly ownProject?: boolean },
 ): TotAskDecision => {
-  const entries = totWhoCanAskOf(tot).filter((entry) => entry.origin === caller.origin);
+  const entryFor = (origin: TurnCaller["origin"], id: string) => {
+    const entries = totWhoCanAskOf(tot).filter((entry) => entry.origin === origin);
+    return (
+      entries.find((candidate) => candidate.id === id) ??
+      entries.find((candidate) => candidate.id === TOT_ASK_ANYONE)
+    );
+  };
   const entry =
-    entries.find((candidate) => candidate.id === caller.id) ??
-    entries.find((candidate) => candidate.id === TOT_ASK_ANYONE);
+    entryFor(caller.origin, caller.id) ??
+    (options?.ownProject === true && caller.origin === "agent"
+      ? entryFor("tot", TOT_ASK_ANYONE)
+      : undefined);
   if (entry === undefined) return { kind: "refuse" };
   return { kind: "allow", restriction: entry.mode === "full" ? undefined : entry.mode };
 };
