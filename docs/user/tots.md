@@ -123,9 +123,15 @@ Full access: your other Tots (on this machine and through linked machines, with 
 they launch), every linked machine, and every webhook or scheduled task aimed at it. So Tots
 keep talking to each other, and webhook monitors keep waking them, with no setup.
 
-Anyone not listed is refused with an error that names the setting, and no turn starts:
-Discord users, outside clients, and agent threads that are not one of your Tots or their
-workers. Add them by origin and id, or `*` for everyone from one origin.
+Agent threads in a project the Tot owns on this machine (its own project, or one its scope
+lists here) are trusted like your other Tots, so a scheduled monitor or a webhook-started
+thread there can report back. They follow the Tots entry: tighten or remove it and they
+follow suit. An Agent entry naming the thread, or `*`, wins over it.
+
+Anyone else not listed is refused with an error that names the setting, and no turn starts:
+Discord users, outside clients, and agent threads in other projects or on linked machines
+that are not one of your Tots or their workers. Add them by origin and id, or `*` for
+everyone from one origin.
 
 To tighten, change an entry's access or remove it:
 
