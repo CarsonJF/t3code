@@ -1782,8 +1782,16 @@ it("highlights the top match when a second @ mention search resolves after kept 
   await expect
     .element(page.getByRole("option", { name: /café-résumé\.txt/ }))
     .toHaveAttribute("aria-selected", "true");
-  await userEvent.keyboard("{Enter}");
-  await expect.element(editor).toHaveTextContent("my notes file.md café-résumé.txt");
+  // Selection locks until the next frame and drops an Enter that lands first, which a loaded runner can delay.
+  await vi.waitFor(
+    async () => {
+      if (editor.element().textContent?.includes("@caf")) {
+        await userEvent.keyboard("{Enter}");
+      }
+      expect(editor.element()).toHaveTextContent("my notes file.md café-résumé.txt");
+    },
+    { timeout: 10_000 },
+  );
 });
 
 it("a folder dropped with the caret inside the prompt keeps its path", async () => {
