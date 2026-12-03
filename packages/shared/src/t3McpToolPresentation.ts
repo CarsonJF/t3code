@@ -437,6 +437,9 @@ const T3_MCP_TOOLS: Readonly<Record<string, T3McpToolDefinition>> = {
   t3_theme_set: tool(["Set", "Setting", "Set", "the theme"], "theme-set"),
   t3_companion_theme_read: tool(["Read", "Reading", "Read", "a companion theme"], "theme-read"),
   t3_companion_theme_set: tool(["Set", "Setting", "Set", "a companion theme"], "theme-set"),
+  t3_companion_list: tool(["List", "Listing", "Listed", "companions"], "thread-list"),
+  t3_companion_history: tool(["Read", "Reading", "Read", "a companion chat"], "thread-read"),
+  t3_companion_send: tool(["Send", "Sending", "Sent", "to a companion"], "thread-send"),
   t3_thread_groups_read: tool(["Read", "Reading", "Read", "thread groups"], "thread-groups-read"),
   t3_thread_groups_update: tool(
     ["Update", "Updating", "Updated", "thread groups"],
