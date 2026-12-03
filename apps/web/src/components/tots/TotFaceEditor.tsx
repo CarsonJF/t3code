@@ -38,6 +38,7 @@ const OPEN_BOT_FINISHES: ReadonlyArray<{ id: TotOpenBotMaterial; label: string }
   { id: "fluffy", label: "Fluffy" },
   { id: "glass", label: "Glass" },
   { id: "soft", label: "Soft" },
+  { id: "galaxy", label: "Galaxy" },
 ];
 /** open-bot-avatar's own ink, then a light one for dark bodies. */
 const OPEN_BOT_EYE_COLORS = [
