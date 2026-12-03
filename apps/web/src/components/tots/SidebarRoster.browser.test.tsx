@@ -4,6 +4,7 @@ import type { EnvironmentTot } from "@t3tools/client-runtime/tots";
 import {
   DEFAULT_HOME_TOT,
   EnvironmentId,
+  type ExternalCompanionStatus,
   type NeedsYouItem,
   ThreadId,
   type Tot,
@@ -14,6 +15,7 @@ import { page, userEvent } from "vite-plus/test/browser";
 
 import "~/index.css";
 import { render } from "../../../test/render";
+import type { EnvironmentCompanion } from "../../state/companions";
 import { SidebarProvider } from "../ui/sidebar";
 import { SidebarRoster } from "./SidebarRoster";
 
@@ -22,6 +24,7 @@ const MUTED_KEY = "t3code:sidebar:roster-muted";
 const local = EnvironmentId.make("local");
 
 let tots: ReadonlyArray<EnvironmentTot> = [];
+let companions: ReadonlyArray<EnvironmentCompanion> = [];
 let inbox: MergedNeedsYou = { machines: [], count: 0 };
 
 vi.mock(import("~/state/tots"), async (original) => ({
@@ -31,7 +34,7 @@ vi.mock(import("~/state/tots"), async (original) => ({
 }));
 vi.mock(import("../../state/companions"), async (original) => ({
   ...(await original()),
-  useCompanions: () => [],
+  useCompanions: () => companions,
 }));
 vi.mock(import("../needsYou/useNeedsYou"), () => ({ useNeedsYou: () => inbox }));
 vi.mock(import("~/state/entities"), async (original) => ({
@@ -79,9 +82,32 @@ function item(totId: string, index: number): NeedsYouItem {
   };
 }
 
-/** Serves these Tots and per-Tot Needs-you counts until disposed. */
-function seed(ids: ReadonlyArray<string>, news: Record<string, number> = {}): Disposable {
+/** A connected companion whose one child has `unread` messages. */
+function companion(id: string, unread = 0): EnvironmentCompanion {
+  return {
+    environmentId: local,
+    companion: {
+      id,
+      label: id,
+      connection: "connected",
+      error: null,
+      manifest: {
+        children: [{ id: "child", name: "child", unreadCount: unread }],
+      },
+      avatarStates: {},
+      grant: null,
+    } as unknown as ExternalCompanionStatus,
+  };
+}
+
+/** Serves these Tots, companions and per-Tot Needs-you counts until disposed. */
+function seed(
+  ids: ReadonlyArray<string>,
+  news: Record<string, number> = {},
+  companionList: ReadonlyArray<EnvironmentCompanion> = [],
+): Disposable {
   tots = ids.map(tot);
+  companions = companionList;
   const sections = Object.entries(news).map(([totId, count]) => ({
     totId: totId as TotId,
     totName: totId,
@@ -105,6 +131,7 @@ function seed(ids: ReadonlyArray<string>, news: Record<string, number> = {}): Di
   return {
     [Symbol.dispose]: () => {
       tots = [];
+      companions = [];
       inbox = { machines: [], count: 0 };
       window.localStorage.removeItem(PIN_KEY);
       window.localStorage.removeItem(MUTED_KEY);
@@ -130,14 +157,16 @@ async function renderRoster(width = 300) {
 function dockOrder(container: HTMLElement): ReadonlyArray<string> {
   return [
     ...container.querySelectorAll<HTMLElement>(
-      '[data-testid^="roster-tile-"], [data-testid="roster-news-rule"], [data-testid="roster-overflow"]',
+      '[data-testid^="roster-tile-"], [data-testid$="-rule"], [data-testid="roster-overflow"]',
     ),
   ].map((element) =>
     element.dataset.testid === "roster-news-rule"
       ? "|"
-      : element.dataset.testid === "roster-overflow"
-        ? `+${element.textContent?.slice(1)}`
-        : element.dataset.testid!.slice("roster-tile-".length),
+      : element.dataset.testid === "roster-companion-rule"
+        ? "‖"
+        : element.dataset.testid === "roster-overflow"
+          ? `+${element.textContent?.slice(1)}`
+          : element.dataset.testid!.slice("roster-tile-".length),
   );
 }
 
@@ -256,4 +285,83 @@ it("moves focus with the arrow keys and opens the menu from the keyboard", async
   await expect.element(page.getByRole("menuitem", { name: "Pin to top" })).toBeVisible();
   await userEvent.keyboard("{Escape}");
   await expect.element(page.getByRole("menu")).not.toBeInTheDocument();
+});
+
+it("keeps a tile's caption while the pointer crosses the gap to the next tile", async () => {
+  using _ = seed(["home", "alpha", "beta"]);
+  await using screen = await renderRoster();
+  const shelf = screen.getByTestId("roster-shelf").element();
+  const alpha = screen.getByTestId("roster-tile-alpha").element().getBoundingClientRect();
+  const shelfBox = shelf.getBoundingClientRect();
+  const captions: Array<string | null> = [];
+  const observer = new MutationObserver(() =>
+    captions.push(
+      screen.container.querySelector('[data-testid="roster-caption"]')?.textContent ?? null,
+    ),
+  );
+  observer.observe(screen.container, { childList: true, subtree: true, characterData: true });
+
+  await userEvent.hover(screen.getByTestId("roster-tile-alpha"));
+  await expect.element(screen.getByTestId("roster-caption")).toHaveTextContent("alpha");
+  await userEvent.hover(screen.getByTestId("roster-shelf"), {
+    position: { x: alpha.right + 4 - shelfBox.left, y: alpha.top + 16 - shelfBox.top },
+  });
+  await expect.element(screen.getByTestId("roster-caption")).toHaveTextContent("alpha");
+  await userEvent.hover(screen.getByTestId("roster-tile-beta"));
+  await expect.element(screen.getByTestId("roster-caption")).toHaveTextContent("beta");
+  observer.disconnect();
+  expect(captions.filter((caption, index) => caption !== captions[index - 1])).toEqual([
+    "alpha",
+    "beta",
+  ]);
+
+  await userEvent.unhover(screen.getByTestId("roster-shelf"));
+  await expect.element(screen.getByTestId("roster-caption")).not.toBeInTheDocument();
+});
+
+it("shows every companion after the Tots and pins one from its tile", async () => {
+  using _ = seed(["home", "alpha"], {}, [companion("yui", 2), companion("cardinal")]);
+  await using screen = await renderRoster();
+
+  expect(dockOrder(screen.container)).toEqual([
+    "alpha",
+    "‖",
+    "companion-yui",
+    "companion-cardinal",
+  ]);
+  await expect
+    .element(screen.getByTestId("roster-tile-companion-yui"))
+    .toHaveAccessibleName("yui, 2 notifications");
+  await expect
+    .element(screen.getByTestId("roster-hero"))
+    .toHaveAccessibleName("home, pinned, 1 with news");
+
+  await userEvent.click(screen.getByTestId("roster-tile-companion-yui"), { button: "right" });
+  await userEvent.click(page.getByRole("menuitem", { name: "Pin to top" }));
+  await expect
+    .element(screen.getByTestId("roster-hero"))
+    .toHaveAccessibleName("yui, pinned, 1 with news");
+  expect(dockOrder(screen.container)).toEqual(["home", "alpha", "‖", "companion-cardinal"]);
+
+  await userEvent.click(screen.getByTestId("roster-hero"), { button: "right" });
+  await expect.element(page.getByText("Pin a companion")).toBeVisible();
+  await expect.element(page.getByRole("menuitem", { name: "cardinal" })).toBeVisible();
+});
+
+it("folds quiet Tots, never companions, into +N on a narrow sidebar", async () => {
+  using _ = seed(["home", "q1", "q2", "q3", "q4"], {}, [companion("yui")]);
+  await using screen = await renderRoster(200);
+
+  await vi.waitFor(() =>
+    expect(dockOrder(screen.container)).toEqual(["q1", "q2", "+2", "‖", "companion-yui"]),
+  );
+  await expect
+    .element(screen.getByTestId("roster-overflow"))
+    .toHaveAccessibleName("2 more: q3, q4");
+  const tops = new Set(
+    [...screen.container.querySelectorAll<HTMLElement>('[data-testid^="roster-tile-"]')].map(
+      (element) => element.getBoundingClientRect().top,
+    ),
+  );
+  expect(tops.size).toBe(1);
 });
