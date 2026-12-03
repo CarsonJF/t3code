@@ -308,6 +308,7 @@ function MessageRow(props: {
 }) {
   const { message } = props;
   const timestampFormat = useClientSettings((settings) => settings.timestampFormat);
+  const gt = useGT();
   if (message.role === "system") {
     return (
       <div
@@ -318,13 +319,15 @@ function MessageRow(props: {
       </div>
     );
   }
-  const mine = message.role === "user";
+  // An agent's post is a user message to the companion, but it is not the person's.
+  const fromAgent = message.role === "user" && message.sender !== undefined;
+  const mine = message.role === "user" && !fromAgent;
   return (
     <div
       className={mine ? "flex flex-col items-end gap-1.5" : "flex gap-2.5"}
       data-companion-message={message.role}
     >
-      {mine ? null : (
+      {mine || fromAgent ? null : (
         <div className="mt-0.5 shrink-0">
           <CompanionFace
             avatar={props.childAvatar ?? props.companion.manifest?.avatar}
@@ -346,7 +349,11 @@ function MessageRow(props: {
           <time dateTime={message.createdAt}>
             {formatShortTimestamp(message.createdAt, timestampFormat)}
           </time>
-          {message.sourceSurface === undefined ? null : (
+          {message.sender !== undefined ? (
+            <Badge variant="outline" size="sm" data-companion-sender={message.sender.kind}>
+              {gt`from ${{ name: message.sender.name }}`}
+            </Badge>
+          ) : message.sourceSurface === undefined ? null : (
             <Badge variant="outline" size="sm" data-companion-source={message.sourceSurface}>
               {message.sourceSurface}
             </Badge>
@@ -354,7 +361,13 @@ function MessageRow(props: {
         </div>
         {message.text === "" ? null : (
           <div
-            className={mine ? "rounded-2xl bg-secondary px-3 py-2" : "min-w-0"}
+            className={
+              mine
+                ? "rounded-2xl bg-secondary px-3 py-2"
+                : fromAgent
+                  ? "min-w-0 rounded-2xl border border-border px-3 py-2"
+                  : "min-w-0"
+            }
             {...(mine ? { "data-user-message-bubble": "" } : {})}
           >
             <ChatMarkdown
