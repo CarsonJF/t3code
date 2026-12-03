@@ -77,6 +77,7 @@ const FINISHES: ReadonlyArray<{ id: TotOpenBotMaterial; label: string | Msg }> =
   { id: "fluffy", label: msg({ context: "avatar finish" })`Fluffy` },
   { id: "glass", label: msg({ context: "avatar finish" })`Glass` },
   { id: "soft", label: msg({ context: "avatar finish" })`Soft` },
+  { id: "galaxy", label: msg({ context: "avatar finish" })`Galaxy` },
 ];
 
 type Tab = "figures" | "themes";

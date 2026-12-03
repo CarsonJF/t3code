@@ -64,7 +64,7 @@ export const TotAvatarStyle = Schema.Literals(TOT_AVATAR_STYLES);
 export type TotAvatarStyle = typeof TotAvatarStyle.Type;
 
 /** The open-bot finishes. Each falls back to flat where its canvas or WebGL is missing. */
-const TOT_OPEN_BOT_MATERIALS = ["flat", "fluffy", "glass", "soft"] as const;
+const TOT_OPEN_BOT_MATERIALS = ["flat", "fluffy", "glass", "soft", "galaxy"] as const;
 export type TotOpenBotMaterial = (typeof TOT_OPEN_BOT_MATERIALS)[number];
 export const TOT_OPEN_BOT_MAX_DEPTH = 14;
 
@@ -78,7 +78,8 @@ export const TotOpenBotAvatar = Schema.Struct({
     description: "A built-in figure (mug, cat, rocket…) or a library figure id.",
   }),
   material: Schema.optional(Schema.Literals(TOT_OPEN_BOT_MATERIALS)).annotate({
-    description: "flat (default), fluffy (fur), glass or soft (subsurface glow).",
+    description:
+      "flat (default), fluffy (fur), glass, soft (subsurface glow) or galaxy (a drifting starry night sky; ignores color).",
   }),
   depth: Schema.optional(
     Schema.Int.check(Schema.isBetween({ minimum: 0, maximum: TOT_OPEN_BOT_MAX_DEPTH })),
