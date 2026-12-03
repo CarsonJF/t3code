@@ -18,6 +18,7 @@ import {
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
+import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
 import * as ServerSettings from "../serverSettings.ts";
 import * as SqlitePersistence from "../persistence/Sqlite.ts";
 import * as CommandReceiptStore from "./CommandReceiptStore.ts";
@@ -30,11 +31,29 @@ import { ThreadWorktreeRestore } from "../workspace/restoreMissingWorktree.ts";
 const projectId = ProjectId.make("project:tot-home");
 const homeThread = ThreadId.make("tot:home:1");
 const otherTotThread = ThreadId.make("tot:helper:1");
+const localEnvironment = EnvironmentId.make("env:here");
+const scopedProject = ProjectId.make("project:repo");
+const farProject = ProjectId.make("project:far-repo");
+
+/** Agent threads the Tot did not launch, by the project they live in. */
+const senderProjects: Record<string, ProjectId> = {
+  "thread:monitor": projectId,
+  "thread:scoped": scopedProject,
+  "thread:far-scoped": farProject,
+  "thread:elsewhere": ProjectId.make("project:other"),
+};
 
 const home = (whoCanAsk: Tot["whoCanAsk"]): Tot => ({
   ...DEFAULT_HOME_TOT,
   projectId,
   threadId: homeThread,
+  scope: {
+    projects: [
+      { environmentId: localEnvironment, projectId: scopedProject },
+      { environmentId: EnvironmentId.make("env:far"), projectId: farProject },
+    ],
+    groups: [],
+  },
   ...(whoCanAsk === undefined ? {} : { whoCanAsk }),
 });
 const helper: Tot = {
@@ -63,6 +82,16 @@ const layerFor = (tot: Tot, dispatched: Array<Dispatch>, running = false) =>
     Layer.provide(Layer.mock(ProviderSessionManager.ProviderSessionManagerV2)({})),
     Layer.provide(
       Layer.mock(Orchestrator.OrchestratorV2)({
+        getThreadShell: (threadId) =>
+          Effect.succeed(
+            senderProjects[threadId] === undefined
+              ? null
+              : ({
+                  id: threadId,
+                  projectId: senderProjects[threadId],
+                  deletedAt: null,
+                } as never),
+          ),
         getThreadRecords: () =>
           Effect.succeed({
             thread: {
@@ -88,6 +117,11 @@ const layerFor = (tot: Tot, dispatched: Array<Dispatch>, running = false) =>
       }),
     ),
     Layer.provide(ServerSettings.layerTest({ tots: [tot, helper] })),
+    Layer.provide(
+      Layer.mock(ServerEnvironment.ServerEnvironmentIdentity)({
+        getEnvironmentId: Effect.succeed(localEnvironment),
+      }),
+    ),
     Layer.provideMerge(
       CommandReceiptStore.layer.pipe(Layer.provide(SqlitePersistence.layerMemory)),
     ),
@@ -265,6 +299,71 @@ describe("a Tot's Who can ask list", () => {
       Effect.provide(layerFor(home(undefined), dispatched)),
     );
   });
+
+  // Scheduled-task and webhook threads in a project the Tot owns, such as its nightly monitor.
+  it.effect.each([
+    { label: "its managed project", sender: "thread:monitor" },
+    { label: "a project its scope lists here", sender: "thread:scoped" },
+  ] as const)("trusts an agent thread in $label at Full", ({ sender }) => {
+    const dispatched: Array<Dispatch> = [];
+    return send({ senderThreadId: ThreadId.make(sender) }).pipe(
+      Effect.map(() => {
+        expect(dispatched).toHaveLength(1);
+        expect(dispatched[0]?.caller).toEqual({ origin: "agent", id: sender });
+        expect(dispatched[0]).not.toHaveProperty("restriction");
+      }),
+      Effect.provide(layerFor(home(undefined), dispatched)),
+    );
+  });
+
+  it.effect.each([
+    { label: "another project", sender: "thread:elsewhere" },
+    { label: "a scope project on a linked environment", sender: "thread:far-scoped" },
+  ] as const)("still refuses an agent thread in $label", ({ sender }) => {
+    const dispatched: Array<Dispatch> = [];
+    return send({ senderThreadId: ThreadId.make(sender) }).pipe(
+      Effect.map((error) => {
+        expect(error._tag).toBe("ThreadManagementCallerRefusedError");
+        expect(dispatched).toEqual([]);
+      }),
+      Effect.provide(layerFor(home(undefined), dispatched)),
+    );
+  });
+
+  it.effect.each([
+    {
+      label: "an agent entry for the thread",
+      whoCanAsk: [
+        { origin: "tot", id: "*", mode: "full" },
+        { origin: "agent", id: "thread:monitor", mode: "read-only" },
+      ],
+      restriction: "read-only",
+    },
+    {
+      label: "a tightened Tots entry",
+      whoCanAsk: [{ origin: "tot", id: "*", mode: "ask", trustedByDefault: true }],
+      restriction: "ask",
+    },
+    {
+      label: "a list without the Tots entry",
+      whoCanAsk: [{ origin: "webhook", id: "*", mode: "full" }],
+      restriction: "refused",
+    },
+  ] as const)(
+    "lets $label override an own-project thread's trust",
+    ({ whoCanAsk, restriction }) => {
+      const dispatched: Array<Dispatch> = [];
+      return send({ senderThreadId: ThreadId.make("thread:monitor") }).pipe(
+        Effect.map((error) => {
+          if (restriction === "refused") {
+            expect(error._tag).toBe("ThreadManagementCallerRefusedError");
+            expect(dispatched).toEqual([]);
+          } else expect(dispatched[0]?.restriction).toBe(restriction);
+        }),
+        Effect.provide(layerFor(home(whoCanAsk), dispatched)),
+      );
+    },
+  );
 
   it.effect("a person can tighten a default entry", () => {
     const dispatched: Array<Dispatch> = [];
