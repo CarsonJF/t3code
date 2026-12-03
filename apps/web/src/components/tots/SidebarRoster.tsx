@@ -90,6 +90,7 @@ interface DockCompanion {
 }
 
 type DockItem = DockTot | DockCompanion;
+type CaptionAlign = "start" | "center" | "end";
 
 const itemName = (item: DockItem) =>
   item.kind === "tot" ? item.entry.tot.name : item.entry.companion.label;
@@ -420,6 +421,15 @@ export const SidebarRoster = memo(function SidebarRoster() {
         : "main"
       : null;
 
+  const rowKeys = [...visible, ...dockCompanions].map((tile) => tile.key);
+  const captionAt = (key: string): CaptionAlign | null =>
+    key !== captionKey
+      ? null
+      : key === rowKeys[0]
+        ? "start"
+        : key === rowKeys.at(-1)
+          ? "end"
+          : "center";
   const openItem = (tile: DockItem) =>
     tile.kind === "tot" ? openTot(tile.entry) : openCompanion(tile.entry, "main");
   const tileLabel = (tile: DockItem) => {
@@ -625,7 +635,7 @@ export const SidebarRoster = memo(function SidebarRoster() {
                 tile={tile}
                 label={tileLabel(tile)}
                 selected={tile.key === selectedKey}
-                caption={tile.key === captionKey}
+                caption={captionAt(tile.key)}
                 lifted={tile.key === menuTileKey}
                 hovered={tile.key === hoverKey}
                 animation={animation}
@@ -675,7 +685,7 @@ export const SidebarRoster = memo(function SidebarRoster() {
               tile={tile}
               label={tileLabel(tile)}
               selected={tile.key === selectedKey}
-              caption={tile.key === captionKey}
+              caption={captionAt(tile.key)}
               lifted={tile.key === menuTileKey}
               hovered={tile.key === hoverKey}
               animation={animation}
@@ -803,7 +813,8 @@ function DockTile(props: {
   readonly tile: DockItem;
   readonly label: string;
   readonly selected: boolean;
-  readonly caption: boolean;
+  /** The edge tiles' captions hang inward so long names stay inside the sidebar. */
+  readonly caption: CaptionAlign | null;
   readonly lifted: boolean;
   readonly hovered: boolean;
   readonly animation: ReturnType<typeof resolveTotAnimation>;
@@ -917,11 +928,16 @@ function DockTile(props: {
           className="pointer-events-none absolute top-9 left-1/2 h-0.5 w-4 -translate-x-1/2 rounded-full bg-(--roster-accent)"
         />
       ) : null}
-      {props.caption ? (
+      {props.caption !== null ? (
         <span
           aria-hidden
           data-testid="roster-caption"
-          className="pointer-events-none absolute top-10 left-1/2 max-w-24 -translate-x-1/2 truncate whitespace-nowrap font-medium text-2xs leading-3"
+          className={cn(
+            "pointer-events-none absolute top-10 max-w-24 truncate whitespace-nowrap font-medium text-2xs leading-3",
+            props.caption === "start" && "left-0",
+            props.caption === "center" && "left-1/2 -translate-x-1/2",
+            props.caption === "end" && "right-0",
+          )}
         >
           {itemName(tile)}
         </span>
