@@ -27,15 +27,22 @@ export const loadOpenBot = () =>
     import("open-bot-avatar/dom"),
     import("open-bot-avatar/gallery"),
     import("open-bot-avatar/materials/fluffy"),
+    import("open-bot-avatar/materials/galaxy"),
     import("open-bot-avatar/materials/glass"),
     import("open-bot-avatar/materials/soft"),
-  ]).then(([core, dom, more, fluffy, glass, soft]) => {
+  ]).then(([core, dom, more, fluffy, galaxy, glass, soft]) => {
     const builtIn = new Set(core.examples.map((figure) => figure.id));
     loadedKit = {
       mountAvatar: dom.mountAvatar,
       renderAvatarSvg: core.renderAvatarSvg,
       figures: [...core.examples, ...more.gallery.filter((figure) => !builtIn.has(figure.id))],
-      materials: { flat: "flat", fluffy: fluffy.fluffy, glass: glass.glass, soft: soft.soft },
+      materials: {
+        flat: "flat",
+        fluffy: fluffy.fluffy,
+        glass: glass.glass,
+        soft: soft.soft,
+        galaxy: galaxy.galaxy,
+      },
     };
     return loadedKit;
   }));
@@ -85,6 +92,8 @@ export function OpenBotFace(props: {
   readonly color: string;
   readonly state: TotFaceState;
   readonly moving: boolean;
+  /** Lets an animated finish (galaxy) drift while the figure itself holds still. */
+  readonly animateMaterial?: boolean;
   readonly size: number;
 }) {
   const host = useRef<HTMLDivElement | null>(null);
@@ -92,6 +101,7 @@ export function OpenBotFace(props: {
   const { state, mood: stateMood } = OPEN_BOT_STATE[props.state];
   const mood = stateMood === "neutral" ? (props.look.mood ?? "neutral") : stateMood;
   const { color, moving } = props;
+  const animateMaterial = props.animateMaterial ?? false;
   const { eyeColor, material, depth } = props.look;
 
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- mounts the open-bot renderer into its host element
@@ -120,8 +130,9 @@ export function OpenBotFace(props: {
       state,
       mood,
       still: !moving,
+      animateMaterial,
     });
-  }, [props.kit, mounted, color, eyeColor, material, depth, state, mood, moving]);
+  }, [props.kit, mounted, color, eyeColor, material, depth, state, mood, moving, animateMaterial]);
 
   return (
     <div
