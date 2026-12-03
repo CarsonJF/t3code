@@ -225,6 +225,8 @@ jobs:
         if: steps.resolve.outputs.mode == 'full'
         env:
           TAG_SHA: ${{ steps.rebase.outputs.tag_sha }}
+          # The full web suite takes 10-15 minutes on a hosted runner, past check:changed's 900s default.
+          CHECK_CHANGED_TIMEOUT: "1500"
         run: |
           set -euo pipefail
           vp install
