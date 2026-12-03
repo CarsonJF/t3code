@@ -13395,6 +13395,37 @@
   "cae7184feb323b7f": "Invalid missed-run grace",
   "57d579f41159af8f": "Look around",
   "50bc0f8005903b3b": "This Tot's provider cannot keep a sweep read-only. Pick a Codex or Claude model.",
+  "d9829ff416cd9e16": "Could not send the message",
+  "d5b67f14b02db986": "Expands this section.",
+  "b3b64259d6648e1d": "Decline",
+  "2809aeaf6482b9b8": "Your answer",
+  "6c8cf04cdc23eaba": "The conversation could not be read. It loads again when the companion is back.",
+  "c76b8275be3915d1": "External Companion",
+  "1deb1e5025dd8d90": "External Companions",
+  "43c1de0750832200": ["Answered: ", ["answer"]],
+  "91128d97e7f7dcd9": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " unread"],
+        "other": [["count"], " unread"]
+      }
+    ]
+  ],
+  "81637e5d81ca080e": "Connecting",
+  "3bff4a8f46aeb986": "Load older messages",
+  "ea73c4543a783bf3": ["No messages with ", ["name"], " yet."],
+  "85e1c8246ab171fb": "Children",
+  "a7a134dc8f88fe27": "Type an answer",
+  "cdcbbc84d29c3fdb": "This companion is not registered",
+  "5e527f6232534f11": "Replying…",
+  "db860318646aedaf": "Collapses this section.",
+  "923433741e1c10a2": "Connected",
+  "8add4081e25298b3": "Answered",
+  "88275480dffe412d": [["label"], ", ", ["count"]],
+  "263a37483ba05aa3": "Add it in Settings → External Companions.",
+  "420495e182c8f41c": ["Message ", ["name"]],
   "206e7ded56e57bd0": "Saved to Photos",
   "3ddbe29369a0f958": "Video is too large to share as a file",
   "83eb023509d8d7e6": "Videos over 50 MB cannot be shared directly. Save it to Photos instead, or share a temporary link (recipients must be able to reach this server).",
