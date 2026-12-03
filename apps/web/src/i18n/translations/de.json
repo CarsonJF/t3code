@@ -11803,6 +11803,7 @@
   "55deb73d09aefc3a": "Warte auf Genehmigung…",
   "54749e4dbf685fcb": "Verbinde neu…",
   "34b53aaa3965cd3a": "Ältere Nachrichten konnten nicht geladen werden",
+  "92c9598530108b4a": ["von ", ["name"]],
   "d9829ff416cd9e16": "Die Nachricht konnte nicht gesendet werden",
   "420495e182c8f41c": ["Nachricht an ", ["name"]],
   "3c1b66a2c683daa3": "Senden",
