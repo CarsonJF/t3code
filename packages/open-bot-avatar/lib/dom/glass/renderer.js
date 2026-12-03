@@ -196,8 +196,20 @@ function addGlassPart(field, part, x0, y0, z0, stepXY, stepZ, nxy, nz, firstPart
         }
     }
 }
+const bakedFields = new WeakMap();
+/** bakeVolume3D, kept per volume and grid so glass and galaxy (T3 addition) bake a body once. */
+export function bakedVolume3D(vol, nxy, nz) {
+    let byGrid = bakedFields.get(vol);
+    if (!byGrid)
+        bakedFields.set(vol, (byGrid = new Map()));
+    const key = `${nxy}x${nz}`;
+    let baked = byGrid.get(key);
+    if (!baked)
+        byGrid.set(key, (baked = bakeVolume3D(vol, nxy, nz)));
+    return baked;
+}
 /** Bake a Volume into a mirror-symmetric 3D R16F signed-distance texture (positive inside). */
-function bakeVolume3D(vol, nxy, nz) {
+export function bakeVolume3D(vol, nxy, nz) {
     const b = vol.bounds;
     const maxHalfZ = Math.max(2, ...vol.parts.map((p) => p.depth / 2)) + 1.0;
     const spanX = b.maxX - b.minX + 2 * VOL_PAD;
@@ -270,7 +282,7 @@ function bakeVolume3D(vol, nxy, nz) {
         bottomY: b.maxY,
     };
 }
-function link(gl, vertex, fragment) {
+export function link(gl, vertex, fragment) {
     const program = gl.createProgram();
     for (const [kind, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]]) {
         const shader = gl.createShader(kind);
@@ -379,7 +391,7 @@ function createRenderer(onContextRestored) {
                 usedAt: 0,
             };
         }
-        const baked = bakeVolume3D(shape, grid.xy, grid.z);
+        const baked = bakedVolume3D(shape, grid.xy, grid.z);
         const radius = Math.ceil(Math.hypot(rx, ry, baked.halfDepth) + GLASS_REACH);
         const tex = gl.createTexture();
         gl.activeTexture(gl.TEXTURE0);
