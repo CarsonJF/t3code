@@ -6,6 +6,7 @@
   - [#31](https://github.com/DominikScholz/open-bot-avatar/pull/31) "Add opt-in canvas materials and a glass finish" by K4Lok (MIT): the `CanvasMaterial` interface and `materials/fluffy`, `materials/glass`.
   - [#32](https://github.com/DominikScholz/open-bot-avatar/pull/32) "Soft: the soft-shape subsurface material" by yqecea (MIT): the soft finish and the Hark roster.
   - The merge resolution makes soft a `CanvasMaterial` (`materials/soft`) next to fluffy and glass, instead of #32's `material: 'soft'` string. Upstream may land either PR differently.
+- T3 addition, not on the mirror yet: the animated `materials/galaxy` finish (`lib/dom/galaxy/`, `lib/dom/materials/galaxy.*`), which reuses glass's baked distance field (glass's `renderer.js` exports `bakeVolume3D`, a per-volume `bakedVolume3D` cache both use, and `link`), plus the `animated` material flag, `MaterialLook.time` and the mount's `animateMaterial` option. Port these to the mirror before the next `lib/` update, or they are lost.
 - `lib/` is the package's own `tsc -p packages/core/tsconfig.build.json` output at that tag, after `pnpm check` passed there, with source maps removed. It is `lib/` because `packages/*/dist` is gitignored.
 - `prompt.js` is the mirror's `prompt.md` as a string: the design prompt upstream publishes at <https://dominikscholz.github.io/open-bot-avatar/prompt.md> (from `skills/generate-avatar/references/system-prompt.md`). T3 never fetches the URL; it uses this copy.
 - `gallery.js` is upstream's `gallery/*.json` definitions (not `colors.json`), gathered into one module.
