@@ -22853,6 +22853,7 @@
   ],
   "ce029cb8889e909d": [["name"], ", pinned, ", ["note"]],
   "92c9598530108b4a": ["from ", ["name"]],
+  "920aa427020a332c": "Galaxy",
   "4674823505f89562": "Agents reach HTTP MCP servers through T3 Code, which signs them in and keeps the sign-in out of the agent's config. Servers signed in elsewhere sign in again here. Open threads switch over when their agent restarts.",
   "889c35cc22f62748": "MCP gateway",
   "68cb5aca87d53d1d": "beta mcp server gateway sign in oauth token claude codex connector proxy",
