@@ -1080,7 +1080,14 @@ export const layer = Layer.effect(
       thread: { readonly projectId: ProjectId; readonly threadId: ThreadId },
       messageId: MessageId,
     ) {
-      const { runs } = yield* threadManagement.getProjectThreadRecords(thread, ["runs"]);
+      // The prompt index covers only scheduled-task messages; a usage-limit retry's id scans.
+      const { runs } = yield* threadManagement.getProjectThreadRecords(
+        thread,
+        ["runs"],
+        messageId.startsWith("scheduled-task-message:")
+          ? { scheduledRunMessageId: messageId }
+          : undefined,
+      );
       const dispatched = runs.find((run) => run.userMessageId === messageId);
       if (dispatched === undefined) return null;
       const { run } = yield* threadManagement.waitForThread({
