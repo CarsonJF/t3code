@@ -20,7 +20,7 @@ import WorkflowPoolsMigration from "../persistence/Migrations/120_WorkflowPools.
 import WorkflowRunSubjectMigration from "../persistence/Migrations/121_WorkflowRunSubject.ts";
 import WorkflowOpenedRunReceiptsMigration from "../persistence/Migrations/127_WorkflowOpenedRunReceipts.ts";
 import WorkflowRunTagIndexMigration from "../persistence/Migrations/128_WorkflowRunTagIndex.ts";
-import WorkflowRunResultPreviewsMigration from "../persistence/Migrations/131_WorkflowRunResultPreviews.ts";
+import WorkflowRunResultPreviewsMigration from "../persistence/Migrations/136_WorkflowRunResultPreviews.ts";
 import * as MilestoneHub from "../milestones/MilestoneHub.ts";
 import * as WorkflowStore from "./WorkflowStore.ts";
 
