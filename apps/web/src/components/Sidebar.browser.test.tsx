@@ -19,6 +19,7 @@ import {
   DEFAULT_CLIENT_SETTINGS,
   EnvironmentId,
   IssueTrackerKind,
+  type LocalApi,
   ProjectId,
   ProviderInstanceId,
   ThreadId,
@@ -52,6 +53,7 @@ import { useOrchestrationCommand } from "../state/use-orchestration-command";
 import { useThreadRunningTerminalIds } from "../state/terminalSessions";
 import { useTerminalUiStateStore } from "../terminalUiStateStore";
 import { useThreadSelectionStore } from "../threadSelectionStore";
+import { readLocalApi } from "../localApi";
 import type { Project } from "../types";
 import { threadGroupActions, useThreadGroupsStore } from "../threadGroupsStore";
 import Sidebar from "./Sidebar";
