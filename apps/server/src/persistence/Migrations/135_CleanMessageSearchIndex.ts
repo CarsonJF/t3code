@@ -6,6 +6,7 @@ import {
   recreateMessageSearchTriggers,
 } from "../../orchestration-v2/messageSearchIndex.ts";
 
+// Upstream's 130; idempotent like every migration from 99 on (see CUSTOM.md, "Migration ids").
 export default Effect.gen(function* () {
   const sql = yield* SqlClient.SqlClient;
   yield* recreateMessageSearchTriggers(sql);
