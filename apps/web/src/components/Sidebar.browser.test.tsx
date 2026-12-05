@@ -19,6 +19,7 @@ import {
   DEFAULT_CLIENT_SETTINGS,
   EnvironmentId,
   IssueTrackerKind,
+  type LocalApi,
   ProjectId,
   ProviderInstanceId,
   RunId,
@@ -55,6 +56,7 @@ import { useThreadRunningTerminalIds } from "../state/terminalSessions";
 import { useTerminalUiStateStore } from "../terminalUiStateStore";
 import { useThreadSelectionStore } from "../threadSelectionStore";
 import { useUiStateStore } from "../uiStateStore";
+import { readLocalApi } from "../localApi";
 import type { Project } from "../types";
 import { threadGroupActions, useThreadGroupsStore } from "../threadGroupsStore";
 import Sidebar from "./Sidebar";
