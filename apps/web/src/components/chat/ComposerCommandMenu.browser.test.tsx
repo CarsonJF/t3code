@@ -91,13 +91,14 @@ it("closes the highlighted row's description tooltip when focus leaves the compo
   );
   const composer = screen.getByRole("textbox", { name: "Composer" });
   await userEvent.click(composer);
-  await vi.waitFor(() => expect(tooltipText()).toBe(`${LONG} 0`));
+  // Opening waits on focus and the tooltip's own frame, which a loaded runner can delay past 1s.
+  await vi.waitFor(() => expect(tooltipText()).toBe(`${LONG} 0`), { timeout: 10_000 });
 
   await userEvent.click(screen.getByRole("button", { name: "Stash" }));
   await vi.waitFor(() => expect(tooltipText()).toBeNull());
 
   await userEvent.click(composer);
-  await vi.waitFor(() => expect(tooltipText()).toBe(`${LONG} 0`));
+  await vi.waitFor(() => expect(tooltipText()).toBe(`${LONG} 0`), { timeout: 10_000 });
 
   await userEvent.click(screen.getByText("Outside"));
   await vi.waitFor(() => expect(tooltipText()).toBeNull());
