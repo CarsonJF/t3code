@@ -291,6 +291,7 @@ const groupsLayer = (
         ThreadCommandExecutor.layer,
         NodeCrypto.layer,
         liveThreadsLayer,
+        Layer.mock(McpSignIn.McpSignIn)({}),
         Layer.mock(HostResources.HostResources)({}),
         Layer.succeed(McpInvocationContext.McpInvocationContext, {
           environmentId,
