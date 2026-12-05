@@ -46,7 +46,9 @@ export function resolveThreadGroupHeaderStatuses(
               : null
             : raw === "waiting"
               ? "waiting"
-              : raw;
+              : raw === "preparing"
+                ? "working"
+                : raw;
     if (status !== null) counts.set(status, (counts.get(status) ?? 0) + 1);
   }
   return GROUP_STATUS_ORDER.flatMap((status) => {
