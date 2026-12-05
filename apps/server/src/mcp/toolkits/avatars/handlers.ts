@@ -44,7 +44,12 @@ const preview = Effect.fn("AvatarLibraryToolkit.preview")(function* (
       ? target.figure
       : resolveFigure(face?.openBot?.figure ?? "", library.figures);
   const rendered = yield* (yield* HtmlRender.HtmlRender)
-    .preview({ html: avatarPreviewHtml(figure, face), width: 480, appearance: "light" })
+    .preview({
+      html: avatarPreviewHtml(figure, face),
+      width: 480,
+      appearance: "light",
+      localImages: false,
+    })
     .pipe(Effect.option);
   if (rendered._tag === "None") {
     return { note: "Saved, but this host could not draw a preview." };
