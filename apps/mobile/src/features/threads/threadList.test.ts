@@ -44,6 +44,7 @@ import { threadJumpTarget } from "../keyboard/threadKeyboardShortcuts";
 import {
   buildThreadListItems,
   buildThreadListRowItems,
+  type ThreadListRowItem,
   getThreadListOrderedSection,
   layoutThreadListRowMenuActions,
   resolveThreadListRowStatus,
