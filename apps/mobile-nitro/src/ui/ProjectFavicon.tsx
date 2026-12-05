@@ -1,5 +1,5 @@
 import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
-import type { EnvironmentId } from "@t3tools/contracts";
+import { ProjectIconColor, type EnvironmentId } from "@t3tools/contracts";
 import { isProjectFaviconFallbackUrl } from "@t3tools/shared/projectFavicon";
 import {
   type FaviconColorScheme,
@@ -18,6 +18,8 @@ import { projectFaviconUrlAtom } from "../state/assets.ts";
 import { appAtomRegistry } from "../state/registry.ts";
 import { projectChipColors, useTheme } from "./theme.ts";
 import { rasterizeSvg } from "./uikit.ts";
+
+const isPaletteColor = Schema.is(ProjectIconColor);
 
 const IDLE_TTL_MS = 60 * 60_000;
 // Enough for a 48 pt icon at 3x; the loader scales it down to each view.
@@ -242,7 +244,8 @@ function ProjectGlyph(props: {
   const textOpacityStyle = leafOpacityStyle(opacity);
   const colors = projectChipColors(
     props.title,
-    icon !== null && "color" in icon ? icon.color : undefined,
+    // Custom colors from the fork's project icon picker fall back to the title's palette color.
+    icon !== null && "color" in icon && isPaletteColor(icon.color) ? icon.color : undefined,
   );
   if (icon?.kind === "emoji") {
     return (
