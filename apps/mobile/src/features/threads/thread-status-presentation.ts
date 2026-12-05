@@ -52,19 +52,19 @@ export const THREAD_STATUS_PRESENTATION: Record<
     iconTintClassName: "accent-adaptive-fuchsia-600-300",
   },
   preparing: {
-    label: msg("Setting up", { $context: "thread status, its workspace is being set up" }),
+    label: msg({ context: "thread status, its workspace is being set up" })`Setting up`,
     icon: "circle.dashed",
     className: "text-adaptive-sky-600-400",
     iconTintClassName: "accent-adaptive-sky-600-400",
   },
   working: {
-    label: msg("Working", { $context: "thread status" }),
+    label: msg({ context: "thread status" })`Working`,
     icon: "circle.dashed",
     className: "text-adaptive-sky-600-400",
     iconTintClassName: "accent-adaptive-sky-600-400",
   },
   waiting: {
-    label: msg("Waiting", { $context: "thread status" }),
+    label: msg({ context: "thread status" })`Waiting`,
     icon: "circle.dashed.inset.filled",
     className: "text-foreground-muted",
     iconTintClassName: "accent-foreground-muted",
