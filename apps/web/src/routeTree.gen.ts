@@ -28,9 +28,9 @@ import { Route as ChatIssuesRouteImport } from './routes/_chat.issues'
 import { Route as ThreadsEnvironmentIdThreadIdRouteImport } from './routes/threads.$environmentId.$threadId'
 import { Route as ChatSettingsWorktreesRouteImport } from './routes/_chat.settings.worktrees'
 import { Route as ChatSettingsVoiceRouteImport } from './routes/_chat.settings.voice'
-import { Route as ChatSettingsToolsRouteImport } from './routes/_chat.settings.tools'
 import { Route as ChatSettingsTouchBarRouteImport } from './routes/_chat.settings.touch-bar'
 import { Route as ChatSettingsTotsRouteImport } from './routes/_chat.settings.tots'
+import { Route as ChatSettingsToolsRouteImport } from './routes/_chat.settings.tools'
 import { Route as ChatSettingsThreadsRouteImport } from './routes/_chat.settings.threads'
 import { Route as ChatSettingsStorageRouteImport } from './routes/_chat.settings.storage'
 import { Route as ChatSettingsSourceControlRouteImport } from './routes/_chat.settings.source-control'
@@ -158,11 +158,6 @@ const ChatSettingsVoiceRoute = ChatSettingsVoiceRouteImport.update({
   path: '/voice',
   getParentRoute: () => ChatSettingsRoute,
 } as any)
-const ChatSettingsToolsRoute = ChatSettingsToolsRouteImport.update({
-  id: '/tools',
-  path: '/tools',
-  getParentRoute: () => ChatSettingsRoute,
-} as any)
 const ChatSettingsTouchBarRoute = ChatSettingsTouchBarRouteImport.update({
   id: '/touch-bar',
   path: '/touch-bar',
@@ -171,6 +166,11 @@ const ChatSettingsTouchBarRoute = ChatSettingsTouchBarRouteImport.update({
 const ChatSettingsTotsRoute = ChatSettingsTotsRouteImport.update({
   id: '/tots',
   path: '/tots',
+  getParentRoute: () => ChatSettingsRoute,
+} as any)
+const ChatSettingsToolsRoute = ChatSettingsToolsRouteImport.update({
+  id: '/tools',
+  path: '/tools',
   getParentRoute: () => ChatSettingsRoute,
 } as any)
 const ChatSettingsThreadsRoute = ChatSettingsThreadsRouteImport.update({
@@ -817,13 +817,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ChatSettingsVoiceRouteImport
       parentRoute: typeof ChatSettingsRoute
     }
-    '/_chat/settings/tools': {
-      id: '/_chat/settings/tools'
-      path: '/tools'
-      fullPath: '/settings/tools'
-      preLoaderRoute: typeof ChatSettingsToolsRouteImport
-      parentRoute: typeof ChatSettingsRoute
-    }
     '/_chat/settings/touch-bar': {
       id: '/_chat/settings/touch-bar'
       path: '/touch-bar'
@@ -836,6 +829,13 @@ declare module '@tanstack/react-router' {
       path: '/tots'
       fullPath: '/settings/tots'
       preLoaderRoute: typeof ChatSettingsTotsRouteImport
+      parentRoute: typeof ChatSettingsRoute
+    }
+    '/_chat/settings/tools': {
+      id: '/_chat/settings/tools'
+      path: '/tools'
+      fullPath: '/settings/tools'
+      preLoaderRoute: typeof ChatSettingsToolsRouteImport
       parentRoute: typeof ChatSettingsRoute
     }
     '/_chat/settings/threads': {
