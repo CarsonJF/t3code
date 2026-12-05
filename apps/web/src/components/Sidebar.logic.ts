@@ -1169,11 +1169,11 @@ const COLLAPSED_GROUP_STATUS_ORDER: ReadonlyArray<CollapsedGroupStatus> = [
 
 /** Per-status thread counts for a collapsed group header, most urgent first. */
 export function resolveCollapsedGroupStatuses(
-  threads: ReadonlyArray<ThreadStatusInput & SidebarThreadStatusInput>,
+  threads: ReadonlyArray<ThreadStatusInput & ThreadListStatusInput>,
 ): Array<{ status: CollapsedGroupStatus; count: number }> {
   const counts = new Map<CollapsedGroupStatus, number>();
   for (const thread of threads) {
-    const raw = resolveSidebarThreadStatus(thread);
+    const raw = resolveThreadListStatus(thread);
     // Connection phases describe the environment, not the thread's work.
     const status: CollapsedGroupStatus | null =
       raw === "connecting" || raw === "reconnecting" || raw === "offline"
