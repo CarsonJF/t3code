@@ -953,6 +953,7 @@ describe("sidebar thread card layout", () => {
           "environment",
           "terminals",
           "subagents",
+          "checklist",
           "pullRequest",
           "issues",
         ],
