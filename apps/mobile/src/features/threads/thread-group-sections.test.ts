@@ -69,6 +69,7 @@ function threadItemForThread(
     snoozePresetMinute: undefined,
     showTrailingDivider: false,
     hasQueuedMessages: false,
+    reorderSupported: true,
     canMoveUp: true,
     canMoveDown: true,
   };
