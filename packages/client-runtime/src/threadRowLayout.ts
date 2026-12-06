@@ -19,6 +19,7 @@ export const SIDEBAR_ROW_ITEMS = [
     label: msg({ context: "the AI provider running a thread, shown as its logo" })`Provider`,
   },
   { id: "subagents", label: msg("Running subagents") },
+  { id: "checklist", label: msg("Checklist counts") },
   // A thread's status, such as Working or Done, shows in the time's place.
   {
     id: "time",
@@ -82,6 +83,7 @@ const DEFAULT_STORED_LAYOUT: DefaultStoredLayout = {
   bottom: [
     "environment:wide",
     "spacer",
+    "checklist",
     "terminals",
     "subagents",
     "pullRequest",
@@ -108,7 +110,7 @@ export const MOBILE_DEFAULT_STORED_LAYOUT: DefaultStoredLayout = {
   top: ["projectIcon", "title:wrap", "time"],
   middle: [],
   bottom: ["environment:wide", "spacer", "pullRequest", "agents"],
-  hidden: ["projectName", "branch:wide", "terminals", "subagents", "issues"],
+  hidden: ["projectName", "branch:wide", "terminals", "subagents", "issues", "checklist"],
   keep: ["middle", "bottom"],
 };
 
