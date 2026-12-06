@@ -23354,5 +23354,16 @@
       }
     ]
   ],
-  "4ffc7bec32e0b867": ["Elementos de navegación: ", ["enabled"], " de ", ["total"], " activados"]
+  "4ffc7bec32e0b867": ["Elementos de navegación: ", ["enabled"], " de ", ["total"], " activados"],
+  "8017139bbac60038": [
+    "¿Empezar de cero con ",
+    ["name"],
+    "? Su hilo se cierra; la memoria se conserva."
+  ],
+  "b94ac463d74828e9": "Ajustes",
+  "4bb4b1d8bd2442f2": "Memoria",
+  "a8aaae970cf7ac6e": "Instrucciones",
+  "5fc35138b0ff1aea": "Empezar de cero",
+  "a780192787ba0339": "Apagar",
+  "a3a7bacc72a1ad70": "Eliminar"
 }
