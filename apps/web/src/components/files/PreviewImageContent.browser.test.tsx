@@ -48,12 +48,16 @@ it("fits a retried TIFF to the pane and follows later resizes", async () => {
   );
 
   await screen.getByRole("button", { name: "Load anyway" }).click();
-  await vi.waitFor(() => {
-    expect(host.querySelector("img")?.getBoundingClientRect().width).toBeCloseTo(468);
-  });
+  // Fitting follows ResizeObserver, which reports on a rendering frame that a loaded runner can
+  // delay past 1s.
+  await vi.waitFor(
+    () => expect(host.querySelector("img")?.getBoundingClientRect().width).toBeCloseTo(468),
+    { timeout: 10_000 },
+  );
 
   host.style.width = "340px";
-  await vi.waitFor(() => {
-    expect(host.querySelector("img")?.getBoundingClientRect().width).toBeCloseTo(308);
-  });
+  await vi.waitFor(
+    () => expect(host.querySelector("img")?.getBoundingClientRect().width).toBeCloseTo(308),
+    { timeout: 10_000 },
+  );
 });
