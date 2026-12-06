@@ -2806,8 +2806,9 @@ code {
 
 /* Model picker — ported from t3-nyx-theme (MIT © 2026 Deepusleepy). App-wide
    chrome: the scope is the picker popover, every pigment comes from this fork's
-   semantic tokens, and no Tot/theme hooks or t3_theme_set call live here. */
-[data-slot="popover-popup"]:has([data-model-picker-content]) {
+   semantic tokens, and no Tot/theme hooks or t3_theme_set call live here.
+   The Nyx model picker appearance setting puts the root attribute on or off. */
+:root[data-model-picker-style="nyx"] [data-slot="popover-popup"]:has([data-model-picker-content]) {
   & div:has(> [data-model-picker-content]) {
     flex-flow: column;
     height: 22rem;
