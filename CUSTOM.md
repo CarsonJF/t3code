@@ -15,10 +15,13 @@ servers to the custom release too.
 
 ## How the pipeline works
 
-`.github/workflows/custom-nightly.yml` runs every 3 hours (and on demand):
+`.github/workflows/custom-nightly.yml` runs every 3 hours, on every push to `custom` (see
+[Shipping merges](#shipping-merges)), and on demand:
 
-1. Finds the newest published upstream `v*-nightly.*` release. If this fork's release
-   `<that tag>-custom` already has every platform (`nightly.yml`, `nightly-mac.yml`, an
+1. Finds the newest published upstream `v*-nightly.*` release and this fork's newest release
+   built on it (`<that tag>-custom`, or `<that tag>.<N>-custom`). If `custom` has moved past
+   that release's commit, it builds the next `.N` (below). Otherwise, if that release
+   already has every platform (`nightly.yml`, `nightly-mac.yml`, an
    `.apk`, and the `t3-*-linux-x64.tar.gz` + `SHA256SUMS` pair), it stops. If it has only
    some, it rebuilds just the missing platforms at that release's commit and attaches them
    (no rebase). A release without the custom Linux CLI is rebuilt in full instead, so an
@@ -26,7 +29,7 @@ servers to the custom release too.
 2. Rebases our commits onto that tag (`git rebase --onto <tag> <old base>`), runs
    `vp run check:changed <tag>` (format, lint, knip, affected typecheck, tests beside our
    changes), then pushes `custom` with `--force-with-lease` and mirrors `main`.
-3. Builds four platforms in parallel, independently, all with the upstream version number
+3. Builds four platforms in parallel, independently, all with the release's version number
    and the T3 Connect repo variables (`T3CODE_CLERK_*`, `T3CODE_RELAY_URL`):
    - Windows: NSIS installer on `windows-latest`, update feed pointed at this fork
      (`T3CODE_DESKTOP_UPDATE_REPOSITORY`), `dev` telemetry, and this run's Linux CLI
@@ -45,6 +48,26 @@ servers to the custom release too.
    archive and `SHA256SUMS` are what `t3 update` and the clients' "Update everything" action
    download, and the baked release repository is this fork.
 
+## Shipping merges
+
+A merge to `custom` starts a run that waits 5 minutes (so merges that land together build
+once; a newer push replaces a run still queued), then ships `custom` as
+`<upstream version>.<N>`, release tag `v<upstream version>.<N>-custom`: for example
+`0.1.15-nightly.20261206.5825.1`, then `.2`. Semver orders that above the plain upstream
+version and below the next upstream nightly, so the desktop, CLI and "Update everything"
+updaters offer it; every parser of nightly versions accepts the optional `.N`
+(`cliReleaseChannelOf`, `isNightlyDesktopVersion`, the web branding, and
+`resolveDesktopUpdateChannel` in `scripts/build-desktop-artifact.ts`). The next upstream
+nightly starts again without a suffix. The Android `versionCode` is
+`(YYMMDD * 100 + run) * 10 + N`, with `N` capped at 9.
+
+The run is a full one (rebase onto the same tag, which changes nothing, checks, build,
+publish), roughly 35 to 45 minutes after the merge. If `custom` is already at the newest
+release's commit, the run stops in seconds. The pipeline's own pushes to `custom` (rebase and
+budget commits, committed by `github-actions[bot]`) do not start a run. If a merge lands while
+a run is rebasing onto a new upstream tag, that run publishes nothing and the merge's run
+builds both.
+
 Any failure opens (or comments on) one issue titled `custom-nightly failed`; a later run
 with no failed build closes it. A conflicted rebase is aborted, so `custom` is never pushed
 half-rebased. Pushes use the `CUSTOM_NIGHTLY_DEPLOY_KEY` secret (a write deploy key), because
@@ -59,7 +82,8 @@ workflows never run here.
     gh workflow enable custom-nightly.yml -R CarsonJF/t3code
 
 Run now: `gh workflow run custom-nightly.yml -R CarsonJF/t3code` (add `-f force=true` to
-rebuild an existing release, `-f upstream_tag=v...` to pick a tag). Without `gh` auth, push a
+rebuild the newest existing release in place, keeping its version, `-f upstream_tag=v...` to
+pick a tag). A dispatch still queued when a merge arrives is replaced by the merge's run. Without `gh` auth, push a
 throwaway tag instead — it checks out `custom` and runs the same pipeline:
 `git push -f origin HEAD:publish-custom-nightly` (or `git tag -f publish-custom-nightly &&
 git push -f origin publish-custom-nightly`). If the macOS job fails with "not acquired by
