@@ -371,6 +371,9 @@ export function renderThreadRowToken(
         </View>
       );
     }
+    // The web sidebar reads checklist files; mobile does not show checklists yet.
+    case "checklist":
+      return null;
     case "subagents": {
       if (content.subagents <= 0) return null;
       return (

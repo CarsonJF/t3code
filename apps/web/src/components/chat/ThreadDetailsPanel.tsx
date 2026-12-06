@@ -16,7 +16,7 @@ import { type EnvMode, type EnvironmentOption } from "../BranchToolbar.logic";
 import { BranchToolbar } from "../BranchToolbar";
 import GitActionsControl from "../GitActionsControl";
 import ProjectScriptsControl, { type ProjectScriptActionResult } from "../ProjectScriptsControl";
-import { T } from "gt-react";
+import { T, useGT } from "gt-react";
 import { useState, type ComponentProps, type ReactNode } from "react";
 import { ThreadDetailsCard } from "./ThreadDetailsCard";
 import { OpenInPicker } from "./OpenInPicker";
@@ -31,6 +31,14 @@ import {
   type ThreadDetailsUsageInput,
 } from "./ThreadDetailsUsage";
 import { ThreadDetailsTasks } from "./ThreadDetailsTasks";
+import { ThreadDetailsChecklist } from "./ThreadDetailsChecklist";
+import { ProjectFilePicker } from "../files/ProjectFilePicker";
+import { CommandDialog, CommandDialogPopup } from "../ui/command";
+import { stackedThreadToast, toastManager } from "../ui/toast";
+import { threadEnvironment } from "../../state/threads";
+import { useOrchestrationCommand } from "../../state/use-orchestration-command";
+import { useEnvironmentScope } from "../../state/session";
+import { AuthOrchestrationOperateScope } from "@t3tools/contracts";
 import type { TaskListPlan } from "../../session-logic";
 import { ThreadDetailsItemsMenuItems } from "./ThreadDetailsItemsMenu";
 import {
@@ -41,7 +49,7 @@ import {
 } from "./threadDetailsItems";
 import { ThreadDetailsBlocks } from "./ThreadDetailsBlocks";
 import { useClientSettings } from "../../hooks/useSettings";
-import { useProject, useServerConfigs } from "../../state/entities";
+import { useProject, useServerConfigs, useThreadShell } from "../../state/entities";
 import { filesystemEnvironment } from "../../state/filesystem";
 import { useEnvironmentQuery } from "../../state/query";
 import { ThreadDetailsThreadIssueRows } from "./ThreadDetailsIssueRows";
@@ -53,7 +61,7 @@ import {
   THREAD_DETAILS_PANEL_ICON_CLASS,
   THREAD_DETAILS_PANEL_LABEL_CLASS,
 } from "./threadDetailsPanelStyles";
-import { Menu, MenuPopup } from "../ui/menu";
+import { Menu, MenuItem, MenuPopup, MenuSeparator } from "../ui/menu";
 
 interface ThreadDetailsPanelProps extends Pick<
   ComponentProps<typeof ThreadDetailsCard>,
@@ -102,9 +110,38 @@ interface ThreadDetailsPanelProps extends Pick<
 }
 
 export function ThreadDetailsPanel(props: ThreadDetailsPanelProps) {
+  const gt = useGT();
   const visible = useClientSettings(resolveThreadDetailsVisibility);
   const order = useClientSettings(resolveThreadDetailsOrder);
   const [menuPosition, setMenuPosition] = useState<{ x: number; y: number } | null>(null);
+  const [checklistPickerOpen, setChecklistPickerOpen] = useState(false);
+  const threadShell = useThreadShell(
+    props.isServerThread ? { environmentId: props.environmentId, threadId: props.threadId } : null,
+  );
+  const checklistPath = threadShell?.source.checklistPath ?? null;
+  const canSetChecklist =
+    useEnvironmentScope(props.environmentId, AuthOrchestrationOperateScope) &&
+    props.isServerThread &&
+    !props.draftId &&
+    props.gitCwd !== null;
+  const setChecklist = useOrchestrationCommand(threadEnvironment.setChecklist, {
+    reportFailure: false,
+  });
+  const changeChecklist = async (path: string | null) => {
+    const result = await setChecklist({
+      environmentId: props.environmentId,
+      input: { threadId: props.threadId, checklistPath: path },
+    });
+    if (result._tag === "Failure") {
+      toastManager.add(
+        stackedThreadToast({
+          type: "error",
+          title:
+            path === null ? gt`Could not detach the checklist` : gt`Could not attach the checklist`,
+        }),
+      );
+    }
+  };
   const t3File = useT3ProjectFileState(
     props.environmentId,
     props.activeProjectScripts && visible.scripts ? props.gitCwd : null,
@@ -205,6 +242,14 @@ export function ThreadDetailsPanel(props: ThreadDetailsPanelProps) {
           repositories: offersGit && density !== "essential" && visible.repositories,
         };
         const blocks: Record<ThreadDetailsBlockId, ReactNode> = {
+          checklist:
+            density !== "essential" && visible.checklist && checklistPath && props.gitCwd ? (
+              <ThreadDetailsChecklist
+                threadRef={activeThreadRef}
+                cwd={props.gitCwd}
+                path={checklistPath}
+              />
+            ) : null,
           environment: show.environment ? (
             <BranchToolbar
               layout="panel"
@@ -367,9 +412,36 @@ export function ThreadDetailsPanel(props: ThreadDetailsPanelProps) {
                 align="start"
                 side="bottom"
               >
+                {canSetChecklist ? (
+                  <>
+                    <MenuItem onClick={() => setChecklistPickerOpen(true)}>
+                      {checklistPath === null ? <T>Attach checklist…</T> : <T>Change checklist…</T>}
+                    </MenuItem>
+                    {checklistPath !== null ? (
+                      <MenuItem onClick={() => void changeChecklist(null)}>
+                        <T>Detach checklist</T>
+                      </MenuItem>
+                    ) : null}
+                    <MenuSeparator />
+                  </>
+                ) : null}
                 <ThreadDetailsItemsMenuItems />
               </MenuPopup>
             </Menu>
+            <CommandDialog open={checklistPickerOpen} onOpenChange={setChecklistPickerOpen}>
+              <CommandDialogPopup
+                aria-label={gt`Attach checklist`}
+                onBackdropPointerDown={() => setChecklistPickerOpen(false)}
+              >
+                {checklistPickerOpen ? (
+                  <ProjectFilePicker
+                    setOpen={setChecklistPickerOpen}
+                    pickLabel={gt`Attach checklist`}
+                    onPick={(path) => void changeChecklist(path)}
+                  />
+                ) : null}
+              </CommandDialogPopup>
+            </CommandDialog>
           </>
         );
       }}
