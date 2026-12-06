@@ -23424,5 +23424,7 @@
   "79d235ce98248830": [["title"], ", ", ["percent"], "%"],
   "59f7e2c223e4535e": "Progress",
   "898d8c94d8e3ff3f": "Can't read board",
-  "40d0f4fbc9ccadbf": "Nothing on the board yet."
+  "40d0f4fbc9ccadbf": "Nothing on the board yet.",
+  "e477e79a9a02bdeb": [["verify"], " to verify"],
+  "a1d046a5595cda93": [["open"], " open"]
 }

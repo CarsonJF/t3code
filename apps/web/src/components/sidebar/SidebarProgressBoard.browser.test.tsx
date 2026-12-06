@@ -86,10 +86,12 @@ it("lists every video on one compact row each, with its progress and checklist c
   expect(rows).toHaveLength(8);
   for (const row of rows) expect(row.getBoundingClientRect().height).toBeLessThanOrEqual(28);
   await expect.element(screen.getByText("75%")).toBeInTheDocument();
-  await expect.element(screen.getByText("3 open · 2 verify")).toBeInTheDocument();
+  await expect.element(screen.getByText("2 to verify")).toBeInTheDocument();
   expect(screen.container.querySelectorAll("[data-progress-counts]")).toHaveLength(1);
   await userEvent.hover(screen.getByRole("button", { name: "Everything is reversed, 0%" }));
-  await expect.element(screen.getByText("Everything is reversed · Recording")).toBeInTheDocument();
+  await expect
+    .element(screen.getByText("Everything is reversed · Recording · 3 open · 2 verify"))
+    .toBeInTheDocument();
   // A row without a thread is not a button.
   expect(screen.getByRole("button", { name: /Mine the entire world/ }).query()).toBeNull();
 });

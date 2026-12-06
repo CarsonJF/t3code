@@ -23560,5 +23560,7 @@
   "79d235ce98248830": [["title"], ", ", ["percent"], " %"],
   "59f7e2c223e4535e": "Förlopp",
   "898d8c94d8e3ff3f": "Kan inte läsa tavlan",
-  "40d0f4fbc9ccadbf": "Inget på tavlan ännu."
+  "40d0f4fbc9ccadbf": "Inget på tavlan ännu.",
+  "e477e79a9a02bdeb": [["verify"], " att verifiera"],
+  "a1d046a5595cda93": [["open"], " öppna"]
 }

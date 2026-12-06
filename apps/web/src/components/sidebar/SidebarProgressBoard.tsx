@@ -185,7 +185,12 @@ function ProgressBoardRowItem(props: {
           }),
         }));
   };
-  const tooltip = [row.title, row.stage, row.updated].filter((part) => part !== null).join(" · ");
+  const countsLabel = counts
+    ? gt`${{ open: counts.open }} open · ${{ verify: counts.verify }} verify`
+    : null;
+  const tooltip = [row.title, row.stage, row.updated, countsLabel]
+    .filter((part) => part !== null)
+    .join(" · ");
   const content = (
     <>
       <span
@@ -194,9 +199,14 @@ function ProgressBoardRowItem(props: {
         className={cn("size-1.5 shrink-0 rounded-full", props.waiting ? "bg-warning" : "invisible")}
       />
       <span className="min-w-0 flex-1 truncate text-sidebar-foreground">{row.title}</span>
-      {counts ? (
+      {/* One count keeps the title readable at sidebar width; the tooltip has both. */}
+      {counts && counts.verify > 0 ? (
+        <span data-progress-counts className="shrink-0 text-3xs text-warning tabular-nums">
+          {gt`${{ verify: counts.verify }} to verify`}
+        </span>
+      ) : counts && counts.open > 0 ? (
         <span data-progress-counts className="shrink-0 text-3xs text-muted-foreground tabular-nums">
-          {gt`${{ open: counts.open }} open · ${{ verify: counts.verify }} verify`}
+          {gt`${{ open: counts.open }} open`}
         </span>
       ) : null}
       <span

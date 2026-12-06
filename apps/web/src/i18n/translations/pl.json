@@ -25361,5 +25361,7 @@
   "79d235ce98248830": [["title"], ", ", ["percent"], "%"],
   "59f7e2c223e4535e": "Postęp",
   "898d8c94d8e3ff3f": "Nie można odczytać tablicy",
-  "40d0f4fbc9ccadbf": "Na tablicy jeszcze nic nie ma."
+  "40d0f4fbc9ccadbf": "Na tablicy jeszcze nic nie ma.",
+  "e477e79a9a02bdeb": [["verify"], " do sprawdzenia"],
+  "a1d046a5595cda93": [["open"], " otwarte"]
 }
