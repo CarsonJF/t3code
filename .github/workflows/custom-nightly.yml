@@ -1,5 +1,6 @@
 # Fork-only pipeline: rebase `custom` onto the newest upstream nightly and ship
-# Windows x64, macOS (arm64 + x64) and Android builds of it. See CUSTOM.md.
+# Windows x64, macOS (arm64 + x64) and Android builds of it, and ship again on
+# every merge to `custom` as <upstream version>.<N>. See CUSTOM.md.
 # Upstream's release workflows are disabled on this fork; this file must stay
 # the only active workflow.
 name: Custom nightly
@@ -12,6 +13,10 @@ on:
   push:
     tags:
       - publish-custom-nightly
+    # Every merge ships as <upstream version>.<N>. The pipeline's own rebase push is
+    # skipped in `prepare` (committer github-actions[bot]) so it cannot loop.
+    branches:
+      - custom
   workflow_dispatch:
     inputs:
       upstream_tag:
@@ -29,6 +34,8 @@ on:
         default: macos-26
         type: string
 
+# One run at a time; a newer trigger replaces the one still pending, so a burst of
+# merges builds once.
 concurrency:
   group: custom-nightly
   cancel-in-progress: false
@@ -45,17 +52,24 @@ jobs:
   #       repair = the release exists but lacks some platform's assets: build only
   #                those at the release tag's commit and attach them.
   #       skip   = the release has every platform's assets.
+  # A release exists per upstream tag (<tag>-custom), then one per later state of
+  # `custom` (<tag>.<N>-custom); the newest one is checked against custom's tip.
   prepare:
     name: Rebase and check
-    if: github.repository != 'pingdotgg/t3code'
+    # The rebase and budget commits this pipeline pushes are committed by github-actions[bot].
+    if: >-
+      github.repository != 'pingdotgg/t3code' &&
+      !(github.event_name == 'push' && github.ref == 'refs/heads/custom' &&
+      (github.event.deleted ||
+      github.event.head_commit.committer.email == '41898282+github-actions[bot]@users.noreply.github.com'))
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
       contents: read
       actions: write
     outputs:
-      mode: ${{ steps.resolve.outputs.mode }}
-      skip: ${{ steps.resolve.outputs.mode == 'skip' }}
+      mode: ${{ steps.push.outputs.superseded == 'true' && 'skip' || steps.resolve.outputs.mode }}
+      skip: ${{ steps.push.outputs.superseded == 'true' || steps.resolve.outputs.mode == 'skip' }}
       need_win: ${{ steps.resolve.outputs.need_win }}
       need_mac: ${{ steps.resolve.outputs.need_mac }}
       need_android: ${{ steps.resolve.outputs.need_android }}
@@ -68,6 +82,12 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
+      # Batches merges that land close together: a later push replaces this run's
+      # pending successor, and the checkout below picks up everything merged meanwhile.
+      - name: Wait for more merges
+        if: github.event_name == 'push' && github.ref == 'refs/heads/custom'
+        run: sleep 300
+
       - id: resolve
         name: Resolve newest upstream nightly
         env:
@@ -82,7 +102,28 @@ jobs:
               | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+-nightly\.[0-9]{8}\.[0-9]+$' | head -n 1)"
           fi
           [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-nightly\.[0-9]{8}\.[0-9]+$ ]] || { echo "Bad upstream tag: '$tag'" >&2; exit 1; }
+          version="${tag#v}"
           release_tag="${tag}-custom"
+          # Newest release built on this upstream tag: <tag>-custom (N=0) or <tag>.<N>-custom.
+          esc="${tag//./\\.}"
+          latest_n="$(gh release list -R "$GITHUB_REPOSITORY" --exclude-drafts --limit 100 --json tagName -q '.[].tagName' \
+            | { grep -E "^${esc}(\.[0-9]+)?-custom$" || true; } \
+            | sed -E "s/^${esc}\.?([0-9]*)-custom$/\1/; s/^$/0/" | sort -n | tail -n 1)"
+          if [[ -n "$latest_n" && "$latest_n" != 0 ]]; then
+            version="${tag#v}.${latest_n}"
+            release_tag="${tag}.${latest_n}-custom"
+          fi
+          if [[ -n "$latest_n" && "$FORCE" != "true" ]]; then
+            built_sha="$(gh api "repos/$GITHUB_REPOSITORY/commits/$release_tag" -q .sha)"
+            head_sha="$(gh api "repos/$GITHUB_REPOSITORY/commits/$BRANCH" -q .sha)"
+            if [[ "$head_sha" != "$built_sha" ]]; then
+              # custom moved since that release: ship it as the next .N, which updaters see as newer.
+              n=$((latest_n + 1))
+              version="${tag#v}.${n}"
+              release_tag="${tag}.${n}-custom"
+              echo "custom is at $head_sha, $release_tag's predecessor was built from $built_sha; building $release_tag."
+            fi
+          fi
           mode=full need_win=true need_mac=true need_android=true need_linux=true repair_sha=
           if [[ "$FORCE" != "true" ]] && assets="$(gh release view "$release_tag" -R "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' 2>/dev/null)"; then
             # Each platform counts as published once its feed manifest (desktop), APK, or
@@ -109,7 +150,7 @@ jobs:
           fi
           {
             echo "upstream_tag=$tag"
-            echo "version=${tag#v}"
+            echo "version=$version"
             echo "release_tag=$release_tag"
             echo "mode=$mode"
             echo "need_win=$need_win"
@@ -237,7 +278,8 @@ jobs:
             exit 1
           fi
 
-      - name: Push custom and mirror main
+      - id: push
+        name: Push custom and mirror main
         if: steps.resolve.outputs.mode == 'full'
         env:
           OLD_TIP: ${{ steps.rebase.outputs.old_tip }}
@@ -246,7 +288,16 @@ jobs:
           # The BoopFace read key exports GIT_SSH_COMMAND for later steps and would override
           # the checkout's deploy key, so pushes authenticate with the deploy key instead.
           unset GIT_SSH_COMMAND
-          git push --force-with-lease="refs/heads/${BRANCH}:${OLD_TIP}" origin "HEAD:refs/heads/${BRANCH}"
+          # A merge-only build rewrites nothing; skipping the push keeps a merge that landed
+          # during the checks from failing the lease.
+          if [[ "$(git rev-parse HEAD)" != "$OLD_TIP" ]] &&
+            ! git push --force-with-lease="refs/heads/${BRANCH}:${OLD_TIP}" origin "HEAD:refs/heads/${BRANCH}"; then
+            git fetch --no-tags origin "$BRANCH"
+            [[ "$(git rev-parse FETCH_HEAD)" != "$OLD_TIP" ]] || exit 1
+            # A merge landed during this run; its own queued run rebuilds from the new tip.
+            echo "custom moved past $OLD_TIP during this run; publishing nothing."
+            echo "superseded=true" >> "$GITHUB_OUTPUT"
+          fi
           git push --force origin "refs/remotes/upstream/main:refs/heads/main"
 
   # The Linux CLI is both the server runtime and the WSL backend in the Windows
@@ -633,9 +684,11 @@ jobs:
         run: |
           set -euo pipefail
           vp exec expo prebuild --clean --platform android --no-install
-          # Monotonic per nightly (vX.Y.Z-nightly.YYYYMMDD.N) so each APK installs over the last.
-          [[ "$VERSION" =~ -nightly\.[0-9]{2}([0-9]{6})\.([0-9]+)$ ]]
-          code=$(( 10#${BASH_REMATCH[1]} * 100 + 10#${BASH_REMATCH[2]} ))
+          # Monotonic per build (X.Y.Z-nightly.YYYYMMDD.RUN[.N]) so each APK installs over the
+          # last: (YYMMDD*100 + RUN)*10 + N, N capped at 9 (an equal code still installs).
+          [[ "$VERSION" =~ -nightly\.[0-9]{2}([0-9]{6})\.([0-9]+)(\.([0-9]+))?$ ]]
+          rebuild=$(( 10#${BASH_REMATCH[4]:-0} > 9 ? 9 : 10#${BASH_REMATCH[4]:-0} ))
+          code=$(( (10#${BASH_REMATCH[1]} * 100 + 10#${BASH_REMATCH[2]}) * 10 + rebuild ))
           sed -i -E "s/versionCode [0-9]+/versionCode ${code}/" android/app/build.gradle
           grep -nE 'applicationId|versionCode|versionName' android/app/build.gradle
 
