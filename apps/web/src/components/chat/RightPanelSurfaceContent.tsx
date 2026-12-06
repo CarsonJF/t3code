@@ -49,6 +49,11 @@ const FilePreviewPanel = lazy(() => import("../files/FilePreviewPanel"));
 const PullRequestDetailPanel = lazy(() => trackRequiredChunkLoad(loadPullRequestDetailPanel));
 const IssueDetailPanel = lazy(() => trackRequiredChunkLoad(loadIssueDetailPanel));
 const ThreadPullRequestsPanel = lazy(() => trackRequiredChunkLoad(loadThreadPullRequestsPanel));
+const ThreadChecklistPanel = lazy(() =>
+  import("../checklist/ThreadChecklistPanel").then((module) => ({
+    default: module.ThreadChecklistPanel,
+  })),
+);
 const TotSettingsPanel = lazy(() =>
   import("../tots/TotSettingsPanel").then((module) => ({ default: module.TotSettingsPanel })),
 );
@@ -256,6 +261,12 @@ export function RightPanelSurfaceContent(props: {
       return (
         <Suspense fallback={null}>
           <ThreadPullRequestsPanel threadRef={threadRef} />
+        </Suspense>
+      );
+    case "checklist":
+      return (
+        <Suspense fallback={null}>
+          <ThreadChecklistPanel threadRef={threadRef} visible={visible} />
         </Suspense>
       );
     case "tot-settings":

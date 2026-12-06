@@ -35,6 +35,7 @@ const RIGHT_PANEL_KINDS = [
   "linked-thread",
   "workflow-run",
   "tot-settings",
+  "checklist",
 ] as const;
 export type RightPanelKind = (typeof RIGHT_PANEL_KINDS)[number];
 
@@ -124,7 +125,8 @@ export type RightPanelSurface =
       runId: string;
       title: string;
     }
-  | { id: "tot-settings"; kind: "tot-settings" };
+  | { id: "tot-settings"; kind: "tot-settings" }
+  | { id: "checklist"; kind: "checklist" };
 
 export type ThreadSurface = { id: `thread:${string}`; kind: "thread"; threadId: ThreadId };
 
@@ -172,6 +174,8 @@ export interface ThreadRightPanelState {
   activeSurfaceId: string | null;
   surfaces: RightPanelSurface[];
   dismissedDeviceSurfaceIds?: string[];
+  /** The user closed the Checklist tab, so arriving at the thread no longer opens it. */
+  checklistDismissed?: true;
   maximized?: true;
   proactiveDiffTurnId?: RunId;
 }
@@ -215,6 +219,8 @@ interface RightPanelStoreState {
   /** Records the title the linked environment gave, so the tab and a reopened one show it. */
   setLinkedThreadTitle: (ref: ScopedThreadRef, surfaceId: string, title: string) => void;
   openDevice: (ref: ScopedThreadRef, target: DeviceTabTarget, automatic?: boolean) => void;
+  /** Opens the Checklist tab when the panel holds nothing else and the user never closed it. */
+  openChecklistOnArrival: (ref: ScopedThreadRef) => void;
   renameDevice: (ref: ScopedThreadRef, surfaceId: string, title: string) => void;
   openBrowser: (ref: ScopedThreadRef, tabId: string | null) => void;
   openFile: (
@@ -356,6 +362,8 @@ const singletonSurface = (
       return { id: "device", kind };
     case "tot-settings":
       return { id: "tot-settings", kind };
+    case "checklist":
+      return { id: "checklist", kind };
   }
 };
 
@@ -528,6 +536,7 @@ const updateThreadStateMap = (
     next.activeSurfaceId === null &&
     next.surfaces.length === 0 &&
     !next.dismissedDeviceSurfaceIds?.length &&
+    !next.checklistDismissed &&
     next.proactiveDiffTurnId === undefined
   ) {
     if (!(threadKey in byThreadKey)) return byThreadKey;
@@ -632,8 +641,9 @@ const userActionOnThread = (
   closesView: boolean,
 ): Partial<RightPanelStoreState> => ({
   ...updateThread(state, threadKey, (current) => {
-    const next = updater(current);
-    if (next === current) return current;
+    const updated = updater(current);
+    if (updated === current) return current;
+    const next = withChecklistDismissal(current, updated);
     const removedDevices = current.surfaces.filter(
       (surface) =>
         surface.kind === "device" && !next.surfaces.some((entry) => entry.id === surface.id),
@@ -662,6 +672,22 @@ const userActionOnThread = (
       }
     : {}),
 });
+
+const hasChecklist = (state: ThreadRightPanelState) =>
+  state.surfaces.some((surface) => surface.kind === "checklist");
+
+/** Closing the Checklist tab is remembered; opening it again forgets that. */
+function withChecklistDismissal(
+  current: ThreadRightPanelState,
+  next: ThreadRightPanelState,
+): ThreadRightPanelState {
+  if (hasChecklist(current) && !hasChecklist(next)) return { ...next, checklistDismissed: true };
+  if (!hasChecklist(current) && hasChecklist(next) && next.checklistDismissed) {
+    const { checklistDismissed: _forgotten, ...rest } = next;
+    return rest;
+  }
+  return next;
+}
 
 const withoutTerminal = (
   current: ThreadRightPanelState,
@@ -921,6 +947,9 @@ export function migratePersistedRightPanelState(persistedState: unknown): {
                           ),
                       }
                     : {}),
+                  ...(validThreadState?.checklistDismissed === true
+                    ? { checklistDismissed: true as const }
+                    : {}),
                   ...(validThreadState?.maximized === true ? { maximized: true as const } : {}),
                 },
               ];
@@ -1047,6 +1076,14 @@ export const useRightPanelStore = create<RightPanelStoreState>()(
               existing ?? surface,
             );
           }),
+        ),
+      openChecklistOnArrival: (ref) =>
+        set((state) =>
+          automaticUpdate(state, scopedThreadKey(ref), (current) =>
+            current.surfaces.length > 0 || current.checklistDismissed
+              ? current
+              : upsertSurface(current, singletonSurface("checklist")),
+          ),
         ),
       openThread: (ref, threadId) =>
         set((state) =>
