@@ -226,6 +226,15 @@ describe("ClientSettings quit confirmation", () => {
   });
 });
 
+describe("ClientSettings Nyx model picker", () => {
+  it("is on by default and keeps an explicit off", () => {
+    expect(decodeClientSettings({}).nyxModelPickerEnabled).toBe(true);
+    expect(decodeClientSettings({ nyxModelPickerEnabled: false }).nyxModelPickerEnabled).toBe(
+      false,
+    );
+  });
+});
+
 describe("provider enabled defaults", () => {
   it("resolves instance enabled state with explicit false winning", () => {
     const cursor = ProviderDriverKind.make("cursor");
