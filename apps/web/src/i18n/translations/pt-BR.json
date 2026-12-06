@@ -19321,6 +19321,17 @@
   "be82bbfef472ab44": "Nenhuma configuração encontrada",
   "6dc60d2bf74253b3": "Mostrar todos os itens de navegação",
   "4ffc7bec32e0b867": ["Itens de navegação: ", ["enabled"], " de ", ["total"], " ativados"],
+  "8017139bbac60038": [
+    "Começar ",
+    ["name"],
+    " do zero? A conversa é encerrada; a memória é mantida."
+  ],
+  "b94ac463d74828e9": "Configurações",
+  "4bb4b1d8bd2442f2": "Memória",
+  "a8aaae970cf7ac6e": "Instruções",
+  "5fc35138b0ff1aea": "Começar do zero",
+  "a780192787ba0339": "Desligar",
+  "a3a7bacc72a1ad70": "Excluir",
   "e164e8883d084536": "Escolha os links da barra lateral. Configurações fica sempre visível. Salvo neste dispositivo.",
   "7d79f3ae32610465": [
     {
