@@ -279,6 +279,15 @@ const handlers = {
         return yield* service.setChecklist(scope, input);
       }),
   ),
+  t3_progress_board_set: McpToolAccess.writesThreads(
+    () => [],
+    (input) =>
+      Effect.gen(function* () {
+        const scope = yield* McpInvocationContext.McpInvocationContext;
+        const service = yield* ThreadMetadataMcpService.ThreadMetadataMcpService;
+        return yield* service.setProgressBoard(scope, input);
+      }),
+  ),
   t3_thread_send: McpToolAccess.afterForwarding(
     McpToolAccess.writesThreads(
       (input) => [input.threadId],
