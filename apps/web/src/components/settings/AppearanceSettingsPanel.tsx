@@ -406,6 +406,31 @@ export function AppearanceSettingsPanel() {
           }
         />
         <SettingsRow
+          {...searchableSetting("nyx-model-picker")}
+          description={gt`Use the compact model picker layout with providers on top and a sliding effort pill.`}
+          resetAction={
+            settings.nyxModelPickerEnabled !== DEFAULT_UNIFIED_SETTINGS.nyxModelPickerEnabled ? (
+              <SettingResetButton
+                ariaLabel={gt`Reset Nyx model picker to default`}
+                onClick={() =>
+                  updateSettings({
+                    nyxModelPickerEnabled: DEFAULT_UNIFIED_SETTINGS.nyxModelPickerEnabled,
+                  })
+                }
+              />
+            ) : null
+          }
+          control={
+            <Switch
+              checked={settings.nyxModelPickerEnabled}
+              onCheckedChange={(checked) =>
+                updateSettings({ nyxModelPickerEnabled: Boolean(checked) })
+              }
+              aria-label={gt`Nyx model picker`}
+            />
+          }
+        />
+        <SettingsRow
           {...searchableSetting("animate-tot-avatars")}
           description="Tot faces move in a Tot's own thread and when you hover them. Off keeps them still."
           resetAction={
