@@ -29,6 +29,7 @@ import {
   type RuntimeRequestId,
   type ThreadId,
   type ThreadToolOverrides,
+  type ThreadChecklistPath,
   type ThreadEnvMode,
   type UploadChatAttachment,
   type GuestMessageId,
@@ -174,6 +175,10 @@ export interface SetThreadInteractionModeInput extends ThreadCommandInput {
 
 export interface SetThreadToolOverridesInput extends ThreadCommandInput {
   readonly toolOverrides: ThreadToolOverrides;
+}
+
+export interface SetThreadChecklistInput extends ThreadCommandInput {
+  readonly checklistPath: ThreadChecklistPath | null;
 }
 
 interface StartThreadBootstrap {
@@ -836,6 +841,17 @@ export const setThreadToolOverrides = Effect.fn("EnvironmentCommands.setThreadTo
     });
   },
 );
+
+export const setThreadChecklist = Effect.fn("EnvironmentCommands.setThreadChecklist")(function* (
+  input: SetThreadChecklistInput,
+) {
+  return yield* dispatch({
+    type: "thread.checklist.set",
+    commandId: yield* allocateCommandId(input),
+    threadId: input.threadId,
+    checklistPath: input.checklistPath,
+  });
+});
 // Servers without native resume dispatch command.text verbatim; newer ones clear
 // it when manualContinuationOfRunId is set.
 const MANUAL_CONTINUATION_FALLBACK_TEXT = "Continue where you left off.";
