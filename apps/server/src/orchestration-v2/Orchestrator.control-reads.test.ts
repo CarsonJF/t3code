@@ -504,6 +504,45 @@ it.effect("a change to a thread's tool overrides waits for its work and replaces
   }).pipe(Effect.provide(layerTest)),
 );
 
+it.effect("attaches and detaches a checklist without counting it as activity", () =>
+  Effect.gen(function* () {
+    const orchestrator = yield* Orchestrator.OrchestratorV2;
+    const projections = yield* ProjectionStore.ProjectionStoreV2;
+    const threadId = ThreadId.make("thread:checklist");
+    yield* orchestrator.dispatch({
+      type: "thread.create",
+      commandId: CommandId.make("create-checklist"),
+      threadId,
+      projectId: ProjectId.make("project:checklist"),
+      title: "Video 03",
+      modelSelection,
+      runtimeMode: "full-access",
+      interactionMode: "default",
+      branch: null,
+      worktreePath: null,
+      createdBy: "user",
+      creationSource: "web",
+    });
+    const createdAt = (yield* projections.getThreadShell(threadId))?.updatedAt;
+    yield* TestClock.adjust("1 minute");
+    const setChecklist = (id: string, checklistPath: string | null) =>
+      orchestrator.dispatch({
+        type: "thread.checklist.set",
+        commandId: CommandId.make(id),
+        threadId,
+        checklistPath,
+      });
+
+    yield* setChecklist("checklist:attach", "Mods/03-custom-xp/BUGS.md");
+    const attached = yield* projections.getThreadShell(threadId);
+    assert.strictEqual(attached?.checklistPath, "Mods/03-custom-xp/BUGS.md");
+    assert.deepEqual(attached?.updatedAt, createdAt);
+
+    yield* setChecklist("checklist:detach", null);
+    assert.isUndefined((yield* projections.getThreadShell(threadId))?.checklistPath);
+  }).pipe(Effect.provide(layerTest)),
+);
+
 it.effect("marks a never-visited thread's first completion unread", () =>
   Effect.gen(function* () {
     const orchestrator = yield* Orchestrator.OrchestratorV2;
