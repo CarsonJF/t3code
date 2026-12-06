@@ -449,6 +449,14 @@ const SETTINGS_SEARCH_ITEMS = [
     ],
   },
   {
+    id: "progress-board",
+    title: msg("Progress board"),
+    to: "/settings/appearance",
+    searchTerms: [
+      msg("progress board sidebar pinned videos percent json file project dashboard stage"),
+    ],
+  },
+  {
     id: "effort-display",
     title: msg("Effort display"),
     to: "/settings/appearance",

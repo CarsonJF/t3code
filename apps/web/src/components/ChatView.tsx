@@ -2033,6 +2033,24 @@ export default function ChatView(props: ChatViewProps) {
   const keybindings = useAtomValue(primaryServerKeybindingsAtom);
   const backgroundThread = use(BackgroundThreadContext);
   const ownerDocument = useOwnerWindow().document;
+  const activeChecklistPath = activeThreadShell?.source.checklistPath ?? null;
+  const addChecklistSurfaceStable = useStableCallback(() => {
+    if (activeThreadRef) useRightPanelStore.getState().open(activeThreadRef, "checklist");
+  });
+  const checklistAutoOpenKey =
+    activeThreadRef !== null &&
+    activeChecklistPath !== null &&
+    !embedded &&
+    !backgroundThread &&
+    !shouldUsePlanSidebarSheet
+      ? scopedThreadKey(activeThreadRef)
+      : null;
+  // The store refuses when the panel already holds a tab or the user closed this one before.
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- arriving at a thread whose checklist the server attached (perhaps by an agent) opens the tab once
+  useEffect(() => {
+    const ref = checklistAutoOpenKey === null ? null : parseScopedThreadKey(checklistAutoOpenKey);
+    if (ref) useRightPanelStore.getState().openChecklistOnArrival(ref);
+  }, [checklistAutoOpenKey]);
   const scriptKeybindings =
     useAtomValue(serverEnvironment.configValueAtom(environmentId))?.keybindings ??
     DEFAULT_RESOLVED_KEYBINDINGS;
@@ -4803,6 +4821,8 @@ export default function ChatView(props: ChatViewProps) {
           deviceAvailable={activeThreadRef !== null}
           subagentsAvailable={subagentsSurfaceAvailable}
           subagentsStatus={subagentsTabStatus}
+          onAddChecklist={isServerThread ? addChecklistSurfaceStable : undefined}
+          checklistAvailable={activeChecklistPath !== null}
           sideChatAvailable={sideChat.available}
           sideChatDisabledReason={sideChatDisabledReason}
         >
