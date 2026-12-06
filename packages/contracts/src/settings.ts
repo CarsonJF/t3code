@@ -49,6 +49,7 @@ import { ModelSelection, UsageLimitFallbackModel } from "./modelSelection.ts";
 import { ProjectScript, type ProjectMutation } from "./project.ts";
 import { ThreadGroupOp, ThreadGroupsState } from "./threadGroups.ts";
 import { GroupChatsSetting } from "./groupChats.ts";
+import { ProgressBoardSettings } from "./progressBoard.ts";
 import {
   DEFAULT_TOT_STALL_MINUTES,
   parseTotThreadId,
@@ -1860,6 +1861,10 @@ export const ServerSettings = Schema.Struct({
   ),
   /** Skill names hidden from every agent on this environment. */
   disabledSkills: DisabledSkills.pipe(Schema.withDecodingDefault(Effect.succeed([]))),
+  /** The JSON file the sidebar's Progress section shows; null hides the section. */
+  progressBoard: Schema.NullOr(ProgressBoardSettings).pipe(
+    Schema.withDecodingDefault(Effect.succeed(null)),
+  ),
 });
 export type ServerSettings = typeof ServerSettings.Type;
 
@@ -2616,6 +2621,7 @@ export const ServerSettingsPatch = Schema.Struct({
     Schema.Struct({ projectId: ProjectId, name: McpServerName }),
   ),
   disabledSkills: Schema.optionalKey(DisabledSkills),
+  progressBoard: Schema.optionalKey(Schema.NullOr(ProgressBoardSettings)),
 });
 export type ServerSettingsPatch = typeof ServerSettingsPatch.Type;
 

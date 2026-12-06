@@ -723,6 +723,8 @@ export function applyServerSettingsPatch(
     ...(patch.defaultProjectScripts !== undefined
       ? { defaultProjectScripts: patch.defaultProjectScripts }
       : {}),
+    // Replaced whole: deepMerge would keep a title the new board leaves out.
+    ...(patch.progressBoard !== undefined ? { progressBoard: patch.progressBoard } : {}),
     ...(usageLimitSourcesPatch !== undefined
       ? {
           usageLimitSources: mergeSettingsEntries(
