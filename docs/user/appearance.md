@@ -16,6 +16,10 @@ To replace the desktop interface with your own build or try live edits, see [Cus
 
 Git-backed projects show branch and worktree controls below the composer before the first message. Turn on **Settings → Appearance → Composer context** (web and desktop) to keep those controls visible after the thread starts.
 
+## Model picker layout
+
+On web and desktop, the model picker uses the compact Nyx layout by default: providers sit in a row above the list, and reasoning effort is a sliding pill at the bottom. Turn off **Settings → Appearance → Nyx model picker** for the standard layout with providers in a side column.
+
 ## Math
 
 Turn on **Settings → Appearance → Render math** (per device) to render LaTeX in agent replies and Markdown previews on web, desktop, and mobile.
