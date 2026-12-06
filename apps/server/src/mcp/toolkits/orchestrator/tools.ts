@@ -38,6 +38,8 @@ import {
   OrchestratorMcpThreadSendResult,
   OrchestratorMcpThreadWaitInput,
   OrchestratorMcpThreadWaitResult,
+  ThreadChecklistMcpSetInput,
+  ThreadChecklistMcpSetResult,
   ThreadMetadataMcpUpdateInput,
   ThreadMetadataMcpUpdateResult,
   TrimmedNonEmptyString,
@@ -294,6 +296,21 @@ const ThreadUpdateTool = Tool.make("t3_thread_update", {
   .annotate(Tool.Destructive, true)
   .annotate(Tool.Idempotent, false);
 
+const ThreadChecklistSetTool = Tool.make("t3_thread_checklist_set", {
+  description:
+    "Attach a Markdown checklist (e.g. `BUGS.md`, workspace-relative) to a thread's details card, or detach with `path:null`. The file must exist. Omit `threadId` for this thread.",
+  parameters: ThreadChecklistMcpSetInput.mapFields(
+    Struct.assign({ environmentId: OrchestratorMcpEnvironmentTarget }),
+  ),
+  success: ThreadChecklistMcpSetResult,
+  failure: OrchestratorMcpFailure,
+  failureMode: "return",
+  dependencies: threadMetadataDependencies,
+})
+  .annotate(Tool.Title, "Attach a checklist to a T3 thread")
+  .annotate(Tool.Destructive, false)
+  .annotate(Tool.Idempotent, true);
+
 const ThreadSendTool = Tool.make("t3_thread_send", {
   description:
     "Send a message to any thread. The target cannot run with broader modes than yours. `mode:'auto'` starts an idle thread, steers a running turn, or queues. `queue`: new turn. `steer`: mid-turn update. `restart`: interrupt and restart. A send to a finished child thread starts a fresh task and returns its `taskId`. In your reply, name it as its `link` verbatim.",
@@ -417,6 +434,7 @@ export const OrchestratorToolkit = Toolkit.make(
   ThreadListTool,
   ThreadReadTool,
   ThreadUpdateTool,
+  ThreadChecklistSetTool,
   ThreadSendTool,
   ThreadWaitTool,
   ThreadInterruptTool,
