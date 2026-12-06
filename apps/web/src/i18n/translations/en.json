@@ -23061,5 +23061,12 @@
       }
     ]
   ],
-  "4ffc7bec32e0b867": ["Navigation entries: ", ["enabled"], " of ", ["total"], " on"]
+  "4ffc7bec32e0b867": ["Navigation entries: ", ["enabled"], " of ", ["total"], " on"],
+  "8017139bbac60038": ["Start ", ["name"], " fresh? Its thread is settled; memory is kept."],
+  "b94ac463d74828e9": "Settings",
+  "4bb4b1d8bd2442f2": "Memory",
+  "a8aaae970cf7ac6e": "Instructions",
+  "5fc35138b0ff1aea": "Start fresh",
+  "a780192787ba0339": "Turn off",
+  "a3a7bacc72a1ad70": "Delete"
 }
