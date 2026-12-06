@@ -6,13 +6,20 @@ import {
   totFaceState,
   type EnvironmentTot,
 } from "@t3tools/client-runtime/tots";
-import type { ScopedThreadRef, TotFaceState } from "@t3tools/contracts";
+import { HOME_TOT_ID, type ScopedThreadRef, type TotFaceState } from "@t3tools/contracts";
 import { useLocation, useNavigate } from "@tanstack/react-router";
 import { T, part, plural, useGT } from "gt-react";
 import {
+  BrainIcon,
   ChevronRightIcon,
   ExternalLinkIcon,
+  FileTextIcon,
   PinIcon,
+  PowerIcon,
+  PowerOffIcon,
+  RotateCcwIcon,
+  SettingsIcon,
+  Trash2Icon,
   Volume2Icon,
   VolumeXIcon,
 } from "lucide-react";
@@ -24,6 +31,7 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  type ReactNode,
   type KeyboardEvent as ReactKeyboardEvent,
   type PointerEvent as ReactPointerEvent,
 } from "react";
@@ -36,6 +44,7 @@ import { useQuietThreadShells, useThreadShell } from "~/state/entities";
 import { useTots } from "~/state/tots";
 import { observeResize } from "../../lib/observeResize";
 import { cn } from "../../lib/utils";
+import { requestConfirmDialog } from "../../confirmDialog";
 import { useCompanions, type EnvironmentCompanion } from "../../state/companions";
 import { buildThreadRouteParams } from "../../threadRoutes";
 import { useUiStateStore } from "../../uiStateStore";
@@ -55,6 +64,7 @@ import {
 import { TotAvatar } from "./TotAvatar";
 import { moveTotOrder, orderTots, totOrderKey, withVisibleTotKeys } from "./totsSidebarOrder";
 import { useAvatarLibrarySync } from "./useAvatarLibrarySync";
+import { useTotActions } from "./useTotActions";
 import "./sidebarRoster.css";
 
 /** Hero, tiles and `+N` carry `data-roster-key`; handlers find them there instead of in refs. */
@@ -454,6 +464,28 @@ export const SidebarRoster = memo(function SidebarRoster() {
       ? null
       : [...dockTots, ...dockCompanions].find((tile) => tile.key === menuTileKey);
   const menuMuteKey = menu?.kind === "hero" ? hero.key : (menuTile?.key ?? null);
+  const menuTot =
+    menu?.kind === "hero"
+      ? hero.kind === "tot"
+        ? hero.entry
+        : null
+      : menuTile?.kind === "tot"
+        ? menuTile.entry
+        : null;
+  const pinItem =
+    menuTile === null || menuTile === undefined ? null : (
+      <MenuItem onClick={() => setPin(menuTile.key)}>
+        <PinIcon />
+        <T>Pin to top</T>
+      </MenuItem>
+    );
+  const muteItem =
+    menuMuteKey === null ? null : (
+      <MenuItem onClick={() => toggleMute(menuMuteKey)}>
+        {muted.has(menuMuteKey) ? <Volume2Icon /> : <VolumeXIcon />}
+        {muted.has(menuMuteKey) ? <T>Unmute notifications</T> : <T>Mute notifications</T>}
+      </MenuItem>
+    );
   const pinCandidates = companions.filter((entry) => companionRosterKey(entry) !== hero.key);
   const menuAnchor =
     menu === null
@@ -735,36 +767,30 @@ export const SidebarRoster = memo(function SidebarRoster() {
               ))
             ) : (
               <>
-                {menuTile === null || menuTile === undefined ? null : (
-                  <MenuItem onClick={() => setPin(menuTile.key)}>
-                    <PinIcon />
-                    <T>Pin to top</T>
-                  </MenuItem>
+                {menuTot === null ? (
+                  <>
+                    {pinItem}
+                    {muteItem}
+                    <MenuSeparator />
+                    <MenuItem
+                      onClick={() => {
+                        if (menu?.kind === "hero" && hero.kind === "companion") {
+                          openCompanion(hero.entry, "main");
+                        } else if (menuTile !== null && menuTile !== undefined) {
+                          openItem(menuTile);
+                        }
+                      }}
+                    >
+                      <ExternalLinkIcon />
+                      <T context="verb, opens a Tot">Open</T>
+                    </MenuItem>
+                  </>
+                ) : (
+                  <TotMenuItems entry={menuTot} onOpen={() => openTot(menuTot)}>
+                    {pinItem}
+                    {muteItem}
+                  </TotMenuItems>
                 )}
-                {menuMuteKey === null ? null : (
-                  <MenuItem onClick={() => toggleMute(menuMuteKey)}>
-                    {muted.has(menuMuteKey) ? <Volume2Icon /> : <VolumeXIcon />}
-                    {muted.has(menuMuteKey) ? (
-                      <T>Unmute notifications</T>
-                    ) : (
-                      <T>Mute notifications</T>
-                    )}
-                  </MenuItem>
-                )}
-                <MenuSeparator />
-                <MenuItem
-                  onClick={() => {
-                    if (menu?.kind === "hero") {
-                      if (hero.kind === "tot") openTot(hero.entry);
-                      else openCompanion(hero.entry, "main");
-                    } else if (menuTile !== null && menuTile !== undefined) {
-                      openItem(menuTile);
-                    }
-                  }}
-                >
-                  <ExternalLinkIcon />
-                  <T context="verb, opens a Tot">Open</T>
-                </MenuItem>
                 {menu?.kind === "hero" && pinCandidates.length > 0 ? (
                   <>
                     <MenuSeparator />
@@ -800,6 +826,95 @@ export const SidebarRoster = memo(function SidebarRoster() {
     </div>
   );
 });
+
+/** A Tot's roster menu; `children` are the roster's own items (pin, mute) after Open. */
+function TotMenuItems(props: {
+  readonly entry: EnvironmentTot;
+  readonly onOpen: () => void;
+  readonly children: ReactNode;
+}) {
+  const gt = useGT();
+  const { tot, environmentId } = props.entry;
+  const actions = useTotActions(environmentId, tot);
+  const { isMobile, setOpenMobile } = useSidebar();
+  const leave = () => {
+    if (isMobile) setOpenMobile(false);
+  };
+  const running = tot.threadId !== null;
+  const deletable = tot.id !== HOME_TOT_ID;
+  const startFresh = async () => {
+    const message = gt`Start ${{ name: tot.name }} fresh? Its thread is settled; memory is kept.`;
+    const confirmed = (await requestConfirmDialog(message)) ?? window.confirm(message);
+    if (!confirmed) return;
+    leave();
+    await actions.startFresh();
+  };
+  return (
+    <>
+      {running ? (
+        <MenuItem onClick={props.onOpen}>
+          <ExternalLinkIcon />
+          <T context="verb, opens a Tot">Open</T>
+        </MenuItem>
+      ) : (
+        <MenuItem
+          disabled={actions.pending}
+          onClick={() => {
+            leave();
+            void actions.turnOn();
+          }}
+        >
+          <PowerIcon />
+          <T>Turn on</T>
+        </MenuItem>
+      )}
+      {props.children}
+      <MenuSeparator />
+      <MenuItem
+        onClick={() => {
+          leave();
+          actions.edit();
+        }}
+      >
+        <SettingsIcon />
+        <T context="noun, a Tot's settings">Settings</T>
+      </MenuItem>
+      <MenuItem onClick={actions.openMemory}>
+        <BrainIcon />
+        <T context="noun, a Tot's memory">Memory</T>
+      </MenuItem>
+      {actions.hasInstructionsFile ? (
+        <MenuItem onClick={() => void actions.editInstructions()}>
+          <FileTextIcon />
+          <T context="noun, a Tot's AGENTS.md">Instructions</T>
+        </MenuItem>
+      ) : null}
+      {running || deletable ? <MenuSeparator /> : null}
+      {running ? (
+        <>
+          <MenuItem disabled={actions.pending} onClick={() => void startFresh()}>
+            <RotateCcwIcon />
+            <T>Start fresh</T>
+          </MenuItem>
+          <MenuItem disabled={actions.pending} onClick={() => void actions.turnOff()}>
+            <PowerOffIcon />
+            <T>Turn off</T>
+          </MenuItem>
+        </>
+      ) : null}
+      {deletable ? (
+        <MenuItem
+          variant="destructive"
+          disabled={actions.pending}
+          onClick={() => void actions.remove()}
+        >
+          <Trash2Icon />
+          <T context="verb, deletes a Tot">Delete</T>
+        </MenuItem>
+      ) : null}
+    </>
+  );
+}
 
 function DockRule(props: { readonly testId: string }) {
   return (
