@@ -36,6 +36,25 @@ vi.mock(import("../../state/companions"), async (original) => ({
   ...(await original()),
   useCompanions: () => companions,
 }));
+const totActions = {
+  startFresh: vi.fn(async () => {}),
+  turnOn: vi.fn(async () => {}),
+};
+vi.mock(import("./useTotActions"), () => ({
+  useTotActions: (_environmentId, tot) =>
+    ({
+      pending: false,
+      hasInstructionsFile: tot.projectId !== null,
+      openThread: async () => {},
+      edit: () => {},
+      openMemory: () => {},
+      turnOn: totActions.turnOn,
+      startFresh: totActions.startFresh,
+      turnOff: async () => {},
+      remove: async () => {},
+      editInstructions: async () => {},
+    }) as never,
+}));
 vi.mock(import("../needsYou/useNeedsYou"), () => ({ useNeedsYou: () => inbox }));
 vi.mock(import("~/state/entities"), async (original) => ({
   ...(await original()),
@@ -224,9 +243,9 @@ it("swaps the pin from a tile's menu and keeps it across a remount", async () =>
     const alpha = screen.getByTestId("roster-tile-alpha");
     await userEvent.click(alpha, { button: "right" });
     const menuItems = page.getByRole("menuitem");
-    await expect.element(menuItems.nth(0)).toHaveTextContent("Pin to top");
-    await expect.element(menuItems.nth(1)).toHaveTextContent("Mute notifications");
-    await expect.element(menuItems.nth(2)).toHaveTextContent("Open");
+    await expect.element(menuItems.nth(0)).toHaveTextContent("Open");
+    await expect.element(menuItems.nth(1)).toHaveTextContent("Pin to top");
+    await expect.element(menuItems.nth(2)).toHaveTextContent("Mute notifications");
     await userEvent.click(page.getByRole("menuitem", { name: "Pin to top" }));
 
     await expect
@@ -239,6 +258,63 @@ it("swaps the pin from a tile's menu and keeps it across a remount", async () =>
   await expect
     .element(again.getByTestId("roster-hero"))
     .toHaveAccessibleName("alpha, pinned, All quiet");
+});
+
+const menuLabels = () =>
+  page
+    .getByRole("menuitem")
+    .elements()
+    .map((element) => element.textContent);
+
+it("offers a Tot's actions from its tile and the hero, never deleting Home", async () => {
+  using _ = seed(["home", "alpha", "off-tubey"]);
+  await using screen = await renderRoster();
+
+  await userEvent.click(screen.getByTestId("roster-tile-alpha"), { button: "right" });
+  await expect.element(page.getByRole("menuitem", { name: "Delete" })).toBeVisible();
+  expect(menuLabels()).toEqual([
+    "Open",
+    "Pin to top",
+    "Mute notifications",
+    "Settings",
+    "Memory",
+    "Start fresh",
+    "Turn off",
+    "Delete",
+  ]);
+  await userEvent.keyboard("{Escape}");
+
+  await userEvent.click(screen.getByTestId("roster-hero"), { button: "right" });
+  await expect.element(page.getByRole("menuitem", { name: "Turn off" })).toBeVisible();
+  expect(menuLabels()).toEqual([
+    "Open",
+    "Mute notifications",
+    "Settings",
+    "Memory",
+    "Start fresh",
+    "Turn off",
+  ]);
+  await userEvent.keyboard("{Escape}");
+
+  await userEvent.click(screen.getByTestId("roster-tile-off-tubey"), { button: "right" });
+  await userEvent.click(page.getByRole("menuitem", { name: "Turn on" }));
+  expect(totActions.turnOn).toHaveBeenCalledOnce();
+});
+
+it("starts a Tot fresh from its menu once the user confirms", async () => {
+  using _ = seed(["home", "alpha"]);
+  const confirm = vi.spyOn(window, "confirm").mockReturnValue(true);
+  try {
+    await using screen = await renderRoster();
+    await userEvent.click(screen.getByTestId("roster-tile-alpha"), { button: "right" });
+    await userEvent.click(page.getByRole("menuitem", { name: "Start fresh" }));
+    await vi.waitFor(() => expect(totActions.startFresh).toHaveBeenCalledOnce());
+    expect(confirm).toHaveBeenCalledWith(
+      "Start alpha fresh? Its thread is settled; memory is kept.",
+    );
+  } finally {
+    confirm.mockRestore();
+  }
 });
 
 it("mutes a Tot's badge and news order, and unmutes from the same menu", async () => {
