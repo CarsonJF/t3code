@@ -19433,6 +19433,17 @@
   "be82bbfef472ab44": "Aucun paramètre trouvé",
   "6dc60d2bf74253b3": "Afficher tous les éléments de navigation",
   "4ffc7bec32e0b867": ["Éléments de navigation : ", ["enabled"], " sur ", ["total"], " activés"],
+  "8017139bbac60038": [
+    "Faire repartir ",
+    ["name"],
+    " de zéro ? Son fil est clôturé ; la mémoire est conservée."
+  ],
+  "b94ac463d74828e9": "Paramètres",
+  "4bb4b1d8bd2442f2": "Mémoire",
+  "a8aaae970cf7ac6e": "Instructions",
+  "5fc35138b0ff1aea": "Repartir de zéro",
+  "a780192787ba0339": "Éteindre",
+  "a3a7bacc72a1ad70": "Supprimer",
   "e164e8883d084536": "Choisissez les liens de la barre latérale. Les paramètres restent toujours visibles. Enregistré sur cet appareil.",
   "7d79f3ae32610465": [
     {
