@@ -4,6 +4,7 @@ import { useSearchQueryHistoryStore } from "../searchQueryHistoryStore";
 import { attachSidebarTree } from "../lib/sidebarTree";
 import { SidebarRoster } from "./tots/SidebarRoster";
 import { NeedsYouSidebarSection } from "./needsYou/NeedsYouSidebarSection";
+import { SidebarProgressBoard } from "./sidebar/SidebarProgressBoard";
 import { useTots } from "../state/tots";
 import { type EnvironmentId, type ScopedProjectRef } from "@t3tools/contracts";
 import {
@@ -3824,6 +3825,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
               activeSearchResultIndex={activeSearchResultIndex}
               onClearSearch={clearThreadSearch}
             />
+            <SidebarProgressBoard />
             <NeedsYouSidebarSection />
             <SidebarRoster />
           </SidebarGroup>
