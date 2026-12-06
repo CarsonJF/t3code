@@ -516,3 +516,45 @@ it("keeps the identity card out of the way while a typed query highlights the to
   await userEvent.hover(page.getByRole("option", { name: /Kimi K3/ }));
   expect(await waitForOnlyIdentityCard()).toContain("opencode-go/kimi-k3");
 });
+
+it("lays the picker out the Nyx way only while the root carries the Nyx style", async () => {
+  const entries = deriveProviderInstanceEntries([
+    {
+      instanceId: ProviderInstanceId.make("codex"),
+      driver: ProviderDriverKind.make("codex"),
+      enabled: true,
+      installed: true,
+      version: null,
+      status: "ready",
+      auth: { status: "authenticated" },
+      checkedAt: "2026-01-01T00:00:00.000Z",
+      models: [{ slug: "codex", name: "Codex model", isCustom: false, capabilities: {} }],
+      slashCommands: [],
+      skills: [],
+    },
+  ]);
+  const root = document.documentElement;
+  using _style = { [Symbol.dispose]: () => delete root.dataset.modelPickerStyle };
+
+  await using screen = await render(
+    <ProviderModelPicker
+      environmentId={null}
+      activeInstanceId={entries[0]!.instanceId}
+      model="codex"
+      lockedProvider={null}
+      instanceEntries={entries}
+      modelOptionsByInstance={new Map(entries.map((entry) => [entry.instanceId, entry.models]))}
+      triggerAriaLabel="Choose model"
+      onInstanceModelChange={() => {}}
+    />,
+  );
+  await screen.getByRole("button", { name: "Choose model" }).click();
+  await expect.element(page.getByRole("option", { name: /Codex model/ })).toBeVisible();
+  const sidebar = document.querySelector<HTMLElement>("[data-model-picker-sidebar]")!;
+
+  expect(getComputedStyle(sidebar).order).toBe("0");
+  root.dataset.modelPickerStyle = "nyx";
+  expect(getComputedStyle(sidebar).order).toBe("-1");
+  delete root.dataset.modelPickerStyle;
+  expect(getComputedStyle(sidebar).order).toBe("0");
+});
