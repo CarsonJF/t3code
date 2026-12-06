@@ -3086,4 +3086,11 @@ code {
       }
     }
   }
+
+  /* Footer toggles (Fast mode) size to their labels; only the effort row
+     splits its width evenly, so bold "Standard" would otherwise clip. */
+  & [class*="bg-input/40"][role]:not([data-model-picker-effort] *) > button {
+    min-width: 0;
+    padding: 0 0.625rem;
+  }
 }
