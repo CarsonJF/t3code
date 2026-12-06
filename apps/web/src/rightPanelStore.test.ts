@@ -59,6 +59,31 @@ describe("rightPanelStore", () => {
     );
   });
 
+  it("opens the Checklist tab on arrival only into an empty panel, until the user closes it", async () => {
+    const store = useRightPanelStore.getState();
+    const panel = () =>
+      selectThreadRightPanelState(useRightPanelStore.getState().byThreadKey, refA);
+    store.openFile(refB, "src/app.ts");
+    store.openChecklistOnArrival(refB);
+    expect(selectActiveRightPanelSurface(useRightPanelStore.getState().byThreadKey, refB)?.id).toBe(
+      "file:src/app.ts",
+    );
+
+    store.openChecklistOnArrival(refA);
+    expect(panel()).toMatchObject({ isOpen: true, activeSurfaceId: "checklist" });
+
+    store.closeSurface(refA, "checklist");
+    expect(panel().checklistDismissed).toBe(true);
+    await reloadRightPanelStore();
+    useRightPanelStore.getState().openChecklistOnArrival(refA);
+    expect(panel().surfaces).toEqual([]);
+
+    // Opening it by hand forgets the close.
+    useRightPanelStore.getState().open(refA, "checklist");
+    expect(panel()).toMatchObject({ activeSurfaceId: "checklist" });
+    expect(panel().checklistDismissed).toBeUndefined();
+  });
+
   it("records single and bulk tab closes, newest first", () => {
     const store = useRightPanelStore.getState();
     const pr = pullRequestSurface({
