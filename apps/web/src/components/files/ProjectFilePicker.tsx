@@ -24,6 +24,9 @@ import { useProjectFilePickerQuery } from "./projectFilesQueryState";
 
 interface ProjectFilePickerProps {
   readonly setOpen: (open: boolean) => void;
+  /** Picks a workspace-relative path instead of opening the file. */
+  readonly onPick?: (path: string) => void;
+  readonly pickLabel?: string;
 }
 
 function HighlightedFuzzyText(props: {
@@ -125,7 +128,8 @@ function OpenProjectFilePicker(props: ProjectFilePickerProps & { target: ActiveP
     ),
     icon: <PierreEntryIcon pathValue={match.path} kind="file" theme={resolvedTheme} />,
     run: async () => {
-      useRightPanelStore.getState().openFile(target.threadRef, match.path);
+      if (props.onPick) props.onPick(match.path);
+      else useRightPanelStore.getState().openFile(target.threadRef, match.path);
     },
   }));
 
@@ -150,15 +154,7 @@ function OpenProjectFilePicker(props: ProjectFilePickerProps & { target: ActiveP
       aria-label={gt`File picker`}
       autoHighlight="always"
       escapeLabel={gt({ context: "button, leaves the file picker" })`Back`}
-      footerActionLabel={isSearchingKeptRows ? undefined : gt`Open file`}
-      footerTrailing={
-        isSearchingKeptRows ? (
-          <span className="flex items-center gap-1.5 text-xs">
-            <Spinner size="xs" tone="muted" />
-            {getPendingMessage(query, messages)}
-          </span>
-        ) : null
-      }
+      footerActionLabel={props.pickLabel ?? gt`Open file`}
       inputProps={{ placeholder: gt`Search files…` }}
       mode="none"
       items={items.map((item) => item.value)}
@@ -198,5 +194,5 @@ export function ProjectFilePicker(props: ProjectFilePickerProps) {
     return <EmptyProjectFilePicker />;
   }
 
-  return <OpenProjectFilePicker setOpen={props.setOpen} target={target} />;
+  return <OpenProjectFilePicker {...props} target={target} />;
 }
