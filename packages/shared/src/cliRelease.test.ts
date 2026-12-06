@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vite-plus/test";
 
+import { compareSemverVersions } from "./semver.ts";
 import {
   cliArchiveTarCommand,
   cliReleaseAssetUrl,
+  cliReleaseChannelOf,
   cliReleaseDownloadBaseUrl,
   newestCliReleaseVersion,
   parseChecksums,
@@ -57,6 +59,25 @@ describe("cliRelease", () => {
     ];
     expect(newestCliReleaseVersion(releases, "nightly")).toBe("1.2.4-nightly.20260913.1");
     expect(newestCliReleaseVersion(releases, "stable")).toBe("1.2.3");
+  });
+
+  it("keeps the fork's per-merge .N rebuilds on nightly, between the upstream nightlies", () => {
+    const ordered = [
+      "0.1.15-nightly.20261206.5825",
+      "0.1.15-nightly.20261206.5825.1",
+      "0.1.15-nightly.20261206.5825.10",
+      "0.1.15-nightly.20261206.5826",
+      "0.1.15-nightly.20261207.5830",
+    ];
+    for (const [index, version] of ordered.entries()) {
+      expect(cliReleaseChannelOf(version)).toBe("nightly");
+      if (index > 0) expect(compareSemverVersions(ordered[index - 1]!, version)).toBe(-1);
+    }
+    const releases = [
+      { tag_name: "v0.1.15-nightly.20261206.5825.1-custom" },
+      { tag_name: "v0.1.15-nightly.20261206.5825-custom" },
+    ];
+    expect(newestCliReleaseVersion(releases, "nightly")).toBe("0.1.15-nightly.20261206.5825.1");
   });
 
   it("downloads CLI archives from the fork's -custom tag, not from a mirror's plain layout", () => {
