@@ -2,6 +2,8 @@ import {
   CommandId,
   OrchestratorMcpFailure,
   type OrchestrationV2AppThread,
+  type ProgressBoardMcpSetInput,
+  type ProgressBoardMcpSetResult,
   type OrchestrationV2Command,
   type ThreadChecklistMcpSetInput,
   type ThreadChecklistMcpSetResult,
@@ -21,6 +23,7 @@ import * as Path from "effect/Path";
 
 import * as ThreadManagementService from "../orchestration-v2/ThreadManagementService.ts";
 import * as ProjectService from "../project/ProjectService.ts";
+import * as ServerSettings from "../serverSettings.ts";
 import { firstLineTitle } from "./firstLineTitle.ts";
 import type { McpInvocationScope } from "./McpInvocationContext.ts";
 import { threadNotFound } from "./threadAccess.ts";
@@ -36,6 +39,10 @@ export class ThreadMetadataMcpService extends Context.Service<
       scope: McpInvocationScope,
       input: ThreadChecklistMcpSetInput,
     ) => Effect.Effect<ThreadChecklistMcpSetResult, OrchestratorMcpFailure>;
+    readonly setProgressBoard: (
+      scope: McpInvocationScope,
+      input: ProgressBoardMcpSetInput,
+    ) => Effect.Effect<ProgressBoardMcpSetResult, OrchestratorMcpFailure>;
   }
 >()("t3/mcp/ThreadMetadataMcpService") {}
 
@@ -126,6 +133,7 @@ const make = Effect.gen(function* () {
   const projects = yield* ProjectService.ProjectService;
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
+  const serverSettings = yield* ServerSettings.ServerSettingsService;
 
   const update = Effect.fn("ThreadMetadataMcpService.update")(function* (
     scope: McpInvocationScope,
@@ -292,7 +300,59 @@ const make = Effect.gen(function* () {
     return { threadId, commandId: setCommandId, checklistPath: input.path };
   });
 
-  return ThreadMetadataMcpService.of({ update, setChecklist });
+  const setProgressBoard = Effect.fn("ThreadMetadataMcpService.setProgressBoard")(function* (
+    scope: McpInvocationScope,
+    input: ProgressBoardMcpSetInput,
+  ) {
+    if (!scope.capabilities.has("orchestration")) {
+      return yield* failure(
+        "capability_denied",
+        "This MCP credential does not grant orchestration capabilities.",
+      );
+    }
+    const environmentId = input.environmentId ?? scope.environmentId;
+    // Another environment's projects are not readable here; its board is checked when shown.
+    if (input.path !== null && environmentId === scope.environmentId) {
+      const project = yield* projects
+        .getById(input.projectId)
+        .pipe(Effect.orElseSucceed(Option.none));
+      if (Option.isNone(project)) {
+        return yield* failure("invalid_request", `Project ${input.projectId} was not found.`);
+      }
+      const root = project.value.workspaceRoot;
+      const info = yield* fileSystem
+        .stat(path.resolve(root, input.path))
+        .pipe(Effect.orElseSucceed(() => null));
+      if (info?.type !== "File") {
+        return yield* failure(
+          "invalid_request",
+          `${input.path} does not exist in ${root}. Pass a path relative to that folder.`,
+        );
+      }
+    }
+    const progressBoard =
+      input.path === null
+        ? null
+        : {
+            environmentId,
+            projectId: input.projectId,
+            path: input.path,
+            ...(input.title === undefined ? {} : { title: input.title }),
+          };
+    yield* serverSettings
+      .updateSettings({ progressBoard })
+      .pipe(
+        Effect.mapError((error) =>
+          failure(
+            "orchestration_error",
+            `Unable to save the progress board: ${errorMessage(error)}`,
+          ),
+        ),
+      );
+    return { progressBoard };
+  });
+
+  return ThreadMetadataMcpService.of({ update, setChecklist, setProgressBoard });
 });
 
 export const layer: Layer.Layer<
@@ -303,4 +363,5 @@ export const layer: Layer.Layer<
   | ProjectService.ProjectService
   | FileSystem.FileSystem
   | Path.Path
+  | ServerSettings.ServerSettingsService
 > = Layer.effect(ThreadMetadataMcpService, make);
