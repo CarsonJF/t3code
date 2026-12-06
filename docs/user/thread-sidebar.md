@@ -89,6 +89,15 @@ The server automatically links open PRs matching an unsettled thread's branch. O
 - **Running dev servers** (web/desktop): The thread details card lists local servers started by the thread's terminals or Claude agent with their ports. Click one to open it in the browser panel, or **Stop** to end it (macOS/Linux only).
 - **Customize thread details**: Right-click the thread details card or open **Settings → Appearance → Thread details** to show/hide rows.
 
+### Checklists (web/desktop)
+
+Attach a Markdown file such as `BUGS.md` to a thread and work through it from the thread details card: right-click the card and choose **Attach checklist…**, or ask the agent to attach it (it uses the `t3_thread_checklist_set` tool). The file needs `## Open`, `## Fixed, please verify` and `## Done` sections with `- [ ]` items; missing sections are added when needed.
+
+- Tick an Open item to move it to Done, or untick a Done item to reopen it. Use ✓ or ✗ on a Fixed item to move it to Done or back to Open. Type in the box under Open and press Enter to add an item.
+- Each click rewrites only that item's lines and keeps the rest of the file, including its line endings, as it was. The card rereads the file every few seconds, so edits from an agent or an editor show up on their own.
+- **Open doc** opens the first link on the file's `Doc:` line in the browser panel, or `DOC.md` next to the checklist when there is no link.
+- Add **Checklist counts** to sidebar rows in **Settings → Appearance → Sidebar thread rows** to see "3 open · 1 verify" on each thread with a checklist.
+
 ## Open a thread beside the one you are in
 
 On web and desktop, subagents, side chats, and [threads on linked machines](./remote-access.md#read-a-linked-machines-threads) open as a tab in the right panel by default so your main thread stays visible.

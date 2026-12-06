@@ -3,6 +3,8 @@ import {
   OrchestratorMcpFailure,
   type OrchestrationV2AppThread,
   type OrchestrationV2Command,
+  type ThreadChecklistMcpSetInput,
+  type ThreadChecklistMcpSetResult,
   type ThreadMetadataMcpAction,
   type ThreadMetadataMcpUpdateInput,
   type ThreadMetadataMcpUpdateResult,
@@ -13,8 +15,12 @@ import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+import * as Option from "effect/Option";
+import * as FileSystem from "effect/FileSystem";
+import * as Path from "effect/Path";
 
 import * as ThreadManagementService from "../orchestration-v2/ThreadManagementService.ts";
+import * as ProjectService from "../project/ProjectService.ts";
 import { firstLineTitle } from "./firstLineTitle.ts";
 import type { McpInvocationScope } from "./McpInvocationContext.ts";
 import { threadNotFound } from "./threadAccess.ts";
@@ -26,6 +32,10 @@ export class ThreadMetadataMcpService extends Context.Service<
       scope: McpInvocationScope,
       input: ThreadMetadataMcpUpdateInput,
     ) => Effect.Effect<ThreadMetadataMcpUpdateResult, OrchestratorMcpFailure>;
+    readonly setChecklist: (
+      scope: McpInvocationScope,
+      input: ThreadChecklistMcpSetInput,
+    ) => Effect.Effect<ThreadChecklistMcpSetResult, OrchestratorMcpFailure>;
   }
 >()("t3/mcp/ThreadMetadataMcpService") {}
 
@@ -113,6 +123,9 @@ function resultFromThread(input: {
 const make = Effect.gen(function* () {
   const random = yield* SecureRandom.SecureRandom;
   const threadManagement = yield* ThreadManagementService.ThreadManagementService;
+  const projects = yield* ProjectService.ProjectService;
+  const fileSystem = yield* FileSystem.FileSystem;
+  const path = yield* Path.Path;
 
   const update = Effect.fn("ThreadMetadataMcpService.update")(function* (
     scope: McpInvocationScope,
@@ -198,11 +211,96 @@ const make = Effect.gen(function* () {
     });
   });
 
-  return ThreadMetadataMcpService.of({ update });
+  const setChecklist = Effect.fn("ThreadMetadataMcpService.setChecklist")(function* (
+    scope: McpInvocationScope,
+    input: ThreadChecklistMcpSetInput,
+  ) {
+    if (!scope.capabilities.has("orchestration")) {
+      return yield* failure(
+        "capability_denied",
+        "This MCP credential does not grant orchestration capabilities.",
+      );
+    }
+    const threadId = input.threadId ?? scope.thread?.threadId;
+    if (threadId === undefined) {
+      return yield* failure(
+        "target_required",
+        "Pass threadId: this MCP client is not running inside a T3 thread.",
+      );
+    }
+    const shell = yield* threadManagement
+      .getThreadShell(threadId)
+      .pipe(Effect.mapError((error) => failure("orchestration_error", errorMessage(error))));
+    if (shell === null || shell.deletedAt !== null) {
+      return yield* threadNotFound(
+        threadManagement,
+        scope,
+        threadId,
+        `Thread ${threadId} was not found.`,
+      );
+    }
+    if (input.path !== null) {
+      const cwd =
+        shell.worktreePath ??
+        Option.getOrUndefined(
+          Option.map(
+            yield* projects.getById(shell.projectId).pipe(Effect.orElseSucceed(Option.none)),
+            (project) => project.workspaceRoot,
+          ),
+        );
+      if (cwd === undefined) {
+        return yield* failure(
+          "invalid_request",
+          `Thread ${threadId} has no workspace folder to read ${input.path} from.`,
+        );
+      }
+      const info = yield* fileSystem
+        .stat(path.resolve(cwd, input.path))
+        .pipe(Effect.orElseSucceed(() => null));
+      if (info?.type !== "File") {
+        return yield* failure(
+          "invalid_request",
+          `${input.path} does not exist in ${cwd}. Pass a path relative to that folder.`,
+        );
+      }
+    }
+    const setCommandId = CommandId.make(
+      [
+        "command",
+        "mcp",
+        stablePart(scope.requestNamespace),
+        "thread-checklist",
+        stablePart(threadId),
+        stablePart(yield* random.uuidV4()),
+      ].join(":"),
+    );
+    yield* threadManagement
+      .dispatch({
+        type: "thread.checklist.set",
+        commandId: setCommandId,
+        threadId,
+        checklistPath: input.path,
+      })
+      .pipe(
+        Effect.mapError((error) =>
+          failure(
+            "orchestration_error",
+            `Unable to set the checklist for thread ${threadId}: ${errorMessage(error)}`,
+          ),
+        ),
+      );
+    return { threadId, commandId: setCommandId, checklistPath: input.path };
+  });
+
+  return ThreadMetadataMcpService.of({ update, setChecklist });
 });
 
 export const layer: Layer.Layer<
   ThreadMetadataMcpService,
   never,
-  SecureRandom.SecureRandom | ThreadManagementService.ThreadManagementService
+  | SecureRandom.SecureRandom
+  | ThreadManagementService.ThreadManagementService
+  | ProjectService.ProjectService
+  | FileSystem.FileSystem
+  | Path.Path
 > = Layer.effect(ThreadMetadataMcpService, make);
