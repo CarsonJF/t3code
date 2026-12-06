@@ -36,6 +36,8 @@ import {
   OrchestratorMcpThreadSendResult,
   OrchestratorMcpThreadWaitInput,
   OrchestratorMcpThreadWaitResult,
+  ProgressBoardMcpSetInput,
+  ProgressBoardMcpSetResult,
   ThreadChecklistMcpSetInput,
   ThreadChecklistMcpSetResult,
   ThreadMetadataMcpUpdateInput,
@@ -308,6 +310,19 @@ const ThreadChecklistSetTool = Tool.make("t3_thread_checklist_set", {
   .annotate(Tool.Destructive, false)
   .annotate(Tool.Idempotent, true);
 
+const ProgressBoardSetTool = Tool.make("t3_progress_board_set", {
+  description:
+    "Pin a project's progress JSON file to the top of the user's sidebar, or remove it with `path:null`. Saved on this environment.",
+  parameters: ProgressBoardMcpSetInput,
+  success: ProgressBoardMcpSetResult,
+  failure: OrchestratorMcpFailure,
+  failureMode: "return",
+  dependencies: threadMetadataDependencies,
+})
+  .annotate(Tool.Title, "Set the sidebar progress board")
+  .annotate(Tool.Destructive, false)
+  .annotate(Tool.Idempotent, true);
+
 const ThreadSendTool = Tool.make("t3_thread_send", {
   description:
     "Send a message to any thread. The target cannot run with broader modes than yours. `mode:'auto'` starts an idle thread, steers a running turn, or queues. `queue`: new turn. `steer`: mid-turn update. `restart`: interrupt and restart. A send to a finished child thread starts a fresh task and returns its `taskId`. In your reply, name it as its `link` verbatim.",
@@ -419,6 +434,7 @@ export const OrchestratorToolkit = Toolkit.make(
   ThreadReadTool,
   ThreadUpdateTool,
   ThreadChecklistSetTool,
+  ProgressBoardSetTool,
   ThreadSendTool,
   ThreadWaitTool,
   ThreadInterruptTool,

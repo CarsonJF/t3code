@@ -39,6 +39,11 @@ const DevicePanel = lazy(() =>
   import("../device/DevicePanel").then((module) => ({ default: module.DevicePanel })),
 );
 const FilePreviewPanel = lazy(() => import("../files/FilePreviewPanel"));
+const ThreadChecklistPanel = lazy(() =>
+  import("../checklist/ThreadChecklistPanel").then((module) => ({
+    default: module.ThreadChecklistPanel,
+  })),
+);
 const TotSettingsPanel = lazy(() =>
   import("../tots/TotSettingsPanel").then((module) => ({ default: module.TotSettingsPanel })),
 );
@@ -238,6 +243,12 @@ export function RightPanelSurfaceContent(props: {
       );
     case "pull-requests":
       return <ThreadPullRequestsPanel threadRef={threadRef} />;
+    case "checklist":
+      return (
+        <Suspense fallback={null}>
+          <ThreadChecklistPanel threadRef={threadRef} visible={visible} />
+        </Suspense>
+      );
     case "tot-settings":
       return (
         <Suspense fallback={null}>

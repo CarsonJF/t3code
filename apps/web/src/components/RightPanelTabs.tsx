@@ -54,6 +54,7 @@ import {
   FileDiff,
   Files,
   Globe2,
+  ListChecksIcon,
   MessagesSquare,
   Plus,
   Settings2Icon,
@@ -179,6 +180,8 @@ export interface RightPanelTabsProps {
   onAddDevice: () => void;
   /** Absent where side chats are not offered. */
   onAddSideChat?: (() => void) | undefined;
+  /** Absent where threads have no checklists, such as the pull request and issue pages. */
+  onAddChecklist?: (() => void) | undefined;
   browserAvailable: boolean;
   terminalAvailable: boolean;
   diffAvailable: boolean;
@@ -186,6 +189,7 @@ export interface RightPanelTabsProps {
   pullRequestAvailable: boolean;
   pullRequestsAvailable: boolean;
   deviceAvailable: boolean;
+  checklistAvailable?: boolean;
   sideChatAvailable?: boolean;
   /** Overrides the default reason while side chats are available but cannot start. */
   sideChatDisabledReason?: string | null;
@@ -215,6 +219,7 @@ const SURFACE_DISABLED_REASONS = {
   pullRequest: msg("This thread's branch has no pull request yet."),
   pullRequests: msg("This thread has no linked items."),
   device: msg("Devices are only available from a thread."),
+  checklist: msg("Attach a checklist to this thread first."),
   sideChat: msg("Side chats start after the first message."),
 } as const;
 
@@ -241,6 +246,7 @@ const SURFACE_UNAVAILABLE_HINTS = {
   pullRequest: msg("No pull request on this branch yet."),
   pullRequests: msg("No linked items available."),
   device: msg("Available from a thread."),
+  checklist: msg("Attach a checklist to this thread first."),
   sideChat: msg("Available after the first message."),
 } as const;
 
@@ -363,6 +369,7 @@ function RightPanelEmptyState(props: {
   onAddDevice: () => void;
   /** Absent where side chats are not offered. */
   onAddSideChat?: (() => void) | undefined;
+  onAddChecklist?: (() => void) | undefined;
   browserAvailable: boolean;
   terminalAvailable: boolean;
   diffAvailable: boolean;
@@ -370,6 +377,7 @@ function RightPanelEmptyState(props: {
   pullRequestAvailable: boolean;
   pullRequestsAvailable: boolean;
   deviceAvailable: boolean;
+  checklistAvailable: boolean;
   sideChatAvailable: boolean;
   sideChatDisabledReason: string | null;
 }) {
@@ -435,6 +443,19 @@ function RightPanelEmptyState(props: {
       disabledReason: messages(SURFACE_UNAVAILABLE_HINTS.device),
       onClick: props.onAddDevice,
     },
+    ...(props.onAddChecklist
+      ? [
+          {
+            label: msg("Checklist"),
+            description: msg("Tick off the thread's attached checklist."),
+            icon: ListChecksIcon,
+            shortcut: "C",
+            available: props.checklistAvailable,
+            disabledReason: messages(SURFACE_UNAVAILABLE_HINTS.checklist),
+            onClick: props.onAddChecklist,
+          },
+        ]
+      : []),
     ...(props.onAddSideChat
       ? [
           {
@@ -652,6 +673,8 @@ function surfaceTitle(
       return linkedThreadTitle(surface, resolve(msg`Thread on ${{ label: surface.label }}`));
     case "tot-settings":
       return resolve(msg("Tot settings"));
+    case "checklist":
+      return resolve(msg("Checklist"));
     case "preview": {
       const snapshot = surface.resourceId ? sessions[surface.resourceId] : null;
       if (!snapshot || snapshot.navStatus._tag === "Idle") return resolve(msg("Browser"));
@@ -750,6 +773,8 @@ function SurfaceIcon({
       return <WorkflowIcon className="size-3 shrink-0" />;
     case "tot-settings":
       return <Settings2Icon className="size-3 shrink-0" />;
+    case "checklist":
+      return <ListChecksIcon className="size-3 shrink-0" />;
     case "device":
       return surface.target?.platform === "ios" ? (
         <AppleIcon className="size-3 shrink-0" />
@@ -1341,6 +1366,18 @@ export function RightPanelTabs({ ref, ...props }: RightPanelTabsProps) {
       disabledReason: messages(SURFACE_DISABLED_REASONS.device),
       onClick: props.onAddDevice,
     },
+    ...(props.onAddChecklist
+      ? [
+          {
+            label: msg("Checklist"),
+            icon: ListChecksIcon,
+            shortcut: "C",
+            available: props.checklistAvailable === true,
+            disabledReason: messages(SURFACE_DISABLED_REASONS.checklist),
+            onClick: props.onAddChecklist,
+          },
+        ]
+      : []),
     ...(props.onAddSideChat
       ? [
           {
@@ -1857,6 +1894,8 @@ export function RightPanelTabs({ ref, ...props }: RightPanelTabsProps) {
             onAddPullRequests={props.onAddPullRequests}
             onAddDevice={props.onAddDevice}
             onAddSideChat={props.onAddSideChat}
+            onAddChecklist={props.onAddChecklist}
+            checklistAvailable={props.checklistAvailable === true}
             browserAvailable={props.browserAvailable}
             terminalAvailable={props.terminalAvailable}
             diffAvailable={props.diffAvailable}

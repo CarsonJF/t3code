@@ -91,12 +91,35 @@ The server automatically links open PRs matching an unsettled thread's branch. O
 
 ### Checklists (web/desktop)
 
-Attach a Markdown file such as `BUGS.md` to a thread and work through it from the thread details card: right-click the card and choose **Attach checklist…**, or ask the agent to attach it (it uses the `t3_thread_checklist_set` tool). The file needs `## Open`, `## Fixed, please verify` and `## Done` sections with `- [ ]` items; missing sections are added when needed.
+Attach a Markdown file such as `BUGS.md` to a thread and work through it in the right panel's **Checklist** tab: right-click the thread details card and choose **Attach checklist…**, or ask the agent to attach it (it uses the `t3_thread_checklist_set` tool). The file needs `## Open`, `## Fixed, please verify` and `## Done` sections with `- [ ]` items; missing sections are added when needed.
 
-- Tick an Open item to move it to Done, or untick a Done item to reopen it. Use ✓ or ✗ on a Fixed item to move it to Done or back to Open. Type in the box under Open and press Enter to add an item.
-- Each click rewrites only that item's lines and keeps the rest of the file, including its line endings, as it was. The card rereads the file every few seconds, so edits from an agent or an editor show up on their own.
-- **Open doc** opens the first link on the file's `Doc:` line in the browser panel, or `DOC.md` next to the checklist when there is no link.
+- Opening a thread with a checklist opens the Checklist tab when the panel has nothing else in it. Close the tab and that thread stops opening it; open it again from **+** in the panel or from the "Checklist · 3 open · 1 verify" line in the thread details card.
+- Tick an Open item to move it to Done, or untick a Done item to reopen it. Use ✓ or ✗ on a Fixed item to move it to Done or back to Open. Type in the box under Open and press Enter or **Add** to add an item.
+- Each click rewrites only that item's lines and keeps the rest of the file, including its line endings, as it was. The tab rereads the file every few seconds, so edits from an agent or an editor show up on their own.
+- **Open doc** opens the first link on the file's `Doc:` line in the browser panel, or `DOC.md` next to the checklist when there is no link. The **⋯** menu in the tab changes or detaches the checklist.
 - Add **Checklist counts** to sidebar rows in **Settings → Appearance → Sidebar thread rows** to see "3 open · 1 verify" on each thread with a checklist.
+
+### Progress board (web/desktop)
+
+Pin a project's progress file to the top of the sidebar, above **Needs you**, to see every video's progress from any thread. Choose the project and the file in **Settings → Appearance → Progress board**, or ask the agent to set it (it uses the `t3_progress_board_set` tool).
+
+The file is a JSON list with one entry per video:
+
+```json
+[
+  {
+    "id": "01",
+    "title": "Everything is reversed",
+    "percent": 40,
+    "stage": "Recording",
+    "threadId": "…"
+  }
+]
+```
+
+- `percent` is 0 to 100. `stage` shows when you hover a row. Entries without a title or percent are skipped.
+- A row with a `threadId` opens that thread and shows its checklist counts. An amber dot means the thread is waiting on you. If the thread is on another machine linked to the board's, add its `environmentId`.
+- The board rereads the file every 10 seconds and when you come back to the window. Click the **Progress** header to fold it.
 
 ## Open a thread beside the one you are in
 
