@@ -30,6 +30,7 @@ import {
   type ThreadGroup,
   type ThreadId,
   type ThreadToolOverrides,
+  type ThreadChecklistPath,
   type ThreadEnvMode,
   type UploadChatAttachment,
   type GuestMessageId,
@@ -181,6 +182,10 @@ export interface SetThreadGroupInput extends ThreadCommandInput {
   readonly group: ThreadGroup | null;
   /** The group the caller saw. A thread that changed group since then rejects the edit. */
   readonly expectedGroup?: ThreadGroup | null;
+}
+
+export interface SetThreadChecklistInput extends ThreadCommandInput {
+  readonly checklistPath: ThreadChecklistPath | null;
 }
 
 interface StartThreadBootstrap {
@@ -855,6 +860,17 @@ export const setThreadGroup = Effect.fn("EnvironmentCommands.setThreadGroup")(fu
     threadId: input.threadId,
     group: input.group,
     ...(input.expectedGroup === undefined ? {} : { expectedGroup: input.expectedGroup }),
+  });
+});
+
+export const setThreadChecklist = Effect.fn("EnvironmentCommands.setThreadChecklist")(function* (
+  input: SetThreadChecklistInput,
+) {
+  return yield* dispatch({
+    type: "thread.checklist.set",
+    commandId: yield* allocateCommandId(input),
+    threadId: input.threadId,
+    checklistPath: input.checklistPath,
   });
 });
 
