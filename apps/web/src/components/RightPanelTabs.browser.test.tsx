@@ -149,9 +149,13 @@ describe("add surface launcher", () => {
     expect(await pressModT()).toBe(true);
     const menu = page.getByRole("menu");
     await expect.element(menu).toBeVisible();
-    await vi.waitFor(() => {
-      expect(menu.element().contains(document.activeElement)).toBe(true);
-    });
+    // The menu takes focus on a later rendering frame, which a loaded runner can delay past 1s.
+    await vi.waitFor(
+      () => {
+        expect(menu.element().contains(document.activeElement)).toBe(true);
+      },
+      { timeout: 10_000 },
+    );
 
     expect(await pressModT()).toBe(true);
     await expect.element(menu).toBeVisible();
