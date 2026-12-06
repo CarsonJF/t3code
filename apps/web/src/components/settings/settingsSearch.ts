@@ -461,6 +461,12 @@ const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [msg("latex tex katex equations formulas markdown")],
   },
   {
+    id: "nyx-model-picker",
+    title: msg("Nyx model picker"),
+    to: "/settings/appearance",
+    searchTerms: [msg("model picker layout effort pill compact theme")],
+  },
+  {
     id: "tot-toasts",
     title: "Tot toasts",
     to: "/settings/appearance",

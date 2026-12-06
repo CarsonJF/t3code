@@ -536,6 +536,9 @@ export function useSettingsRestore(onRestored?: () => void) {
     ...(settings.mathRenderingEnabled !== DEFAULT_UNIFIED_SETTINGS.mathRenderingEnabled
       ? [gt`Render math`]
       : []),
+    ...(settings.nyxModelPickerEnabled !== DEFAULT_UNIFIED_SETTINGS.nyxModelPickerEnabled
+      ? [gt`Nyx model picker`]
+      : []),
     ...(settings.animateTotAvatars !== DEFAULT_UNIFIED_SETTINGS.animateTotAvatars
       ? ["Animate Tot avatars"]
       : []),
@@ -743,6 +746,7 @@ export function useSettingsRestore(onRestored?: () => void) {
       htmlPreviewWidth: DEFAULT_UNIFIED_SETTINGS.htmlPreviewWidth,
       effortDisplay: DEFAULT_UNIFIED_SETTINGS.effortDisplay,
       mathRenderingEnabled: DEFAULT_UNIFIED_SETTINGS.mathRenderingEnabled,
+      nyxModelPickerEnabled: DEFAULT_UNIFIED_SETTINGS.nyxModelPickerEnabled,
       animateTotAvatars: DEFAULT_UNIFIED_SETTINGS.animateTotAvatars,
       totThemeEffects: DEFAULT_UNIFIED_SETTINGS.totThemeEffects,
       totToasts: DEFAULT_UNIFIED_SETTINGS.totToasts,
