@@ -213,6 +213,10 @@ import * as WorkspaceEntries from "../src/workspace/WorkspaceEntries.ts";
 import * as WorkspaceFileSystem from "../src/workspace/WorkspaceFileSystem.ts";
 import * as WorkspaceFolders from "../src/workspace/WorkspaceFolders.ts";
 import * as WorkspacePaths from "../src/workspace/WorkspacePaths.ts";
+import * as NeedsYou from "../src/needsYou/NeedsYou.ts";
+import * as AvatarFigureDesigner from "../src/tots/AvatarFigureDesigner.ts";
+import * as GroupChatService from "../src/tots/GroupChatService.ts";
+import * as TotService from "../src/tots/TotService.ts";
 import * as Ws from "../src/ws.ts";
 import {
   diffWebSocketTransferTotals,
@@ -1281,6 +1285,10 @@ const runModeBenchmark = Effect.fn("wireBench.runModeBenchmark")(function* (
       );
 
       const layerUnusedServices = Layer.mergeAll(
+        Layer.mock(TotService.TotService)({}),
+        Layer.mock(AvatarFigureDesigner.AvatarFigureDesigner)({}),
+        Layer.mock(NeedsYou.NeedsYou)({}),
+        Layer.mock(GroupChatService.GroupChatService)({}),
         Layer.succeed(BuiltInDrivers.SourceControlDrivers, []),
         Layer.mock(DocumentText.DocumentText)({}),
         Layer.mock(ServerSecretStore.ServerSecretStore)({}),
