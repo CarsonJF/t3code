@@ -119,7 +119,8 @@ The file is a JSON list with one entry per video:
 
 - `percent` is 0 to 100. `stage` shows when you hover a row. Entries without a title or percent are skipped.
 - A row with a `threadId` opens that thread. If the thread has a checklist, the row shows how many fixes wait for you to verify (or, when none do, how many items are open); hover for both counts. An amber dot means the thread is waiting on you. If the thread is on another machine linked to the board's, add its `environmentId`.
-- The board rereads the file every 10 seconds and when you come back to the window. Click the **Progress** header to fold it.
+- The board rereads the file every 10 seconds and when you come back to the window, so an agent can keep it current by editing the file with its normal file tools; add, remove or reorder entries freely.
+- Click the board's header to fold it; it stays folded after a reload. To hide it, hover the header and click the eye button, or right-click the header and choose **Hide board**. Show it again with **Show board** in **Settings → Appearance → Progress board**.
 
 ## Open a thread beside the one you are in
 

@@ -37,10 +37,12 @@ vi.mock(import("@tanstack/react-router"), async (original) => ({
   ...(await original()),
   useNavigate: () => navigate,
 }));
+const updateSettings = vi.fn();
 vi.mock(import("../../hooks/useSettings"), async (original) => ({
   ...(await original()),
   usePrimarySettings: ((select: (settings: { progressBoard: ProgressBoardSettings }) => unknown) =>
     select({ progressBoard: board })) as never,
+  useUpdatePrimarySettings: () => updateSettings,
 }));
 vi.mock(import("../../state/environments"), async (original) => ({
   ...(await original()),
@@ -150,4 +152,21 @@ it("marks a row whose thread is waiting on the user", async () => {
   } finally {
     inbox = { machines: [], count: 0 };
   }
+});
+
+it("folds with the header, stays folded after a reload, and hides with one click", async () => {
+  localStorage.removeItem("t3code:sidebar:progress-expanded");
+  {
+    await using screen = await render(<Harness />);
+    await userEvent.click(screen.getByTestId("sidebar-progress-toggle"));
+    expect(screen.container.querySelector("[data-progress-row]")).toBeNull();
+  }
+  {
+    await using screen = await render(<Harness />);
+    await expect.element(screen.getByTestId("sidebar-progress-toggle")).toBeInTheDocument();
+    expect(screen.container.querySelector("[data-progress-row]")).toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: "Hide board" }));
+    expect(updateSettings).toHaveBeenCalledWith({ progressBoard: { ...board, hidden: true } });
+  }
+  localStorage.removeItem("t3code:sidebar:progress-expanded");
 });

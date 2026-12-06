@@ -25363,5 +25363,10 @@
   "898d8c94d8e3ff3f": "Nie można odczytać tablicy",
   "40d0f4fbc9ccadbf": "Na tablicy jeszcze nic nie ma.",
   "e477e79a9a02bdeb": [["verify"], " do sprawdzenia"],
-  "a1d046a5595cda93": [["open"], " otwarte"]
+  "a1d046a5595cda93": [["open"], " otwarte"],
+  "e596dc1afe4e28ae": "Tablica postępu ukryta",
+  "a442f2dcda3dcf43": "Pokaż ją ponownie w Ustawienia → Wygląd.",
+  "aa21182cd18284b7": "Ukryj tablicę",
+  "bdf4c577d3edb81c": "Ukryj tablicę",
+  "df6677fa152cbcb7": "Ustawienia tablicy"
 }

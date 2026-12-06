@@ -23723,5 +23723,10 @@
   "898d8c94d8e3ff3f": "No se puede leer el tablero",
   "40d0f4fbc9ccadbf": "Todavía no hay nada en el tablero.",
   "e477e79a9a02bdeb": [["verify"], " por verificar"],
-  "a1d046a5595cda93": [["open"], " abiertos"]
+  "a1d046a5595cda93": [["open"], " abiertos"],
+  "e596dc1afe4e28ae": "Tablero de progreso oculto",
+  "a442f2dcda3dcf43": "Vuelve a mostrarlo en Ajustes → Apariencia.",
+  "aa21182cd18284b7": "Ocultar tablero",
+  "bdf4c577d3edb81c": "Ocultar tablero",
+  "df6677fa152cbcb7": "Ajustes del tablero"
 }

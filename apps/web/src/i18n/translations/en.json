@@ -23426,5 +23426,10 @@
   "898d8c94d8e3ff3f": "Can't read board",
   "40d0f4fbc9ccadbf": "Nothing on the board yet.",
   "e477e79a9a02bdeb": [["verify"], " to verify"],
-  "a1d046a5595cda93": [["open"], " open"]
+  "a1d046a5595cda93": [["open"], " open"],
+  "e596dc1afe4e28ae": "Progress board hidden",
+  "a442f2dcda3dcf43": "Show it again in Settings → Appearance.",
+  "aa21182cd18284b7": "Hide board",
+  "bdf4c577d3edb81c": "Hide board",
+  "df6677fa152cbcb7": "Board settings"
 }

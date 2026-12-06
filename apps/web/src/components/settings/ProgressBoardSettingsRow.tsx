@@ -53,6 +53,7 @@ export function ProgressBoardSettingsRow() {
   const valid = selected !== undefined && isPath(path) && (title === "" || isTitle(title));
   const changed =
     draft.key !== savedKey || path !== (board?.path ?? "") || title !== (board?.title ?? "");
+  const hidden = board?.hidden === true;
   const save = () => {
     if (!selected || !valid) return;
     updateSettings({
@@ -127,8 +128,8 @@ export function ProgressBoardSettingsRow() {
               <T>Remove board</T>
             </Button>
           ) : null}
-          <Button size="sm" disabled={!available || !valid || !changed} onClick={save}>
-            {board ? <T>Save board</T> : <T>Show board</T>}
+          <Button size="sm" disabled={!available || !valid || !(changed || hidden)} onClick={save}>
+            {board && !hidden ? <T>Save board</T> : <T>Show board</T>}
           </Button>
         </div>
       </div>

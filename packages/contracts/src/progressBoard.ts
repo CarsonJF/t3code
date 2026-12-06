@@ -20,6 +20,8 @@ export const ProgressBoardSettings = Schema.Struct({
   projectId: ProjectId,
   path: ProgressBoardPath,
   title: Schema.optionalKey(ProgressBoardTitle),
+  /** Hidden from the sidebar but kept, so Settings can show it again without retyping. */
+  hidden: Schema.optionalKey(Schema.Boolean),
 });
 export type ProgressBoardSettings = typeof ProgressBoardSettings.Type;
 

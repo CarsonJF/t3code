@@ -8,11 +8,12 @@ import {
 import { useNavigate } from "@tanstack/react-router";
 import { T, useGT } from "gt-react";
 import * as Schema from "effect/Schema";
-import { memo } from "react";
+import { EyeOffIcon, SettingsIcon } from "lucide-react";
+import { memo, useState } from "react";
 
 import { usePollWhileVisible } from "~/hooks/usePollWhileVisible";
 import { useLocalStorage } from "~/hooks/useLocalStorage";
-import { usePrimarySettings } from "~/hooks/useSettings";
+import { usePrimarySettings, useUpdatePrimarySettings } from "~/hooks/useSettings";
 import { linkedThreadRouteParams } from "~/linkedThreadSurface";
 import { parseProgressBoard, type ProgressBoardRow } from "~/lib/progressBoard";
 import { cn } from "~/lib/utils";
@@ -24,8 +25,10 @@ import { buildThreadRouteParams } from "~/threadRoutes";
 import { useChecklistCounts, useThreadChecklistTarget } from "../checklist/useThreadChecklist";
 import { useNeedsYou } from "../needsYou/useNeedsYou";
 import { CollapsibleSectionHeader } from "../ui/collapsible-section-header";
+import { Menu, MenuItem, MenuPopup } from "../ui/menu";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import { useSidebar } from "../ui/sidebar";
+import { toastManager } from "../ui/toast";
 
 const SECTION_EXPANDED_KEY = "t3code:sidebar:progress-expanded";
 const POLL_INTERVAL_MS = 10_000;
@@ -33,7 +36,7 @@ const POLL_INTERVAL_MS = 10_000;
 /** The pinned progress board above Needs you; absent until a board is set in settings. */
 export const SidebarProgressBoard = memo(function SidebarProgressBoard() {
   const board = usePrimarySettings((settings) => settings.progressBoard);
-  if (board === null) return null;
+  if (board === null || board.hidden === true) return null;
   return (
     <ProgressBoardSection
       key={`${board.environmentId}\n${board.projectId}\n${board.path}`}
@@ -46,6 +49,25 @@ function ProgressBoardSection(props: { readonly board: ProgressBoardSettings }) 
   const { board } = props;
   const gt = useGT();
   const [expanded, setExpanded] = useLocalStorage(SECTION_EXPANDED_KEY, true, Schema.Boolean);
+  const updateSettings = useUpdatePrimarySettings();
+  const navigate = useNavigate();
+  const [menuPosition, setMenuPosition] = useState<{ x: number; y: number } | null>(null);
+  const hide = () => {
+    const { hidden: _hidden, ...shown } = board;
+    updateSettings({ progressBoard: { ...shown, hidden: true } });
+    const toastId = toastManager.add({
+      type: "info",
+      title: gt`Progress board hidden`,
+      description: gt`Show it again in Settings → Appearance.`,
+      actionProps: {
+        children: gt`Undo`,
+        onClick: () => {
+          toastManager.close(toastId);
+          updateSettings({ progressBoard: shown });
+        },
+      },
+    });
+  };
   const connectedIds = useConnectedEnvironmentIds();
   const connected = connectedIds.includes(board.environmentId);
   const project = useProject(
@@ -78,16 +100,56 @@ function ProgressBoardSection(props: { readonly board: ProgressBoardSettings }) 
         : (query.error ?? board.path);
   return (
     <div className="mt-1 mb-1 border-border/60 border-b pb-1" data-testid="sidebar-progress">
-      <div className="mx-0.5">
-        <CollapsibleSectionHeader
-          data-testid="sidebar-progress-toggle"
-          tone="emphasized"
-          onClick={() => setExpanded((value) => !value)}
-          expanded={expanded}
-        >
-          {board.title ?? <T>Progress</T>}
-        </CollapsibleSectionHeader>
+      <div className="group/progress-header mx-0.5 flex items-center">
+        <div className="min-w-0 flex-1">
+          <CollapsibleSectionHeader
+            data-testid="sidebar-progress-toggle"
+            tone="emphasized"
+            onClick={() => setExpanded((value) => !value)}
+            onContextMenu={(event) => {
+              event.preventDefault();
+              setMenuPosition({ x: event.clientX, y: event.clientY });
+            }}
+            expanded={expanded}
+          >
+            {board.title ?? <T>Progress</T>}
+          </CollapsibleSectionHeader>
+        </div>
+        <SharedTooltipTrigger
+          side="right"
+          label={gt`Hide board`}
+          render={
+            <button
+              type="button"
+              aria-label={gt`Hide board`}
+              onClick={hide}
+              className="flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-sidebar-muted-foreground opacity-0 hover:bg-accent/60 hover:text-sidebar-foreground focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/70 group-hover/progress-header:opacity-100 pointer-coarse:opacity-100"
+            >
+              <EyeOffIcon aria-hidden className="size-3.5" />
+            </button>
+          }
+        />
       </div>
+      <Menu open={menuPosition !== null} onOpenChange={(open) => !open && setMenuPosition(null)}>
+        <MenuPopup
+          anchor={
+            menuPosition
+              ? { getBoundingClientRect: () => new DOMRect(menuPosition.x, menuPosition.y, 0, 0) }
+              : undefined
+          }
+          align="start"
+          side="bottom"
+        >
+          <MenuItem onClick={hide}>
+            <EyeOffIcon aria-hidden />
+            <T>Hide board</T>
+          </MenuItem>
+          <MenuItem onClick={() => void navigate({ to: "/settings/appearance" })}>
+            <SettingsIcon aria-hidden />
+            <T>Board settings</T>
+          </MenuItem>
+        </MenuPopup>
+      </Menu>
       {expanded ? (
         unreadable ? (
           <SharedTooltipTrigger

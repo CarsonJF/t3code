@@ -23832,5 +23832,10 @@
   "898d8c94d8e3ff3f": "Lecture du tableau impossible",
   "40d0f4fbc9ccadbf": "Rien sur le tableau pour l'instant.",
   "e477e79a9a02bdeb": [["verify"], " à vérifier"],
-  "a1d046a5595cda93": [["open"], " ouverts"]
+  "a1d046a5595cda93": [["open"], " ouverts"],
+  "e596dc1afe4e28ae": "Tableau d'avancement masqué",
+  "a442f2dcda3dcf43": "Réaffichez-le dans Réglages → Apparence.",
+  "aa21182cd18284b7": "Masquer le tableau",
+  "bdf4c577d3edb81c": "Masquer le tableau",
+  "df6677fa152cbcb7": "Réglages du tableau"
 }

@@ -23562,5 +23562,10 @@
   "898d8c94d8e3ff3f": "Kan inte läsa tavlan",
   "40d0f4fbc9ccadbf": "Inget på tavlan ännu.",
   "e477e79a9a02bdeb": [["verify"], " att verifiera"],
-  "a1d046a5595cda93": [["open"], " öppna"]
+  "a1d046a5595cda93": [["open"], " öppna"],
+  "e596dc1afe4e28ae": "Förloppstavlan är dold",
+  "a442f2dcda3dcf43": "Visa den igen i Inställningar → Utseende.",
+  "aa21182cd18284b7": "Dölj tavlan",
+  "bdf4c577d3edb81c": "Dölj tavlan",
+  "df6677fa152cbcb7": "Tavlans inställningar"
 }
