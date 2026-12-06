@@ -99,6 +99,13 @@ function startClientAppearance(): void {
     if (previous?.htmlPreviewWidth !== settings.htmlPreviewWidth) {
       root.dataset.htmlPreviewWidth = settings.htmlPreviewWidth;
     }
+    if (previous?.nyxModelPickerEnabled !== settings.nyxModelPickerEnabled) {
+      if (settings.nyxModelPickerEnabled) {
+        root.dataset.modelPickerStyle = "nyx";
+      } else {
+        delete root.dataset.modelPickerStyle;
+      }
+    }
     if (previous?.appearanceContrast !== settings.appearanceContrast) {
       applyAppearanceContrast(root, settings.appearanceContrast);
     }
