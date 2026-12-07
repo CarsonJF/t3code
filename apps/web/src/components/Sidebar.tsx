@@ -41,6 +41,7 @@ import {
   createInboxReturnTracker,
   inboxActiveOrder,
   isThreadWorking,
+  threadNeedsYou,
 } from "@t3tools/client-runtime/state/thread-inbox";
 import {
   deriveThreadListShelves,
@@ -51,7 +52,11 @@ import {
   THREAD_LIST_SETTLED_INITIAL_COUNT,
   THREAD_LIST_SETTLED_PAGE_COUNT,
 } from "@t3tools/client-runtime/state/thread-list";
-import { activeSortKeys, sortSettledThreads } from "@t3tools/client-runtime/state/thread-sort";
+import {
+  activeSortKeys,
+  sortGroupThreads,
+  sortSettledThreads,
+} from "@t3tools/client-runtime/state/thread-sort";
 import { threadGroups } from "@t3tools/client-runtime/state/thread-groups";
 import {
   filterSearchableThreads,
@@ -207,7 +212,11 @@ import { popOutThread } from "../threadPopoutActions";
 import {
   applySidebarThreadDrop,
   withoutTotThreads,
+  arrangeSidebarThreadGroups,
   groupSidebarThreadsByProject,
+  holdSidebarGroupOrder,
+  sidebarProjectFolderHoldKey,
+  sidebarThreadGroupHoldKey,
   sidebarFolderExpansionKeys,
   buildBulkTitleRegenerationContextMenuItem,
   buildBulkUnpinContextMenuItem,
@@ -517,6 +526,10 @@ function resolveDraggedSettledOrder(
   ]).map(threadShellKey);
 }
 
+// A thread waiting on the user still has an open turn, so it ranks with working threads.
+const isThreadLive = (thread: EnvironmentThreadShell) =>
+  isThreadWorking(thread) || threadNeedsYou(thread);
+
 function routeThreadOnly(
   threads: readonly EnvironmentThreadShell[],
   routeThreadKey: string | null,
@@ -541,6 +554,8 @@ function useSidebarThreads(input: {
   readonly folderGroups: readonly SidebarProjectSnapshot[] | null;
   // Keeps folders with no active threads, so a project the user filtered to or pinned can start one.
   readonly keepEmptyFolders: (group: SidebarProjectSnapshot) => boolean;
+  // Row order per group, frozen while the pointer is over the list so rows do not move under it.
+  readonly heldGroupOrder: ReadonlyMap<string, readonly string[]> | null;
 }) {
   const {
     projectScopeKey,
@@ -554,7 +569,9 @@ function useSidebarThreads(input: {
     departingThreadKey,
     folderGroups,
     keepEmptyFolders: keepEmpty,
+    heldGroupOrder,
   } = input;
+  const groupThreadOrder = useClientSettings((s) => s.sidebarGroupThreadOrder);
   const shelfRouteThreadKey = routeRowThreadKey === departingThreadKey ? null : routeRowThreadKey;
   const tots = useTots();
   const threads = withoutTotThreads(allThreads, tots);
@@ -610,12 +627,21 @@ function useSidebarThreads(input: {
     clockKey: `${snoozeWakeClock}:${inboxReturnsVersion}`,
   });
 
-  const { pinnedThreads, workingThreads, snoozedThreads, settledThreads } = partition;
+  const { pinnedThreads, snoozedThreads, settledThreads } = partition;
   const threadGroupsState = useThreadGroupsStore();
-  const { ungrouped: activeThreads, groups } = splitThreadsByGroup(
-    partition.activeThreads,
-    threadGroupsState,
-  );
+  const {
+    ungrouped: activeThreads,
+    shelfWorking: workingThreads,
+    groups,
+  } = arrangeSidebarThreadGroups({
+    activeThreads: partition.activeThreads,
+    workingThreads: partition.workingThreads,
+    split: (list) => splitThreadsByGroup(list, threadGroupsState),
+    order: groupThreadOrder,
+    isLive: isThreadLive,
+    heldOrder: heldGroupOrder,
+    getKey: threadShellKey,
+  });
   // Empty groups stay as slim, collapsed headers: hiding them also hid their only Edit and Delete.
   const threadGroupSections = groups.map(({ group, threads: groupThreads }) => {
     const expanded = groupThreads.length > 0 && threadGroupsState.collapsed[group.id] !== true;
@@ -664,7 +690,15 @@ function useSidebarThreads(input: {
   const projectFolders =
     folderGroups === null
       ? null
-      : groupSidebarThreadsByProject(folderGroups, activeThreads, keepEmpty).map((folder) => {
+      : groupSidebarThreadsByProject(folderGroups, activeThreads, keepEmpty).map((unsorted) => {
+          const folder = {
+            group: unsorted.group,
+            threads: holdSidebarGroupOrder(
+              sortGroupThreads(unsorted.threads, groupThreadOrder, isThreadLive),
+              heldGroupOrder?.get(sidebarProjectFolderHoldKey(unsorted.group.projectKey)),
+              threadShellKey,
+            ),
+          };
           const collapsed = !resolveProjectExpanded(
             projectExpandedById,
             sidebarFolderExpansionKeys(folder.group),
@@ -703,6 +737,8 @@ function useSidebarThreads(input: {
     [pinnedThreads, "pinned"],
     [partition.activeThreads, "active"],
     [workingThreads, "working"],
+    // Working first keeps working threads in their group, drawn as active rows.
+    [groups.flatMap((group) => group.threads), "active"],
     [snoozedThreads, "snoozed"],
     [settledThreads, "settled"],
   ] as const) {
@@ -711,6 +747,7 @@ function useSidebarThreads(input: {
   return {
     ...partition,
     activeThreads,
+    workingThreads,
     threadGroupSections,
     groupedThreadCount: groups.reduce(
       (sum, { threads: groupThreads }) => sum + groupThreads.length,
@@ -720,7 +757,7 @@ function useSidebarThreads(input: {
     searchableThreads: [
       ...pinnedThreads,
       ...partition.activeThreads,
-      ...workingThreads,
+      ...partition.workingThreads,
       ...snoozedThreads,
       ...settledThreads,
     ],
@@ -1119,6 +1156,11 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
   const manualProjectOrder = useClientSettings(
     (settings) => settings.sidebarProjectSortOrder === "manual",
   );
+  const groupThreadOrder = useClientSettings((settings) => settings.sidebarGroupThreadOrder);
+  const [heldGroupOrder, setHeldGroupOrder] = useState<ReadonlyMap<
+    string,
+    readonly string[]
+  > | null>(null);
   const folderRowsMultiline = useClientSettings((settings) => settings.boringSidebarMultilineRows);
   const groupTintEnabled = useClientSettings((settings) => settings.sidebarThreadGroupTint);
   const storedRowLayout = useClientSettings((settings) => settings.sidebarRowLayout);
@@ -1489,7 +1531,31 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
       : null,
     keepEmptyFolders: (group) =>
       scopedProjectGroups.length > 0 || (group.pinned && !group.archived),
+    heldGroupOrder,
   });
+  // Group rows keep their order while the pointer is over the list, so a thread that stops
+  // working cannot slide another under the cursor. Classic order moves as it always has.
+  const holdGroupOrder = () => {
+    if (groupThreadOrder === "classic") return;
+    setHeldGroupOrder(
+      new Map([
+        ...threadGroupSections.map(
+          (section) =>
+            [
+              sidebarThreadGroupHoldKey(section.group.id),
+              section.threads.map(threadShellKey),
+            ] as const,
+        ),
+        ...(projectFolders ?? []).map(
+          (folder) =>
+            [
+              sidebarProjectFolderHoldKey(folder.group.projectKey),
+              folder.threads.map(threadShellKey),
+            ] as const,
+        ),
+      ]),
+    );
+  };
 
   const setThreadGroups = useSetThreadGroups();
   const { outlines, groupOutlines, groupOutlinesByGroup, toggleGroup, orderedThreadKeys } =
@@ -3924,6 +3990,8 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
               >
                 <ul
                   ref={attachTreeRef}
+                  onPointerEnter={holdGroupOrder}
+                  onPointerLeave={() => setHeldGroupOrder(null)}
                   // Presentation flattens VoiceOver's list interaction boundary while preserving descendant
                   // controls.
                   role="presentation"
