@@ -75,10 +75,13 @@ jobs:
       need_android: ${{ steps.resolve.outputs.need_android }}
       need_linux: ${{ steps.resolve.outputs.need_linux }}
       upstream_tag: ${{ steps.resolve.outputs.upstream_tag }}
+      tag_sha: ${{ steps.rebase.outputs.tag_sha }}
       version: ${{ steps.resolve.outputs.version }}
       release_tag: ${{ steps.resolve.outputs.release_tag }}
       sha: ${{ steps.budget.outputs.sha || steps.rebase.outputs.sha || steps.resolve.outputs.repair_sha }}
       failure: ${{ steps.rebase.outputs.failure || steps.checks.outputs.failure }}
+      # false when nothing was rewritten: the `checks` job then checks `sha` beside the builds.
+      checked: ${{ steps.checks.outcome == 'success' }}
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -86,7 +89,7 @@ jobs:
       # pending successor, and the checkout below picks up everything merged meanwhile.
       - name: Wait for more merges
         if: github.event_name == 'push' && github.ref == 'refs/heads/custom'
-        run: sleep 300
+        run: sleep 60
 
       - id: resolve
         name: Resolve newest upstream nightly
@@ -260,10 +263,12 @@ jobs:
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       # Format, lint, knip, typecheck of affected packages, and tests beside
-      # our changed files, measured against the upstream nightly commit.
+      # our changed files, measured against the upstream nightly commit. A rewritten
+      # custom is checked here, before it is pushed; an unchanged one (a merge) is
+      # already on origin, so the `checks` job checks it while the builds run.
       - id: checks
         name: Focused checks for our commits
-        if: steps.resolve.outputs.mode == 'full'
+        if: steps.resolve.outputs.mode == 'full' && steps.budget.outputs.sha != steps.rebase.outputs.old_tip
         env:
           TAG_SHA: ${{ steps.rebase.outputs.tag_sha }}
           # The full web suite takes 10-15 minutes on a hosted runner, past check:changed's 900s default.
@@ -299,6 +304,60 @@ jobs:
             echo "superseded=true" >> "$GITHUB_OUTPUT"
           fi
           git push --force origin "refs/remotes/upstream/main:refs/heads/main"
+
+  # The focused checks for a run whose `prepare` rewrote nothing (a merge): that commit is
+  # already on origin, so it is checked beside the builds instead of before them.
+  # `publish` needs this job green.
+  checks:
+    name: Check merged commits
+    needs: [prepare]
+    if: needs.prepare.outputs.mode == 'full' && needs.prepare.outputs.checked != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      failure: ${{ steps.checks.outputs.failure }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.prepare.outputs.sha }}
+          fetch-depth: 0
+          sparse-checkout: |
+            /*
+            !/.repos/
+          sparse-checkout-cone-mode: false
+
+      # sparse-checkout makes a blob:none clone; check:changed diffs against the tag.
+      - name: Fetch blobs
+        env:
+          SHA: ${{ needs.prepare.outputs.sha }}
+        run: git fetch --refetch --no-filter --no-tags origin "$SHA"
+
+      - name: Setup Vite+
+        uses: voidzero-dev/setup-vp@250f29ce396baf5e8f24498e17c0dfdebabc26eb # v1
+        with:
+          node-version-file: package.json
+          cache: true
+          run-install: false
+
+      - name: Use the BoopFace read key
+        uses: ./.github/actions/boopface-key
+        with:
+          key: ${{ secrets.BOOPFACE_READ_KEY }}
+
+      - id: checks
+        name: Focused checks for our commits
+        env:
+          TAG_SHA: ${{ needs.prepare.outputs.tag_sha }}
+          CHECK_CHANGED_TIMEOUT: "1500"
+        run: |
+          set -euo pipefail
+          vp install
+          node apps/web/node_modules/playwright/cli.js install --with-deps --only-shell chromium
+          if ! vp run check:changed "$TAG_SHA"; then
+            echo "failure=Focused checks (vp run check:changed) failed at $(git rev-parse HEAD) against ${TAG_SHA}." >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
 
   # The Linux CLI is both the server runtime and the WSL backend in the Windows
   # installer. Building it here (rather than reusing upstream's) puts the custom
@@ -632,6 +691,10 @@ jobs:
     env:
       VERSION: ${{ needs.prepare.outputs.version }}
       APP_VARIANT: preview
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CCACHE_BASEDIR: ${{ github.workspace }}
+      CCACHE_NOHASHDIR: "true"
+      CCACHE_MAXSIZE: 1500M
       MOBILE_VERSION_POLICY: appVersion
       T3CODE_MOBILE_UPDATES_ENABLED: "0"
       EXPO_NO_GIT_STATUS: "1"
@@ -679,6 +742,17 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v5
 
+      - name: Install ccache
+        run: command -v ccache || { sudo apt-get update -qq && sudo apt-get install -y -qq ccache; }
+
+      # A fresh key every run, so the cache follows the native code as it changes.
+      - name: Restore ccache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ env.CCACHE_DIR }}
+          key: ccache-android-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: ccache-android-
+
       - name: Prebuild native project
         working-directory: apps/mobile
         run: |
@@ -694,7 +768,15 @@ jobs:
 
       - name: Build release APK
         working-directory: apps/mobile/android
-        run: ./gradlew app:assembleRelease -PreactNativeArchitectures=arm64-v8a --no-daemon
+        env:
+          # CMake (3.17+) reads these as defaults, so every native module compiles through ccache.
+          CMAKE_C_COMPILER_LAUNCHER: ccache
+          CMAKE_CXX_COMPILER_LAUNCHER: ccache
+        run: |
+          set -euo pipefail
+          ccache --zero-stats
+          ./gradlew app:assembleRelease -PreactNativeArchitectures=arm64-v8a --no-daemon --build-cache
+          ccache --show-stats
 
       # The template signs release builds with the debug key; re-sign with the
       # fork's keystore so every nightly installs over the previous one.
@@ -729,9 +811,13 @@ jobs:
   # next scheduled run (repair mode) until a newer upstream nightly supersedes it.
   publish:
     name: Publish release
-    needs: [prepare, build, build_linux, build_mac, build_android]
+    needs: [prepare, checks, build, build_linux, build_mac, build_android]
+    # A full run publishes only once its commits passed the focused checks, in
+    # `prepare` or in `checks`; repair rebuilds an already checked commit.
     if: >-
       always() && needs.prepare.result == 'success' && needs.prepare.outputs.mode != 'skip' &&
+      (needs.checks.result == 'success' || (needs.checks.result == 'skipped' &&
+      (needs.prepare.outputs.checked == 'true' || needs.prepare.outputs.mode == 'repair'))) &&
       (needs.build.result == 'success' || needs.build_linux.result == 'success' ||
       needs.build_mac.result == 'success' || needs.build_android.result == 'success')
     runs-on: ubuntu-latest
@@ -816,7 +902,8 @@ jobs:
 
   report_failure:
     name: Report failure
-    needs: [prepare, build, build_linux, build_mac, build_android, publish]
+    needs:
+      [prepare, checks, build, build_linux, build_mac, build_android, publish]
     # GitHub cancels a job it never acquired (no runner capacity), which failure() misses.
     if: failure() || contains(needs.*.result, 'cancelled')
     runs-on: ubuntu-latest
@@ -825,9 +912,9 @@ jobs:
       issues: write
     env:
       GH_TOKEN: ${{ github.token }}
-      DETAIL: ${{ needs.prepare.outputs.failure }}
+      DETAIL: ${{ needs.prepare.outputs.failure || needs.checks.outputs.failure }}
       UPSTREAM_TAG: ${{ needs.prepare.outputs.upstream_tag }}
-      RESULTS: "prepare=${{ needs.prepare.result }} windows=${{ needs.build.result }} linux=${{ needs.build_linux.result }} mac=${{ needs.build_mac.result }} android=${{ needs.build_android.result }} publish=${{ needs.publish.result }}"
+      RESULTS: "prepare=${{ needs.prepare.result }} checks=${{ needs.checks.result }} windows=${{ needs.build.result }} linux=${{ needs.build_linux.result }} mac=${{ needs.build_mac.result }} android=${{ needs.build_android.result }} publish=${{ needs.publish.result }}"
     steps:
       - name: Open or update the failure issue
         run: |
@@ -837,7 +924,7 @@ jobs:
             "Custom nightly for upstream \`${UPSTREAM_TAG:-unknown}\` failed: ${run_url}" \
             "Jobs: ${RESULTS}" \
             "${DETAIL:-See the run log for details.}" \
-            "If prepare failed, nothing was published and \`custom\` was not pushed. If only some builds failed, the others were published and the next scheduled run retries the missing platforms. See CUSTOM.md for how to resolve.")"
+            "If prepare or checks failed, nothing was published (a failed prepare also did not push \`custom\`). If only some builds failed, the others were published and the next scheduled run retries the missing platforms. See CUSTOM.md for how to resolve.")"
           n="$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search 'in:title "custom-nightly failed"' --json number -q '.[0].number')"
           if [[ -n "$n" ]]; then
             gh issue comment "$n" -R "$GITHUB_REPOSITORY" --body "$body"
