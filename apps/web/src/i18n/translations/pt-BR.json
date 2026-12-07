@@ -23926,5 +23926,11 @@
   "bdf4c577d3edb81c": "Ocultar quadro",
   "c577810f126f6e83": [["title"], ", ", ["percent"], "%, aguardando você"],
   "aee44650eba69fc2": "Opções do checklist",
-  "79d235ce98248830": [["title"], ", ", ["percent"], "%"]
+  "79d235ce98248830": [["title"], ", ", ["percent"], "%"],
+  "a6542cfaadc3eacb": "Redefinir a ordem das threads em grupos",
+  "fe9d2d7a6eb1b1dc": "Ativos primeiro",
+  "4c6e7a59c2d10a34": "Ordem das threads em grupos",
+  "1af95f8f3c593f05": "Ordem das threads em grupos de threads e pastas de projeto. “Ativos primeiro” leva ao topo as threads trabalhando e as que esperam por você. Grupos ordenados ficam parados sob o ponteiro.",
+  "83cbb60cf92de992": "Clássica",
+  "b43cc9c23540f9a5": "ordenar threads grupos pastas ativos primeiro atualizados recentemente clássica"
 }

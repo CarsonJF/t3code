@@ -24029,5 +24029,11 @@
   "bdf4c577d3edb81c": "Masquer le tableau",
   "c577810f126f6e83": [["title"], ", ", ["percent"], " %, vous attend"],
   "aee44650eba69fc2": "Options de la checklist",
-  "79d235ce98248830": [["title"], ", ", ["percent"], " %"]
+  "79d235ce98248830": [["title"], ", ", ["percent"], " %"],
+  "a6542cfaadc3eacb": "Réinitialiser l’ordre des fils dans les groupes",
+  "fe9d2d7a6eb1b1dc": "Actifs d’abord",
+  "4c6e7a59c2d10a34": "Ordre des fils dans les groupes",
+  "1af95f8f3c593f05": "Ordre des fils dans les groupes de fils et les dossiers de projet. « Actifs d’abord » remonte les fils en cours et ceux qui t’attendent. Les groupes triés restent immobiles sous le pointeur.",
+  "83cbb60cf92de992": "Classique",
+  "b43cc9c23540f9a5": "trier fils groupes dossiers actifs d’abord récemment mis à jour classique"
 }
