@@ -28,7 +28,9 @@ servers to the custom release too.
    old tag cannot publish an updater that still points at upstream.
 2. Rebases our commits onto that tag (`git rebase --onto <tag> <old base>`), runs
    `vp run check:changed <tag>` (format, lint, knip, affected typecheck, tests beside our
-   changes), then pushes `custom` with `--force-with-lease` and mirrors `main`.
+   changes), then pushes `custom` with `--force-with-lease` and mirrors `main`. When the
+   rebase changes nothing (a merge on the current tag), the commit is already on `custom`, so
+   the same checks run in their own job beside the builds instead of before them.
 3. Builds four platforms in parallel, independently, all with the release's version number
    and the T3 Connect repo variables (`T3CODE_CLERK_*`, `T3CODE_RELAY_URL`):
    - Windows: NSIS installer on `windows-latest`, update feed pointed at this fork
@@ -43,14 +45,14 @@ servers to the custom release too.
      as `t3-<version>-linux-x64.tar.gz` with a `SHA256SUMS` asset. This is the server
      runtime and the WSL backend, so it carries the custom server commits; its updater is
      baked to read this fork's releases.
-4. Publishes a prerelease with whatever built. A platform that failed is retried by the next
+4. Publishes a prerelease with whatever built, only once the checks passed. A platform that failed is retried by the next
    scheduled run until a newer upstream nightly replaces the release. The release's CLI
    archive and `SHA256SUMS` are what `t3 update` and the clients' "Update everything" action
    download, and the baked release repository is this fork.
 
 ## Shipping merges
 
-A merge to `custom` starts a run that waits 5 minutes (so merges that land together build
+A merge to `custom` starts a run that waits 1 minute (so merges that land together build
 once; a newer push replaces a run still queued), then ships `custom` as
 `<upstream version>.<N>`, release tag `v<upstream version>.<N>-custom`: for example
 `0.1.15-nightly.20261206.5825.1`, then `.2`. Semver orders that above the plain upstream
@@ -61,8 +63,9 @@ updaters offer it; every parser of nightly versions accepts the optional `.N`
 nightly starts again without a suffix. The Android `versionCode` is
 `(YYMMDD * 100 + run) * 10 + N`, with `N` capped at 9.
 
-The run is a full one (rebase onto the same tag, which changes nothing, checks, build,
-publish), roughly 35 to 45 minutes after the merge. If `custom` is already at the newest
+The run is a full one (rebase onto the same tag, which changes nothing, then checks beside
+the builds, publish), roughly 20 to 30 minutes after the merge; Android is the slowest
+build, and its native compiles and Gradle tasks are cached between runs. If `custom` is already at the newest
 release's commit, the run stops in seconds. The pipeline's own pushes to `custom` (rebase and
 budget commits, committed by `github-actions[bot]`) do not start a run. If a merge lands while
 a run is rebasing onto a new upstream tag, that run publishes nothing and the merge's run
