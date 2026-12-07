@@ -172,9 +172,9 @@ export function sortThreads<T extends { readonly id: string } & ThreadSortInput>
  * sort by latest activity, and "working_first" lifts live threads above the rest.
  */
 export function sortGroupThreads<
-  T extends Pick<
+  T extends { readonly id: string; readonly environmentId: string } & Pick<
     EnvironmentThreadShell,
-    "id" | "environmentId" | "latestUserMessageAt" | "latestRun" | "updatedAt"
+    "latestUserMessageAt" | "latestRun" | "updatedAt"
   >,
 >(threads: readonly T[], order: SidebarGroupThreadOrder, isLive: (thread: T) => boolean): T[] {
   if (order === "classic" || threads.length < 2) return [...threads];
