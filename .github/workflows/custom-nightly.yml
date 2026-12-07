@@ -902,8 +902,7 @@ jobs:
 
   report_failure:
     name: Report failure
-    needs:
-      [prepare, checks, build, build_linux, build_mac, build_android, publish]
+    needs: [prepare, checks, build, build_linux, build_mac, build_android, publish]
     # GitHub cancels a job it never acquired (no runner capacity), which failure() misses.
     if: failure() || contains(needs.*.result, 'cancelled')
     runs-on: ubuntu-latest
