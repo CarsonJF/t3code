@@ -52,7 +52,7 @@ import { serverEnvironment } from "../../state/server";
 import { readEnvironmentScope } from "../../state/session";
 import { useTotHosts, useTots } from "../../state/tots";
 import { useAtomCommand } from "../../state/use-atom-command";
-import { ScheduledRelativeLabel } from "../settings/ScheduledTasksSettings";
+import { ScheduledRelativeLabel } from "../settings/ScheduledRelativeLabel";
 import { scheduleLabel } from "../settings/scheduledTasksSettings.logic";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
