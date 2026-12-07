@@ -15,7 +15,7 @@ import {
   PlusIcon,
   XIcon,
 } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 
 import { useOpenLink } from "../../browser/useOpenLink";
 import { usePollWhileVisible } from "../../hooks/usePollWhileVisible";
@@ -131,7 +131,9 @@ function ChecklistFile(props: {
   const openLink = useOpenLink(props.threadRef);
   const [doneOpen, setDoneOpen] = useState(false);
   const [draft, setDraft] = useState("");
-  const [busy, setBusy] = useState(false);
+  const [pending, setPending] = useState(0);
+  const queue = useRef<Promise<unknown>>(Promise.resolve());
+  const draftInput = useRef<HTMLInputElement>(null);
   const [notice, setNotice] = useState<string | null>(null);
   // Hand edits and agents change the file at any time, so it is read again while this tab shows.
   usePollWhileVisible(query.refresh, POLL_INTERVAL_MS, props.visible);
@@ -194,18 +196,25 @@ function ChecklistFile(props: {
     return true;
   };
 
+  // Changes run one at a time in the order made, so items added while a write is in flight land.
   const apply = (change: ChecklistChange) => {
-    if (busy || !canWrite) return Promise.resolve(false);
-    setBusy(true);
+    if (!canWrite) return Promise.resolve(false);
+    setPending((count) => count + 1);
     setNotice(null);
-    return applyNow(change).finally(() => setBusy(false));
+    const run = queue.current
+      .then(() => applyNow(change))
+      .finally(() => setPending((count) => count - 1));
+    queue.current = run.catch(() => undefined);
+    return run;
   };
 
   const addDraft = () => {
+    draftInput.current?.focus();
     const text = draft;
     if (text.trim() === "") return;
+    setDraft("");
     void apply({ kind: "add", text }).then((added) => {
-      if (added) setDraft((current) => (current === text ? "" : current));
+      if (!added) setDraft((current) => (current === "" ? text : current));
     });
   };
 
@@ -219,6 +228,7 @@ function ChecklistFile(props: {
     useRightPanelStore.getState().openFile(props.threadRef, docFallback);
   };
 
+  const busy = pending > 0;
   const disabled = busy || !canWrite;
 
   return (
@@ -358,8 +368,8 @@ function ChecklistFile(props: {
             {canWrite ? (
               <li className="flex items-center gap-2 px-2 pt-1.5">
                 <Input
+                  ref={draftInput}
                   value={draft}
-                  disabled={busy}
                   placeholder={gt`Add an item…`}
                   aria-label={gt`Add a checklist item`}
                   onChange={(event) => setDraft(event.currentTarget.value)}
@@ -369,7 +379,7 @@ function ChecklistFile(props: {
                     addDraft();
                   }}
                 />
-                <Button variant="outline" disabled={busy || draft.trim() === ""} onClick={addDraft}>
+                <Button variant="outline" disabled={draft.trim() === ""} onClick={addDraft}>
                   <PlusIcon />
                   <T>Add</T>
                 </Button>
