@@ -33,7 +33,9 @@ import {
   resolveCollapsedGroupStatuses,
   withoutRemovedCheckout,
   withoutTotThreads,
+  arrangeSidebarThreadGroups,
 } from "./Sidebar.logic";
+import { partitionThreadList } from "@t3tools/client-runtime/state/thread-list";
 import { scopeThreadRef, scopedThreadKey } from "@t3tools/client-runtime/environment";
 import {
   activeThreadSortKey,
@@ -898,5 +900,82 @@ describe("withoutTotThreads", () => {
     expect(withoutTotThreads([room, other], [])).toEqual([other]);
     const untouched = [former, other];
     expect(withoutTotThreads(untouched, [])).toBe(untouched);
+  });
+});
+
+describe("arrangeSidebarThreadGroups", () => {
+  const at = (minute: number) => `2026-03-09T10:${String(minute).padStart(2, "0")}:00.000Z`;
+  const shell = (id: string, minute: number, groupId: string | null) => ({
+    ...presentThreadShell(
+      localEnvironmentId,
+      makeThreadFixture({ id: ThreadId.make(id), environmentId: localEnvironmentId }).source,
+    ),
+    latestUserMessageAt: at(minute),
+    groupId,
+  });
+  type Shell = ReturnType<typeof shell>;
+  const group = { id: "group-a" };
+  const split = (threads: readonly Shell[]) => ({
+    ungrouped: threads.filter((thread) => thread.groupId === null),
+    groups: [{ group, threads: threads.filter((thread) => thread.groupId === group.id) }],
+  });
+  const ids = (threads: readonly Shell[]) => threads.map((thread) => thread.id);
+  const idleOld = shell("idle-old", 1, "group-a");
+  const idleNew = shell("idle-new", 9, "group-a");
+  const workingInGroup = shell("working-in-group", 5, "group-a");
+  const workingLoose = shell("working-loose", 6, null);
+  const arrange = (
+    order: "working_first" | "updated_at" | "classic",
+    heldOrder: ReadonlyMap<string, readonly string[]> | null = null,
+  ) =>
+    arrangeSidebarThreadGroups({
+      activeThreads: [idleOld, idleNew],
+      workingThreads: [workingLoose, workingInGroup],
+      split,
+      order,
+      isLive: (thread) => thread.id.startsWith("working"),
+      heldOrder,
+      getKey: (thread) => thread.id,
+    });
+
+  it("keeps a group's working thread in the group, on top, under working first", () => {
+    const arranged = arrange("working_first");
+    expect(ids(arranged.groups[0]!.threads)).toEqual(["working-in-group", "idle-new", "idle-old"]);
+    expect(ids(arranged.shelfWorking)).toEqual(["working-loose"]);
+  });
+
+  it("leaves working threads on the Working shelf otherwise", () => {
+    for (const order of ["updated_at", "classic"] as const) {
+      const arranged = arrange(order);
+      expect(ids(arranged.shelfWorking)).toEqual(["working-loose", "working-in-group"]);
+    }
+    expect(ids(arrange("updated_at").groups[0]!.threads)).toEqual(["idle-new", "idle-old"]);
+    expect(ids(arrange("classic").groups[0]!.threads)).toEqual(["idle-old", "idle-new"]);
+  });
+
+  it("holds the order it had when the pointer arrived, adding new rows last", () => {
+    const arranged = arrange("working_first", new Map([["thread-group:group-a", ["idle-old"]]]));
+    expect(ids(arranged.groups[0]!.threads)).toEqual(["idle-old", "working-in-group", "idle-new"]);
+  });
+
+  it("never pulls a pinned thread into its group", () => {
+    const pinnedWorking = { ...shell("pinned-working", 8, "group-a"), pinnedAt: at(0) };
+    const partition = partitionThreadList({
+      threads: [idleOld, pinnedWorking, workingInGroup],
+      now: at(30),
+      workingShelfEnabled: true,
+      isWorking: (thread) => thread.id.includes("working"),
+    });
+    const arranged = arrangeSidebarThreadGroups({
+      activeThreads: partition.activeThreads,
+      workingThreads: partition.workingThreads,
+      split,
+      order: "working_first",
+      isLive: (thread) => thread.id.includes("working"),
+      heldOrder: null,
+      getKey: (thread) => thread.id,
+    });
+    expect(ids(partition.pinnedThreads)).toEqual(["pinned-working"]);
+    expect(ids(arranged.groups[0]!.threads)).toEqual(["working-in-group", "idle-old"]);
   });
 });

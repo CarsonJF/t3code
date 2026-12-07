@@ -23838,5 +23838,11 @@
   "a442f2dcda3dcf43": "Réaffichez-le dans Réglages → Apparence.",
   "aa21182cd18284b7": "Masquer le tableau",
   "bdf4c577d3edb81c": "Masquer le tableau",
-  "df6677fa152cbcb7": "Réglages du tableau"
+  "df6677fa152cbcb7": "Réglages du tableau",
+  "fe9d2d7a6eb1b1dc": "Actifs d’abord",
+  "83cbb60cf92de992": "Classique",
+  "4c6e7a59c2d10a34": "Ordre des fils dans les groupes",
+  "a6542cfaadc3eacb": "Réinitialiser l’ordre des fils dans les groupes",
+  "1af95f8f3c593f05": "Ordre des fils dans les groupes de fils et les dossiers de projet. « Actifs d’abord » remonte les fils en cours et ceux qui t’attendent. Les groupes triés restent immobiles sous le pointeur.",
+  "b43cc9c23540f9a5": "trier fils groupes dossiers actifs d’abord récemment mis à jour classique"
 }

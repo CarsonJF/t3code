@@ -32,7 +32,11 @@ import {
   type Tot,
 } from "@t3tools/contracts";
 import { isGroupChatThreadId } from "@t3tools/contracts";
-import type { SidebarProjectSortOrder, SidebarThreadSortOrder } from "@t3tools/contracts/settings";
+import type {
+  SidebarGroupThreadOrder,
+  SidebarProjectSortOrder,
+  SidebarThreadSortOrder,
+} from "@t3tools/contracts/settings";
 import type { AsyncResult } from "effect/reactivity";
 import {
   effectiveSnoozed,
@@ -43,6 +47,7 @@ import {
   activeOrderKeyAt,
   getThreadSortTimestamp,
   planPinnedReorder,
+  sortGroupThreads,
   sortThreads,
   toSortableTimestamp,
   type ThreadSortInput,
@@ -832,6 +837,63 @@ export function orderItemsByPreferredIds<TItem, TId>(input: {
   const remaining = items.filter((_, index) => !emittedIndexes.has(index));
   return [...ordered, ...remaining];
 }
+
+/** Keeps rows in the order they had when the pointer arrived; rows added since go last. */
+export function holdSidebarGroupOrder<T>(
+  threads: readonly T[],
+  heldKeys: readonly string[] | undefined,
+  getKey: (thread: T) => string,
+): T[] {
+  return heldKeys === undefined
+    ? [...threads]
+    : orderItemsByPreferredIds({ items: threads, preferredIds: heldKeys, getId: getKey });
+}
+
+/**
+ * Splits the active list into thread groups and orders each group. With "working_first", a
+ * grouped thread stays in its group while it works, above the rest; the Working section keeps
+ * only ungrouped working threads. Pinned, snoozed and settled threads never reach a group.
+ */
+export function arrangeSidebarThreadGroups<
+  T extends Parameters<typeof sortGroupThreads>[0][number],
+  G extends { readonly id: string },
+>(input: {
+  readonly activeThreads: readonly T[];
+  readonly workingThreads: readonly T[];
+  readonly split: (threads: readonly T[]) => {
+    readonly ungrouped: T[];
+    readonly groups: ReadonlyArray<{ readonly group: G; readonly threads: T[] }>;
+  };
+  readonly order: SidebarGroupThreadOrder;
+  readonly isLive: (thread: T) => boolean;
+  readonly heldOrder: ReadonlyMap<string, readonly string[]> | null;
+  readonly getKey: (thread: T) => string;
+}) {
+  const { order, isLive, heldOrder, getKey } = input;
+  const active = input.split(input.activeThreads);
+  const working =
+    order === "working_first" && input.workingThreads.length > 0
+      ? input.split(input.workingThreads)
+      : null;
+  const workingByGroup = new Map(
+    working?.groups.map(({ group, threads }) => [group.id, threads] as const) ?? [],
+  );
+  return {
+    ungrouped: active.ungrouped,
+    shelfWorking: working === null ? input.workingThreads : working.ungrouped,
+    groups: active.groups.map(({ group, threads }) => ({
+      group,
+      threads: holdSidebarGroupOrder(
+        sortGroupThreads([...(workingByGroup.get(group.id) ?? []), ...threads], order, isLive),
+        heldOrder?.get(sidebarThreadGroupHoldKey(group.id)),
+        getKey,
+      ),
+    })),
+  };
+}
+
+export const sidebarThreadGroupHoldKey = (groupId: string) => `thread-group:${groupId}`;
+export const sidebarProjectFolderHoldKey = (projectKey: string) => `project-folder:${projectKey}`;
 
 export function resolveAdjacentThreadId<T>(input: {
   threadIds: readonly T[];

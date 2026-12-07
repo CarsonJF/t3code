@@ -23797,5 +23797,11 @@
   "a442f2dcda3dcf43": "In Einstellungen → Darstellung wieder einblenden.",
   "aa21182cd18284b7": "Übersicht ausblenden",
   "bdf4c577d3edb81c": "Übersicht ausblenden",
-  "df6677fa152cbcb7": "Einstellungen der Übersicht"
+  "df6677fa152cbcb7": "Einstellungen der Übersicht",
+  "fe9d2d7a6eb1b1dc": "Aktive zuerst",
+  "83cbb60cf92de992": "Klassisch",
+  "4c6e7a59c2d10a34": "Thread-Reihenfolge in Gruppen",
+  "a6542cfaadc3eacb": "Thread-Reihenfolge in Gruppen auf Standard zurücksetzen",
+  "1af95f8f3c593f05": "Reihenfolge der Threads in Thread-Gruppen und Projektordnern. „Aktive zuerst“ hebt arbeitende Threads und Threads, die auf dich warten, nach oben. Sortierte Gruppen bleiben unter dem Zeiger still.",
+  "b43cc9c23540f9a5": "sortieren threads gruppen ordner aktive zuerst zuletzt aktualisiert klassisch"
 }
