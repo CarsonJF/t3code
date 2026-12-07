@@ -8,6 +8,7 @@ import {
   planPinnedReorder,
   resolveSettledThreadTimestamp,
   sortActiveThreadsByOrderKey,
+  sortGroupThreads,
   sortSettledThreads,
   sortThreads,
   type SettledThreadTimestampInput,
@@ -198,5 +199,78 @@ describe("sortActiveThreadsByOrderKey", () => {
         (thread) => thread.id,
       ),
     ).toEqual(["brand-new", "newer", "arranged", "older", "saved"]);
+  });
+});
+
+describe("sortGroupThreads", () => {
+  const groupThread = (id: string, activityAt: string, environmentId = "env-a") => ({
+    id,
+    environmentId,
+    latestUserMessageAt: activityAt,
+    latestRun: null,
+    updatedAt: "2026-03-09T09:00:00.000Z",
+  });
+  const ids = (threads: ReadonlyArray<{ readonly id: string }>) => threads.map(({ id }) => id);
+  const threads = [
+    groupThread("idle-new", "2026-03-09T10:30:00.000Z"),
+    groupThread("working-old", "2026-03-09T10:00:00.000Z"),
+    groupThread("idle-old", "2026-03-09T10:10:00.000Z"),
+    groupThread("working-new", "2026-03-09T10:20:00.000Z"),
+  ];
+  const isLive = (thread: { readonly id: string }) => thread.id.startsWith("working");
+
+  it("puts live threads above idle ones, each newest first", () => {
+    expect(ids(sortGroupThreads(threads, "working_first", isLive))).toEqual([
+      "working-new",
+      "working-old",
+      "idle-new",
+      "idle-old",
+    ]);
+  });
+
+  it("orders by latest activity alone when recently updated", () => {
+    expect(ids(sortGroupThreads(threads, "updated_at", isLive))).toEqual([
+      "idle-new",
+      "working-new",
+      "idle-old",
+      "working-old",
+    ]);
+  });
+
+  it("counts a finished run as activity", () => {
+    const finished = {
+      ...groupThread("finished", "2026-03-09T09:00:00.000Z"),
+      latestRun: {
+        runId: RunId.make("run-1"),
+        status: "completed" as const,
+        assistantMessageId: null,
+        requestedAt: "2026-03-09T09:00:00.000Z",
+        startedAt: "2026-03-09T09:00:00.000Z",
+        completedAt: "2026-03-09T11:00:00.000Z",
+      },
+    };
+    expect(ids(sortGroupThreads([...threads, finished], "updated_at", isLive))[0]).toBe("finished");
+  });
+
+  it("breaks ties by id, then environment, whatever the input order", () => {
+    const at = "2026-03-09T10:00:00.000Z";
+    const tied = [groupThread("b", at), groupThread("a", at, "env-b"), groupThread("a", at)];
+    const expected = [
+      ["a", "env-a"],
+      ["a", "env-b"],
+      ["b", "env-a"],
+    ];
+    for (const input of [tied, [...tied].reverse()]) {
+      expect(
+        sortGroupThreads(input, "working_first", () => false).map((thread) => [
+          thread.id,
+          thread.environmentId,
+        ]),
+      ).toEqual(expected);
+    }
+  });
+
+  it("keeps the incoming order in classic", () => {
+    expect(ids(sortGroupThreads(threads, "classic", isLive))).toEqual(ids(threads));
   });
 });
