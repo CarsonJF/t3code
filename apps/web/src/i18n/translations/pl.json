@@ -25554,5 +25554,11 @@
   "bdf4c577d3edb81c": "Ukryj tablicę",
   "c577810f126f6e83": [["title"], ", ", ["percent"], "%, czeka na Ciebie"],
   "aee44650eba69fc2": "Opcje listy kontrolnej",
-  "79d235ce98248830": [["title"], ", ", ["percent"], "%"]
+  "79d235ce98248830": [["title"], ", ", ["percent"], "%"],
+  "a6542cfaadc3eacb": "Przywróć domyślną kolejność wątków w grupach",
+  "fe9d2d7a6eb1b1dc": "Najpierw pracujące",
+  "4c6e7a59c2d10a34": "Kolejność wątków w grupach",
+  "1af95f8f3c593f05": "Kolejność wątków w grupach wątków i folderach projektów. „Najpierw pracujące” przenosi na górę wątki, które pracują lub czekają na ciebie. Posortowane grupy nie ruszają się pod wskaźnikiem.",
+  "83cbb60cf92de992": "Klasyczna",
+  "b43cc9c23540f9a5": "sortuj wątki grupy foldery najpierw pracujące ostatnio zaktualizowane klasyczna"
 }

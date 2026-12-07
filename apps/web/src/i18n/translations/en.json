@@ -23609,5 +23609,11 @@
   "bdf4c577d3edb81c": "Hide board",
   "c577810f126f6e83": [["title"], ", ", ["percent"], "%, waiting on you"],
   "aee44650eba69fc2": "Checklist options",
-  "79d235ce98248830": [["title"], ", ", ["percent"], "%"]
+  "79d235ce98248830": [["title"], ", ", ["percent"], "%"],
+  "a6542cfaadc3eacb": "Reset thread order in groups to default",
+  "fe9d2d7a6eb1b1dc": "Working first",
+  "4c6e7a59c2d10a34": "Thread order in groups",
+  "1af95f8f3c593f05": "Order of threads in thread groups and project folders. Working first lifts working threads, and threads waiting on you, to the top. Sorted groups hold still under the pointer.",
+  "83cbb60cf92de992": "Classic",
+  "b43cc9c23540f9a5": "sort threads groups folders working first recently updated classic"
 }

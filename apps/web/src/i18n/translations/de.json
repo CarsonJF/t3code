@@ -23984,5 +23984,11 @@
   "bdf4c577d3edb81c": "Übersicht ausblenden",
   "c577810f126f6e83": [["title"], ", ", ["percent"], " %, wartet auf dich"],
   "aee44650eba69fc2": "Checklisten-Optionen",
-  "79d235ce98248830": [["title"], ", ", ["percent"], " %"]
+  "79d235ce98248830": [["title"], ", ", ["percent"], " %"],
+  "a6542cfaadc3eacb": "Thread-Reihenfolge in Gruppen auf Standard zurücksetzen",
+  "fe9d2d7a6eb1b1dc": "Aktive zuerst",
+  "4c6e7a59c2d10a34": "Thread-Reihenfolge in Gruppen",
+  "1af95f8f3c593f05": "Reihenfolge der Threads in Thread-Gruppen und Projektordnern. „Aktive zuerst“ hebt arbeitende Threads und Threads, die auf dich warten, nach oben. Sortierte Gruppen bleiben unter dem Zeiger still.",
+  "83cbb60cf92de992": "Klassisch",
+  "b43cc9c23540f9a5": "sortieren threads gruppen ordner aktive zuerst zuletzt aktualisiert klassisch"
 }
