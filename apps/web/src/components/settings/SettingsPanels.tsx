@@ -25,6 +25,7 @@ import {
   MIN_SIDEBAR_AUTO_SETTLE_AFTER_DAYS,
   type ResponseStreamingMode,
   type QuitConfirmationMode,
+  SidebarGroupThreadOrder,
   SidebarProjectSortOrder,
   ScreenReaderAnnouncements,
   ToolCallVisibility,
@@ -160,6 +161,12 @@ const SIDEBAR_PROJECT_SORT_ORDER_LABELS: Record<SidebarProjectSortOrder, string>
   manual: msg("Manual"),
 };
 const isSidebarProjectSortOrder = Schema.is(SidebarProjectSortOrder);
+const SIDEBAR_GROUP_THREAD_ORDER_LABELS: Record<SidebarGroupThreadOrder, string> = {
+  working_first: msg("Working first"),
+  updated_at: msg("Recently updated"),
+  classic: msg("Classic"),
+};
+const isSidebarGroupThreadOrder = Schema.is(SidebarGroupThreadOrder);
 
 const TIMESTAMP_FORMAT_LABELS = {
   locale: msg("System default"),
@@ -564,6 +571,9 @@ export function useSettingsRestore(onRestored?: () => void) {
     ...(settings.sidebarProjectSortOrder !== DEFAULT_UNIFIED_SETTINGS.sidebarProjectSortOrder
       ? [gt`Project order`]
       : []),
+    ...(settings.sidebarGroupThreadOrder !== DEFAULT_UNIFIED_SETTINGS.sidebarGroupThreadOrder
+      ? [gt`Thread order in groups`]
+      : []),
     ...(settings.sidebarWorkingShelfEnabled !== DEFAULT_UNIFIED_SETTINGS.sidebarWorkingShelfEnabled
       ? [gt`Working section`]
       : []),
@@ -767,6 +777,7 @@ export function useSettingsRestore(onRestored?: () => void) {
       panelAnimationDurationMs: DEFAULT_UNIFIED_SETTINGS.panelAnimationDurationMs,
       sidebarProjectGroupingMode: DEFAULT_UNIFIED_SETTINGS.sidebarProjectGroupingMode,
       sidebarProjectSortOrder: DEFAULT_UNIFIED_SETTINGS.sidebarProjectSortOrder,
+      sidebarGroupThreadOrder: DEFAULT_UNIFIED_SETTINGS.sidebarGroupThreadOrder,
       sidebarWorkingShelfEnabled: DEFAULT_UNIFIED_SETTINGS.sidebarWorkingShelfEnabled,
       sidebarAutoSettleAfterDays: DEFAULT_UNIFIED_SETTINGS.sidebarAutoSettleAfterDays,
       sidebarAutoSettleKeepPullRequests: DEFAULT_UNIFIED_SETTINGS.sidebarAutoSettleKeepPullRequests,
@@ -982,6 +993,56 @@ export function GeneralSettingsPanel() {
                 {SidebarProjectSortOrder.literals.map((sortOrder) => (
                   <SelectItem hideIndicator key={sortOrder} value={sortOrder}>
                     {m(SIDEBAR_PROJECT_SORT_ORDER_LABELS[sortOrder])}
+                  </SelectItem>
+                ))}
+              </SelectPopup>
+            </Select>
+          }
+        />
+        <SettingsRow
+          {...setting("group-thread-order")}
+          description={
+            <T>
+              Order of threads in thread groups and project folders. Working first lifts working
+              threads, and threads waiting on you, to the top. Sorted groups hold still under the
+              pointer.
+            </T>
+          }
+          resetAction={
+            settings.sidebarGroupThreadOrder !==
+            DEFAULT_UNIFIED_SETTINGS.sidebarGroupThreadOrder ? (
+              <SettingResetButton
+                ariaLabel={gt`Reset thread order in groups to default`}
+                onClick={() =>
+                  updateSettings({
+                    sidebarGroupThreadOrder: DEFAULT_UNIFIED_SETTINGS.sidebarGroupThreadOrder,
+                  })
+                }
+              />
+            ) : null
+          }
+          control={
+            <Select
+              value={settings.sidebarGroupThreadOrder}
+              onValueChange={(value) => {
+                if (isSidebarGroupThreadOrder(value)) {
+                  updateSettings({ sidebarGroupThreadOrder: value });
+                }
+              }}
+            >
+              <SelectTrigger
+                size="sm"
+                className="w-full sm:w-44"
+                aria-label={gt`Thread order in groups`}
+              >
+                <SelectValue>
+                  {m(SIDEBAR_GROUP_THREAD_ORDER_LABELS[settings.sidebarGroupThreadOrder])}
+                </SelectValue>
+              </SelectTrigger>
+              <SelectPopup align="end" alignItemWithTrigger={false}>
+                {SidebarGroupThreadOrder.literals.map((order) => (
+                  <SelectItem hideIndicator key={order} value={order}>
+                    {m(SIDEBAR_GROUP_THREAD_ORDER_LABELS[order])}
                   </SelectItem>
                 ))}
               </SelectPopup>

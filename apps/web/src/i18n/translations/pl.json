@@ -25369,5 +25369,11 @@
   "a442f2dcda3dcf43": "Pokaż ją ponownie w Ustawienia → Wygląd.",
   "aa21182cd18284b7": "Ukryj tablicę",
   "bdf4c577d3edb81c": "Ukryj tablicę",
-  "df6677fa152cbcb7": "Ustawienia tablicy"
+  "df6677fa152cbcb7": "Ustawienia tablicy",
+  "fe9d2d7a6eb1b1dc": "Najpierw pracujące",
+  "83cbb60cf92de992": "Klasyczna",
+  "4c6e7a59c2d10a34": "Kolejność wątków w grupach",
+  "a6542cfaadc3eacb": "Przywróć domyślną kolejność wątków w grupach",
+  "1af95f8f3c593f05": "Kolejność wątków w grupach wątków i folderach projektów. „Najpierw pracujące” przenosi na górę wątki, które pracują lub czekają na ciebie. Posortowane grupy nie ruszają się pod wskaźnikiem.",
+  "b43cc9c23540f9a5": "sortuj wątki grupy foldery najpierw pracujące ostatnio zaktualizowane klasyczna"
 }

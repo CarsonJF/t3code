@@ -1,5 +1,9 @@
 import type { ProjectId } from "@t3tools/contracts";
-import type { SidebarProjectSortOrder, SidebarThreadSortOrder } from "@t3tools/contracts/settings";
+import type {
+  SidebarGroupThreadOrder,
+  SidebarProjectSortOrder,
+  SidebarThreadSortOrder,
+} from "@t3tools/contracts/settings";
 import {
   generateSpreadPinOrderKeys,
   LEADING_ORDER_TIER,
@@ -159,6 +163,36 @@ export function sortThreads<T extends { readonly id: string } & ThreadSortInput>
       (left, right) =>
         right.timestamp - left.timestamp ||
         (left.thread.id < right.thread.id ? 1 : left.thread.id > right.thread.id ? -1 : 0),
+    )
+    .map(({ thread }) => thread);
+}
+
+/**
+ * Orders the threads of one sidebar group. "classic" keeps the incoming order; the others
+ * sort by latest activity, and "working_first" lifts live threads above the rest.
+ */
+export function sortGroupThreads<
+  T extends Pick<
+    EnvironmentThreadShell,
+    "id" | "environmentId" | "latestUserMessageAt" | "latestRun" | "updatedAt"
+  >,
+>(threads: readonly T[], order: SidebarGroupThreadOrder, isLive: (thread: T) => boolean): T[] {
+  if (order === "classic" || threads.length < 2) return [...threads];
+  const keyed = threads.map((thread) => {
+    const activity = resolveThreadActivityTimestamp(thread);
+    return {
+      thread,
+      tier: order === "working_first" && isLive(thread) ? 0 : 1,
+      activityMs: activity === null ? 0 : Date.parse(activity),
+    };
+  });
+  return keyed
+    .sort(
+      (left, right) =>
+        left.tier - right.tier ||
+        right.activityMs - left.activityMs ||
+        left.thread.id.localeCompare(right.thread.id) ||
+        left.thread.environmentId.localeCompare(right.thread.environmentId),
     )
     .map(({ thread }) => thread);
 }

@@ -23739,5 +23739,11 @@
   "a442f2dcda3dcf43": "Mostre de novo em Configurações → Aparência.",
   "aa21182cd18284b7": "Ocultar quadro",
   "bdf4c577d3edb81c": "Ocultar quadro",
-  "df6677fa152cbcb7": "Configurações do quadro"
+  "df6677fa152cbcb7": "Configurações do quadro",
+  "fe9d2d7a6eb1b1dc": "Ativos primeiro",
+  "83cbb60cf92de992": "Clássica",
+  "4c6e7a59c2d10a34": "Ordem das threads em grupos",
+  "a6542cfaadc3eacb": "Redefinir a ordem das threads em grupos",
+  "1af95f8f3c593f05": "Ordem das threads em grupos de threads e pastas de projeto. “Ativos primeiro” leva ao topo as threads trabalhando e as que esperam por você. Grupos ordenados ficam parados sob o ponteiro.",
+  "b43cc9c23540f9a5": "ordenar threads grupos pastas ativos primeiro atualizados recentemente clássica"
 }

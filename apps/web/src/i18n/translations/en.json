@@ -23432,5 +23432,11 @@
   "a442f2dcda3dcf43": "Show it again in Settings → Appearance.",
   "aa21182cd18284b7": "Hide board",
   "bdf4c577d3edb81c": "Hide board",
-  "df6677fa152cbcb7": "Board settings"
+  "df6677fa152cbcb7": "Board settings",
+  "fe9d2d7a6eb1b1dc": "Working first",
+  "83cbb60cf92de992": "Classic",
+  "4c6e7a59c2d10a34": "Thread order in groups",
+  "a6542cfaadc3eacb": "Reset thread order in groups to default",
+  "1af95f8f3c593f05": "Order of threads in thread groups and project folders. Working first lifts working threads, and threads waiting on you, to the top. Sorted groups hold still under the pointer.",
+  "b43cc9c23540f9a5": "sort threads groups folders working first recently updated classic"
 }
