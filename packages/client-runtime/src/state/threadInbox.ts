@@ -20,8 +20,7 @@ type WorkingThreadInput = Pick<
 >;
 
 export function isThreadWorking(thread: WorkingThreadInput): boolean {
-  if (thread.hasPendingApprovals || thread.hasPendingUserInput) return false;
-  if (thread.pendingSubagentRequest != null) return false;
+  if (threadNeedsYou(thread)) return false;
   if (thread.remoteWorking) return true;
   if (!threadRuntimeIsActive(thread.runtime) && thread.runtime?.status !== "idle") return false;
   const run = thread.latestRun;
@@ -34,6 +33,20 @@ export function isThreadWorking(thread: WorkingThreadInput): boolean {
     run.status !== "waiting" &&
     thread.runtime?.activeRunId !== run.runId;
   return !(thread.interactionMode === "plan" && thread.hasActionableProposedPlan && runSettled);
+}
+
+type NeedsYouInput = Pick<
+  EnvironmentThreadShell,
+  "hasPendingApprovals" | "hasPendingUserInput" | "pendingSubagentRequest"
+>;
+
+/** Mid-turn and blocked on the user: an approval, a question, or a subagent's request. */
+export function threadNeedsYou(thread: NeedsYouInput): boolean {
+  return (
+    thread.hasPendingApprovals ||
+    thread.hasPendingUserInput ||
+    thread.pendingSubagentRequest != null
+  );
 }
 
 /**

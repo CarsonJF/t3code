@@ -571,6 +571,12 @@ const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [msg("sort projects sidebar manual created recent")],
   },
   {
+    id: "group-thread-order",
+    title: msg("Thread order in groups"),
+    to: "/settings/general",
+    searchTerms: [msg("sort threads groups folders working first recently updated classic")],
+  },
+  {
     id: "snooze-options",
     title: msg("Snooze options"),
     to: "/settings/threads",

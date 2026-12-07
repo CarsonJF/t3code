@@ -23729,5 +23729,11 @@
   "a442f2dcda3dcf43": "Vuelve a mostrarlo en Ajustes → Apariencia.",
   "aa21182cd18284b7": "Ocultar tablero",
   "bdf4c577d3edb81c": "Ocultar tablero",
-  "df6677fa152cbcb7": "Ajustes del tablero"
+  "df6677fa152cbcb7": "Ajustes del tablero",
+  "fe9d2d7a6eb1b1dc": "Activos primero",
+  "83cbb60cf92de992": "Clásico",
+  "4c6e7a59c2d10a34": "Orden de los hilos en grupos",
+  "a6542cfaadc3eacb": "Restablecer el orden de los hilos en grupos",
+  "1af95f8f3c593f05": "Orden de los hilos en grupos de hilos y carpetas de proyecto. «Activos primero» sube los hilos que trabajan y los que esperan tu respuesta. Los grupos ordenados no se mueven bajo el puntero.",
+  "b43cc9c23540f9a5": "ordenar hilos grupos carpetas activos primero actualizados recientemente clásico"
 }
