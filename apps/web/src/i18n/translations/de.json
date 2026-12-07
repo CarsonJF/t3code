@@ -23942,5 +23942,11 @@
   "e20fb55447e3fe16": [["path"], " ist keine JSON-Liste von Videos."],
   "00ead3c4619f2ecf": "Keine Checkliste in diesem Thread",
   "79d235ce98248830": [["title"], ", ", ["percent"], " %"],
-  "aa21182cd18284b7": "Übersicht ausblenden"
+  "aa21182cd18284b7": "Übersicht ausblenden",
+  "a6542cfaadc3eacb": "Thread-Reihenfolge in Gruppen auf Standard zurücksetzen",
+  "fe9d2d7a6eb1b1dc": "Aktive zuerst",
+  "1af95f8f3c593f05": "Reihenfolge der Threads in Thread-Gruppen und Projektordnern. „Aktive zuerst“ hebt arbeitende Threads und Threads, die auf dich warten, nach oben. Sortierte Gruppen bleiben unter dem Zeiger still.",
+  "b43cc9c23540f9a5": "sortieren threads gruppen ordner aktive zuerst zuletzt aktualisiert klassisch",
+  "4c6e7a59c2d10a34": "Thread-Reihenfolge in Gruppen",
+  "83cbb60cf92de992": "Klassisch"
 }

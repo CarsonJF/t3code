@@ -23573,5 +23573,11 @@
   "e20fb55447e3fe16": [["path"], " is not a JSON list of videos."],
   "00ead3c4619f2ecf": "No checklist on this thread",
   "79d235ce98248830": [["title"], ", ", ["percent"], "%"],
-  "aa21182cd18284b7": "Hide board"
+  "aa21182cd18284b7": "Hide board",
+  "a6542cfaadc3eacb": "Reset thread order in groups to default",
+  "fe9d2d7a6eb1b1dc": "Working first",
+  "1af95f8f3c593f05": "Order of threads in thread groups and project folders. Working first lifts working threads, and threads waiting on you, to the top. Sorted groups hold still under the pointer.",
+  "b43cc9c23540f9a5": "sort threads groups folders working first recently updated classic",
+  "4c6e7a59c2d10a34": "Thread order in groups",
+  "83cbb60cf92de992": "Classic"
 }

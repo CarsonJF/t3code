@@ -25510,5 +25510,11 @@
   "e20fb55447e3fe16": [["path"], " nie jest listą JSON filmów."],
   "00ead3c4619f2ecf": "Ten wątek nie ma listy kontrolnej",
   "79d235ce98248830": [["title"], ", ", ["percent"], "%"],
-  "aa21182cd18284b7": "Ukryj tablicę"
+  "aa21182cd18284b7": "Ukryj tablicę",
+  "a6542cfaadc3eacb": "Przywróć domyślną kolejność wątków w grupach",
+  "fe9d2d7a6eb1b1dc": "Najpierw pracujące",
+  "1af95f8f3c593f05": "Kolejność wątków w grupach wątków i folderach projektów. „Najpierw pracujące” przenosi na górę wątki, które pracują lub czekają na ciebie. Posortowane grupy nie ruszają się pod wskaźnikiem.",
+  "b43cc9c23540f9a5": "sortuj wątki grupy foldery najpierw pracujące ostatnio zaktualizowane klasyczna",
+  "4c6e7a59c2d10a34": "Kolejność wątków w grupach",
+  "83cbb60cf92de992": "Klasyczna"
 }

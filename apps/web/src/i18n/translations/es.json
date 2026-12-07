@@ -23878,5 +23878,11 @@
   "e20fb55447e3fe16": [["path"], " no es una lista JSON de vídeos."],
   "00ead3c4619f2ecf": "Este hilo no tiene lista de tareas",
   "79d235ce98248830": [["title"], ", ", ["percent"], " %"],
-  "aa21182cd18284b7": "Ocultar tablero"
+  "aa21182cd18284b7": "Ocultar tablero",
+  "a6542cfaadc3eacb": "Restablecer el orden de los hilos en grupos",
+  "fe9d2d7a6eb1b1dc": "Activos primero",
+  "1af95f8f3c593f05": "Orden de los hilos en grupos de hilos y carpetas de proyecto. «Activos primero» sube los hilos que trabajan y los que esperan tu respuesta. Los grupos ordenados no se mueven bajo el puntero.",
+  "b43cc9c23540f9a5": "ordenar hilos grupos carpetas activos primero actualizados recientemente clásico",
+  "4c6e7a59c2d10a34": "Orden de los hilos en grupos",
+  "83cbb60cf92de992": "Clásico"
 }

@@ -23880,5 +23880,11 @@
   "e20fb55447e3fe16": [["path"], " não é uma lista JSON de vídeos."],
   "00ead3c4619f2ecf": "Este thread não tem checklist",
   "79d235ce98248830": [["title"], ", ", ["percent"], "%"],
-  "aa21182cd18284b7": "Ocultar quadro"
+  "aa21182cd18284b7": "Ocultar quadro",
+  "a6542cfaadc3eacb": "Redefinir a ordem das threads em grupos",
+  "fe9d2d7a6eb1b1dc": "Ativos primeiro",
+  "1af95f8f3c593f05": "Ordem das threads em grupos de threads e pastas de projeto. “Ativos primeiro” leva ao topo as threads trabalhando e as que esperam por você. Grupos ordenados ficam parados sob o ponteiro.",
+  "b43cc9c23540f9a5": "ordenar threads grupos pastas ativos primeiro atualizados recentemente clássica",
+  "4c6e7a59c2d10a34": "Ordem das threads em grupos",
+  "83cbb60cf92de992": "Clássica"
 }

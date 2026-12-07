@@ -23709,5 +23709,11 @@
   "e20fb55447e3fe16": [["path"], " är inte en JSON-lista med videor."],
   "00ead3c4619f2ecf": "Ingen checklista i den här tråden",
   "79d235ce98248830": [["title"], ", ", ["percent"], " %"],
-  "aa21182cd18284b7": "Dölj tavlan"
+  "aa21182cd18284b7": "Dölj tavlan",
+  "a6542cfaadc3eacb": "Återställ trådordningen i grupper",
+  "fe9d2d7a6eb1b1dc": "Aktiva först",
+  "1af95f8f3c593f05": "Ordningen på trådar i trådgrupper och projektmappar. ”Aktiva först” lyfter arbetande trådar, och trådar som väntar på dig, till toppen. Sorterade grupper står still under pekaren.",
+  "b43cc9c23540f9a5": "sortera trådar grupper mappar aktiva först nyligen uppdaterade klassisk",
+  "4c6e7a59c2d10a34": "Trådordning i grupper",
+  "83cbb60cf92de992": "Klassisk"
 }
