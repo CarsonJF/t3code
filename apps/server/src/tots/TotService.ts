@@ -816,7 +816,7 @@ const make = Effect.gen(function* () {
   const settingsChanges = yield* settings.subscribeChanges;
   yield* settings.getSettings.pipe(
     Effect.flatMap(settleHomeOffHost),
-    Effect.catchCause(() => Effect.void),
+    Effect.ignoreCause({ log: true }),
   );
   yield* Stream.runForEach(settingsChanges, settleHomeOffHost).pipe(Effect.forkScoped);
 
