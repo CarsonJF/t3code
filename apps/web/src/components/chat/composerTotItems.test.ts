@@ -48,7 +48,7 @@ describe("matchComposerTotItems", () => {
         tots,
         environmentId: here,
         excludeThreadId: null,
-        environmentLabels: new Map([[vps, "Asuna"]]),
+        environmentLabels: new Map([[vps, "Atlas"]]),
         query: "  WORK ",
       }).map((item) => [item.totId, item.label, item.description, item.thread]),
     ).toEqual([
@@ -59,7 +59,7 @@ describe("matchComposerTotItems", () => {
         tots,
         environmentId: here,
         excludeThreadId: null,
-        environmentLabels: new Map([[vps, "Asuna"]]),
+        environmentLabels: new Map([[vps, "Atlas"]]),
         query: "off",
       }),
     ).toEqual([]);
@@ -70,13 +70,13 @@ describe("matchComposerTotItems", () => {
       tots,
       environmentId: here,
       excludeThreadId: null,
-      environmentLabels: new Map([[vps, "Asuna"]]),
+      environmentLabels: new Map([[vps, "Atlas"]]),
       query: "night",
     });
     expect(item).toMatchObject({
       type: "tot",
       environmentId: vps,
-      description: "Tot on Asuna",
+      description: "Tot on Atlas",
       thread: { environmentId: vps, threadId: totThreadId(nightShift, "1") },
     });
   });
