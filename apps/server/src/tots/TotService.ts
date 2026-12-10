@@ -7,11 +7,13 @@ import {
   CommandId,
   DEFAULT_HOME_TOT,
   HOME_TOT_ID,
+  homeTotRunsOn,
   MessageId,
   type EnvironmentId,
   type ModelSelection,
   type ProjectId,
   type RunId,
+  type ServerSettings as ServerSettingsValue,
   type ThreadId,
   type Tot,
   type TotAvatar,
@@ -47,6 +49,9 @@ import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as Semaphore from "effect/Semaphore";
+import * as Stream from "effect/Stream";
+
+import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
 
 import * as ThreadLaunchService from "../orchestration-v2/ThreadLaunchService.ts";
 import * as ThreadManagementService from "../orchestration-v2/ThreadManagementService.ts";
@@ -206,6 +211,7 @@ const make = Effect.gen(function* () {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const config = yield* ServerConfig.ServerConfig;
+  const ownEnvironmentId = yield* (yield* ServerEnvironment.ServerEnvironment).getEnvironmentId;
   const withFiles = <A, E>(
     effect: Effect.Effect<A, E, FileSystem.FileSystem | Path.Path | ServerConfig.ServerConfig>,
   ) =>
@@ -374,6 +380,15 @@ const make = Effect.gen(function* () {
     const tot = yield* requireTot(id);
     if (tot.threadId !== null && (yield* liveShell(tot.threadId)) !== null) {
       return { threadId: tot.threadId };
+    }
+    if (id === HOME_TOT_ID) {
+      const host = yield* settings.getSettings.pipe(
+        Effect.map((current) => current.homeTotHost),
+        Effect.orElseSucceed(() => null),
+      );
+      if (!homeTotRunsOn(host, ownEnvironmentId)) {
+        return yield* fail(`Home lives on ${host!.label}. Move Home to this machine first.`);
+      }
     }
     const selection = modelSelection ?? tot.modelSelection;
     if (selection === null) return yield* fail(`Pick a model for ${tot.name} first.`);
@@ -785,6 +800,25 @@ const make = Effect.gen(function* () {
   yield* seedWhoCanAsk(settings).pipe(
     Effect.catchCause((cause) => Effect.logWarning("Could not seed Tot Who can ask lists", cause)),
   );
+
+  // Home runs on the one machine the user chose. Elsewhere it turns off and keeps its
+  // project, thread and memory, so choosing this machine again lets it turn back on.
+  const settleHomeOffHost = (current: Pick<ServerSettingsValue, "tots" | "homeTotHost">) => {
+    const home = current.tots.find((tot) => tot.id === HOME_TOT_ID);
+    if (home?.threadId == null || homeTotRunsOn(current.homeTotHost, ownEnvironmentId)) {
+      return Effect.void;
+    }
+    return locked(disableUnlocked(HOME_TOT_ID)).pipe(
+      Effect.tap(() => Effect.logInfo("Turned Home off: the user keeps it on another machine")),
+      Effect.catchCause((cause) => Effect.logWarning("Could not turn Home off here", cause)),
+    );
+  };
+  const settingsChanges = yield* settings.subscribeChanges;
+  yield* settings.getSettings.pipe(
+    Effect.flatMap(settleHomeOffHost),
+    Effect.ignoreCause({ log: true }),
+  );
+  yield* Stream.runForEach(settingsChanges, settleHomeOffHost).pipe(Effect.forkScoped);
 
   // Instructions follow the app version, so an update reaches each Tot's
   // next provider session, not only after a fresh start.
