@@ -16,7 +16,7 @@ import {
   type ProjectColor,
   type ProjectIconOverride,
   type ProjectId,
-  type ThreadGroup,
+  type SettingsThreadGroup,
   type ThreadGroupGradient,
   type ThreadGroupOp,
   type ThreadGroupsState,
@@ -37,7 +37,7 @@ import { useAtomCommand } from "./use-atom-command";
 
 export interface ThreadGroupsView {
   readonly byEnvironment: ThreadGroupsByEnvironment;
-  readonly groups: ReadonlyArray<ThreadGroup>;
+  readonly groups: ReadonlyArray<SettingsThreadGroup>;
   /** Environments whose session may change settings, which hold the groups. */
   readonly writableEnvironmentIds: ReadonlySet<EnvironmentId>;
 }
@@ -55,6 +55,19 @@ const threadGroupsViewAtom = Atom.make((get): ThreadGroupsView => {
 }).pipe(Atom.withLabel("mobile-thread-groups"));
 
 export const useThreadGroupsView = () => useAtomValue(threadGroupsViewAtom);
+
+// Upstream's Labs → Thread groups take over the thread list, menus and pickers while any
+// connected machine has them on, so the two kinds of group never show at once.
+const shownThreadGroupsViewAtom = Atom.make((get): ThreadGroupsView => {
+  const view = get(threadGroupsViewAtom);
+  const upstreamOn = [...get(environmentCatalog.catalogValueAtom).entries.keys()].some(
+    (environmentId) => get(serverEnvironment.threadGroupsEnabledAtom(environmentId)),
+  );
+  return upstreamOn ? { ...view, byEnvironment: new Map(), groups: [] } : view;
+}).pipe(Atom.withLabel("mobile-shown-thread-groups"));
+
+/** The groups the thread list and pickers show: none while upstream's Labs groups are on. */
+export const useShownThreadGroupsView = () => useAtomValue(shownThreadGroupsViewAtom);
 
 export const readThreadGroupsView = () => appAtomRegistry.get(threadGroupsViewAtom);
 
@@ -113,7 +126,7 @@ export type ThreadGroupRestores = ReadonlyArray<{
   readonly op: ThreadGroupRestoreOp;
 }>;
 
-export const newThreadGroup = (name: string): ThreadGroup => ({
+export const newThreadGroup = (name: string): SettingsThreadGroup => ({
   id: uuidv4(),
   name,
   color: projectMonogramColor(name),
@@ -149,7 +162,7 @@ export const threadGroupActions = {
   },
   setProjectDefault: (
     projects: ReadonlyArray<{ readonly environmentId: EnvironmentId; readonly id: ProjectId }>,
-    group: ThreadGroup | null,
+    group: SettingsThreadGroup | null,
   ) => {
     const { byEnvironment } = readThreadGroupsView();
     const since = new Date().toISOString();
@@ -174,7 +187,7 @@ export const threadGroupActions = {
   },
   setThreadGroup: (
     thread: { readonly environmentId: EnvironmentId; readonly id: ThreadId },
-    group: ThreadGroup | null,
+    group: SettingsThreadGroup | null,
   ) => {
     const state = readThreadGroupsView().byEnvironment.get(thread.environmentId);
     void sendThreadGroupOps(
@@ -189,7 +202,7 @@ export const threadGroupActions = {
 };
 
 /** Asks for a name; the group reaches a server only with its first thread or project. */
-export function promptNewThreadGroup(onCreate: (group: ThreadGroup) => void) {
+export function promptNewThreadGroup(onCreate: (group: SettingsThreadGroup) => void) {
   Dialog.prompt({
     title: "New group",
     placeholder: "Group name",
