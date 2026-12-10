@@ -27,6 +27,7 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as NodeChildProcess from "node:child_process";
 import * as NodeModule from "node:module";
 import * as NodeOS from "node:os";
+import { resolveDefaultHomeDir } from "@t3tools/shared/productIdentity";
 
 // A single-executable server resolves packages on disk only through `require`.
 const requireForKoffi = NodeModule.createRequire(import.meta.url);
@@ -329,10 +330,20 @@ export const expandHomePath = Effect.fn(function* (input: string) {
   return input;
 });
 
+export const resolveDefaultBaseDir = Effect.fn(function* (homeDirectory: string) {
+  const { join } = yield* Path.Path;
+  const fileSystem = yield* FileSystem.FileSystem;
+  return yield* resolveDefaultHomeDir({
+    homeDirectory,
+    joinPath: join,
+    exists: (path) => fileSystem.exists(path).pipe(Effect.orElseSucceed(() => false)),
+  });
+});
+
 export const resolveBaseDir = Effect.fn(function* (raw: string | undefined) {
-  const { join, resolve } = yield* Path.Path;
+  const { resolve } = yield* Path.Path;
   if (!raw || raw.trim().length === 0) {
-    return join(yield* HostProcess.HomeDirectory, ".t3");
+    return yield* resolveDefaultBaseDir(yield* HostProcess.HomeDirectory);
   }
   return resolve(yield* expandHomePath(raw.trim()));
 });

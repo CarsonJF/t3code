@@ -16,6 +16,7 @@ describe("DesktopEarlyElectronStartup", () => {
       env: { T3CODE_HOME: "/home/user/.t3-test" },
       homeDirectory: "/home/user",
       joinPath,
+      pathExists: () => false,
       readFileString: (path) => {
         assert.equal(path, "/home/user/.t3-test/userdata/desktop-settings.json");
         return JSON.stringify({ linuxPasswordStore: "kwallet6" });
@@ -30,6 +31,7 @@ describe("DesktopEarlyElectronStartup", () => {
       env: {},
       homeDirectory: "/home/user",
       joinPath,
+      pathExists: () => false,
       readFileString: () => {
         throw new Error("missing");
       },
@@ -94,6 +96,7 @@ describe("Linux device scale persistence failures", () => {
     env: { T3CODE_HOME: "/isolated" },
     homeDirectory: "/home/user",
     joinPath: NodePath.posix.join,
+    pathExists: () => false,
   };
 
   it("keeps startup available with default scaling when saved state cannot be read", () => {

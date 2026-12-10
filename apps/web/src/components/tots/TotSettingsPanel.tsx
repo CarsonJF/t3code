@@ -317,7 +317,7 @@ function TotSettingsEditor(props: {
               className="min-h-36 resize-y"
               value={draft.instructions}
               disabled={!canEdit}
-              placeholder="Warm and brief. Owns everything Cardinal Systems."
+              placeholder="Warm and brief. Owns the home projects."
               onChange={(event) => setDraft({ ...draft, instructions: event.target.value })}
             />
           </TotSettingsSection>
