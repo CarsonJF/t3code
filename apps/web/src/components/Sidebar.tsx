@@ -136,7 +136,7 @@ import {
   type SidebarProjectSnapshot,
 } from "../sidebarProjectGrouping";
 import { resolveProjectExpanded, useUiStateStore } from "../uiStateStore";
-import { splitThreadsByGroup, useThreadGroupsStore } from "../threadGroupsStore";
+import { splitThreadsByGroup, useShownThreadGroups } from "../threadGroupsStore";
 import {
   getThreadKeysToDeselectAfterDelete,
   useThreadSelectionStore,
@@ -582,7 +582,7 @@ function useSidebarThreads(input: {
   });
 
   const { pinnedThreads, snoozedThreads, settledThreads } = partition;
-  const threadGroupsState = useThreadGroupsStore();
+  const threadGroupsState = useShownThreadGroups();
   const {
     ungrouped: activeThreads,
     shelfWorking: workingThreads,
@@ -4003,15 +4003,15 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                       }
                     };
                     for (const item of sidebarListItems) {
-                        if (
-                          !threadGroupsRendered &&
-                          item.kind === "marker" &&
-                          (item.marker === "working-header" ||
-                            item.marker === "snoozed-header" ||
-                            item.marker === "settled-header")
-                        ) {
-                          pushThreadGroups();
-                        }
+                      if (
+                        !threadGroupsRendered &&
+                        item.kind === "marker" &&
+                        (item.marker === "working-header" ||
+                          item.marker === "snoozed-header" ||
+                          item.marker === "settled-header")
+                      ) {
+                        pushThreadGroups();
+                      }
                       if (item.kind === "group") {
                         const outline = groupOutlines.get(item.key);
                         if (!outline) continue;
