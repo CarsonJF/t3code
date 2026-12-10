@@ -139,6 +139,7 @@ rebase touches few lines:
   Electron profile `c3code`, and artifacts named `C3-Code-*`.
 - Default T3 home `~/.c3`, so the fork never migrates an official install's database with its
   renumbered migrations. `T3CODE_HOME` overrides it.
+- Telemetry (product analytics and relay tracing) is off unless `T3CODE_TELEMETRY_ENABLED=true`.
 - The update feed defaults to this repository even without `T3CODE_DESKTOP_UPDATE_REPOSITORY`.
 
 Kept on purpose, so they are shared with T3 Code:
@@ -192,15 +193,13 @@ first needs the one-time archive install above.
 
 ### Upgrading from a build before the rename
 
-Builds before C3 Code (Tots) used `~/.t3` as the T3 home, the same folder as T3 Code. To keep
-that data, pin the home before the first renamed build starts: a background service installed
-with `t3 service install` already pins it (`Environment=T3CODE_HOME=...` in its unit); for the
-desktop app and for shells and timers that run `t3`, set `T3CODE_HOME` to the old folder
-(Windows: `setx T3CODE_HOME "%USERPROFILE%\.t3"`; Linux: `~/.config/environment.d/` and your
-shell profile). Without the pin the renamed build starts empty in `~/.c3`; nothing is lost, and
-setting the variable and restarting brings the data back. The Windows and macOS apps install
-as a new app next to the old one; uninstall "T3 Code (Nightly)" once the new one works
-(uninstalling keeps the data).
+Builds before C3 Code (Tots) used `~/.t3` as the T3 home, the same folder as T3 Code. When
+`T3CODE_HOME` is unset and `~/.c3` does not exist, the renamed build keeps using `~/.t3` if it
+holds state only this fork writes (`tots/` or `avatars/`); an official T3 Code home has
+neither, so it is never adopted. A home without Tots or avatars starts empty in `~/.c3`;
+nothing is lost, and setting `T3CODE_HOME` to the old folder brings the data back. The Windows
+and macOS apps install as a new app next to the old one; uninstall "T3 Code (Nightly)" once the
+new one shows your threads (uninstalling keeps the data).
 
 ### Android
 

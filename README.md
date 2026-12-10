@@ -20,7 +20,9 @@
 | Android (arm64)               | `C3-Code-Tots-<version>-android-arm64.apk`                                 |
 | Linux x64 (server and CLI)    | `t3-<version>-linux-x64.tar.gz`, see [CUSTOM.md](./CUSTOM.md#linux-server) |
 
-The desktop app installs next to an official T3 Code and keeps its data separately, in `~/.c3` (set `T3CODE_HOME` to use another folder).
+The desktop app installs next to an official T3 Code and keeps its data separately, in `~/.c3` (set `T3CODE_HOME` to use another folder). A home from a build of this fork before the rename (`~/.t3` with Tots in it) is picked up automatically.
+
+**Telemetry is off.** Unlike T3 Code, this fork sends no product analytics or relay traces unless you set `T3CODE_TELEMETRY_ENABLED=true`.
 
 **The builds are unsigned or self-signed.**
 

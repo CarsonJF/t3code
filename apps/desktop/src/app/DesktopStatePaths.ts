@@ -1,5 +1,6 @@
+import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
-import { DEFAULT_HOME_DIR_NAME } from "@t3tools/shared/productIdentity";
+import { resolveDefaultHomeDir } from "@t3tools/shared/productIdentity";
 
 export type JoinPath = (first: string, ...segments: string[]) => string;
 
@@ -15,9 +16,15 @@ export function resolveDesktopBaseDir(input: {
   readonly homeDirectory: string;
   readonly joinPath: JoinPath;
   readonly t3Home: Option.Option<string>;
+  readonly exists: (path: string) => boolean;
 }): string {
   return Option.getOrElse(normalizeConfiguredBaseDir(input.t3Home), () =>
-    input.joinPath(input.homeDirectory, DEFAULT_HOME_DIR_NAME),
+    Effect.runSync(
+      resolveDefaultHomeDir({
+        ...input,
+        exists: (path) => Effect.sync(() => input.exists(path)),
+      }),
+    ),
   );
 }
 
