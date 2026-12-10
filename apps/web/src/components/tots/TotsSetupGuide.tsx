@@ -209,7 +209,7 @@ function TotsSetupGuideSteps(props: {
             </p>
             <p className="text-muted-foreground">
               <T>
-                Watch reports are short notes T3 Code posts in that thread when work it started
+                Watch reports are short notes the app posts in that thread when work it started
                 finishes, stalls or needs you. The Tot reads them and decides what to do next.
               </T>
             </p>
