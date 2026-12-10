@@ -196,6 +196,24 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("AnalyticsService
     }),
   );
 
+  // C3 Code (Tots) only sends product analytics after T3CODE_TELEMETRY_ENABLED=true.
+  it.effect("sends nothing by default", () =>
+    Effect.gen(function* () {
+      const batches = yield* sendFor(
+        0,
+        respondWithStatus(204),
+        Effect.gen(function* () {
+          const analytics = yield* AnalyticsService.AnalyticsService;
+          yield* analytics.record("test.default");
+          yield* analytics.flush;
+        }),
+        undefined,
+        {},
+      ).pipe(Effect.provideService(HostProcess.Environment, {}));
+      assert.deepEqual(batches, []);
+    }),
+  );
+
   it.effect("sends nothing while DO_NOT_TRACK is set", () =>
     Effect.gen(function* () {
       const env: NodeJS.ProcessEnv = { DO_NOT_TRACK: "1" };
