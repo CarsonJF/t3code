@@ -47,7 +47,7 @@ describe("validateTotDraft", () => {
       draft({
         scope: {
           projects: [
-            { environmentId: EnvironmentId.make("asuna"), projectId: ProjectId.make("aincrad") },
+            { environmentId: EnvironmentId.make("atlas"), projectId: ProjectId.make("aincrad") },
           ],
           groups: [],
         },
