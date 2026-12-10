@@ -53,7 +53,7 @@ function TotsSetupGuide(props: {
         if (!open) props.onClose();
       }}
     >
-      <WizardPopup>
+      <WizardPopup size="wide">
         {props.open ? (
           <TotsSetupGuideSteps environmentId={props.environmentId} onClose={props.onClose} />
         ) : null}
@@ -82,7 +82,7 @@ function TotsSetupGuideSteps(props: {
       ?.label ??
     host?.label ??
     gt`this machine`;
-  const steps = [gt`Tots`, gt`Home's machine`, gt`Your first Tot`, gt`Talking`, gt`Extras`];
+  const steps = [gt`Tots`, gt`Machine`, gt`First Tot`, gt`Talking`, gt`Extras`];
   const last = steps.length - 1;
 
   const next = async () => {

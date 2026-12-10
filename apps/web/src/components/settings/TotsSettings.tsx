@@ -172,10 +172,12 @@ function TotsList(props: { readonly environmentId: EnvironmentId | null }) {
   const hosts = useTotHosts();
   const tots = useTots();
 
-  // The default machine, plus every other machine already running Tots.
+  const homeHost = useHomeTotHost();
+  // The default machine, Home's machine, and every other machine already running Tots.
   const machines = hosts.filter(
     (host) =>
       host.environmentId === environmentId ||
+      host.environmentId === homeHost?.environmentId ||
       tots.some((entry) => entry.environmentId === host.environmentId),
   );
   return (
