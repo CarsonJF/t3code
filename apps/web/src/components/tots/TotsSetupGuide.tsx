@@ -2,9 +2,10 @@ import { recommendHomeHost } from "@t3tools/client-runtime/tots";
 import { DEFAULT_HOME_TOT, type EnvironmentId } from "@t3tools/contracts";
 import { useNavigate } from "@tanstack/react-router";
 import { T, useGT, Var } from "gt-react";
+import { CompassIcon } from "lucide-react";
 import { useState } from "react";
 
-import { useHomeHostCandidates, useHomeTotHost } from "~/state/tots";
+import { useHomeHostCandidates, useHomeTotHost, useTotsGuideCompleted } from "~/state/tots";
 import { Button } from "../ui/button";
 import { Dialog } from "../ui/dialog";
 import { WizardFooter, WizardHeader, WizardPanel, WizardPopup, WizardSteps } from "../ui/wizard";
@@ -13,8 +14,34 @@ import { TotAvatar } from "./TotAvatar";
 import { openTotEditor } from "./totEditorStore";
 import { useHomeTotHostActions } from "./useHomeTotHost";
 
+/** The Setup guide button, and the guide itself on a user's first visit to the Tots page. */
+export function TotsSetupGuideEntry(props: { readonly environmentId: EnvironmentId }) {
+  const gt = useGT();
+  const completed = useTotsGuideCompleted();
+  const actions = useHomeTotHostActions();
+  // Null until the user opens or closes it here; until then it shows while not yet done.
+  const [open, setOpen] = useState<boolean | null>(null);
+  const close = () => {
+    setOpen(false);
+    if (completed !== true) void actions.completeGuide();
+  };
+  return (
+    <>
+      <Button size="xs" variant="outline" onClick={() => setOpen(true)}>
+        <CompassIcon />
+        {gt`Setup guide`}
+      </Button>
+      <TotsSetupGuide
+        open={open ?? completed === false}
+        environmentId={props.environmentId}
+        onClose={close}
+      />
+    </>
+  );
+}
+
 /** The Tots walkthrough: shown once per user, reopened from the Tots page. */
-export function TotsSetupGuide(props: {
+function TotsSetupGuide(props: {
   readonly open: boolean;
   readonly environmentId: EnvironmentId;
   readonly onClose: () => void;
