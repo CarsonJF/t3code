@@ -4,6 +4,7 @@ import type { EnvironmentId, ProjectId, ThreadId } from "@t3tools/contracts";
 import {
   canEditThreadGroups,
   readThreadGroupsView,
+  readUpstreamThreadGroupsOn,
   threadGroupActions,
 } from "../threadGroupsStore";
 import { createThreadGroupFromPrompt } from "./ThreadGroupNameDialog";
@@ -19,7 +20,7 @@ interface GroupableThread {
 export function readThreadGroupMenuState(
   thread: GroupableThread,
 ): ThreadActionMenuState["threadGroups"] {
-  if (!canEditThreadGroups(thread.environmentId)) return undefined;
+  if (readUpstreamThreadGroupsOn() || !canEditThreadGroups(thread.environmentId)) return undefined;
   const view = readThreadGroupsView();
   const state = view.byEnvironment.get(thread.environmentId);
   return {
@@ -33,13 +34,13 @@ export async function handleThreadGroupMenuAction(
   action: ThreadActionMenuId,
   thread: GroupableThread,
 ): Promise<boolean> {
-  if (action === "group:none") {
+  if (action === "sidebar-group:none") {
     threadGroupActions.setThreadGroup(thread, null);
-  } else if (action === "group:new") {
+  } else if (action === "sidebar-group:new") {
     const group = await createThreadGroupFromPrompt();
     if (group !== null) threadGroupActions.setThreadGroup(thread, group);
-  } else if (action.startsWith("group:set:")) {
-    const groupId = action.slice("group:set:".length);
+  } else if (action.startsWith("sidebar-group:set:")) {
+    const groupId = action.slice("sidebar-group:set:".length);
     const group = readThreadGroupsView().groups.find((candidate) => candidate.id === groupId);
     if (group) threadGroupActions.setThreadGroup(thread, group);
   } else {
