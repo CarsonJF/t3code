@@ -74,10 +74,6 @@ const HEADER_PREFIX = "header:";
 // The most recent project is listed twice, once on top under this prefix.
 const RECENT_PREFIX = "recent:";
 
-function identityKey(value: string) {
-  return value;
-}
-
 function projectKeyOf(key: string) {
   return key.startsWith(RECENT_PREFIX) ? key.slice(RECENT_PREFIX.length) : key;
 }
@@ -380,7 +376,7 @@ function DraftHeroProjectPicker({
     byEnvironment: threadGroups.byEnvironment,
     groups: threadGroups.groups,
   });
-  const headerLabels = new Map(
+  const headerLabels = new Map<string, string>(
     sections.map((section) => [`${HEADER_PREFIX}${section.key}`, section.label] as const),
   );
   const sectionRows = sections.flatMap((section) => [
@@ -404,9 +400,7 @@ function DraftHeroProjectPicker({
     !hasPopupContent || pickerSearch.length === 0
       ? rows
       : menuGroups
-          .filter((group) =>
-            baseFilter.contains(group.displayName.normalize("NFC"), pickerSearch),
-          )
+          .filter((group) => baseFilter.contains(group.displayName.normalize("NFC"), pickerSearch))
           .map((group) => group.projectKey);
   const filteredKeys = shownRows.filter((row) => !isHeaderRow(row));
   const itemIndexByRow = new Map(filteredKeys.map((key, index) => [key, index] as const));
