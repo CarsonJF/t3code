@@ -209,7 +209,6 @@ const make = Effect.gen(function* () {
   });
 
   const linkedEnvironments = Effect.fn("NeedsYou.linkedEnvironments")(function* () {
-    if (!(yield* peerLinks.enabled)) return [];
     const names = yield* peerLinks.names.pipe(Effect.orElseSucceed(() => []));
     return yield* Effect.forEach(
       names,
