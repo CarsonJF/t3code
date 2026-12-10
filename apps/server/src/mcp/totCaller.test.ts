@@ -42,11 +42,11 @@ const linkedScope = (
   thread: undefined,
   client: {
     sessionId: "peer",
-    label: "Asuna",
+    label: "Atlas",
     access,
     linked: true,
     senderThread: {
-      environmentId: EnvironmentId.make("asuna"),
+      environmentId: EnvironmentId.make("atlas"),
       threadId: ThreadId.make(senderThreadId),
       title: "Yui",
     },

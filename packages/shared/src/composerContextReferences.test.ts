@@ -363,19 +363,19 @@ describe("provider projection", () => {
 
   it("adds a mentioned machine's OS when the client sent one", () => {
     const projected = projectComposerContextForProvider({
-      text: "[Asuna](t3-context://v1/environment/env_asuna)",
+      text: "[Atlas](t3-context://v1/environment/env_atlas)",
       records: [
         {
           version: 1,
           kind: "environment",
-          contextId: ctx("env_asuna"),
-          label: "Asuna",
+          contextId: ctx("env_atlas"),
+          label: "Atlas",
           environmentId: "1b29f23f-0e4d-4f4d-9f3e-000000000000" as never,
           os: "linux",
         },
       ],
     });
-    expect(projected).toContain("label: Asuna");
+    expect(projected).toContain("label: Atlas");
     expect(projected).toContain("environmentId: 1b29f23f-0e4d-4f4d-9f3e-000000000000");
     expect(projected).toContain("os: linux");
   });
@@ -390,7 +390,7 @@ describe("provider projection", () => {
           kind: "thread",
           contextId: ctx("thread_tot"),
           label: "Work bot",
-          environmentId: "environment-asuna" as never,
+          environmentId: "environment-atlas" as never,
           threadId,
           title: "Work bot",
         },
@@ -399,10 +399,10 @@ describe("provider projection", () => {
     expect(projected.startsWith("Ask [Thread: Work bot; ref=thread_tot]")).toBe(true);
     expect(projected).toContain("title: Work bot");
     expect(projected).toContain(`threadId: ${threadId}`);
-    expect(projected).toContain("environmentId: environment-asuna");
+    expect(projected).toContain("environmentId: environment-atlas");
     expect(projected).toContain("totId: work-bot");
     expect(projected).toContain(
-      `t3_thread_send({"threadId":"${threadId}","environmentId":"environment-asuna"})`,
+      `t3_thread_send({"threadId":"${threadId}","environmentId":"environment-atlas"})`,
     );
   });
 
