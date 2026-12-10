@@ -1584,7 +1584,11 @@ export const layer = Layer.effect(
             enabled:
               scheduleSource.enabled &&
               !movedOff &&
-              !(lastRunStatus === "failed" && next === null && scheduleSource.schedule.type === "once"),
+              !(
+                lastRunStatus === "failed" &&
+                next === null &&
+                scheduleSource.schedule.type === "once"
+              ),
             updatedAt: iso(completedAt),
             lastRunAt: startedAtIso,
             nextRunAt: next,
