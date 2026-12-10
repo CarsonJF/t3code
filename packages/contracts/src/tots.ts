@@ -312,6 +312,24 @@ export const DEFAULT_HOME_TOT: Tot = {
   watches: [],
 };
 
+/**
+ * The machine the user keeps Home on. Clients write the same value to every connected
+ * environment; a server that is not named keeps its Home off. Null: no choice yet, so Home
+ * may run wherever the user turns it on, as before the choice existed.
+ */
+export const HomeTotHost = Schema.Struct({
+  environmentId: EnvironmentId,
+  /** Shown on the other machines, which may not be connected to it. */
+  label: TrimmedNonEmptyString.check(Schema.isMaxLength(120)),
+  /** ISO time of the choice; the newest one wins when machines disagree. */
+  chosenAt: Schema.String,
+});
+export type HomeTotHost = typeof HomeTotHost.Type;
+
+/** Whether Home may run on this environment. */
+export const homeTotRunsOn = (host: HomeTotHost | null, environmentId: EnvironmentId): boolean =>
+  host === null || host.environmentId === environmentId;
+
 export const TotsSetting = Schema.Array(Tot).pipe(
   Schema.withDecodingDefault(Effect.succeed([DEFAULT_HOME_TOT])),
 );
