@@ -67,7 +67,7 @@ When an objective's attempts fail or are stopped 3 times, it moves to **Needs yo
 
 ## Other machines
 
-Tots live on one server and reach your other machines through linked environments. Turn on **Linked environments** in **Settings → Labs** on each machine, and link them at full access so a Tot can act and approve there.
+Tots live on one server and reach your other machines through linked environments. Link each machine at full access (**Settings → Environments → Linked environments**) so a Tot can act and approve there.
 
 ## One thread each
 
