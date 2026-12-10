@@ -13,7 +13,7 @@ import {
   SecretRef,
   ServerSettingsPatch,
   TrimmedNonEmptyString,
-  ThreadGroup,
+  SettingsThreadGroup,
   ThreadGroupGradient,
   ThreadGroupId,
 } from "@t3tools/contracts";
@@ -157,10 +157,12 @@ const McpServerUpdateTool = Tool.make("t3_mcp_server_update", {
   }),
 }).annotate(Tool.Destructive, true);
 const ThreadGroupsResult = Schema.Struct({
-  groups: Schema.Array(ThreadGroup),
+  groups: Schema.Array(SettingsThreadGroup),
   projects: Schema.Array(Schema.Struct({ projectId: ProjectId, groupId: ThreadGroupId })),
   /** Groups the server's backup still holds, which `restoreGroup` can bring back. */
-  deletedGroups: Schema.Array(Schema.Struct({ id: ThreadGroupId, name: ThreadGroup.fields.name })),
+  deletedGroups: Schema.Array(
+    Schema.Struct({ id: ThreadGroupId, name: SettingsThreadGroup.fields.name }),
+  ),
 });
 const ThreadGroupsReadTool = Tool.make("t3_thread_groups_read", {
   ...shared,
@@ -182,7 +184,7 @@ const ThreadGroupsUpdateTool = Tool.make("t3_thread_groups_update", {
       Schema.Union([
         Schema.Struct({
           type: Schema.Literal("createGroup"),
-          name: ThreadGroup.fields.name,
+          name: SettingsThreadGroup.fields.name,
           color: groupColor,
           gradient: groupGradient,
           textColor: groupColor,
@@ -191,7 +193,7 @@ const ThreadGroupsUpdateTool = Tool.make("t3_thread_groups_update", {
         Schema.Struct({
           type: Schema.Literal("updateGroup"),
           groupId: ThreadGroupId,
-          name: Schema.optionalKey(ThreadGroup.fields.name),
+          name: Schema.optionalKey(SettingsThreadGroup.fields.name),
           color: groupColor,
           gradient: groupGradient,
           textColor: groupColor,
