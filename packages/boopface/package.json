@@ -1,0 +1,29 @@
+{
+  "name": "boopface",
+  "version": "0.9.3-cardinal.1",
+  "private": true,
+  "description": "Vendored build of BoopFace 0.8.0 (MIT, CX ArtLab) with accessories and an extension host added, for Tot faces.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./boopface.js",
+  "module": "./boopface.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./boopface.js",
+      "default": "./boopface.js"
+    },
+    "./lite": {
+      "types": "./lite.d.ts",
+      "import": "./boopface-lite.js",
+      "default": "./boopface-lite.js"
+    },
+    "./catalog.json": "./catalog.json",
+    "./accessories": {
+      "import": "./accessories/index.js",
+      "default": "./accessories/index.js"
+    }
+  },
+  "sideEffects": true
+}
