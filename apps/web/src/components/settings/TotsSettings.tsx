@@ -391,21 +391,11 @@ function TotsRows(props: {
 }) {
   const { environmentId } = props;
   const tots = useEnvironmentSettings(environmentId, (settings) => settings.tots);
-  const linksOn = useEnvironmentSettings(
-    environmentId,
-    (settings) => settings.linkedEnvironmentsEnabled,
-  );
   // Home is off on the machines it does not live on; the Home row above points to it.
   const homeElsewhere = homeTotPlacement(useHomeTotHost(), environmentId) === "elsewhere";
   return (
     <>
       {props.machine === null ? null : <SettingsRow title={`On ${props.machine}`} />}
-      {linksOn ? null : (
-        <SettingsRow
-          title="Other machines"
-          description="Turn on Linked environments in Labs, here and on each machine, so Tots can reach your other machines."
-        />
-      )}
       {tots.map((tot) =>
         homeElsewhere && tot.id === HOME_TOT_ID ? null : (
           <TotRow key={tot.id} environmentId={environmentId} tot={tot} />
