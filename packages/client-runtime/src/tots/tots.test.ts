@@ -13,7 +13,14 @@ import {
 
 import type { EnvironmentThreadShell } from "../state/models.ts";
 import {
+  type HomeHostCandidate,
+  homeTotHostSyncTargets,
+  homeTotMoveUpdate,
+  homeTotPlacement,
   isTotProject,
+  needsHomeHostChoice,
+  newestHomeTotHost,
+  recommendHomeHost,
   resolveTotAnimation,
   selectTots,
   totHostOrder,
@@ -120,6 +127,25 @@ describe("selectTots", () => {
     ]);
   });
 
+  it("lists Home only from the machine chosen to keep it; other Tots stay on every machine", () => {
+    const on = (environmentId: EnvironmentId) => ({
+      ...DEFAULT_HOME_TOT,
+      projectId: ProjectId.make(`project:home:${environmentId}`),
+      threadId: null,
+    });
+    const host = { environmentId: asuna, label: "Asuna", chosenAt: "2026-12-09T10:00:00.000Z" };
+    const selected = selectTots(
+      new Map([
+        [promini, { ...settings([on(promini), yui]), homeTotHost: host }],
+        [asuna, { ...settings([on(asuna)]), homeTotHost: host }],
+      ]),
+    );
+    expect(selected.map((entry) => [entry.environmentId, entry.tot.id])).toEqual([
+      [asuna, "home"],
+      [promini, "yui"],
+    ]);
+  });
+
   it("knows a Tot's own project, so lists can hide it", () => {
     const tots = [{ ...yui, projectId: ProjectId.make("project:yui") }];
     expect(isTotProject(ProjectId.make("project:yui"), tots)).toBe(true);
@@ -181,5 +207,104 @@ describe("selectTots", () => {
       promini,
     ]);
     expect(totHostOrder([promini, asuna], [])).toEqual([promini, asuna]);
+  });
+});
+
+describe("Home's always-on machine", () => {
+  const asuna = EnvironmentId.make("asuna");
+  const carson11 = EnvironmentId.make("carson11");
+  const laptop = EnvironmentId.make("laptop");
+  const choice = (environmentId: EnvironmentId, chosenAt: string) => ({
+    environmentId,
+    label: environmentId,
+    chosenAt,
+  });
+  const candidate = (
+    environmentId: EnvironmentId,
+    overrides: Partial<HomeHostCandidate> = {},
+  ): HomeHostCandidate => ({
+    environmentId,
+    label: environmentId,
+    online: true,
+    alwaysOn: undefined,
+    machine: "desktop",
+    homeOn: false,
+    ...overrides,
+  });
+
+  it("asks nothing with one machine, and asks once two are connected without a choice", () => {
+    expect(needsHomeHostChoice(null, 1)).toBe(false);
+    expect(needsHomeHostChoice(null, 2)).toBe(true);
+    expect(needsHomeHostChoice(choice(asuna, "2026-12-09T10:00:00.000Z"), 3)).toBe(false);
+  });
+
+  it("recommends the online machine that stays on, then a server, then one already running Home", () => {
+    expect(
+      recommendHomeHost([
+        candidate(carson11, { homeOn: true }),
+        candidate(laptop, { alwaysOn: false, homeOn: true }),
+        candidate(asuna, { alwaysOn: true, machine: "server", homeOn: true }),
+      ]),
+    ).toBe(asuna);
+    expect(recommendHomeHost([candidate(carson11), candidate(asuna, { machine: "server" })])).toBe(
+      asuna,
+    );
+    expect(recommendHomeHost([candidate(laptop), candidate(carson11, { homeOn: true })])).toBe(
+      carson11,
+    );
+    expect(recommendHomeHost([candidate(asuna)])).toBe(asuna);
+  });
+
+  it("never recommends a machine that is offline, even the one that stays on", () => {
+    expect(
+      recommendHomeHost([
+        candidate(asuna, { online: false, alwaysOn: true, machine: "server" }),
+        candidate(carson11),
+      ]),
+    ).toBe(carson11);
+    expect(recommendHomeHost([candidate(asuna, { online: false })])).toBeNull();
+  });
+
+  it("keeps Home where the newest choice says and copies it to machines that missed it", () => {
+    const first = choice(carson11, "2026-12-01T10:00:00.000Z");
+    const moved = choice(asuna, "2026-12-09T10:00:00.000Z");
+    const host = newestHomeTotHost([first, null, moved, undefined]);
+    expect(host).toEqual(moved);
+    expect(
+      homeTotHostSyncTargets(
+        host,
+        new Map([
+          [asuna, { homeTotHost: moved }],
+          [carson11, { homeTotHost: first }],
+          [laptop, { homeTotHost: null }],
+        ]),
+      ),
+    ).toEqual([carson11, laptop]);
+    expect(homeTotHostSyncTargets(null, new Map([[laptop, { homeTotHost: null }]]))).toEqual([]);
+  });
+
+  it("places Home here, elsewhere, or anywhere before a choice", () => {
+    const host = choice(asuna, "2026-12-09T10:00:00.000Z");
+    expect(homeTotPlacement(host, asuna)).toBe("here");
+    expect(homeTotPlacement(host, carson11)).toBe("elsewhere");
+    expect(homeTotPlacement(null, carson11)).toBe("unset");
+  });
+
+  it("moves Home's name, face, scope and instructions, never its thread or project", () => {
+    const from: Tot = {
+      ...DEFAULT_HOME_TOT,
+      name: "Butler",
+      avatar: { color: "#112233", shape: "gem" },
+      instructions: "Keep the house running.",
+      projectId: ProjectId.make("project:home"),
+      threadId: ThreadId.make("tot:home:1"),
+    };
+    expect(homeTotMoveUpdate(from)).toEqual({
+      id: "home",
+      name: "Butler",
+      avatar: { color: "#112233", shape: "gem" },
+      scope: "all",
+      instructions: "Keep the house running.",
+    });
   });
 });
