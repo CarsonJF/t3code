@@ -5,7 +5,7 @@ import { CommandAvailability, WindowsShellEnvironment } from "@t3tools/shared/sh
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
-import { fixPath, PosixShellProbeExecFile, refreshWindowsPath } from "./os-jank.ts";
+import { fixPath, PosixShellProbeExecFile, refreshWindowsPath, resolveBaseDir } from "./os-jank.ts";
 
 it.effect("hydrates PATH when the desktop handoff is absent", () =>
   Effect.gen(function* () {
@@ -75,6 +75,33 @@ it.effect("falls back to existing CLI dirs when probes return no PATH", () =>
       assert.equal(env.PATH, testCase.expected(home));
     }
   }).pipe(Effect.provide(NodeServices.layer)),
+);
+
+// The fork moved its default home from ~/.t3 to ~/.c3; a home with fork-only state carries over.
+it.effect("adopts a pre-rename fork home only when no ~/.c3 exists", () =>
+  Effect.gen(function* () {
+    const fileSystem = yield* FileSystem.FileSystem;
+    const cases = [
+      { dirs: [], raw: undefined, expected: ".c3" },
+      { dirs: [".t3/userdata"], raw: undefined, expected: ".c3" },
+      { dirs: [".t3/tots"], raw: undefined, expected: ".t3" },
+      { dirs: [".t3/avatars"], raw: undefined, expected: ".t3" },
+      { dirs: [".c3", ".t3/tots"], raw: undefined, expected: ".c3" },
+      { dirs: [".t3/tots"], raw: "explicit", expected: "explicit" },
+    ];
+
+    for (const testCase of cases) {
+      const home = yield* fileSystem.makeTempDirectoryScoped();
+      for (const dir of testCase.dirs) {
+        yield* fileSystem.makeDirectory(`${home}/${dir}`, { recursive: true });
+      }
+      const baseDir = yield* resolveBaseDir(
+        testCase.raw === undefined ? undefined : `${home}/${testCase.raw}`,
+      ).pipe(Effect.provideService(HostProcess.HomeDirectory, home));
+
+      assert.equal(baseDir, `${home}/${testCase.expected}`, JSON.stringify(testCase));
+    }
+  }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
 );
 
 it.effect("waits longer for a login shell that times out at startup", () =>

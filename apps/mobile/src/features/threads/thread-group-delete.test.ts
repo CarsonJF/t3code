@@ -13,7 +13,7 @@ const state: ThreadGroupsState = {
   },
   threadOverrides: {},
 };
-const labelOf = (environmentId: EnvironmentId) => (environmentId === phone ? "Laptop" : "Asuna");
+const labelOf = (environmentId: EnvironmentId) => (environmentId === phone ? "Laptop" : "Atlas");
 
 describe("threadGroupDeletePrompt", () => {
   it("names the group, what it holds and its machines, defaulting to one machine", () => {
@@ -29,7 +29,7 @@ describe("threadGroupDeletePrompt", () => {
 
     expect(prompt?.title).toBe('Delete group "Games"?');
     expect(prompt?.message).toContain("It holds 2 projects and 4 threads.");
-    expect(prompt?.message).toContain("It is on Laptop, Asuna.");
+    expect(prompt?.message).toContain("It is on Laptop, Atlas.");
     expect(prompt?.choices).toEqual([
       { label: "Only on Laptop", environmentIds: [phone] },
       { label: "All machines", environmentIds: [phone, server] },
