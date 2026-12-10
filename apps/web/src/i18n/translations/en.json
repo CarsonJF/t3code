@@ -23672,5 +23672,7 @@
   "5965f0482071349a": "Open Scheduled tasks",
   "025538a612b475ea": "Skip",
   "09f20a4afef0f47f": "Home's machine was not saved everywhere",
-  "849fe04b3ad9aab8": "Reconnect to the machines that missed it and choose again."
+  "849fe04b3ad9aab8": "Reconnect to the machines that missed it and choose again.",
+  "98f951b734f27a12": ["Keep Home on ", ["machine"]],
+  "6d36e6b6887895fd": ["Move Home to ", ["machine"]]
 }

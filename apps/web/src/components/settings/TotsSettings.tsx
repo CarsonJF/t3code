@@ -2,7 +2,6 @@ import { scopeThreadRef } from "@t3tools/client-runtime/environment";
 import {
   homeTotPlacement,
   needsHomeHostChoice,
-  recommendHomeHost,
   resolveTotAnimation,
   totFaceInputFromShell,
   totFaceState,
@@ -26,7 +25,7 @@ import {
 } from "../../state/tots";
 import { GroupChatAvatar, useGroupChatMembers } from "../tots/GroupChatAvatar";
 import { openGroupChatEditor } from "../tots/GroupChatEditorDialog";
-import { HomeHostPicker } from "../tots/HomeHostPicker";
+import { HomeMachineDialog } from "../tots/HomeMachineDialog";
 import { TotAvatar } from "../tots/TotAvatar";
 import { TotsSetupGuideEntry } from "../tots/TotsSetupGuide";
 import { useHomeTotHostActions } from "../tots/useHomeTotHost";
@@ -36,15 +35,6 @@ import { openTotMemory } from "../tots/TotMemoryDialog";
 import { openTotEditor, useTotHostEnvironmentId } from "../tots/totEditorStore";
 import { useTotActions } from "../tots/useTotActions";
 import { Button } from "../ui/button";
-import {
-  Dialog,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogPanel,
-  DialogPopup,
-  DialogTitle,
-} from "../ui/dialog";
 import { SettingsPageContainer, SettingsRow, SettingsSection } from "./settingsLayout";
 import { useSearchableSetting } from "./settingsSearch";
 import { SettingsSectionIntro } from "./SettingsSectionIntro";
@@ -325,64 +315,6 @@ function HomeMachineRow() {
         onChoose={actions.chooseHomeHost}
       />
     </>
-  );
-}
-
-function HomeMachineDialog(props: {
-  readonly open: boolean;
-  readonly title: string;
-  readonly onClose: () => void;
-  readonly onChoose: (environmentId: EnvironmentId, label: string) => Promise<boolean>;
-}) {
-  const gt = useGT();
-  const host = useHomeTotHost();
-  const candidates = useHomeHostCandidates();
-  const [picked, setPicked] = useState<EnvironmentId | null>(null);
-  const [saving, setSaving] = useState(false);
-  const chosen = picked ?? host?.environmentId ?? recommendHomeHost(candidates);
-  const save = async () => {
-    const label = candidates.find((candidate) => candidate.environmentId === chosen)?.label;
-    if (chosen === null || label === undefined) return;
-    setSaving(true);
-    const saved = await props.onChoose(chosen, label);
-    setSaving(false);
-    if (saved) props.onClose();
-  };
-  return (
-    <Dialog
-      open={props.open}
-      onOpenChange={(open) => {
-        if (!open) props.onClose();
-      }}
-    >
-      <DialogPopup className="sm:max-w-md">
-        <DialogHeader>
-          <DialogTitle>{props.title}</DialogTitle>
-          <DialogDescription>
-            {gt`Home runs on one machine. Pick one that stays on, such as a server.`}
-          </DialogDescription>
-        </DialogHeader>
-        <DialogPanel>
-          <div className="flex flex-col gap-3">
-            <HomeHostPicker candidates={candidates} value={chosen} onChange={setPicked} />
-            <p className="text-muted-foreground text-xs">
-              <T>
-                Home turns off on the other machines and keeps its thread, memory, routines and
-                webhooks there. Choose a machine again to turn Home back on there.
-              </T>
-            </p>
-          </div>
-        </DialogPanel>
-        <DialogFooter>
-          <Button variant="outline" onClick={props.onClose}>
-            {gt`Cancel`}
-          </Button>
-          <Button disabled={saving || chosen === null} onClick={() => void save()}>
-            {saving ? gt`Saving…` : gt`Keep Home here`}
-          </Button>
-        </DialogFooter>
-      </DialogPopup>
-    </Dialog>
   );
 }
 
