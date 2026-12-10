@@ -3,7 +3,7 @@ import type {
   ProjectColor,
   ProjectIconColor,
   ProjectId,
-  ThreadGroup,
+  SettingsThreadGroup,
   ThreadGroupOp,
   ThreadGroupsState,
   ThreadId,
@@ -23,8 +23,8 @@ function existingGroupId(state: ThreadGroupsState, groupId: string | null | unde
   return groupId != null && state.groups.some((group) => group.id === groupId) ? groupId : null;
 }
 
-export function mergeThreadGroups(byEnvironment: ThreadGroupsByEnvironment): ThreadGroup[] {
-  const groups = new Map<string, ThreadGroup>();
+export function mergeThreadGroups(byEnvironment: ThreadGroupsByEnvironment): SettingsThreadGroup[] {
+  const groups = new Map<string, SettingsThreadGroup>();
   for (const state of byEnvironment.values()) {
     for (const group of state.groups) if (!groups.has(group.id)) groups.set(group.id, group);
   }
@@ -78,7 +78,7 @@ export function resolveThreadGroupId(
 export function splitThreadsByGroup<T extends GroupableThread>(
   threads: readonly T[],
   byEnvironment: ThreadGroupsByEnvironment,
-  groups: ReadonlyArray<ThreadGroup> = mergeThreadGroups(byEnvironment),
+  groups: ReadonlyArray<SettingsThreadGroup> = mergeThreadGroups(byEnvironment),
 ) {
   const byGroupId = new Map(groups.map((group) => [group.id, [] as T[]]));
   const ungrouped: T[] = [];
@@ -112,7 +112,7 @@ export function buildProjectPickerSections<T>(input: {
     project: T,
   ) => ReadonlyArray<{ readonly environmentId: EnvironmentId; readonly projectId: ProjectId }>;
   readonly byEnvironment: ThreadGroupsByEnvironment;
-  readonly groups?: ReadonlyArray<ThreadGroup>;
+  readonly groups?: ReadonlyArray<SettingsThreadGroup>;
 }): ProjectPickerSection<T>[] {
   const groups = input.groups ?? mergeThreadGroups(input.byEnvironment);
   const pinned: T[] = [];
@@ -154,7 +154,7 @@ export function buildProjectPickerSections<T>(input: {
 /** Prefixes `createGroup` when `group` is new to the environment, so the ops apply atomically. */
 export function withThreadGroup(
   state: ThreadGroupsState | undefined,
-  group: ThreadGroup | null,
+  group: SettingsThreadGroup | null,
   op: ThreadGroupOp,
 ): ThreadGroupOp[] {
   return group === null || state?.groups.some((existing) => existing.id === group.id)
