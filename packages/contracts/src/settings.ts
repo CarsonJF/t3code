@@ -52,6 +52,7 @@ import { GroupChatsSetting } from "./groupChats.ts";
 import { ProgressBoardSettings } from "./progressBoard.ts";
 import {
   DEFAULT_TOT_STALL_MINUTES,
+  HomeTotHost,
   parseTotThreadId,
   TotsSetting,
   TotStallMinutes,
@@ -1616,6 +1617,9 @@ export const ServerSettings = Schema.Struct({
   /** Owned by the Tot RPCs and tools; never part of a client settings patch. */
   tots: TotsSetting,
   groupChats: GroupChatsSetting,
+  homeTotHost: Schema.NullOr(HomeTotHost).pipe(Schema.withDecodingDefault(Effect.succeed(null))),
+  /** The Tots setup guide was finished or skipped; clients copy it to every machine. */
+  totsGuideCompleted: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))),
 
   enableAgentDeviceAccess: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))),
   /** Enabling the Device panel must not grant providers device control. */
@@ -2411,6 +2415,8 @@ export const ServerSettingsPatch = Schema.Struct({
   compactIdleThreads: Schema.optionalKey(LegacyCompactIdleThreads),
   idleCompaction: Schema.optionalKey(IdleCompactionMode),
   totIdleCompaction: Schema.optionalKey(Schema.Boolean),
+  homeTotHost: Schema.optionalKey(Schema.NullOr(HomeTotHost)),
+  totsGuideCompleted: Schema.optionalKey(Schema.Boolean),
   totReportBatchSeconds: Schema.optionalKey(TotReportBatchSeconds),
   totStallMinutes: Schema.optionalKey(TotStallMinutes),
   totObjectiveRetryCap: Schema.optionalKey(TotObjectiveRetryCap),
