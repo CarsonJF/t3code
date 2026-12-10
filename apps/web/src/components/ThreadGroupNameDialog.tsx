@@ -3,7 +3,11 @@ import { useEffect, useState } from "react";
 import { create } from "zustand";
 
 import { projectIconColorStyle } from "../projectIconColors";
-import { newThreadGroup, type ThreadGroup, type ThreadGroupDetails } from "../threadGroupsStore";
+import {
+  newThreadGroup,
+  type SettingsThreadGroup,
+  type ThreadGroupDetails,
+} from "../threadGroupsStore";
 import { cn } from "~/lib/utils";
 import { ProjectIconPickerDialog } from "./settings/ProjectIconPickerDialog";
 import {
@@ -42,7 +46,7 @@ export function requestThreadGroupDetails(
 }
 
 /** The group is saved by the first action that uses it, so cancelling leaves nothing behind. */
-export async function createThreadGroupFromPrompt(): Promise<ThreadGroup | null> {
+export async function createThreadGroupFromPrompt(): Promise<SettingsThreadGroup | null> {
   const details = await requestThreadGroupDetails({
     title: "New group",
     submitLabel: "Create",
