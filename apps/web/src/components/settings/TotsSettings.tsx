@@ -1,27 +1,51 @@
 import { scopeThreadRef } from "@t3tools/client-runtime/environment";
 import {
+  homeTotPlacement,
+  needsHomeHostChoice,
+  recommendHomeHost,
   resolveTotAnimation,
   totFaceInputFromShell,
   totFaceState,
 } from "@t3tools/client-runtime/tots";
 import { HOME_TOT_ID, type EnvironmentId, type Tot, type TotId } from "@t3tools/contracts";
 import { useNavigate } from "@tanstack/react-router";
-import { useGT } from "gt-react";
-import { ChevronLeftIcon, PlusIcon } from "lucide-react";
+import { buildThreadRouteParams } from "../../threadRoutes";
+import { T, useGT, Var } from "gt-react";
+import { ChevronLeftIcon, CompassIcon, PlusIcon } from "lucide-react";
+import { useState } from "react";
 import type { EnvironmentGroupChat } from "@t3tools/client-runtime/tots";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { useClientSettings, useEnvironmentSettings } from "../../hooks/useSettings";
 import { useThreadShell } from "../../state/entities";
-import { useGroupChats, useTotHosts, useTots } from "../../state/tots";
+import {
+  useGroupChats,
+  useHomeHostCandidates,
+  useHomeTotHost,
+  useTotHosts,
+  useTots,
+  useTotsGuideCompleted,
+} from "../../state/tots";
 import { GroupChatAvatar, useGroupChatMembers } from "../tots/GroupChatAvatar";
 import { openGroupChatEditor } from "../tots/GroupChatEditorDialog";
+import { HomeHostPicker } from "../tots/HomeHostPicker";
 import { TotAvatar } from "../tots/TotAvatar";
+import { TotsSetupGuide } from "../tots/TotsSetupGuide";
+import { useHomeTotHostActions } from "../tots/useHomeTotHost";
 import { TotSettingsHost } from "../tots/TotSettingsPanel";
 import { useGroupChatActions } from "../tots/useGroupChatActions";
 import { openTotMemory } from "../tots/TotMemoryDialog";
 import { openTotEditor, useTotHostEnvironmentId } from "../tots/totEditorStore";
 import { useTotActions } from "../tots/useTotActions";
 import { Button } from "../ui/button";
+import {
+  Dialog,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogPanel,
+  DialogPopup,
+  DialogTitle,
+} from "../ui/dialog";
 import { SettingsPageContainer, SettingsRow, SettingsSection } from "./settingsLayout";
 import { useSearchableSetting } from "./settingsSearch";
 import { SettingsSectionIntro } from "./SettingsSectionIntro";
@@ -144,10 +168,20 @@ function TotSettingsPageSection(props: {
 }
 
 function TotsList(props: { readonly environmentId: EnvironmentId | null }) {
+  const gt = useGT();
   const searchableSetting = useSearchableSetting();
   const { environmentId } = props;
   const hosts = useTotHosts();
   const tots = useTots();
+  const guideCompleted = useTotsGuideCompleted();
+  const homeActions = useHomeTotHostActions();
+  // Null until the user opens or closes it here; until then it shows once, on first visit.
+  const [guideOpen, setGuideOpen] = useState<boolean | null>(null);
+  const showGuide = guideOpen ?? guideCompleted === false;
+  const closeGuide = () => {
+    setGuideOpen(false);
+    if (guideCompleted !== true) void homeActions.completeGuide();
+  };
   // The default machine, plus every other machine already running Tots.
   const machines = hosts.filter(
     (host) =>
@@ -161,6 +195,10 @@ function TotsList(props: { readonly environmentId: EnvironmentId | null }) {
         headerAction={
           environmentId === null ? undefined : (
             <div className="flex items-center gap-1.5">
+              <Button size="xs" variant="outline" onClick={() => setGuideOpen(true)}>
+                <CompassIcon />
+                {gt`Setup guide`}
+              </Button>
               <Button
                 size="xs"
                 variant="outline"
@@ -185,6 +223,7 @@ function TotsList(props: { readonly environmentId: EnvironmentId | null }) {
         ) : (
           <>
             <SettingsSectionIntro>{TOTS_DESCRIPTION}</SettingsSectionIntro>
+            <HomeMachineRow />
             {machines.map((host) => (
               <TotsRows
                 key={host.environmentId}
@@ -197,7 +236,167 @@ function TotsList(props: { readonly environmentId: EnvironmentId | null }) {
       </SettingsSection>
       <TotMemoryTidySettings />
       <GroupChatsSection environmentId={environmentId} />
+      {environmentId === null ? null : (
+        <TotsSetupGuide open={showGuide} environmentId={environmentId} onClose={closeGuide} />
+      )}
     </SettingsPageContainer>
+  );
+}
+
+/**
+ * Where Home lives. Asks once two machines are connected and none is chosen; afterwards it
+ * names the machine, opens Home there and moves it.
+ */
+function HomeMachineRow() {
+  const gt = useGT();
+  const navigate = useNavigate();
+  const host = useHomeTotHost();
+  const candidates = useHomeHostCandidates();
+  const actions = useHomeTotHostActions();
+  const [picking, setPicking] = useState(false);
+  const online = candidates.filter((candidate) => candidate.online);
+  const hostHome = useTots().find(
+    (entry) => entry.environmentId === host?.environmentId && entry.tot.id === HOME_TOT_ID,
+  )?.tot;
+  const hostOnline = online.some((candidate) => candidate.environmentId === host?.environmentId);
+  if (needsHomeHostChoice(host, online.length)) {
+    return (
+      <>
+        <SettingsRow
+          title={gt`Which machine should be always on for Home?`}
+          description={gt`Home runs on one machine and reaches the others. Until you choose, each machine can run its own Home.`}
+          control={
+            <Button size="sm" onClick={() => setPicking(true)}>
+              {gt`Choose`}
+            </Button>
+          }
+        />
+        <HomeMachineDialog
+          open={picking}
+          title={gt`Which machine should be always on for Home?`}
+          onClose={() => setPicking(false)}
+          onChoose={actions.chooseHomeHost}
+        />
+      </>
+    );
+  }
+  if (host === null) return null;
+  const openHome = () => {
+    if (hostHome?.threadId != null) {
+      void navigate({
+        to: "/$environmentId/$threadId",
+        params: buildThreadRouteParams(scopeThreadRef(host.environmentId, hostHome.threadId)),
+      });
+      return;
+    }
+    void navigate({
+      to: "/settings/tots",
+      search: { environmentId: host.environmentId, tot: HOME_TOT_ID },
+    });
+  };
+  // Home already set up on its machine moves with the Tot editor, which brings its memory.
+  const moveHome = () => {
+    if (hostOnline && hostHome !== undefined && hostHome.projectId !== null) {
+      openTotEditor({ mode: "edit", environmentId: host.environmentId, tot: hostHome });
+    } else {
+      setPicking(true);
+    }
+  };
+  return (
+    <>
+      <SettingsRow
+        title={
+          <T>
+            Home lives on <Var>{host.label}</Var>
+          </T>
+        }
+        description={
+          hostOnline
+            ? gt`It reaches your other machines through linked environments. Home is off on the others, and their threads and memory stay there.`
+            : gt`That machine is offline, so Home can't answer until it is back.`
+        }
+        control={
+          <div className="flex flex-wrap items-center justify-end gap-1.5">
+            {hostOnline ? (
+              <Button size="sm" variant="outline" onClick={openHome}>
+                {hostHome?.threadId != null
+                  ? gt`Open Home on ${{ machine: host.label }}`
+                  : gt`Set up Home on ${{ machine: host.label }}`}
+              </Button>
+            ) : null}
+            {online.length > 1 || !hostOnline ? (
+              <Button size="sm" variant="outline" onClick={moveHome}>
+                {gt`Move Home…`}
+              </Button>
+            ) : null}
+          </div>
+        }
+      />
+      <HomeMachineDialog
+        open={picking}
+        title={gt`Move Home`}
+        onClose={() => setPicking(false)}
+        onChoose={actions.chooseHomeHost}
+      />
+    </>
+  );
+}
+
+function HomeMachineDialog(props: {
+  readonly open: boolean;
+  readonly title: string;
+  readonly onClose: () => void;
+  readonly onChoose: (environmentId: EnvironmentId, label: string) => Promise<boolean>;
+}) {
+  const gt = useGT();
+  const host = useHomeTotHost();
+  const candidates = useHomeHostCandidates();
+  const [picked, setPicked] = useState<EnvironmentId | null>(null);
+  const [saving, setSaving] = useState(false);
+  const chosen = picked ?? host?.environmentId ?? recommendHomeHost(candidates);
+  const save = async () => {
+    const label = candidates.find((candidate) => candidate.environmentId === chosen)?.label;
+    if (chosen === null || label === undefined) return;
+    setSaving(true);
+    const saved = await props.onChoose(chosen, label);
+    setSaving(false);
+    if (saved) props.onClose();
+  };
+  return (
+    <Dialog
+      open={props.open}
+      onOpenChange={(open) => {
+        if (!open) props.onClose();
+      }}
+    >
+      <DialogPopup className="sm:max-w-md">
+        <DialogHeader>
+          <DialogTitle>{props.title}</DialogTitle>
+          <DialogDescription>
+            {gt`Home runs on one machine. Pick one that stays on, such as a server.`}
+          </DialogDescription>
+        </DialogHeader>
+        <DialogPanel>
+          <div className="flex flex-col gap-3">
+            <HomeHostPicker candidates={candidates} value={chosen} onChange={setPicked} />
+            <p className="text-muted-foreground text-xs">
+              <T>
+                Home turns off on the other machines and keeps its thread, memory, routines and
+                webhooks there. Choose a machine again to turn Home back on there.
+              </T>
+            </p>
+          </div>
+        </DialogPanel>
+        <DialogFooter>
+          <Button variant="outline" onClick={props.onClose}>
+            {gt`Cancel`}
+          </Button>
+          <Button disabled={saving || chosen === null} onClick={() => void save()}>
+            {saving ? gt`Saving…` : gt`Keep Home here`}
+          </Button>
+        </DialogFooter>
+      </DialogPopup>
+    </Dialog>
   );
 }
 
@@ -278,6 +477,8 @@ function TotsRows(props: {
     environmentId,
     (settings) => settings.linkedEnvironmentsEnabled,
   );
+  // Home is off on the machines it does not live on; the Home row above points to it.
+  const homeElsewhere = homeTotPlacement(useHomeTotHost(), environmentId) === "elsewhere";
   return (
     <>
       {props.machine === null ? null : <SettingsRow title={`On ${props.machine}`} />}
@@ -287,9 +488,11 @@ function TotsRows(props: {
           description="Turn on Linked environments in Labs, here and on each machine, so Tots can reach your other machines."
         />
       )}
-      {tots.map((tot) => (
-        <TotRow key={tot.id} environmentId={environmentId} tot={tot} />
-      ))}
+      {tots.map((tot) =>
+        homeElsewhere && tot.id === HOME_TOT_ID ? null : (
+          <TotRow key={tot.id} environmentId={environmentId} tot={tot} />
+        ),
+      )}
     </>
   );
 }

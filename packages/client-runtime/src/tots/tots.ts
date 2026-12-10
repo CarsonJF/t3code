@@ -10,6 +10,7 @@ import {
   type ThreadId,
   type Tot,
   type TotFaceState,
+  type TotMemoryFile,
 } from "@t3tools/contracts";
 
 import type { EnvironmentThreadShell } from "../state/models.ts";
@@ -273,11 +274,24 @@ export function homeTotPlacement(
   return host.environmentId === environmentId ? "here" : "elsewhere";
 }
 
-/** What moving Home carries to its new machine. Its thread, routines and watches stay behind. */
-export const homeTotMoveUpdate = (from: Tot) => ({
-  id: HOME_TOT_ID,
-  name: from.name,
-  avatar: from.avatar,
-  scope: from.scope,
-  instructions: from.instructions,
-});
+/**
+ * The memory files moving Home writes on its new machine. Where Home there already remembers
+ * something, the moved files go in a folder of their own instead of over it.
+ */
+export function homeMemoryMoveFiles(
+  moved: ReadonlyArray<TotMemoryFile>,
+  existing: ReadonlyArray<TotMemoryFile>,
+  fromLabel: string,
+): ReadonlyArray<TotMemoryFile> {
+  if (existing.every((file) => file.content.trim() === "")) return moved;
+  const source =
+    fromLabel
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 40) || "other-machine";
+  return moved.map((file) => ({
+    path: `memory/from-${source}/${file.path.replace(/^memory\//, "")}`,
+    content: file.content,
+  }));
+}
