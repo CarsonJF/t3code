@@ -22387,7 +22387,6 @@
   "21c56c15dbe67dfd": "Create a Tot",
   "00b30458d146a790": "How to talk to it",
   "b9992b759751dde8": "Each Tot has one thread. Open it from the top of the sidebar and write to it like any other thread.",
-  "23c1048a5de27196": "Watch reports are short notes T3 Code posts in that thread when work it started finishes, stalls or needs you. The Tot reads them and decides what to do next.",
   "61bbc702f7b262ac": "Optional: wake it on a schedule",
   "8f073f54710068d7": "Scheduled tasks wake a Tot on a timer, such as a nightly check. A webhook lets another service wake it. Both live in Scheduled tasks, and a Tot's settings list its own.",
   "5965f0482071349a": "Open Scheduled tasks",
@@ -22395,5 +22394,6 @@
   "09f20a4afef0f47f": "Home's machine was not saved everywhere",
   "849fe04b3ad9aab8": "Reconnect to the machines that missed it and choose again.",
   "98f951b734f27a12": ["Keep Home on ", ["machine"]],
-  "6d36e6b6887895fd": ["Move Home to ", ["machine"]]
+  "6d36e6b6887895fd": ["Move Home to ", ["machine"]],
+  "ebae0519cf75ebec": "Watch reports are short notes the app posts in that thread when work it started finishes, stalls or needs you. The Tot reads them and decides what to do next."
 }
