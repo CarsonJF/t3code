@@ -1,6 +1,7 @@
-# CarsonJF/t3code custom build
+# C3 Code (Tots): how the fork is built
 
-This fork ships **latest upstream nightly + the commits on `custom`** as Windows x64 and
+C3 Code (Tots) is an unofficial fork of T3 Code, not affiliated with T3 Tools. This fork ships
+**latest upstream nightly + the commits on `custom`** as Windows x64 and
 macOS desktop builds that auto-update from this fork's releases, an Android APK, and a
 Linux x64 CLI archive (the server runtime, and the WSL backend in the Windows installer).
 Every build's updater points at this fork, so the clients' "Update everything" action moves
@@ -126,27 +127,49 @@ every database that had recorded 99 refused to start.
   happens, and keep the new migration idempotent.
 - `Migrations.test.ts` holds the regression cases for these histories; keep them passing.
 
+## Identity
+
+Everything that would collide with an official T3 Code install is set in
+`packages/shared/src/productIdentity.ts` (plus the preview variant in
+`apps/mobile/app.config.ts` and the literals in `apps/desktop/scripts/electron-launcher.mjs`), so a
+rebase touches few lines:
+
+- Name "C3 Code (Tots)", app id `io.github.carsonjf.c3code` (macOS bundle id, Windows
+  AppUserModelID and NSIS GUID), package name `c3code` (Windows install folder and updater cache),
+  Electron profile `c3code`, and artifacts named `C3-Code-*`.
+- Default T3 home `~/.c3`, so the fork never migrates an official install's database with its
+  renumbered migrations. `T3CODE_HOME` overrides it.
+- The update feed defaults to this repository even without `T3CODE_DESKTOP_UPDATE_REPOSITORY`.
+
+Kept on purpose, so they are shared with T3 Code:
+
+- The `t3code://` desktop scheme and the Android preview ids (`com.t3tools.t3code.preview`,
+  `t3code-preview`): T3 Connect's sign-in allowlist (upstream's Clerk) names them. With both
+  apps installed, an OS-level `t3code://` link opens whichever registered last.
+- The `t3` CLI, its `t3code.service` / `com.t3tools.t3code.service` background service and the
+  default port 3773 (the desktop scans upward when it is taken). Run one T3-family background
+  service per machine.
+- `@t3tools/*` package names, which keep rebases cheap.
+
+A profile from an earlier build of this fork (or from T3 Code) seeds the new one once: the
+Windows `Local State` (the safeStorage key) is copied from `t3code-v2`, and Local Storage is
+imported from it.
+
 ## Installing
 
 ### Windows
 
-Download `T3-Code-<version>-x64.exe` from the newest release and run it. It installs over
-the stock T3 Code (Nightly) (same app id, product name and data directory), keeping all
-data and settings. SmartScreen warns because it is unsigned: More info, then Run anyway.
-From then on the app updates from this fork's releases. Reinstalling a stock installer
-switches updates back to upstream.
+Download `C3-Code-<version>-x64.exe` from the newest release and run it. It installs as
+**C3 Code (Tots)** next to any official T3 Code. SmartScreen warns because it is unsigned: More
+info, then Run anyway. From then on the app updates from this fork's releases.
 
 ### macOS
 
-Download `T3-Code-<version>-arm64.dmg` (Apple silicon) or `-x64.dmg` (Intel), drag the app
-to Applications, replacing a stock T3 Code (Nightly) if present. Data and settings carry
-over (same app id and data directory). Once: open it, dismiss the "cannot verify" dialog,
-then System Settings > Privacy & Security > Open Anyway (or run
-`xattr -dr com.apple.quarantine "/Applications/T3 Code (Nightly).app"`). macOS may ask once
-for keychain access to "T3 Code (Nightly) Safe Storage" and re-ask for camera, microphone,
-screen recording or folder permissions, because the signer changed. After that it
-auto-updates from this fork like Windows; updates only work from a build of this fork, not
-from a stock install.
+Download `C3-Code-<version>-arm64.dmg` (Apple silicon) or `-x64.dmg` (Intel) and drag the app to
+Applications; it sits next to an official T3 Code. Once: open it, dismiss the "cannot verify"
+dialog, then System Settings > Privacy & Security > Open Anyway (or run
+`xattr -dr com.apple.quarantine "/Applications/C3 Code (Tots).app"`). After that it
+auto-updates from this fork.
 
 ### Linux (server)
 
@@ -155,10 +178,10 @@ pinned runtime, then let it own the background service:
 
 ```bash
 V=<version>
-mkdir -p "$HOME/.t3/runtime/versions/$V"
-tar -xzf "t3-$V-linux-x64.tar.gz" -C "$HOME/.t3/runtime/versions/$V" --strip-components=1
-printf '%s\n' "$V" > "$HOME/.t3/runtime/versions/$V/.install-complete"
-ln -sfn "$HOME/.t3/runtime/versions/$V/t3" "$HOME/.local/bin/t3"
+mkdir -p "$HOME/.c3/runtime/versions/$V"
+tar -xzf "t3-$V-linux-x64.tar.gz" -C "$HOME/.c3/runtime/versions/$V" --strip-components=1
+printf '%s\n' "$V" > "$HOME/.c3/runtime/versions/$V/.install-complete"
+ln -sfn "$HOME/.c3/runtime/versions/$V/t3" "$HOME/.local/bin/t3"
 "$HOME/.local/bin/t3" service install
 ```
 
@@ -167,11 +190,23 @@ or the desktop/web "Update everything" action, moves every environment to the ne
 release; environments already on it are skipped. A server restored from a stock install
 first needs the one-time archive install above.
 
+### Upgrading from a build before the rename
+
+Builds before C3 Code (Tots) used `~/.t3` as the T3 home, the same folder as T3 Code. To keep
+that data, pin the home before the first renamed build starts: a background service installed
+with `t3 service install` already pins it (`Environment=T3CODE_HOME=...` in its unit); for the
+desktop app and for shells and timers that run `t3`, set `T3CODE_HOME` to the old folder
+(Windows: `setx T3CODE_HOME "%USERPROFILE%\.t3"`; Linux: `~/.config/environment.d/` and your
+shell profile). Without the pin the renamed build starts empty in `~/.c3`; nothing is lost, and
+setting the variable and restarting brings the data back. The Windows and macOS apps install
+as a new app next to the old one; uninstall "T3 Code (Nightly)" once the new one works
+(uninstalling keeps the data).
+
 ### Android
 
-Download `T3-Code-Custom-<version>-android-arm64.apk` on the phone and open it; allow
+Download `C3-Code-Tots-<version>-android-arm64.apk` on the phone and open it; allow
 "Install unknown apps" for the browser or file manager when asked. It installs as
-**T3 Code Preview** (`com.t3tools.t3code.preview`) next to the store app, so pair it again
+**C3 Code (Tots)** (`com.t3tools.t3code.preview`) next to the store app, so pair it again
 and sign in to T3 Connect again. Scan pairing QR codes with the app's own scanner (the
 system camera opens the store app). Updates are manual: install the newer APK over the old
 one; data is kept. No push notifications (no Firebase config).

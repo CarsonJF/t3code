@@ -1,3 +1,39 @@
+<!-- C3 Code (Tots) fork section: keep upstream's README below unchanged. -->
+
+# C3 Code (Tots)
+
+> **C3 Code (Tots) is an unofficial fork of T3 Code. Not affiliated with T3 Tools.** It is built from the [T3 Code](https://github.com/pingdotgg/t3code) source and rebased onto every upstream nightly. Upstream's README follows below the line.
+
+**What it adds**
+
+- **Tots**: persistent agent personas. A Tot owns projects and thread groups, keeps its own memory, watches the threads it starts or is pointed at, and reports back when they finish, stall or need you.
+- **Custom thread groups**: group threads your own way in the sidebar, across projects and machines.
+- **Checklist and progress board**: a thread can keep a checklist, and a project can show a progress board in the sidebar.
+- **Ship-on-merge builds**: every merge to `custom` builds and publishes a new release, about half an hour later.
+
+**Try it**: download the newest release from [Releases](https://github.com/CarsonJF/t3code/releases).
+
+| Platform                      | File                                                                       |
+| ----------------------------- | -------------------------------------------------------------------------- |
+| Windows x64                   | `C3-Code-<version>-x64.exe`                                                |
+| macOS (Apple silicon / Intel) | `C3-Code-<version>-arm64.dmg` / `-x64.dmg`                                 |
+| Android (arm64)               | `C3-Code-Tots-<version>-android-arm64.apk`                                 |
+| Linux x64 (server and CLI)    | `t3-<version>-linux-x64.tar.gz`, see [CUSTOM.md](./CUSTOM.md#linux-server) |
+
+The desktop app installs next to an official T3 Code and keeps its data separately, in `~/.c3` (set `T3CODE_HOME` to use another folder).
+
+**The builds are unsigned or self-signed.**
+
+- Windows: SmartScreen warns on first run. Choose **More info**, then **Run anyway**.
+- macOS: the app is self-signed, not notarized. Open it once, dismiss the "cannot verify" dialog, then go to **System Settings → Privacy & Security** and choose **Open Anyway**. Or run `xattr -dr com.apple.quarantine "/Applications/C3 Code (Tots).app"`.
+- Android: allow **Install unknown apps** for your browser or file manager when asked.
+
+**Updates**: the desktop apps and the Linux server update themselves from this fork's releases, never from upstream. Android updates are manual: install the newer APK over the old one.
+
+**Issues**: report problems [here](https://github.com/CarsonJF/t3code/issues), not to upstream T3 Code. How the fork is built and shipped: [CUSTOM.md](./CUSTOM.md).
+
+---
+
 <p align="center">
   <a href="https://t3.codes">
     <img src="./assets/prod/t3-black-web-icon-192x192.png" width="80" height="80" alt="T3 Code logo" />
