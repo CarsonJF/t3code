@@ -23,7 +23,7 @@ vi.mock("../../state/threads", () => ({
 vi.mock("../../state/thread-groups", () => {
   const view = { byEnvironment: {}, groups: [] };
   const collapsed = { collapsed: [] };
-  return { useThreadGroupsView: () => view, useCollapsedThreadGroups: () => collapsed };
+  return { useShownThreadGroupsView: () => view, useCollapsedThreadGroups: () => collapsed };
 });
 vi.mock("../../state/atom-registry", () => ({ appAtomRegistry: undefined }));
 
