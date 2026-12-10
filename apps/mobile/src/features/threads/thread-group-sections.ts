@@ -3,7 +3,7 @@ import {
   type ThreadGroupsByEnvironment,
 } from "@t3tools/client-runtime/thread-groups";
 import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
-import type { ThreadGroup } from "@t3tools/contracts";
+import type { SettingsThreadGroup } from "@t3tools/contracts";
 
 import { scopedThreadKey } from "../../lib/scopedEntities";
 import type {
@@ -69,7 +69,7 @@ const isShelfHeader = (item: ThreadListV2ListItem) =>
 export function withThreadGroupSections(input: {
   readonly items: ThreadListV2ListItem[];
   readonly byEnvironment: ThreadGroupsByEnvironment;
-  readonly groups: ReadonlyArray<ThreadGroup>;
+  readonly groups: ReadonlyArray<SettingsThreadGroup>;
   readonly collapsedGroupIds: ReadonlyArray<string>;
   readonly selectedThreadKey: string | null;
   readonly includeEmptyGroups: boolean;
