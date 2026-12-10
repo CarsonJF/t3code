@@ -3,7 +3,7 @@ import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import { OrchestrationProjectShell } from "./orchestrationProject.ts";
 
-import { ThreadGroup } from "./threadGroups.ts";
+import { SettingsThreadGroup } from "./threadGroups.ts";
 import {
   PROJECT_IMAGE_ICON_MAX_LENGTH,
   ProjectFaviconPath,
@@ -25,7 +25,7 @@ effectIt.effect("project favicon paths accept only supported image files", () =>
 );
 const decodeStoredIcon = Schema.decodeUnknownEffect(StoredProjectIcon);
 const decodeReceivedIcon = Schema.decodeUnknownEffect(ReceivedProjectIcon);
-const decodeThreadGroup = Schema.decodeUnknownEffect(ThreadGroup);
+const decodeThreadGroup = Schema.decodeUnknownEffect(SettingsThreadGroup);
 const decodeProjectShell = Schema.decodeUnknownEffect(OrchestrationProjectShell);
 
 effectIt.effect("image icons accept only small raster data URLs", () =>

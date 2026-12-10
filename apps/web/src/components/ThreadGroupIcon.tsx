@@ -3,7 +3,7 @@ import { FolderCodeIcon } from "lucide-react";
 import { createElement, lazy, Suspense, type CSSProperties } from "react";
 
 import { projectIconColorClassName, projectIconColorStyle } from "../projectIconColors";
-import type { ProjectColor, ThreadGroup } from "@t3tools/contracts";
+import type { ProjectColor, SettingsThreadGroup } from "@t3tools/contracts";
 import { cn } from "~/lib/utils";
 import { ProjectMonogram } from "./ProjectMonogram";
 
@@ -17,13 +17,15 @@ const LucideGroupIcon = lazy(() =>
   })),
 );
 
-export function threadGroupColorClassName(group: Pick<ThreadGroup, "color">): string | null {
+export function threadGroupColorClassName(
+  group: Pick<SettingsThreadGroup, "color">,
+): string | null {
   return group.color ? projectIconColorClassName(group.color) : null;
 }
 
 /** A left-to-right wash of the gradient's two colors, as a header background. */
 export function threadGroupGradientStyle(
-  group: Pick<ThreadGroup, "gradient">,
+  group: Pick<SettingsThreadGroup, "gradient">,
 ): CSSProperties | undefined {
   const { gradient } = group;
   if (!gradient) return undefined;
@@ -37,7 +39,7 @@ export function threadGroupGradientStyle(
 }
 
 /** The group's icon, or a color dot when it only has a color. */
-export function ThreadGroupIcon({ group }: { group: Pick<ThreadGroup, "color" | "icon"> }) {
+export function ThreadGroupIcon({ group }: { group: Pick<SettingsThreadGroup, "color" | "icon"> }) {
   const { icon } = group;
   if (icon?.kind === "emoji") {
     return (

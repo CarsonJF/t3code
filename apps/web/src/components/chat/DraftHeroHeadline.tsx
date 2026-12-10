@@ -41,7 +41,7 @@ import {
 } from "~/sidebarProjectGrouping";
 import { useVisibleThreadShells } from "~/state/entities";
 import { usePickableProjects } from "~/state/tots";
-import { useThreadGroupsStore } from "~/threadGroupsStore";
+import { useShownThreadGroups } from "~/threadGroupsStore";
 import { useEnvironments, usePrimaryEnvironmentId } from "~/state/environments";
 import { ProjectEnvironmentBadge } from "../ProjectEnvironmentBadge";
 import { ProjectFavicon } from "../ProjectFavicon";
@@ -335,7 +335,7 @@ function DraftHeroProjectPicker({
   const { canPinProjectGroup, toggleProjectGroupPin } = useProjectPin();
   const threads = useVisibleThreadShells();
   const projectSortOrder = useClientSettings((settings) => settings.sidebarProjectSortOrder);
-  const threadGroups = useThreadGroupsStore();
+  const threadGroups = useShownThreadGroups();
 
   const projectPickerEntries = hasPopupContent
     ? buildSidebarProjectPickerEntries({

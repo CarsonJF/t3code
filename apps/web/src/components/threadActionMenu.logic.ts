@@ -28,10 +28,7 @@ export type ThreadActionMenuId =
   | "share-guest"
   | "move-workspace"
   | "continue-elsewhere"
-  | "group"
-  | "group:none"
-  | "group:new"
-  | `group:set:${string}`
+  | SidebarGroupMenuId
   | "copy"
   | "copy-path"
   | "copy-branch"
@@ -42,6 +39,13 @@ export type ThreadActionMenuId =
 
 /** `group` opens the dialog. `group:<id>` joins that group. `groups` is the submenu itself. */
 export type GroupMenuId = "groups" | "group" | `group:${string}` | "ungroup";
+
+/** The fork's server-settings groups, kept apart from upstream's Labs groups above. */
+export type SidebarGroupMenuId =
+  | "sidebar-group"
+  | "sidebar-group:none"
+  | "sidebar-group:new"
+  | `sidebar-group:set:${string}`;
 
 export type DraftActionMenuId =
   | "copy"
@@ -159,7 +163,7 @@ export interface ThreadActionMenuState {
 /** Local navigation, read markers, and copying remain available to read-only clients; grouping checks its own grant. */
 export function threadActionRequiresOperate(action: ThreadActionMenuId): boolean {
   return (
-    !action.startsWith("group") &&
+    !action.startsWith("sidebar-group") &&
     ![
       "find",
       "popout",
@@ -390,21 +394,21 @@ export function buildThreadActionMenuItems(
     ...(threadGroups
       ? [
           {
-            id: "group" as const,
+            id: "sidebar-group" as const,
             label: "Move to group",
             icon: "folder",
             children: [
               {
-                id: "group:none" as const,
+                id: "sidebar-group:none" as const,
                 label: "No group",
                 checked: threadGroups.currentGroupId === null,
               },
               ...threadGroups.groups.map((group) => ({
-                id: `group:set:${group.id}` as const,
+                id: `sidebar-group:set:${group.id}` as const,
                 label: group.name,
                 checked: group.id === threadGroups.currentGroupId,
               })),
-              { id: "group:new" as const, label: "New group…", separatorBefore: true },
+              { id: "sidebar-group:new" as const, label: "New group…", separatorBefore: true },
             ],
           },
         ]

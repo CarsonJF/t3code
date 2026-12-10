@@ -42,7 +42,7 @@ import { useRemoteConnectionStatus } from "../../state/use-remote-environment-re
 import type { WorkspaceState } from "../../state/workspaceModel";
 import type { MessageResolver } from "../../i18n/messages";
 import { useWorkspaceState } from "../../state/workspace";
-import { useThreadGroupsView } from "../../state/thread-groups";
+import { useShownThreadGroupsView } from "../../state/thread-groups";
 
 import { useIncomingShare } from "../sharing/IncomingShareProvider";
 import { useNewTaskFlow } from "./new-task-flow-provider";
@@ -222,7 +222,7 @@ export function NewTaskRouteScreen({ route }: StaticScreenProps<NewTaskRoutePara
       ),
   );
   const visibleScopes = filterProjectScopes(listScopes, searchText);
-  const threadGroupsView = useThreadGroupsView();
+  const threadGroupsView = useShownThreadGroupsView();
   const projectSections =
     searchText.trim().length > 0
       ? [{ key: "search", label: null, projects: visibleScopes }]
