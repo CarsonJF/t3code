@@ -2,7 +2,7 @@ import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@t3tools/client-runtime/state/runtime";
-import { isTotProject } from "@t3tools/client-runtime/tots";
+import { homeMemoryMoveFiles, isTotProject } from "@t3tools/client-runtime/tots";
 import {
   applyTotTemplate,
   validateTotDraft,
@@ -59,6 +59,7 @@ import { useAvatarLibrarySync } from "./useAvatarLibrarySync";
 import { TotFaceEditor, totFaceLookOf, totFaceOf, TOT_FACE_COLORS } from "./TotFaceEditor";
 import { closeTotEditor, type TotEditorTarget, useTotEditorTarget } from "./totEditorStore";
 import { useTotModelChoice } from "./useTotModelChoice";
+import { useHomeTotHostActions } from "./useHomeTotHost";
 
 /** Mounted once; opens for whatever asked for it. */
 export function TotEditorHost() {
@@ -88,6 +89,8 @@ function TotEditorDialog(props: { readonly target: TotEditorTarget }) {
   const updateTot = useAtomCommand(serverEnvironment.updateTot, { reportFailure: false });
   const enableTot = useAtomCommand(serverEnvironment.enableTot, { reportFailure: false });
   const removeTot = useAtomCommand(serverEnvironment.removeTot, { reportFailure: false });
+  const homeHost = useHomeTotHostActions();
+  const movingHome = moving && editing.id === HOME_TOT_ID;
   const scopedThemes = useScopedThemes();
   const [themeId, setThemeId] = useState<string | null>(
     editing === null
@@ -205,6 +208,15 @@ function TotEditorDialog(props: { readonly target: TotEditorTarget }) {
         environmentId: target.environmentId,
         input: { id: editing.id },
       });
+      // Home lives on one machine: choosing the new one first lets it start there, and turns
+      // it off on the old one, which keeps its thread and memory.
+      if (movingHome) {
+        const label = hosts.find((host) => host.environmentId === environmentId)?.label;
+        if (!(await homeHost.chooseHomeHost(environmentId, label ?? environmentId))) {
+          setPending(false);
+          return;
+        }
+      }
       // Every machine already has a Home of its own, so Home takes its settings there instead.
       const created =
         editing.id === HOME_TOT_ID
@@ -218,9 +230,20 @@ function TotEditorDialog(props: { readonly target: TotEditorTarget }) {
         return;
       }
       if (memory._tag === "Success" && memory.value.files.length > 0) {
+        const existing = movingHome
+          ? await readTotMemory({ environmentId, input: { id: HOME_TOT_ID } })
+          : null;
+        const from = hosts.find((host) => host.environmentId === target.environmentId)?.label;
         await writeTotMemory({
           environmentId,
-          input: { id: created.value.id, files: memory.value.files },
+          input: {
+            id: created.value.id,
+            files: homeMemoryMoveFiles(
+              memory.value.files,
+              existing?._tag === "Success" ? existing.value.files : [],
+              from ?? target.environmentId,
+            ),
+          },
         });
       }
       const enabled =
@@ -230,8 +253,10 @@ function TotEditorDialog(props: { readonly target: TotEditorTarget }) {
               environmentId,
               input: { id: created.value.id, modelSelection: checked.value.modelSelection },
             });
-      await removeTot({ environmentId: target.environmentId, input: { id: editing.id } });
-      scopedThemes.set("tots", target.environmentId, editing.id, null);
+      if (!movingHome) {
+        await removeTot({ environmentId: target.environmentId, input: { id: editing.id } });
+        scopedThemes.set("tots", target.environmentId, editing.id, null);
+      }
       scopedThemes.set("tots", environmentId, created.value.id, themeId);
       setPending(false);
       closeTotEditor();
@@ -390,7 +415,15 @@ function TotEditorDialog(props: { readonly target: TotEditorTarget }) {
                   </Select>
                 </div>
               ) : null}
-              {moving ? (
+              {movingHome ? (
+                <p className="text-muted-foreground text-xs">
+                  <T>
+                    Home's name, face, instructions and memory come along, and it starts a new
+                    thread there. Its old thread, routines, webhooks and watches stay on the old
+                    machine, where Home turns off; move it back to pick them up again.
+                  </T>
+                </p>
+              ) : moving ? (
                 <p className="text-muted-foreground text-xs">
                   Moving starts a new thread on the other machine. Its memory comes along; projects
                   in its scope and its model are chosen again there.
