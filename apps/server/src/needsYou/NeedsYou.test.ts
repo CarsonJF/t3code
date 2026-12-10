@@ -34,7 +34,7 @@ import * as ExternalCompanions from "../companions/ExternalCompanions.ts";
 import * as NeedsYou from "./NeedsYou.ts";
 import { runItem, sweepItem } from "./needsYouItems.ts";
 
-const here = EnvironmentId.make("env-asuna");
+const here = EnvironmentId.make("env-atlas");
 const box = EnvironmentId.make("env-box");
 const project = ProjectId.make("project:app");
 const utc = (iso: string) => DateTime.makeUnsafe(iso);
@@ -187,7 +187,7 @@ const run = <A, E>(
           ),
           Layer.mock(ServerEnvironment.ServerEnvironment)({
             getEnvironmentId: Effect.succeed(here),
-            getDescriptor: Effect.succeed({ environmentId: here, label: "Asuna" } as never),
+            getDescriptor: Effect.succeed({ environmentId: here, label: "Atlas" } as never),
           }),
           Layer.mock(ThreadManagement.ThreadManagementService)({
             getShellSnapshot: () => Effect.succeed({ threads: shells } as never),
@@ -288,7 +288,7 @@ describe("NeedsYou", () => {
         Effect.gen(function* () {
           const inbox = yield* service.list({});
           const local = inbox.environments[0]!;
-          assert.equal(local.label, "Asuna");
+          assert.equal(local.label, "Atlas");
           assert.isTrue(local.local);
           assert.deepEqual(
             local.items.map((item) => [item.kind, item.totId, item.summary]),
