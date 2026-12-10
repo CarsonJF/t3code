@@ -1491,7 +1491,12 @@ const make = Effect.gen(function* () {
       }
       // A named run removed before it started has no work; another run's reply is not its answer.
       if (input.runId !== undefined && neverStarted(current.run)) {
-        return { ...current, resultRun: current.run };
+        return {
+          ...current,
+          resultRun: current.run,
+          attention: undefined,
+          attentionRequestId: undefined,
+        };
       }
       const resultRun = yield* delegatedWorkResult;
       return {

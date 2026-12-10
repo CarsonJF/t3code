@@ -34,8 +34,10 @@ import * as Stream from "effect/Stream";
 import * as EventStore from "./EventStore.ts";
 import * as TestClock from "effect/testing/TestClock";
 import { McpSchema, McpServer } from "effect/ai";
+import * as NodeServices from "@effect/platform-node/NodeServices";
 
 import * as McpHttpServer from "../mcp/McpHttpServer.ts";
+import * as TotTestkit from "../tots/TotTestkit.ts";
 import * as McpInvocationContext from "../mcp/McpInvocationContext.ts";
 import * as HandoffTestkit from "../peer/handoff/ThreadHandoff.testkit.ts";
 import * as PeerForwarding from "../peer/PeerForwarding.ts";
@@ -2003,6 +2005,8 @@ it.effect.each([
         Layer.provide(Layer.mock(PeerLinkRequests.PeerLinkRequests)({})),
         Layer.provide(Layer.mock(PeerLinks.PeerLinks)({})),
         Layer.provide(NodeCrypto.layer),
+        Layer.provide(NodeServices.layer),
+        Layer.provide(TotTestkit.notTotLayer),
         Layer.provideMerge(layerLive),
       );
 
