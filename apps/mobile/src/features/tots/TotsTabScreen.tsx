@@ -188,14 +188,6 @@ export function TotsTabScreen() {
             in its scope for you.
           </AppText>
         )}
-        {hostSettings === null ||
-        hostSettings.linkedEnvironmentsEnabled ||
-        (rows.length > 0 && !totsExpanded) ? null : (
-          <AppText className="mt-3 px-1 text-sm text-foreground-muted">
-            Turn on Linked environments in Labs, on each machine, so Tots can reach your other
-            machines.
-          </AppText>
-        )}
         <CompanionsSection />
       </ScrollView>
     </SettingsScreen>
