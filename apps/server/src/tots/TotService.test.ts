@@ -16,6 +16,7 @@ import {
   type ScheduledTaskUpsertInput,
   type OrchestrationV2ServerCommand,
   type OrchestrationV2ThreadShell,
+  type ServerSettings as ServerSettingsValue,
 } from "@t3tools/contracts";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
@@ -23,9 +24,12 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
+import * as PubSub from "effect/PubSub";
+import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
 import * as ServerConfig from "../config.ts";
+import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
 import * as ThreadLaunch from "../orchestration-v2/ThreadLaunchService.ts";
 import * as ThreadManagement from "../orchestration-v2/ThreadManagementService.ts";
 import * as ManagedProjectFolders from "../project/ManagedProjectFolders.ts";
@@ -37,6 +41,31 @@ import * as TotService from "./TotService.ts";
 const totProjectId = ProjectId.make("tot-project");
 const modelSelection = { instanceId: ProviderInstanceId.make("codex"), model: "gpt-5" };
 const avatar = { color: "#123456" };
+const thisMachine = EnvironmentId.make("this-machine");
+const homeHost = (environmentId: string, chosenAt = "2026-12-09T10:00:00.000Z") => ({
+  environmentId: EnvironmentId.make(environmentId),
+  label: environmentId === "this-machine" ? "This machine" : "Atlas",
+  chosenAt,
+});
+
+/** Test settings that publish each write, as the real service does. */
+const settingsWithChanges = (overrides?: Parameters<typeof ServerSettings.layerTest>[0]) =>
+  Layer.effect(
+    ServerSettings.ServerSettingsService,
+    Effect.gen(function* () {
+      const inner = yield* ServerSettings.ServerSettingsService;
+      const changes = yield* PubSub.unbounded<ServerSettingsValue>();
+      const publish = <E>(write: Effect.Effect<ServerSettingsValue, E>) =>
+        write.pipe(Effect.tap((next) => PubSub.publish(changes, next)));
+      return {
+        ...inner,
+        updateSettings: (patch) => publish(inner.updateSettings(patch)),
+        updateTots: (update) => publish(inner.updateTots(update)),
+        streamChanges: Stream.fromPubSub(changes),
+        subscribeChanges: PubSub.subscribe(changes).pipe(Effect.map(Stream.fromSubscription)),
+      } satisfies ServerSettings.ServerSettingsService["Service"];
+    }),
+  ).pipe(Layer.provide(ServerSettings.layerTest(overrides)));
 
 const makeTots = (
   settings?: Parameters<typeof ServerSettings.layerTest>[0],
@@ -67,7 +96,10 @@ const makeTots = (
           ServerConfig.layerTest(process.cwd(), { prefix: "t3-tot-service-" }),
           NodeServices.layer,
         ),
-        ServerSettings.layerTest(settings),
+        settingsWithChanges(settings),
+        Layer.mock(ServerEnvironment.ServerEnvironment)({
+          getEnvironmentId: Effect.succeed(thisMachine),
+        }),
         Layer.mock(ManagedProjectFolders.ManagedProjectFolders)({
           namedProjectsRoot: "/projects",
           ensureTotProject: (tot, siblings) => {
@@ -256,6 +288,76 @@ it.effect("turning a Tot off revokes its reach, holds its queue and stops its ru
     yield* tots.disable(HOME_TOT_ID);
     expect(Option.isNone(yield* tots.totForThread(threadId))).toBe(true);
     expect(dispatched.map((command) => command.type)).toEqual(["queue.hold", "run.interrupt"]);
+  }).pipe(Effect.provide(layer));
+});
+
+it.effect("Home starts only on the machine chosen to keep it", () => {
+  const { layer, launched } = makeTots({ homeTotHost: homeHost("atlas") });
+  return Effect.gen(function* () {
+    const tots = yield* TotService.TotService;
+    const refused = yield* Effect.flip(tots.enable(HOME_TOT_ID, modelSelection));
+    expect(refused.message).toBe("Home lives on Atlas. Move Home to this machine first.");
+    expect(launched).toHaveLength(0);
+    // Other Tots are not bound to Home's machine.
+    yield* create("Work bot");
+    yield* tots.enable(TotId.make("work-bot"), modelSelection);
+    expect(launched.map((input) => input.title)).toEqual(["Work bot"]);
+  }).pipe(Effect.provide(layer));
+});
+
+it.effect("Home starts here when this machine is the chosen one, or when none is chosen", () => {
+  const chosen = makeTots({ homeTotHost: homeHost("this-machine") });
+  const unset = makeTots();
+  return Effect.gen(function* () {
+    for (const { layer, launched } of [chosen, unset]) {
+      yield* TotService.TotService.pipe(
+        Effect.flatMap((tots) => tots.enable(HOME_TOT_ID, modelSelection)),
+        Effect.provide(layer),
+      );
+      expect(launched).toHaveLength(1);
+    }
+  });
+});
+
+it.effect(
+  "choosing another machine turns Home off here and keeps its thread and project for a move back",
+  () => {
+    const { layer, dispatched, running } = makeTots();
+    return Effect.gen(function* () {
+      const tots = yield* TotService.TotService;
+      const settings = yield* ServerSettings.ServerSettingsService;
+      const { threadId } = yield* tots.enable(HOME_TOT_ID, modelSelection);
+      running.add(threadId);
+      yield* settings.updateSettings({ homeTotHost: homeHost("atlas") });
+      yield* Effect.yieldNow;
+      const home = (yield* tots.list).find((tot) => tot.id === HOME_TOT_ID)!;
+      expect(home.threadId).toBeNull();
+      expect(home.projectId).toBe(totProjectId);
+      expect(dispatched.map((command) => command.type)).toEqual(["queue.hold", "run.interrupt"]);
+      // Choosing this machine again lets Home turn back on, in the same project.
+      yield* settings.updateSettings({
+        homeTotHost: homeHost("this-machine", "2026-12-09T11:00:00.000Z"),
+      });
+      yield* tots.enable(HOME_TOT_ID, modelSelection);
+      expect((yield* tots.list).find((tot) => tot.id === HOME_TOT_ID)?.projectId).toBe(
+        totProjectId,
+      );
+    }).pipe(Effect.provide(layer));
+  },
+);
+
+it.effect("a Home left on at start while another machine keeps it turns off", () => {
+  const { layer } = makeTots({
+    homeTotHost: homeHost("atlas"),
+    tots: [
+      { ...DEFAULT_HOME_TOT, projectId: totProjectId, threadId: ThreadId.make("tot:home:old") },
+    ],
+  });
+  return Effect.gen(function* () {
+    const tots = yield* TotService.TotService;
+    const home = (yield* tots.list).find((tot) => tot.id === HOME_TOT_ID)!;
+    expect(home.threadId).toBeNull();
+    expect(home.projectId).toBe(totProjectId);
   }).pipe(Effect.provide(layer));
 });
 
