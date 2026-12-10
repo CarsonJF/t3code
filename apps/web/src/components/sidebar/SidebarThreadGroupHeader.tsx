@@ -22,7 +22,7 @@ import { readPrimaryEnvironmentId, readEnvironment } from "../../state/environme
 import {
   readThreadGroupsView,
   threadGroupActions,
-  type ThreadGroup,
+  type SettingsThreadGroup,
 } from "../../threadGroupsStore";
 import { requestThreadGroupDelete } from "../ThreadGroupDeleteDialog";
 import { toastManager } from "../ui/toast";
@@ -72,7 +72,7 @@ const GROUP_STATUS: Record<
 };
 
 async function openThreadGroupMenu(
-  group: ThreadGroup,
+  group: SettingsThreadGroup,
   visibleGroupIds: ReadonlyArray<string>,
   threadCount: number,
   position: { x: number; y: number },
@@ -121,7 +121,7 @@ async function openThreadGroupMenu(
 }
 
 /** Asks which machines to delete the group from, then offers to undo it. */
-export async function confirmAndDeleteThreadGroup(group: ThreadGroup, threadCount: number) {
+export async function confirmAndDeleteThreadGroup(group: SettingsThreadGroup, threadCount: number) {
   const { byEnvironment } = readThreadGroupsView();
   const primaryEnvironmentId = readPrimaryEnvironmentId();
   const holders = environmentsWithThreadGroup(byEnvironment, group.id).toSorted(
@@ -154,7 +154,7 @@ export async function confirmAndDeleteThreadGroup(group: ThreadGroup, threadCoun
 }
 
 export function SidebarThreadGroupHeader(props: {
-  group: ThreadGroup;
+  group: SettingsThreadGroup;
   /** The sidebar's group order, for Move up/down. */
   visibleGroupIds: ReadonlyArray<string>;
   count: number;
