@@ -16,7 +16,7 @@ const threadRef = scopeThreadRef(EnvironmentId.make("local"), ThreadId.make("vid
 
 it("shows the checklist as one line that opens the Checklist tab", async () => {
   await using screen = await render(
-    <ThreadDetailsChecklist threadRef={threadRef} cwd="/work/nestor" path="01/BUGS.md" />,
+    <ThreadDetailsChecklist threadRef={threadRef} cwd="/work/modpack" path="01/BUGS.md" />,
   );
   const line = screen.getByRole("button", { name: "Checklist · 4 open · 1 verify" });
   await expect.element(line).toBeInTheDocument();

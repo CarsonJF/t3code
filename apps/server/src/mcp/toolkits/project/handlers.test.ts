@@ -1186,10 +1186,10 @@ const linkedTot = (
 ): Partial<McpInvocationContext.McpInvocationScope> => ({
   client: {
     sessionId: "peer",
-    label: "Asuna",
+    label: "Atlas",
     access,
     linked: true,
-    senderThread: { environmentId: EnvironmentId.make("asuna"), threadId: yuiThread, title: "Yui" },
+    senderThread: { environmentId: EnvironmentId.make("atlas"), threadId: yuiThread, title: "Yui" },
   },
 });
 
