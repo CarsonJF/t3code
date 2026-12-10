@@ -36,7 +36,7 @@ const notify = (input: ScheduledRunAlerts.ScheduledRunFailure) =>
         Layer.mergeAll(
           ServerSettings.layerTest({ tots: [{ ...DEFAULT_HOME_TOT, threadId: homeThread }] }),
           Layer.mock(ServerEnvironment.ServerEnvironment)({
-            getEnvironmentId: Effect.succeed(EnvironmentId.make("env-asuna")),
+            getEnvironmentId: Effect.succeed(EnvironmentId.make("env-atlas")),
           }),
           Layer.mock(ThreadManagementService.ThreadManagementService)({
             getThreadShell: () =>
@@ -74,7 +74,7 @@ describe("ScheduledRunAlerts", () => {
           'Scheduled task failed: "Nightly monitor"',
           "Error: usage_limit",
           "Time: 2026-11-20T11:40:02.000Z",
-          "Run: [Nightly monitor](t3-thread://v2/env-asuna/thread:nightly)",
+          "Run: [Nightly monitor](t3-thread://v2/env-atlas/thread:nightly)",
         ].join("\n"),
       );
     }),

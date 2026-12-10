@@ -3,7 +3,7 @@ import { describe, expect, it } from "vite-plus/test";
 
 import { mergeNeedsYou, needsYouAge, needsYouAnswers } from "./needsYou.ts";
 
-const asuna = EnvironmentId.make("asuna");
+const atlas = EnvironmentId.make("atlas");
 const pc = EnvironmentId.make("pc");
 const item = (key: string, fields: Partial<NeedsYouItem> = {}): NeedsYouItem => ({
   key,
@@ -21,7 +21,7 @@ const env = (
   fields: { local?: boolean; error?: string | null } = {},
 ) => ({
   environmentId,
-  label: environmentId === asuna ? "Asuna" : "PC",
+  label: environmentId === atlas ? "Atlas" : "PC",
   local: fields.local ?? true,
   error: fields.error ?? null,
   tots: [{ id: TotId.make("yui"), name: "Yui" }],
@@ -46,10 +46,10 @@ describe("mergeNeedsYou", () => {
     const merged = mergeNeedsYou(
       [
         {
-          sourceEnvironmentId: asuna,
+          sourceEnvironmentId: atlas,
           inbox: {
             environments: [
-              env(asuna, [
+              env(atlas, [
                 item("t1"),
                 companion("c1", "demo", "Demo"),
                 companion("c2", "demo", "Demo"),
@@ -59,7 +59,7 @@ describe("mergeNeedsYou", () => {
           },
         },
       ],
-      new Set([asuna]),
+      new Set([atlas]),
     );
     expect(merged.count).toBe(4);
     expect(
@@ -79,11 +79,11 @@ describe("mergeNeedsYou", () => {
     const merged = mergeNeedsYou(
       [
         {
-          sourceEnvironmentId: asuna,
+          sourceEnvironmentId: atlas,
           inbox: {
             environments: [
-              env(asuna, [item("a1", { totId: TotId.make("yui") }), item("a2")]),
-              // The PC dismissed p1 itself, so Asuna's copy must not bring it back.
+              env(atlas, [item("a1", { totId: TotId.make("yui") }), item("a2")]),
+              // The PC dismissed p1 itself, so Atlas's copy must not bring it back.
               env(pc, [item("p1"), item("p2")], { local: false }),
             ],
           },
@@ -93,7 +93,7 @@ describe("mergeNeedsYou", () => {
           inbox: { environments: [env(pc, [item("p2"), item("p1", { hiddenUntil: null })])] },
         },
       ],
-      new Set([asuna, pc]),
+      new Set([atlas, pc]),
     );
     expect(merged.count).toBe(3);
     expect(
@@ -105,8 +105,8 @@ describe("mergeNeedsYou", () => {
       ]),
     ).toEqual([
       [
-        "Asuna",
-        asuna,
+        "Atlas",
+        atlas,
         [
           ["Yui", ["a1"]],
           [null, ["a2"]],
@@ -121,14 +121,14 @@ describe("mergeNeedsYou", () => {
     const merged = mergeNeedsYou(
       [
         {
-          sourceEnvironmentId: asuna,
-          inbox: { environments: [env(asuna, []), env(pc, [item("p1")], { local: false })] },
+          sourceEnvironmentId: atlas,
+          inbox: { environments: [env(atlas, []), env(pc, [item("p1")], { local: false })] },
         },
       ],
-      new Set([asuna]),
+      new Set([atlas]),
     );
     expect(merged.machines.find((machine) => machine.environmentId === pc)).toMatchObject({
-      via: asuna,
+      via: atlas,
       connected: false,
     });
     expect(merged.count).toBe(1);

@@ -96,7 +96,7 @@ describe("resolveTotAnimation", () => {
 });
 
 describe("selectTots", () => {
-  const asuna = EnvironmentId.make("asuna");
+  const atlas = EnvironmentId.make("atlas");
   const promini = EnvironmentId.make("promini");
   const yui: Tot = { ...DEFAULT_HOME_TOT, id: TotId.make("yui"), name: "Yui" };
   const work: Tot = { ...DEFAULT_HOME_TOT, id: TotId.make("work"), name: "Work" };
@@ -110,12 +110,12 @@ describe("selectTots", () => {
     const selected = selectTots(
       new Map([
         [promini, settings([DEFAULT_HOME_TOT, yui])],
-        [asuna, settings([work, home])],
+        [atlas, settings([work, home])],
       ]),
     );
     expect(selected.map((entry) => [entry.environmentId, entry.tot.id])).toEqual([
-      [asuna, "home"],
-      [asuna, "work"],
+      [atlas, "home"],
+      [atlas, "work"],
       [promini, "yui"],
     ]);
   });
@@ -125,10 +125,10 @@ describe("selectTots", () => {
     expect(isTotProject(ProjectId.make("project:yui"), tots)).toBe(true);
     expect(isTotProject(ProjectId.make("project:other"), tots)).toBe(false);
 
-    const yuiProject = { environmentId: asuna, id: ProjectId.make("project:yui") };
+    const yuiProject = { environmentId: atlas, id: ProjectId.make("project:yui") };
     const sameIdElsewhere = { environmentId: promini, id: ProjectId.make("project:yui") };
-    const other = { environmentId: asuna, id: ProjectId.make("project:other") };
-    const environmentTots = [{ environmentId: asuna, tot: tots[0]! }];
+    const other = { environmentId: atlas, id: ProjectId.make("project:other") };
+    const environmentTots = [{ environmentId: atlas, tot: tots[0]! }];
     expect(withoutTotProjects([yuiProject, sameIdElsewhere, other], environmentTots)).toEqual([
       sameIdElsewhere,
       other,
@@ -140,14 +140,14 @@ describe("selectTots", () => {
   it("finds the Tot a thread belongs to, and only on its own machine", () => {
     const home = { ...DEFAULT_HOME_TOT, threadId: ThreadId.make("tot:home:n") };
     const entries = [
-      { environmentId: asuna, tot: home },
+      { environmentId: atlas, tot: home },
       { environmentId: promini, tot: yui },
     ];
     expect(
-      totOwningThread(entries, { environmentId: asuna, id: ThreadId.make("tot:home:n") }),
+      totOwningThread(entries, { environmentId: atlas, id: ThreadId.make("tot:home:n") }),
     ).toBe(entries[0]);
     expect(
-      totOwningThread(entries, { environmentId: asuna, id: ThreadId.make("tot:yui:n") }),
+      totOwningThread(entries, { environmentId: atlas, id: ThreadId.make("tot:yui:n") }),
     ).toBeNull();
     expect(
       totOwningThread(entries, { environmentId: promini, id: ThreadId.make("thread-1") }),
@@ -158,28 +158,28 @@ describe("selectTots", () => {
   it("keeps a turned-off Tot's thread, matched by its project", () => {
     const yuiProject = ProjectId.make("project:yui");
     const off = { ...yui, threadId: null, projectId: yuiProject };
-    const entries = [{ environmentId: asuna, tot: off }];
+    const entries = [{ environmentId: atlas, tot: off }];
     const oldThread = {
-      environmentId: asuna,
+      environmentId: atlas,
       id: ThreadId.make("tot:yui:old"),
       projectId: yuiProject,
     };
     expect(totOwningThread(entries, oldThread)).toBe(entries[0]);
     expect(totOwningThread(entries, { ...oldThread, environmentId: promini })).toBeNull();
-    expect(totOwningThread(entries, { environmentId: asuna, id: oldThread.id })).toBeNull();
+    expect(totOwningThread(entries, { environmentId: atlas, id: oldThread.id })).toBeNull();
 
     // A Tot turned back on has a new thread; its old one is no longer its own.
     const running = { ...off, threadId: ThreadId.make("tot:yui:new") };
-    expect(totOwningThread([{ environmentId: asuna, tot: running }], oldThread)).toBeNull();
+    expect(totOwningThread([{ environmentId: atlas, tot: running }], oldThread)).toBeNull();
   });
 
   it("offers every connected machine as a Tot's home, the one hosting Tots first", () => {
     const offline = EnvironmentId.make("offline");
     const on = (environmentId: EnvironmentId) => ({ environmentId, tot: yui });
-    expect(totHostOrder([promini, asuna], [on(asuna), on(offline), on(asuna)])).toEqual([
-      asuna,
+    expect(totHostOrder([promini, atlas], [on(atlas), on(offline), on(atlas)])).toEqual([
+      atlas,
       promini,
     ]);
-    expect(totHostOrder([promini, asuna], [])).toEqual([promini, asuna]);
+    expect(totHostOrder([promini, atlas], [])).toEqual([promini, atlas]);
   });
 });
