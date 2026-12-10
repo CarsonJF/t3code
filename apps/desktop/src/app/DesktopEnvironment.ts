@@ -15,6 +15,7 @@ import * as DesktopAppSettings from "../settings/DesktopAppSettings.ts";
 import * as DesktopConfig from "./DesktopConfig.ts";
 import { resolveLinuxDesktopEntryName } from "./DesktopEarlyElectronStartup.ts";
 import { resolveDesktopBaseDir, resolveDesktopStateDir } from "./DesktopStatePaths.ts";
+import { isNightlyDesktopVersion } from "../updates/updateChannels.ts";
 import {
   DESKTOP_APP_ID,
   PRODUCT_BASE_NAME,
@@ -92,8 +93,13 @@ export class DesktopEnvironment extends Context.Service<
 
 function resolveDesktopAppStageLabel(input: {
   readonly isDevelopment: boolean;
+  readonly appVersion: string;
 }): DesktopAppStageLabel {
-  return input.isDevelopment ? "Dev" : PRODUCT_STAGE_LABEL;
+  if (input.isDevelopment) {
+    return "Dev";
+  }
+
+  return isNightlyDesktopVersion(input.appVersion) ? PRODUCT_STAGE_LABEL : "Beta";
 }
 
 export function resolveDesktopAppBranding(input: {
