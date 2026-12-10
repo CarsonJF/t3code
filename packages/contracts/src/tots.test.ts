@@ -30,7 +30,7 @@ const decodeTot = Schema.decodeSync(Tot);
 
 describe("totSlug", () => {
   it("turns a name into a stable id", () => {
-    expect(totSlug("Cardinal Systems")).toBe("cardinal-systems");
+    expect(totSlug("Home Systems")).toBe("home-systems");
     expect(totSlug("  Work! ")).toBe("work");
     expect(totSlug("!!!")).toBeNull();
     expect(totSlug("a".repeat(40))?.length).toBe(32);

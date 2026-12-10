@@ -179,6 +179,10 @@
       // A vendored upstream build, kept whole; see its README.
       "ignore": ["**"],
     },
+    "packages/boopface": {
+      // A vendored upstream build, kept whole; see its README.
+      "ignore": ["**"],
+    },
     "packages/effect-acp": {
       "includeEntryExports": true,
       "entry": ["test/fixtures/*.ts"],

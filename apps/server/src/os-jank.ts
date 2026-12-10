@@ -23,6 +23,7 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 // @effect-diagnostics-next-line nodeBuiltinImport:off -- the shared login shell probe runs synchronously through execFileSync.
 import * as NodeChildProcess from "node:child_process";
 import * as NodeOS from "node:os";
+import { resolveDefaultHomeDir } from "@t3tools/shared/productIdentity";
 
 function logPathHydrationWarning(message: string, error?: unknown): void {
   process.stderr.write(
@@ -299,10 +300,20 @@ export const expandHomePath = Effect.fn(function* (input: string) {
   return input;
 });
 
+export const resolveDefaultBaseDir = Effect.fn(function* (homeDirectory: string) {
+  const { join } = yield* Path.Path;
+  const fileSystem = yield* FileSystem.FileSystem;
+  return yield* resolveDefaultHomeDir({
+    homeDirectory,
+    joinPath: join,
+    exists: (path) => fileSystem.exists(path).pipe(Effect.orElseSucceed(() => false)),
+  });
+});
+
 export const resolveBaseDir = Effect.fn(function* (raw: string | undefined) {
-  const { join, resolve } = yield* Path.Path;
+  const { resolve } = yield* Path.Path;
   if (!raw || raw.trim().length === 0) {
-    return join(yield* HostProcess.HomeDirectory, ".t3");
+    return yield* resolveDefaultBaseDir(yield* HostProcess.HomeDirectory);
   }
   return resolve(yield* expandHomePath(raw.trim()));
 });

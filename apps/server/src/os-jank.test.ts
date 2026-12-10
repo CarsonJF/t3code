@@ -8,7 +8,7 @@ import * as FileSystem from "effect/FileSystem";
 import * as NodeChildProcess from "node:child_process";
 import { assert, vi } from "vite-plus/test";
 
-import { fixPath, refreshWindowsPath } from "./os-jank.ts";
+import { fixPath, refreshWindowsPath, resolveBaseDir } from "./os-jank.ts";
 
 vi.mock("node:child_process", { spy: true });
 
@@ -88,6 +88,33 @@ effectIt.effect("falls back to existing CLI dirs when probes return no PATH", ()
       );
 
       assert.equal(env.PATH, testCase.expected(home));
+    }
+  }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
+);
+
+// The fork moved its default home from ~/.t3 to ~/.c3; a home with fork-only state carries over.
+effectIt.effect("adopts a pre-rename fork home only when no ~/.c3 exists", () =>
+  Effect.gen(function* () {
+    const fileSystem = yield* FileSystem.FileSystem;
+    const cases = [
+      { dirs: [], raw: undefined, expected: ".c3" },
+      { dirs: [".t3/userdata"], raw: undefined, expected: ".c3" },
+      { dirs: [".t3/tots"], raw: undefined, expected: ".t3" },
+      { dirs: [".t3/avatars"], raw: undefined, expected: ".t3" },
+      { dirs: [".c3", ".t3/tots"], raw: undefined, expected: ".c3" },
+      { dirs: [".t3/tots"], raw: "explicit", expected: "explicit" },
+    ];
+
+    for (const testCase of cases) {
+      const home = yield* fileSystem.makeTempDirectoryScoped();
+      for (const dir of testCase.dirs) {
+        yield* fileSystem.makeDirectory(`${home}/${dir}`, { recursive: true });
+      }
+      const baseDir = yield* resolveBaseDir(
+        testCase.raw === undefined ? undefined : `${home}/${testCase.raw}`,
+      ).pipe(Effect.provideService(HostProcess.HomeDirectory, home));
+
+      assert.equal(baseDir, `${home}/${testCase.expected}`, JSON.stringify(testCase));
     }
   }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
 );

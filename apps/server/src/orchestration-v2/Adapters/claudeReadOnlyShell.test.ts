@@ -41,9 +41,9 @@ describe("readOnlyShellRefusal", () => {
     "gh issue list",
     "git status --short",
     "docker ps -a",
-    "docker logs --tail 50 system-call",
+    "docker logs --tail 50 web",
     "docker compose ps",
-    "systemctl status asuna-git-sync.timer",
+    "systemctl status git-sync.timer",
   ])("allows %j", (command) => {
     expect(readOnlyShellRefusal(command)).toBeNull();
   });
