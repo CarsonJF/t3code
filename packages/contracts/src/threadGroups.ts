@@ -19,7 +19,9 @@ export const ThreadGroupGradient = Schema.Struct({
 });
 export type ThreadGroupGradient = typeof ThreadGroupGradient.Type;
 
-export const ThreadGroup = Schema.Struct({
+// The fork's groups, kept in server settings. Upstream's Labs groups are `ThreadGroup` in
+// orchestrationV2, stored on each thread; the two stay separate until they are merged.
+export const SettingsThreadGroup = Schema.Struct({
   id: ThreadGroupId,
   name: TrimmedNonEmptyString.check(Schema.isMaxLength(200)),
   // With a gradient, `color` is its `from` stop, so clients without gradients still show a color.
@@ -30,7 +32,7 @@ export const ThreadGroup = Schema.Struct({
   // Forward-compatible so a future icon kind drops the icon instead of failing the whole state.
   icon: Schema.optional(Schema.NullOr(ReceivedProjectIcon)),
 });
-export type ThreadGroup = typeof ThreadGroup.Type;
+export type SettingsThreadGroup = typeof SettingsThreadGroup.Type;
 
 export const ThreadGroupProjectDefault = Schema.Struct({
   groupId: Schema.NullOr(ThreadGroupId),
@@ -39,7 +41,7 @@ export const ThreadGroupProjectDefault = Schema.Struct({
 export type ThreadGroupProjectDefault = typeof ThreadGroupProjectDefault.Type;
 
 export const ThreadGroupsState = Schema.Struct({
-  groups: Schema.Array(ThreadGroup).pipe(Schema.withDecodingDefault(Effect.succeed([]))),
+  groups: Schema.Array(SettingsThreadGroup).pipe(Schema.withDecodingDefault(Effect.succeed([]))),
   // Sorted by `since`, so a new default never moves threads created before it.
   projectDefaults: Schema.Record(ProjectId, Schema.Array(ThreadGroupProjectDefault)).pipe(
     Schema.withDecodingDefault(Effect.succeed({})),
@@ -60,12 +62,12 @@ export const EMPTY_THREAD_GROUPS_STATE: ThreadGroupsState = {
 /** Applied in order under the settings write lock; ops naming a missing group are dropped. */
 export const ThreadGroupOp = Schema.Union([
   /** Keeps an existing group with the same id, so clients can send it to ensure the group exists. */
-  Schema.Struct({ type: Schema.Literal("createGroup"), group: ThreadGroup }),
+  Schema.Struct({ type: Schema.Literal("createGroup"), group: SettingsThreadGroup }),
   /** Only the fields present change. */
   Schema.Struct({
     type: Schema.Literal("updateGroup"),
     groupId: ThreadGroupId,
-    name: Schema.optionalKey(ThreadGroup.fields.name),
+    name: Schema.optionalKey(SettingsThreadGroup.fields.name),
     color: Schema.optionalKey(Schema.NullOr(ProjectColor)),
     gradient: Schema.optionalKey(Schema.NullOr(ThreadGroupGradient)),
     textColor: Schema.optionalKey(Schema.NullOr(ProjectColor)),
@@ -92,7 +94,7 @@ export const ThreadGroupOp = Schema.Union([
    */
   Schema.Struct({
     type: Schema.Literal("restoreGroup"),
-    group: ThreadGroup,
+    group: SettingsThreadGroup,
     index: NonNegativeInt,
     projectDefaults: Schema.Record(ProjectId, Schema.Array(IsoDateTime)),
     threadIds: Schema.Array(ThreadId),
