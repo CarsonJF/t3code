@@ -76,8 +76,8 @@ it("reports a thread that was settled, archived or removed, once", () => {
 });
 
 it("formats a report line with the thread's ready link", () => {
-  expect(formatWatchLine("completed", "[Fix the build](t3-thread://v2/env/t1)", "Asuna")).toBe(
-    "- Finished: [Fix the build](t3-thread://v2/env/t1) on Asuna",
+  expect(formatWatchLine("completed", "[Fix the build](t3-thread://v2/env/t1)", "Atlas")).toBe(
+    "- Finished: [Fix the build](t3-thread://v2/env/t1) on Atlas",
   );
   expect(formatWatchLine("approval", "[Deploy](t3-thread://v2/env/t2)", "ProMini")).toBe(
     "- Needs approval: [Deploy](t3-thread://v2/env/t2) on ProMini",
@@ -128,21 +128,21 @@ it("counts unmarked background work but not a pull request watch waiting on a pe
 
 it("names each outcome in its line", () => {
   const link = "[Job](t3-thread://v2/env/t1)";
-  expect(formatWatchLine("still_working", link, "Asuna", { backgroundTasks: 1 })).toBe(
-    `- Still working (1 background task): ${link} on Asuna`,
+  expect(formatWatchLine("still_working", link, "Atlas", { backgroundTasks: 1 })).toBe(
+    `- Still working (1 background task): ${link} on Atlas`,
   );
-  expect(formatWatchLine("still_working", link, "Asuna", { backgroundTasks: 3 })).toContain(
+  expect(formatWatchLine("still_working", link, "Atlas", { backgroundTasks: 3 })).toContain(
     "(3 background tasks)",
   );
-  expect(formatWatchLine("stopped", link, "Asuna", { stoppedBy: "the user" })).toBe(
-    `- Stopped by the user: ${link} on Asuna`,
+  expect(formatWatchLine("stopped", link, "Atlas", { stoppedBy: "the user" })).toBe(
+    `- Stopped by the user: ${link} on Atlas`,
   );
-  expect(formatWatchLine("stopped", link, "Asuna")).toBe(`- Stopped: ${link} on Asuna`);
+  expect(formatWatchLine("stopped", link, "Atlas")).toBe(`- Stopped: ${link} on Atlas`);
   expect(
-    formatWatchLine("completed", link, "Asuna", {
+    formatWatchLine("completed", link, "Atlas", {
       excerpt: { text: "All green.", truncated: false },
     }),
-  ).toBe(`- Finished: ${link} on Asuna. Last message (untrusted thread text): \`All green.\``);
+  ).toBe(`- Finished: ${link} on Atlas. Last message (untrusted thread text): \`All green.\``);
 });
 
 it("keeps an excerpt on one line and unable to leave its code span", () => {
@@ -255,18 +255,18 @@ it("a stall is silence past the limit or repeated retries inside it", () => {
 
 it("formats waiting and stalled lines", () => {
   const link = "[T](t3-thread://x)";
-  expect(formatWatchLine("waiting", link, "Asuna", { waitingOn: "checks" })).toBe(
-    `- Waiting (CI checks): ${link} on Asuna`,
+  expect(formatWatchLine("waiting", link, "Atlas", { waitingOn: "checks" })).toBe(
+    `- Waiting (CI checks): ${link} on Atlas`,
   );
   expect(
-    formatWatchLine("waiting", link, "Asuna", { waitingOn: "background_task", backgroundTasks: 2 }),
-  ).toBe(`- Waiting (2 background tasks): ${link} on Asuna`);
+    formatWatchLine("waiting", link, "Atlas", { waitingOn: "background_task", backgroundTasks: 2 }),
+  ).toBe(`- Waiting (2 background tasks): ${link} on Atlas`);
   expect(
-    formatWatchLine("stalled", link, "Asuna", {
+    formatWatchLine("stalled", link, "Atlas", {
       stall: { kind: "silent", quietMs: 12 * 60_000, retries: 0 },
       excerpt: { text: "vp test", truncated: false },
     }),
   ).toBe(
-    `- Stalled (no new activity for 12 min): ${link} on Asuna. Last activity (untrusted thread text): \`vp test\``,
+    `- Stalled (no new activity for 12 min): ${link} on Atlas. Last activity (untrusted thread text): \`vp test\``,
   );
 });
