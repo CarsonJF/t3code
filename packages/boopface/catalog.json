@@ -1,0 +1,1572 @@
+{
+  "schema": 1,
+  "viewBox": 240,
+  "colorToken": "@color",
+  "head": {
+    "x": 20,
+    "y": 20,
+    "width": 200,
+    "height": 200
+  },
+  "eye": {
+    "left": 86,
+    "right": 154,
+    "y": 126
+  },
+  "accessories": [
+    {
+      "id": "cardinal.top-hat",
+      "label": "Top hat",
+      "anchors": [
+        "head-top"
+      ],
+      "anchorOffset": 1,
+      "defaultColor": "#191b20",
+      "shapes": [
+        {
+          "type": "ellipse",
+          "cx": 120,
+          "cy": 19,
+          "rx": 62,
+          "ry": 11,
+          "fill": "@color"
+        },
+        {
+          "type": "path",
+          "d": "M 86 20 L 91 -39 Q 120 -47 149 -39 L 154 20 Z",
+          "fill": "@color"
+        },
+        {
+          "type": "path",
+          "d": "M 90 4 L 150 4 L 151 14 L 89 14 Z",
+          "fill": "#fff",
+          "fill-opacity": ".13"
+        },
+        {
+          "type": "ellipse",
+          "cx": 109,
+          "cy": -36,
+          "rx": 9,
+          "ry": 3,
+          "fill": "#fff",
+          "fill-opacity": ".12"
+        }
+      ]
+    },
+    {
+      "id": "cardinal.glasses",
+      "label": "Glasses",
+      "anchors": [
+        "eyes"
+      ],
+      "anchorOffset": 0,
+      "defaultColor": "#262b33",
+      "shapes": [
+        {
+          "type": "rect",
+          "x": 54,
+          "y": 94,
+          "width": 64,
+          "height": 64,
+          "rx": 20,
+          "fill": "@color",
+          "fill-opacity": ".12",
+          "stroke": "@color",
+          "stroke-width": "6",
+          "stroke-linecap": "round"
+        },
+        {
+          "type": "rect",
+          "x": 122,
+          "y": 94,
+          "width": 64,
+          "height": 64,
+          "rx": 20,
+          "fill": "@color",
+          "fill-opacity": ".12",
+          "stroke": "@color",
+          "stroke-width": "6",
+          "stroke-linecap": "round"
+        },
+        {
+          "type": "path",
+          "d": "M 118 116 Q 120 110 122 116",
+          "fill": "none",
+          "stroke": "@color",
+          "stroke-width": "5",
+          "stroke-linecap": "round"
+        },
+        {
+          "type": "path",
+          "d": "M 52 112 L 34 106",
+          "fill": "none",
+          "stroke": "@color",
+          "stroke-width": "5",
+          "stroke-linecap": "round"
+        },
+        {
+          "type": "path",
+          "d": "M 188 112 L 206 106",
+          "fill": "none",
+          "stroke": "@color",
+          "stroke-width": "5",
+          "stroke-linecap": "round"
+        },
+        {
+          "type": "path",
+          "d": "M 65 107 L 77 101",
+          "fill": "none",
+          "stroke": "#fff",
+          "stroke-opacity": ".34",
+          "stroke-width": "3",
+          "stroke-linecap": "round"
+        },
+        {
+          "type": "path",
+          "d": "M 133 107 L 145 101",
+          "fill": "none",
+          "stroke": "#fff",
+          "stroke-opacity": ".34",
+          "stroke-width": "3",
+          "stroke-linecap": "round"
+        }
+      ]
+    },
+    {
+      "id": "cardinal.halo",
+      "label": "Halo",
+      "anchors": [
+        "head-top"
+      ],
+      "anchorOffset": 24,
+      "defaultColor": "#f4c84b",
+      "shapes": [
+        {
+          "type": "ellipse",
+          "cx": 120,
+          "cy": -4,
+          "rx": 56,
+          "ry": 14,
+          "fill": "none",
+          "stroke": "@color",
+          "stroke-width": "20",
+          "opacity": ".16"
+        },
+        {
+          "type": "ellipse",
+          "cx": 120,
+          "cy": -4,
+          "rx": 56,
+          "ry": 14,
+          "fill": "none",
+          "stroke": "@color",
+          "stroke-width": "8"
+        }
+      ]
+    },
+    {
+      "id": "cardinal.jester-hat",
+      "label": "Jester hat",
+      "anchors": [
+        "head-top"
+      ],
+      "anchorOffset": -14,
+      "defaultColor": "#8c2f4f",
+      "shapes": [
+        {
+          "type": "path",
+          "d": "M 70 42 Q 120 52 170 42 Q 120 64 70 42 Z",
+          "fill": "#000",
+          "opacity": ".3"
+        },
+        {
+          "type": "path",
+          "d": "M 78 18 C 64 6 52 0 34 2 C 40 10 48 18 58 24 C 64 27 70 28 76 28 Z",
+          "fill": "@color"
+        },
+        {
+          "type": "path",
+          "d": "M 162 18 C 176 6 188 0 206 2 C 200 10 192 18 182 24 C 176 27 170 28 164 28 Z",
+          "fill": "#221327"
+        },
+        {
+          "type": "path",
+          "d": "M 106 8 C 104 -4 110 -14 118 -22 C 126 -14 132 -4 134 8 L 118 12 Z",
+          "fill": "#221327"
+        },
+        {
+          "type": "path",
+          "d": "M 70 40 Q 66 22 84 14 Q 92 10 104 8 L 104 38 Q 86 45 70 40 Z",
+          "fill": "@color"
+        },
+        {
+          "type": "path",
+          "d": "M 104 8 Q 120 7 138 12 Q 160 21 170 40 Q 146 46 120 38 Q 112 41 104 38 Z",
+          "fill": "#221327"
+        },
+        {
+          "type": "path",
+          "d": "M 70 40 Q 120 35 170 40",
+          "fill": "none",
+          "stroke": "#f0c14b",
+          "stroke-width": "4",
+          "stroke-linecap": "round"
+        },
+        {
+          "type": "path",
+          "d": "M 102 13 C 110 9 116 8 120 8",
+          "fill": "none",
+          "stroke": "#fff",
+          "stroke-opacity": ".16",
+          "stroke-width": "3",
+          "stroke-linecap": "round"
+        },
+        {
+          "type": "path",
+          "d": "M 82 18 C 78 28 74 34 70 37",
+          "fill": "none",
+          "stroke": "#9a7422",
+          "stroke-width": "2",
+          "opacity": ".6"
+        },
+        {
+          "type": "circle",
+          "cx": 34,
+          "cy": 2,
+          "r": 8.6,
+          "fill": "#221327"
+        },
+        {
+          "type": "circle",
+          "cx": 34,
+          "cy": 2,
+          "r": 7,
+          "fill": "#f0c14b"
+        },
+        {
+          "type": "circle",
+          "cx": 31.62,
+          "cy": -0.38,
+          "r": 2.1,
+          "fill": "#fff",
+          "opacity": ".55"
+        },
+        {
+          "type": "circle",
+          "cx": 34,
+          "cy": 5.08,
+          "r": 1.54,
+          "fill": "#9a7422"
+        },
+        {
+          "type": "circle",
+          "cx": 120,
+          "cy": -25,
+          "r": 9.2,
+          "fill": "#221327"
+        },
+        {
+          "type": "circle",
+          "cx": 120,
+          "cy": -25,
+          "r": 7.6,
+          "fill": "#f0c14b"
+        },
+        {
+          "type": "circle",
+          "cx": 117.416,
+          "cy": -27.584,
+          "r": 2.28,
+          "fill": "#fff",
+          "opacity": ".55"
+        },
+        {
+          "type": "circle",
+          "cx": 120,
+          "cy": -21.656,
+          "r": 1.672,
+          "fill": "#9a7422"
+        },
+        {
+          "type": "circle",
+          "cx": 206,
+          "cy": 2,
+          "r": 8.6,
+          "fill": "#221327"
+        },
+        {
+          "type": "circle",
+          "cx": 206,
+          "cy": 2,
+          "r": 7,
+          "fill": "#f0c14b"
+        },
+        {
+          "type": "circle",
+          "cx": 203.62,
+          "cy": -0.38,
+          "r": 2.1,
+          "fill": "#fff",
+          "opacity": ".55"
+        },
+        {
+          "type": "circle",
+          "cx": 206,
+          "cy": 5.08,
+          "r": 1.54,
+          "fill": "#9a7422"
+        }
+      ]
+    },
+    {
+      "id": "cardinal.wizard-hat",
+      "label": "Wizard hat",
+      "anchors": [
+        "head-top"
+      ],
+      "anchorOffset": -12,
+      "defaultColor": "#4a3780",
+      "shapes": [
+        {
+          "type": "path",
+          "d": "M 36 38 Q 50 22 80 26 Q 106 18 128 24 Q 162 16 186 26 Q 204 24 204 38 Q 172 52 130 48 Q 86 52 36 38 Z",
+          "fill": "#241a3d"
+        },
+        {
+          "type": "path",
+          "d": "M 36 38 Q 68 48 110 46 Q 154 50 204 38",
+          "fill": "none",
+          "stroke": "#f0c14b",
+          "stroke-width": "2.5",
+          "opacity": ".55"
+        },
+        {
+          "type": "path",
+          "d": "M 90 36 C 93 8 104 -14 122 -26 C 136 -36 150 -34 158 -22 C 150 -26 142 -23 136 -16 C 148 -11 152 2 154 18 L 154 30 C 136 36 114 38 90 36 Z",
+          "fill": "@color"
+        },
+        {
+          "type": "path",
+          "d": "M 90 36 C 93 12 97 0 101 -8 L 150 -8 C 149 5 151 17 154 30 C 136 36 114 38 90 36 Z",
+          "fill": "#241a3d",
+          "opacity": ".92"
+        },
+        {
+          "type": "path",
+          "d": "M 126 -23 C 138 -31 150 -29 157 -20 C 148 -23 139 -18 136 -12 C 146 -4 150 8 152 20 L 152 29 C 140 33 132 34 124 35 C 134 20 132 -2 126 -23 Z",
+          "fill": "#000",
+          "opacity": ".22"
+        },
+        {
+          "type": "path",
+          "d": "M 92 30 Q 122 22 154 30 L 153 35 Q 122 28 93 35 Z",
+          "fill": "#241a3d"
+        },
+        {
+          "type": "path",
+          "d": "M 92 30 Q 122 22 154 30",
+          "fill": "none",
+          "stroke": "#f0c14b",
+          "stroke-width": "3",
+          "stroke-linecap": "round"
+        },
+        {
+          "type": "path",
+          "d": "M 98 20 C 100 2 108 -10 120 -18",
+          "fill": "none",
+          "stroke": "#fff",
+          "stroke-opacity": ".16",
+          "stroke-width": "4",
+          "stroke-linecap": "round"
+        },
+        {
+          "type": "path",
+          "d": "M 108 -1 L 110.1 3.9 L 115 6 L 110.1 8.1 L 108 13 L 105.9 8.1 L 101 6 L 105.9 3.9 Z",
+          "fill": "#f0c14b",
+          "opacity": ".95"
+        },
+        {
+          "type": "path",
+          "d": "M 132 -7 L 133.5 -3.5 L 137 -2 L 133.5 -0.5 L 132 3 L 130.5 -0.5 L 127 -2 L 130.5 -3.5 Z",
+          "fill": "#f0c14b",
+          "opacity": ".8"
+        },
+        {
+          "type": "path",
+          "d": "M 142 12 L 143.2 14.8 L 146 16 L 143.2 17.2 L 142 20 L 140.8 17.2 L 138 16 L 140.8 14.8 Z",
+          "fill": "#f0c14b",
+          "opacity": ".7"
+        },
+        {
+          "type": "path",
+          "d": "M 116 -17.5 L 117.05 -15.05 L 119.5 -14 L 117.05 -12.95 L 116 -10.5 L 114.95 -12.95 L 112.5 -14 L 114.95 -15.05 Z",
+          "fill": "#f0c14b",
+          "opacity": ".65"
+        },
+        {
+          "type": "circle",
+          "cx": 154,
+          "cy": 18,
+          "r": 3,
+          "fill": "#f0c14b"
+        }
+      ]
+    },
+    {
+      "id": "cardinal.crown",
+      "label": "Crown",
+      "anchors": [
+        "head-top"
+      ],
+      "anchorOffset": -8,
+      "defaultColor": "#e8b44a",
+      "shapes": [
+        {
+          "type": "path",
+          "d": "M 72 22 L 76 -6 L 87 12 L 98 -18 L 109 6 L 120 -24 L 131 6 L 142 -18 L 153 12 L 164 -6 L 168 22 Z",
+          "fill": "@color"
+        },
+        {
+          "type": "path",
+          "d": "M 120 -24 L 131 6 L 142 -18 L 153 12 L 164 -6 L 168 22 L 120 26 Z",
+          "fill": "#a8791f",
+          "opacity": ".55"
+        },
+        {
+          "type": "path",
+          "d": "M 76 -6 L 87 12 L 98 -18",
+          "fill": "none",
+          "stroke": "#fff",
+          "stroke-opacity": ".2",
+          "stroke-width": "2.5",
+          "stroke-linejoin": "round"
+        },
+        {
+          "type": "path",
+          "d": "M 72 22 Q 120 32 168 22 L 166 38 Q 120 48 74 38 Z",
+          "fill": "@color"
+        },
+        {
+          "type": "path",
+          "d": "M 120 28 Q 144 30 166 22 L 166 38 Q 120 48 120 34 Z",
+          "fill": "#a8791f",
+          "opacity": ".5"
+        },
+        {
+          "type": "path",
+          "d": "M 74 38 Q 120 48 166 38",
+          "fill": "none",
+          "stroke": "#7f5a16",
+          "stroke-width": "3",
+          "opacity": ".85"
+        },
+        {
+          "type": "path",
+          "d": "M 74 32 Q 120 42 166 32",
+          "fill": "none",
+          "stroke": "#fff4cf",
+          "stroke-width": "1.6",
+          "opacity": ".35"
+        },
+        {
+          "type": "circle",
+          "cx": 120,
+          "cy": 12,
+          "r": 18.5,
+          "fill": "#7f5a16"
+        },
+        {
+          "type": "circle",
+          "cx": 120,
+          "cy": 12,
+          "r": 15.5,
+          "fill": "#141018"
+        },
+        {
+          "type": "circle",
+          "cx": 115,
+          "cy": 7,
+          "r": 3.4,
+          "fill": "#fff",
+          "opacity": ".18"
+        },
+        {
+          "type": "circle",
+          "cx": 88,
+          "cy": 33,
+          "r": 6.6,
+          "fill": "#7f5a16"
+        },
+        {
+          "type": "circle",
+          "cx": 88,
+          "cy": 33,
+          "r": 5,
+          "fill": "#b5304c"
+        },
+        {
+          "type": "circle",
+          "cx": 86.25,
+          "cy": 31.25,
+          "r": 1.3,
+          "fill": "#fff",
+          "opacity": ".75"
+        },
+        {
+          "type": "circle",
+          "cx": 120,
+          "cy": 34,
+          "r": 8.1,
+          "fill": "#7f5a16"
+        },
+        {
+          "type": "path",
+          "d": "M 120 27.5 L 124.55 34 L 120 40.5 L 115.45 34 Z",
+          "fill": "#fff4cf"
+        },
+        {
+          "type": "circle",
+          "cx": 117.725,
+          "cy": 31.725,
+          "r": 1.69,
+          "fill": "#fff",
+          "opacity": ".75"
+        },
+        {
+          "type": "circle",
+          "cx": 152,
+          "cy": 33,
+          "r": 6.6,
+          "fill": "#7f5a16"
+        },
+        {
+          "type": "circle",
+          "cx": 152,
+          "cy": 33,
+          "r": 5,
+          "fill": "#b5304c"
+        },
+        {
+          "type": "circle",
+          "cx": 150.25,
+          "cy": 31.25,
+          "r": 1.3,
+          "fill": "#fff",
+          "opacity": ".75"
+        },
+        {
+          "type": "path",
+          "d": "M 74 40 Q 120 50 166 40 Q 120 58 74 40 Z",
+          "fill": "#000",
+          "opacity": ".22"
+        }
+      ]
+    },
+    {
+      "id": "cardinal.cat-ears",
+      "label": "Cat ears",
+      "anchors": [
+        "head-top"
+      ],
+      "anchorOffset": -10,
+      "defaultColor": "#6a5347",
+      "shapes": [
+        {
+          "type": "path",
+          "d": "M 48 60 Q 40 28 36 -14 Q 58 2 90 34 Q 70 50 48 60 Z",
+          "fill": "@color",
+          "stroke": "#2a1d17",
+          "stroke-width": "2.5",
+          "stroke-linejoin": "round"
+        },
+        {
+          "type": "path",
+          "d": "M 54 52 Q 48 32 44 -2 Q 62 11 84 37 Q 68 47 54 52 Z",
+          "fill": "#e98a9f",
+          "opacity": ".9"
+        },
+        {
+          "type": "path",
+          "d": "M 48 56 Q 43 30 40 -2",
+          "fill": "none",
+          "stroke": "#fff",
+          "stroke-opacity": ".18",
+          "stroke-width": "3",
+          "stroke-linecap": "round"
+        },
+        {
+          "type": "path",
+          "d": "M 192 60 Q 200 28 204 -14 Q 182 2 150 34 Q 170 50 192 60 Z",
+          "fill": "@color",
+          "stroke": "#2a1d17",
+          "stroke-width": "2.5",
+          "stroke-linejoin": "round"
+        },
+        {
+          "type": "path",
+          "d": "M 186 52 Q 192 32 196 -2 Q 178 11 156 37 Q 172 47 186 52 Z",
+          "fill": "#e98a9f",
+          "opacity": ".9"
+        },
+        {
+          "type": "path",
+          "d": "M 192 56 Q 197 30 200 -2",
+          "fill": "none",
+          "stroke": "#fff",
+          "stroke-opacity": ".18",
+          "stroke-width": "3",
+          "stroke-linecap": "round"
+        },
+        {
+          "type": "path",
+          "d": "M 76 44 L 68 36 M 82 46 L 76 40",
+          "fill": "none",
+          "stroke": "#2a1d17",
+          "stroke-width": "2.5",
+          "stroke-linecap": "round",
+          "opacity": ".6"
+        },
+        {
+          "type": "path",
+          "d": "M 164 44 L 172 36 M 158 46 L 164 40",
+          "fill": "none",
+          "stroke": "#2a1d17",
+          "stroke-width": "2.5",
+          "stroke-linecap": "round",
+          "opacity": ".6"
+        }
+      ]
+    },
+    {
+      "id": "cardinal.round-glasses",
+      "label": "Round glasses",
+      "anchors": [
+        "eyes"
+      ],
+      "anchorOffset": 0,
+      "defaultColor": "#e0c98a",
+      "shapes": [
+        {
+          "type": "circle",
+          "cx": 86,
+          "cy": 126,
+          "r": 28,
+          "fill": "@color",
+          "fill-opacity": ".12"
+        },
+        {
+          "type": "circle",
+          "cx": 86,
+          "cy": 126,
+          "r": 28,
+          "fill": "none",
+          "stroke": "#15130f",
+          "stroke-width": "10"
+        },
+        {
+          "type": "circle",
+          "cx": 86,
+          "cy": 126,
+          "r": 28,
+          "fill": "none",
+          "stroke": "@color",
+          "stroke-width": "6"
+        },
+        {
+          "type": "path",
+          "d": "M 67 140 Q 82 152 101 146",
+          "fill": "none",
+          "stroke": "#15130f",
+          "stroke-width": "3",
+          "stroke-linecap": "round",
+          "opacity": ".35"
+        },
+        {
+          "type": "path",
+          "d": "M 69 113 Q 76 104 87 101",
+          "fill": "none",
+          "stroke": "#fff",
+          "stroke-opacity": ".55",
+          "stroke-width": "3",
+          "stroke-linecap": "round"
+        },
+        {
+          "type": "circle",
+          "cx": 154,
+          "cy": 126,
+          "r": 28,
+          "fill": "@color",
+          "fill-opacity": ".12"
+        },
+        {
+          "type": "circle",
+          "cx": 154,
+          "cy": 126,
+          "r": 28,
+          "fill": "none",
+          "stroke": "#15130f",
+          "stroke-width": "10"
+        },
+        {
+          "type": "circle",
+          "cx": 154,
+          "cy": 126,
+          "r": 28,
+          "fill": "none",
+          "stroke": "@color",
+          "stroke-width": "6"
+        },
+        {
+          "type": "path",
+          "d": "M 135 140 Q 150 152 169 146",
+          "fill": "none",
+          "stroke": "#15130f",
+          "stroke-width": "3",
+          "stroke-linecap": "round",
+          "opacity": ".35"
+        },
+        {
+          "type": "path",
+          "d": "M 137 113 Q 144 104 155 101",
+          "fill": "none",
+          "stroke": "#fff",
+          "stroke-opacity": ".55",
+          "stroke-width": "3",
+          "stroke-linecap": "round"
+        },
+        {
+          "type": "path",
+          "d": "M 114 121 Q 120 114 126 121",
+          "fill": "none",
+          "stroke": "#15130f",
+          "stroke-width": "9",
+          "stroke-linecap": "round"
+        },
+        {
+          "type": "path",
+          "d": "M 114 121 Q 120 114 126 121",
+          "fill": "none",
+          "stroke": "@color",
+          "stroke-width": "5",
+          "stroke-linecap": "round"
+        },
+        {
+          "type": "path",
+          "d": "M 58 118 L 32 111",
+          "fill": "none",
+          "stroke": "#15130f",
+          "stroke-width": "8",
+          "stroke-linecap": "round"
+        },
+        {
+          "type": "path",
+          "d": "M 58 118 L 32 111",
+          "fill": "none",
+          "stroke": "@color",
+          "stroke-width": "4.5",
+          "stroke-linecap": "round"
+        },
+        {
+          "type": "circle",
+          "cx": 32,
+          "cy": 111,
+          "r": 4,
+          "fill": "@color",
+          "stroke": "#15130f",
+          "stroke-width": "2"
+        },
+        {
+          "type": "path",
+          "d": "M 182 118 L 208 111",
+          "fill": "none",
+          "stroke": "#15130f",
+          "stroke-width": "8",
+          "stroke-linecap": "round"
+        },
+        {
+          "type": "path",
+          "d": "M 182 118 L 208 111",
+          "fill": "none",
+          "stroke": "@color",
+          "stroke-width": "4.5",
+          "stroke-linecap": "round"
+        },
+        {
+          "type": "circle",
+          "cx": 208,
+          "cy": 111,
+          "r": 4,
+          "fill": "@color",
+          "stroke": "#15130f",
+          "stroke-width": "2"
+        }
+      ]
+    },
+    {
+      "id": "cardinal.sunglasses",
+      "label": "Sunglasses",
+      "anchors": [
+        "eyes"
+      ],
+      "anchorOffset": 0,
+      "defaultColor": "#c0392b",
+      "shapes": [
+        {
+          "type": "rect",
+          "x": 53,
+          "y": 101,
+          "width": 66,
+          "height": 54,
+          "rx": 20,
+          "fill": "#596173",
+          "opacity": ".85"
+        },
+        {
+          "type": "rect",
+          "x": 56,
+          "y": 104,
+          "width": 60,
+          "height": 48,
+          "rx": 17,
+          "fill": "#05060a"
+        },
+        {
+          "type": "rect",
+          "x": 58.5,
+          "y": 106.5,
+          "width": 55,
+          "height": 43,
+          "rx": 15,
+          "fill": "#171b24"
+        },
+        {
+          "type": "rect",
+          "x": 61,
+          "y": 109,
+          "width": 50,
+          "height": 9,
+          "rx": 4.5,
+          "fill": "#fff",
+          "opacity": ".07"
+        },
+        {
+          "type": "path",
+          "d": "M 68 132 L 86 116",
+          "fill": "none",
+          "stroke": "#fff",
+          "stroke-opacity": ".55",
+          "stroke-width": "4",
+          "stroke-linecap": "round"
+        },
+        {
+          "type": "circle",
+          "cx": 100,
+          "cy": 138,
+          "r": 2.4,
+          "fill": "#fff",
+          "opacity": ".35"
+        },
+        {
+          "type": "rect",
+          "x": 121,
+          "y": 101,
+          "width": 66,
+          "height": 54,
+          "rx": 20,
+          "fill": "#596173",
+          "opacity": ".85"
+        },
+        {
+          "type": "rect",
+          "x": 124,
+          "y": 104,
+          "width": 60,
+          "height": 48,
+          "rx": 17,
+          "fill": "#05060a"
+        },
+        {
+          "type": "rect",
+          "x": 126.5,
+          "y": 106.5,
+          "width": 55,
+          "height": 43,
+          "rx": 15,
+          "fill": "#171b24"
+        },
+        {
+          "type": "rect",
+          "x": 129,
+          "y": 109,
+          "width": 50,
+          "height": 9,
+          "rx": 4.5,
+          "fill": "#fff",
+          "opacity": ".07"
+        },
+        {
+          "type": "path",
+          "d": "M 136 132 L 154 116",
+          "fill": "none",
+          "stroke": "#fff",
+          "stroke-opacity": ".55",
+          "stroke-width": "4",
+          "stroke-linecap": "round"
+        },
+        {
+          "type": "circle",
+          "cx": 168,
+          "cy": 138,
+          "r": 2.4,
+          "fill": "#fff",
+          "opacity": ".35"
+        },
+        {
+          "type": "path",
+          "d": "M 112 122 Q 120 115 128 122",
+          "fill": "none",
+          "stroke": "#05060a",
+          "stroke-width": "10",
+          "stroke-linecap": "round"
+        },
+        {
+          "type": "path",
+          "d": "M 112 122 Q 120 115 128 122",
+          "fill": "none",
+          "stroke": "@color",
+          "stroke-width": "5",
+          "stroke-linecap": "round"
+        },
+        {
+          "type": "path",
+          "d": "M 48 99 Q 120 93 192 99 L 190 108 Q 120 103 50 108 Z",
+          "fill": "@color"
+        },
+        {
+          "type": "path",
+          "d": "M 48 99 Q 120 93 192 99",
+          "fill": "none",
+          "stroke": "#fff",
+          "stroke-opacity": ".22",
+          "stroke-width": "2"
+        },
+        {
+          "type": "path",
+          "d": "M 54 111 L 30 105",
+          "fill": "none",
+          "stroke": "#05060a",
+          "stroke-width": "8",
+          "stroke-linecap": "round"
+        },
+        {
+          "type": "path",
+          "d": "M 54 111 L 30 105",
+          "fill": "none",
+          "stroke": "@color",
+          "stroke-width": "4.5",
+          "stroke-linecap": "round"
+        },
+        {
+          "type": "path",
+          "d": "M 186 111 L 210 105",
+          "fill": "none",
+          "stroke": "#05060a",
+          "stroke-width": "8",
+          "stroke-linecap": "round"
+        },
+        {
+          "type": "path",
+          "d": "M 186 111 L 210 105",
+          "fill": "none",
+          "stroke": "@color",
+          "stroke-width": "4.5",
+          "stroke-linecap": "round"
+        }
+      ]
+    },
+    {
+      "id": "cardinal.bow-tie",
+      "label": "Bow tie",
+      "anchors": [
+        "head-top"
+      ],
+      "anchorOffset": -6,
+      "defaultColor": "#2f6b52",
+      "shapes": [
+        {
+          "type": "path",
+          "d": "M 114 222 C 100 209 80 201 64 203 C 59 215 59 229 64 241 C 80 243 100 235 114 222 Z",
+          "fill": "@color",
+          "stroke": "#12241d",
+          "stroke-width": "3",
+          "stroke-linejoin": "round"
+        },
+        {
+          "type": "path",
+          "d": "M 108 222 L 72 210 M 108 222 L 72 234",
+          "fill": "none",
+          "stroke": "#12241d",
+          "stroke-width": "2",
+          "stroke-linecap": "round",
+          "opacity": ".28"
+        },
+        {
+          "type": "path",
+          "d": "M 102 214 C 90 210 78 208 70 209",
+          "fill": "none",
+          "stroke": "#fff",
+          "stroke-opacity": ".2",
+          "stroke-width": "3",
+          "stroke-linecap": "round"
+        },
+        {
+          "type": "path",
+          "d": "M 126 222 C 140 209 160 201 176 203 C 181 215 181 229 176 241 C 160 243 140 235 126 222 Z",
+          "fill": "@color",
+          "stroke": "#12241d",
+          "stroke-width": "3",
+          "stroke-linejoin": "round"
+        },
+        {
+          "type": "path",
+          "d": "M 132 222 L 168 210 M 132 222 L 168 234",
+          "fill": "none",
+          "stroke": "#12241d",
+          "stroke-width": "2",
+          "stroke-linecap": "round",
+          "opacity": ".28"
+        },
+        {
+          "type": "path",
+          "d": "M 138 214 C 150 210 162 208 170 209",
+          "fill": "none",
+          "stroke": "#fff",
+          "stroke-opacity": ".2",
+          "stroke-width": "3",
+          "stroke-linecap": "round"
+        },
+        {
+          "type": "rect",
+          "x": 109,
+          "y": 213,
+          "width": 22,
+          "height": 18,
+          "rx": 6,
+          "fill": "@color",
+          "stroke": "#12241d",
+          "stroke-width": "3"
+        },
+        {
+          "type": "path",
+          "d": "M 117 215 L 117 229",
+          "fill": "none",
+          "stroke": "#12241d",
+          "stroke-width": "2.5",
+          "opacity": ".35"
+        },
+        {
+          "type": "path",
+          "d": "M 115 216 Q 120 214 125 216",
+          "fill": "none",
+          "stroke": "#fff",
+          "stroke-opacity": ".35",
+          "stroke-width": "2.5",
+          "stroke-linecap": "round"
+        }
+      ]
+    },
+    {
+      "id": "cardinal.storm-cloud",
+      "label": "Storm cloud",
+      "anchors": [
+        "head-top"
+      ],
+      "anchorOffset": 16,
+      "defaultColor": "#566178",
+      "shapes": [
+        {
+          "type": "circle",
+          "cx": 180,
+          "cy": -14,
+          "r": 22,
+          "fill": "@color"
+        },
+        {
+          "type": "circle",
+          "cx": 162,
+          "cy": -4,
+          "r": 17,
+          "fill": "@color"
+        },
+        {
+          "type": "circle",
+          "cx": 198,
+          "cy": -4,
+          "r": 17,
+          "fill": "@color"
+        },
+        {
+          "type": "circle",
+          "cx": 148,
+          "cy": 4,
+          "r": 10,
+          "fill": "@color"
+        },
+        {
+          "type": "circle",
+          "cx": 212,
+          "cy": 4,
+          "r": 10,
+          "fill": "@color"
+        },
+        {
+          "type": "rect",
+          "x": 138,
+          "y": -2,
+          "width": 84,
+          "height": 17,
+          "rx": 8.5,
+          "fill": "@color"
+        },
+        {
+          "type": "path",
+          "d": "M 138 6 Q 180 12 222 6 L 222 14 Q 180 20 138 14 Z",
+          "fill": "#2c3342"
+        },
+        {
+          "type": "ellipse",
+          "cx": 166,
+          "cy": -24,
+          "rx": 16,
+          "ry": 6,
+          "fill": "#fff",
+          "opacity": ".12"
+        },
+        {
+          "type": "path",
+          "d": "M 146 16 L 142 28",
+          "fill": "none",
+          "stroke": "#9fd0ff",
+          "stroke-opacity": ".5",
+          "stroke-width": "3.5",
+          "stroke-linecap": "round",
+          "anim": [
+            {
+              "attributeName": "transform",
+              "type": "translate",
+              "values": "0 0; 0 16",
+              "dur": "1.4s",
+              "repeatCount": "indefinite"
+            }
+          ]
+        },
+        {
+          "type": "path",
+          "d": "M 158 24 L 154 42",
+          "fill": "none",
+          "stroke": "#9fd0ff",
+          "stroke-opacity": ".75",
+          "stroke-width": "3.5",
+          "stroke-linecap": "round",
+          "anim": [
+            {
+              "attributeName": "transform",
+              "type": "translate",
+              "values": "0 0; 0 16",
+              "dur": "1.4s",
+              "repeatCount": "indefinite"
+            }
+          ]
+        },
+        {
+          "type": "path",
+          "d": "M 170 16 L 166 26",
+          "fill": "none",
+          "stroke": "#9fd0ff",
+          "stroke-opacity": ".55",
+          "stroke-width": "3.5",
+          "stroke-linecap": "round",
+          "anim": [
+            {
+              "attributeName": "transform",
+              "type": "translate",
+              "values": "0 0; 0 16",
+              "dur": "1.4s",
+              "repeatCount": "indefinite"
+            }
+          ]
+        },
+        {
+          "type": "path",
+          "d": "M 182 26 L 178 42",
+          "fill": "none",
+          "stroke": "#9fd0ff",
+          "stroke-opacity": ".7",
+          "stroke-width": "3.5",
+          "stroke-linecap": "round",
+          "anim": [
+            {
+              "attributeName": "transform",
+              "type": "translate",
+              "values": "0 0; 0 16",
+              "dur": "1.4s",
+              "repeatCount": "indefinite"
+            }
+          ]
+        },
+        {
+          "type": "path",
+          "d": "M 194 16 L 190 28",
+          "fill": "none",
+          "stroke": "#9fd0ff",
+          "stroke-opacity": ".5",
+          "stroke-width": "3.5",
+          "stroke-linecap": "round",
+          "anim": [
+            {
+              "attributeName": "transform",
+              "type": "translate",
+              "values": "0 0; 0 16",
+              "dur": "1.4s",
+              "repeatCount": "indefinite"
+            }
+          ]
+        },
+        {
+          "type": "path",
+          "d": "M 206 24 L 202 44",
+          "fill": "none",
+          "stroke": "#9fd0ff",
+          "stroke-opacity": ".75",
+          "stroke-width": "3.5",
+          "stroke-linecap": "round",
+          "anim": [
+            {
+              "attributeName": "transform",
+              "type": "translate",
+              "values": "0 0; 0 16",
+              "dur": "1.4s",
+              "repeatCount": "indefinite"
+            }
+          ]
+        },
+        {
+          "type": "path",
+          "d": "M 216 16 L 212 27",
+          "fill": "none",
+          "stroke": "#9fd0ff",
+          "stroke-opacity": ".55",
+          "stroke-width": "3.5",
+          "stroke-linecap": "round",
+          "anim": [
+            {
+              "attributeName": "transform",
+              "type": "translate",
+              "values": "0 0; 0 16",
+              "dur": "1.4s",
+              "repeatCount": "indefinite"
+            }
+          ]
+        },
+        {
+          "type": "path",
+          "d": "M 160 7 L 187 38 L 177 38 L 201 74 L 165 58 L 175 58 Z",
+          "fill": "#f2c14e",
+          "opacity": ".28",
+          "anim": [
+            {
+              "attributeName": "opacity",
+              "values": "1;1;.15;1;1",
+              "dur": "3s",
+              "repeatCount": "indefinite",
+              "keyTimes": "0;.72;.78;.84;1"
+            }
+          ]
+        },
+        {
+          "type": "path",
+          "d": "M 166 12 L 182 36 L 174 36 L 194 68 L 170 54 L 178 54 Z",
+          "fill": "#f2c14e",
+          "anim": [
+            {
+              "attributeName": "opacity",
+              "values": "1;1;.15;1;1",
+              "dur": "3s",
+              "repeatCount": "indefinite",
+              "keyTimes": "0;.72;.78;.84;1"
+            }
+          ]
+        },
+        {
+          "type": "path",
+          "d": "M 170 18 L 179 33 L 174 33 L 186 56 L 173 49 L 178 49 Z",
+          "fill": "#fff6d8",
+          "opacity": ".85",
+          "anim": [
+            {
+              "attributeName": "opacity",
+              "values": "1;1;.15;1;1",
+              "dur": "3s",
+              "repeatCount": "indefinite",
+              "keyTimes": "0;.72;.78;.84;1"
+            }
+          ]
+        }
+      ],
+      "category": "effects"
+    },
+    {
+      "id": "cardinal.rubber-duck",
+      "label": "Rubber duck",
+      "anchors": [
+        "head-top"
+      ],
+      "anchorOffset": -10,
+      "defaultColor": "#f2c94c",
+      "shapes": [
+        {
+          "type": "ellipse",
+          "cx": 164,
+          "cy": 40,
+          "rx": 24,
+          "ry": 5,
+          "fill": "#000",
+          "opacity": ".22"
+        },
+        {
+          "type": "path",
+          "d": "M 148 18 L 136 4 Q 144 6 152 14 Z",
+          "fill": "@color"
+        },
+        {
+          "type": "ellipse",
+          "cx": 164,
+          "cy": 27,
+          "rx": 27,
+          "ry": 18,
+          "fill": "@color"
+        },
+        {
+          "type": "circle",
+          "cx": 181,
+          "cy": 3,
+          "r": 14,
+          "fill": "@color"
+        },
+        {
+          "type": "path",
+          "d": "M 192 0 L 209 4 L 192 10 Z",
+          "fill": "#e07a2a"
+        },
+        {
+          "type": "path",
+          "d": "M 194 5 L 206 5",
+          "fill": "none",
+          "stroke": "#2b1a0e",
+          "stroke-width": "1.6",
+          "opacity": ".5"
+        },
+        {
+          "type": "circle",
+          "cx": 185,
+          "cy": -1,
+          "r": 2.6,
+          "fill": "#2b1a0e"
+        },
+        {
+          "type": "circle",
+          "cx": 184.3,
+          "cy": -1.7,
+          "r": 0.9,
+          "fill": "#fff",
+          "opacity": ".85"
+        },
+        {
+          "type": "path",
+          "d": "M 152 22 Q 161 15 171 21 Q 162 27 154 31 Z",
+          "fill": "#2b1a0e",
+          "opacity": ".12"
+        },
+        {
+          "type": "ellipse",
+          "cx": 176,
+          "cy": -2,
+          "rx": 6,
+          "ry": 3.4,
+          "fill": "#fff",
+          "opacity": ".3"
+        },
+        {
+          "type": "ellipse",
+          "cx": 154,
+          "cy": 19,
+          "rx": 8,
+          "ry": 3,
+          "fill": "#fff",
+          "opacity": ".18"
+        }
+      ]
+    },
+    {
+      "id": "cardinal.turtle-shell",
+      "label": "Turtle shell",
+      "anchors": [
+        "head-top"
+      ],
+      "anchorOffset": -6,
+      "defaultColor": "#5b7f3c",
+      "shapes": [
+        {
+          "type": "path",
+          "d": "M 19 184 Q -4 192 -7 214 Q 11 213 25 202 Z",
+          "fill": "@color",
+          "stroke": "#2f4a22",
+          "stroke-width": "3",
+          "stroke-linejoin": "round"
+        },
+        {
+          "type": "path",
+          "d": "M 221 184 Q 244 192 247 214 Q 229 213 215 202 Z",
+          "fill": "@color",
+          "stroke": "#2f4a22",
+          "stroke-width": "3",
+          "stroke-linejoin": "round"
+        },
+        {
+          "type": "path",
+          "d": "M 120 230 Q 117 246 109 257 Q 120 254 131 257 Q 123 246 120 230 Z",
+          "fill": "@color",
+          "stroke": "#2f4a22",
+          "stroke-width": "3",
+          "stroke-linejoin": "round"
+        },
+        {
+          "type": "ellipse",
+          "cx": 120,
+          "cy": 120,
+          "rx": 103,
+          "ry": 103,
+          "fill": "none",
+          "stroke": "#2f4a22",
+          "stroke-width": "32"
+        },
+        {
+          "type": "ellipse",
+          "cx": 120,
+          "cy": 120,
+          "rx": 103,
+          "ry": 103,
+          "fill": "none",
+          "stroke": "@color",
+          "stroke-width": "26"
+        },
+        {
+          "type": "ellipse",
+          "cx": 120,
+          "cy": 120,
+          "rx": 97,
+          "ry": 97,
+          "fill": "none",
+          "stroke": "#fff",
+          "stroke-opacity": ".12",
+          "stroke-width": "6"
+        },
+        {
+          "type": "polygon",
+          "points": "120 8 133 15 120 26 107 15",
+          "fill": "#e0d3a0",
+          "opacity": ".82"
+        },
+        {
+          "type": "circle",
+          "cx": 120,
+          "cy": 15,
+          "r": 2.6,
+          "fill": "#2f4a22",
+          "opacity": ".55"
+        },
+        {
+          "type": "polygon",
+          "points": "216.99 64 217.43 78.76 201.41 73 204.43 56.24",
+          "fill": "#e0d3a0",
+          "opacity": ".82"
+        },
+        {
+          "type": "circle",
+          "cx": 210.93,
+          "cy": 67.5,
+          "r": 2.6,
+          "fill": "#2f4a22",
+          "opacity": ".55"
+        },
+        {
+          "type": "polygon",
+          "points": "216.99 176 204.43 183.76 201.41 167 217.43 161.24",
+          "fill": "#e0d3a0",
+          "opacity": ".82"
+        },
+        {
+          "type": "circle",
+          "cx": 210.93,
+          "cy": 172.5,
+          "r": 2.6,
+          "fill": "#2f4a22",
+          "opacity": ".55"
+        },
+        {
+          "type": "polygon",
+          "points": "120 232 107 225 120 214 133 225",
+          "fill": "#e0d3a0",
+          "opacity": ".82"
+        },
+        {
+          "type": "circle",
+          "cx": 120,
+          "cy": 225,
+          "r": 2.6,
+          "fill": "#2f4a22",
+          "opacity": ".55"
+        },
+        {
+          "type": "polygon",
+          "points": "23.01 176 22.57 161.24 38.59 167 35.57 183.76",
+          "fill": "#e0d3a0",
+          "opacity": ".82"
+        },
+        {
+          "type": "circle",
+          "cx": 29.07,
+          "cy": 172.5,
+          "r": 2.6,
+          "fill": "#2f4a22",
+          "opacity": ".55"
+        },
+        {
+          "type": "polygon",
+          "points": "23.01 64 35.57 56.24 38.59 73 22.57 78.76",
+          "fill": "#e0d3a0",
+          "opacity": ".82"
+        },
+        {
+          "type": "circle",
+          "cx": 29.07,
+          "cy": 67.5,
+          "r": 2.6,
+          "fill": "#2f4a22",
+          "opacity": ".55"
+        },
+        {
+          "type": "ellipse",
+          "cx": 120,
+          "cy": 120,
+          "rx": 91,
+          "ry": 91,
+          "fill": "none",
+          "stroke": "#2f4a22",
+          "stroke-opacity": ".25",
+          "stroke-width": "5"
+        }
+      ]
+    }
+  ]
+}
