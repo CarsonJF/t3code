@@ -175,11 +175,6 @@ jobs:
         if: matrix.app == 'nitro'
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
 
-      - name: Use the BoopFace read key
-        uses: ./.github/actions/boopface-key
-        with:
-          key: ${{ secrets.BOOPFACE_READ_KEY }}
-
       - name: Setup dependencies
         uses: ./.github/actions/setup-ci-deps
         with:
@@ -318,11 +313,6 @@ jobs:
       - name: Setup Bun
         if: matrix.app == 'nitro'
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-
-      - name: Use the BoopFace read key
-        uses: ./.github/actions/boopface-key
-        with:
-          key: ${{ secrets.BOOPFACE_READ_KEY }}
 
       - name: Setup dependencies
         uses: ./.github/actions/setup-ci-deps

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BoopFace sparkle extension</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-content: center;
+      gap: 18px;
+      justify-items: center;
+      background: #0c0d10;
+      color: #e8eaf0;
+      font: 15px/1.5 system-ui, sans-serif;
+    }
+    boop-face { display: block; }
+    button {
+      border: 1px solid #343945;
+      border-radius: 8px;
+      padding: 8px 14px;
+      background: #191c22;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <boop-face id="avatar" size="220" color="#f4f6fb"></boop-face>
+  <button id="toggle" type="button">Unregister sparkles</button>
+
+  <script type="module">
+    import { registerAvatarExtension } from '../boopface.js';
+
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    const COUNT = 7;
+    let draws = 0;
+    let layer = null;
+    let nodes = [];
+
+    function ensureLayer(avatar) {
+      if (layer?.isConnected) return layer;
+      layer = document.createElementNS(SVG_NS, 'g');
+      layer.id = 'exampleSparkles';
+      layer.setAttribute('pointer-events', 'none');
+      layer.setAttribute('aria-hidden', 'true');
+      nodes = Array.from({ length: COUNT }, (_, index) => {
+        const node = document.createElementNS(SVG_NS, 'path');
+        node.setAttribute('d', 'M 0 -7 L 1.7 -1.7 L 7 0 L 1.7 1.7 L 0 7 L -1.7 1.7 L -7 0 L -1.7 -1.7 Z');
+        node.setAttribute('fill', index % 3 === 0 ? '#ffd66b' : '#8fe3ff');
+        layer.appendChild(node);
+        return node;
+      });
+      avatar.shadowRoot.getElementById('headMotion').appendChild(layer);
+      return layer;
+    }
+
+    // A draw hook runs after the avatar's own drawing on every frame. This one
+    // keeps a ring of sparkles around the head while the avatar is idle.
+    const unregister = registerAvatarExtension({
+      name: 'example-sparkles',
+      draw(now) {
+        draws += 1;
+        window.__sparkleDraws = draws;
+        const avatar = this;
+        const sparks = ensureLayer(avatar);
+        const idle = avatar._state === 'idle' && !avatar._sleeping;
+        sparks.setAttribute('opacity', idle ? '1' : '0');
+        if (!idle) return;
+
+        const head = avatar.shadowRoot.getElementById('headShape').getBBox();
+        const centerX = head.x + head.width / 2;
+        const radiusX = head.width * 0.61;
+        const radiusY = head.height * 0.31;
+        const top = head.y + head.height * 0.34;
+        for (let index = 0; index < nodes.length; index += 1) {
+          const angle = now / 1800 + (index / nodes.length) * Math.PI * 2;
+          const x = centerX + Math.cos(angle) * radiusX;
+          const y = top + Math.sin(angle) * radiusY;
+          const twinkle = (Math.sin(now / 210 + index * 1.9) + 1) / 2;
+          nodes[index].setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${(0.45 + twinkle * 0.85).toFixed(3)})`);
+          nodes[index].setAttribute('opacity', (0.15 + twinkle * 0.85).toFixed(3));
+        }
+      },
+    });
+
+    window.__sparkleDraws = 0;
+    window.unregisterSparkles = () => {
+      unregister();
+      layer?.remove();
+      layer = null;
+      nodes = [];
+    };
+
+    document.getElementById('toggle').addEventListener('click', () => {
+      window.unregisterSparkles();
+      document.getElementById('toggle').disabled = true;
+      document.getElementById('toggle').textContent = 'Sparkles unregistered';
+    });
+  </script>
+</body>
+</html>
