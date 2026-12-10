@@ -31,7 +31,7 @@ import {
 } from "~/sidebarProjectGrouping";
 import { useVisibleThreadShells } from "~/state/entities";
 import { usePickableProjects } from "~/state/tots";
-import { useThreadGroupsStore } from "~/threadGroupsStore";
+import { useShownThreadGroups } from "~/threadGroupsStore";
 import { useEnvironments, usePrimaryEnvironmentId } from "~/state/environments";
 import { ProjectEnvironmentBadge } from "../ProjectEnvironmentBadge";
 import { ProjectFavicon } from "../ProjectFavicon";
@@ -110,7 +110,7 @@ export function DraftHeroHeadline({
   const pickerFilter = useComboboxFilter();
   const highlightedPickerValueRef = useRef<string | null>(null);
   const { canPinProjectGroup, toggleProjectGroupPin } = useProjectPin();
-  const threadGroups = useThreadGroupsStore();
+  const threadGroups = useShownThreadGroups();
 
   const environmentLabelById = new Map(
     environments.map((environment) => [environment.environmentId, environment.label] as const),

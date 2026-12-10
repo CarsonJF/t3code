@@ -9,7 +9,7 @@ import {
   ProjectIconColor,
   ProjectMonogramText,
   type ProjectIconOverride,
-  type ThreadGroup,
+  type SettingsThreadGroup,
   type ThreadGroupGradient,
 } from "@t3tools/contracts";
 import * as ThreadUndo from "@t3tools/client-runtime/state/thread-undo";
@@ -135,7 +135,7 @@ const colorTitle = (color: ProjectIconColor) => color.charAt(0).toUpperCase() + 
 
 /** Emoji, image and monogram as on desktop; a desktop-only symbol becomes the group's letters. */
 export function ThreadGroupIcon(props: {
-  readonly group: Pick<ThreadGroup, "name" | "color" | "icon">;
+  readonly group: Pick<SettingsThreadGroup, "name" | "color" | "icon">;
 }) {
   const { icon, color, name } = props.group;
   if (icon?.kind === "emoji") {
@@ -215,7 +215,7 @@ export function ThreadGroupIcon(props: {
   );
 }
 
-function groupMenuActions(group: ThreadGroup): MenuAction[] {
+function groupMenuActions(group: SettingsThreadGroup): MenuAction[] {
   return [
     { id: "group-rename", title: "Rename…", image: "pencil" },
     {
@@ -275,7 +275,7 @@ function groupMenuActions(group: ThreadGroup): MenuAction[] {
   ];
 }
 
-function setGroupColor(group: ThreadGroup, color: ProjectIconColor | null) {
+function setGroupColor(group: SettingsThreadGroup, color: ProjectIconColor | null) {
   // Like desktop, a lettered or symbol icon takes the group's color.
   const icon =
     group.icon && (group.icon.kind === "lucide" || group.icon.kind === "monogram") && color
@@ -284,7 +284,7 @@ function setGroupColor(group: ThreadGroup, color: ProjectIconColor | null) {
   threadGroupActions.update(group.id, { color, gradient: null, ...(icon ? { icon } : {}) });
 }
 
-function setGroupGradient(group: ThreadGroup, to: ProjectIconColor | null) {
+function setGroupGradient(group: SettingsThreadGroup, to: ProjectIconColor | null) {
   if (to === null) {
     threadGroupActions.update(group.id, { gradient: null });
     return;
@@ -293,7 +293,7 @@ function setGroupGradient(group: ThreadGroup, to: ProjectIconColor | null) {
   threadGroupActions.update(group.id, { color: from, gradient: { from, to } });
 }
 
-function promptGroupIcon(group: ThreadGroup, kind: "emoji" | "monogram") {
+function promptGroupIcon(group: SettingsThreadGroup, kind: "emoji" | "monogram") {
   const current = group.icon?.kind === kind ? group.icon : null;
   Dialog.prompt({
     title: kind === "emoji" ? "Group emoji" : "Group letters",
@@ -316,7 +316,7 @@ function promptGroupIcon(group: ThreadGroup, kind: "emoji" | "monogram") {
   });
 }
 
-function handleGroupMenuAction(group: ThreadGroup, threadCount: number, event: string) {
+function handleGroupMenuAction(group: SettingsThreadGroup, threadCount: number, event: string) {
   if (event === "group-rename") {
     Dialog.prompt({
       title: "Rename group",
@@ -344,7 +344,7 @@ function handleGroupMenuAction(group: ThreadGroup, threadCount: number, event: s
   if (event === "group-delete") confirmDeleteThreadGroup(group, threadCount);
 }
 
-function confirmDeleteThreadGroup(group: ThreadGroup, threadCount: number) {
+function confirmDeleteThreadGroup(group: SettingsThreadGroup, threadCount: number) {
   const presentations = appAtomRegistry.get(environmentPresentations.presentationsAtom);
   const prompt = threadGroupDeletePrompt({
     group,
