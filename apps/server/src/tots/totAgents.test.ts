@@ -11,7 +11,7 @@ const yui: Tot = {
     projects: [
       { environmentId: EnvironmentId.make("env-a"), projectId: ProjectId.make("aincrad") },
     ],
-    groups: ["Cardinal Systems"],
+    groups: ["Home Systems"],
   },
   instructions: "Be warm and brief.",
 };
@@ -36,7 +36,7 @@ describe("renderTotAgents", () => {
     assert.include(text, "You are Yui");
     assert.include(text, "Be warm and brief.");
     assert.include(text, "aincrad");
-    assert.include(text, "Cardinal Systems");
+    assert.include(text, "Home Systems");
     assert.include(text, "hand it to Home");
     assert.include(text, "**Default to a new thread for real work.**");
     assert.include(text, "one job per thread");
