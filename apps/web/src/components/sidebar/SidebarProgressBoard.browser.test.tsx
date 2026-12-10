@@ -10,8 +10,8 @@ import { SidebarProgressBoard } from "./SidebarProgressBoard";
 const LOCAL = EnvironmentId.make("local");
 const board: ProgressBoardSettings = {
   environmentId: LOCAL,
-  projectId: ProjectId.make("nestor"),
-  path: "Mods/NeoForge/2026-12/progress.json",
+  projectId: ProjectId.make("modpack"),
+  path: "Mods/Modpack/2026-12/progress.json",
 };
 const videos = [
   "Everything is reversed",
@@ -50,7 +50,7 @@ vi.mock(import("../../state/environments"), async (original) => ({
 }));
 vi.mock(import("../../state/entities"), async (original) => ({
   ...(await original()),
-  useProject: (ref) => (ref === null ? null : ({ workspaceRoot: "/work/nestor" } as never)),
+  useProject: (ref) => (ref === null ? null : ({ workspaceRoot: "/work/modpack" } as never)),
 }));
 vi.mock(import("../../state/query"), async (original) => ({
   ...(await original()),
@@ -66,7 +66,7 @@ vi.mock(import("../checklist/useThreadChecklist"), async (original) => ({
   ...(await original()),
   useThreadChecklistTarget: (ref) =>
     ref?.threadId === "tot-launched:work-bot:mcp:thread-1"
-      ? { path: "01/BUGS.md", cwd: "/work/nestor" }
+      ? { path: "01/BUGS.md", cwd: "/work/modpack" }
       : { path: null, cwd: null },
   useChecklistCounts: (_environmentId, _cwd, path) =>
     path === "01/BUGS.md" ? { open: 3, verify: 2, done: 4 } : null,

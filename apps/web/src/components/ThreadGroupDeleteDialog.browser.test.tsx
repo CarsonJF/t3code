@@ -33,7 +33,7 @@ function arrange() {
   vi.mocked(readPrimaryEnvironmentId).mockReturnValue(desktop);
   vi.mocked(readEnvironment).mockImplementation(
     (environmentId) =>
-      ({ label: environmentId === desktop ? "carson11" : "Asuna" }) as ReturnType<
+      ({ label: environmentId === desktop ? "workstation" : "Atlas" }) as ReturnType<
         typeof readEnvironment
       >,
   );
@@ -67,7 +67,7 @@ describe("deleting a thread group", () => {
       .toBeInTheDocument();
     await expect
       .element(page.getByTestId("thread-group-delete-targets"))
-      .toHaveTextContent("Removes it from carson11.");
+      .toHaveTextContent("Removes it from workstation.");
     await userEvent.click(page.getByRole("button", { name: "Delete" }));
     await done;
 
@@ -86,7 +86,7 @@ describe("deleting a thread group", () => {
     await userEvent.click(page.getByRole("checkbox"));
     await expect
       .element(page.getByTestId("thread-group-delete-targets"))
-      .toHaveTextContent("Removes it from carson11, Asuna.");
+      .toHaveTextContent("Removes it from workstation, Atlas.");
     await userEvent.click(page.getByRole("button", { name: "Delete" }));
     await done;
 

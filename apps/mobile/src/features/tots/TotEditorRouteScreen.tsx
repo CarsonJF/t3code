@@ -377,7 +377,7 @@ function TotEditorForm(props: {
           className="min-h-28 px-4 py-3 text-base"
           multiline
           value={instructions}
-          placeholder="Warm and brief. Owns everything Cardinal Systems."
+          placeholder="Warm and brief. Owns the home projects."
           onChangeText={setInstructions}
           accessibilityLabel="Personality and instructions"
         />
