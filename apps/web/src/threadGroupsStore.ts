@@ -16,7 +16,7 @@ import {
   type EnvironmentId,
   type ProjectId,
   type ScopedProjectRef,
-  type ThreadGroup,
+  type SettingsThreadGroup,
   type ThreadGroupGradient,
   type ThreadGroupOp,
   type ThreadGroupsState,
@@ -35,7 +35,7 @@ import { appAtomRegistry } from "./rpc/atomRegistry";
 import { serverEnvironment } from "./state/server";
 import { readEnvironmentScope } from "./state/session";
 
-export type { ThreadGroup };
+export type { SettingsThreadGroup };
 
 export interface ThreadGroupDetails {
   readonly name: string;
@@ -102,7 +102,7 @@ useLocalThreadGroupsStore.subscribe((state) => {
 
 export interface ThreadGroupsView {
   readonly byEnvironment: ThreadGroupsByEnvironment;
-  readonly groups: ReadonlyArray<ThreadGroup>;
+  readonly groups: ReadonlyArray<SettingsThreadGroup>;
 }
 
 const threadGroupsViewAtom = Atom.make((get): ThreadGroupsView => {
@@ -120,6 +120,25 @@ export function useThreadGroupsStore() {
   const view = useAtomValue(threadGroupsViewAtom);
   const collapsed = useLocalThreadGroupsStore((state) => state.collapsed);
   return { ...view, collapsed };
+}
+
+// Upstream's Labs → Thread groups take over the sidebar, menus and pickers while any connected
+// machine has them on, so the two kinds of group never show at once. Settings keep these groups.
+const upstreamThreadGroupsOnAtom = Atom.make((get) =>
+  [...get(environmentCatalog.catalogValueAtom).entries.keys()].some((environmentId) =>
+    get(serverEnvironment.threadGroupsEnabledAtom(environmentId)),
+  ),
+).pipe(Atom.withLabel("web-upstream-thread-groups-on"));
+
+export const readUpstreamThreadGroupsOn = () => appAtomRegistry.get(upstreamThreadGroupsOnAtom);
+
+const HIDDEN_THREAD_GROUPS_VIEW: ThreadGroupsView = { byEnvironment: new Map(), groups: [] };
+
+/** The groups the sidebar and pickers show: none while upstream's Labs groups are on. */
+export function useShownThreadGroups() {
+  const store = useThreadGroupsStore();
+  const upstreamOn = useAtomValue(upstreamThreadGroupsOnAtom);
+  return upstreamOn ? { ...HIDDEN_THREAD_GROUPS_VIEW, collapsed: store.collapsed } : store;
 }
 
 export function splitThreadsByGroup<
@@ -149,7 +168,7 @@ export type ThreadGroupRestores = ReadonlyArray<{
   readonly op: ThreadGroupRestoreOp;
 }>;
 
-export const newThreadGroup = (details: ThreadGroupDetails): ThreadGroup => ({
+export const newThreadGroup = (details: ThreadGroupDetails): SettingsThreadGroup => ({
   id: randomUUID(),
   ...details,
 });
@@ -190,7 +209,10 @@ export const threadGroupActions = {
   restore: (restores: ThreadGroupRestores) => {
     for (const { environmentId, op } of restores) void sendThreadGroupOps(environmentId, [op]);
   },
-  setProjectDefault: (projectRefs: ReadonlyArray<ScopedProjectRef>, group: ThreadGroup | null) => {
+  setProjectDefault: (
+    projectRefs: ReadonlyArray<ScopedProjectRef>,
+    group: SettingsThreadGroup | null,
+  ) => {
     const { byEnvironment } = readThreadGroupsView();
     const since = new Date().toISOString();
     const projectIdsByEnvironment = new Map<EnvironmentId, ProjectId[]>();
@@ -214,7 +236,7 @@ export const threadGroupActions = {
   },
   setThreadGroup: (
     thread: { readonly environmentId: EnvironmentId; readonly id: ThreadId },
-    group: ThreadGroup | null,
+    group: SettingsThreadGroup | null,
   ) => {
     const state = readThreadGroupsView().byEnvironment.get(thread.environmentId);
     void sendThreadGroupOps(
