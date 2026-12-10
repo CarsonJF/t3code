@@ -133,15 +133,15 @@ describe("selectTots", () => {
       projectId: ProjectId.make(`project:home:${environmentId}`),
       threadId: null,
     });
-    const host = { environmentId: asuna, label: "Asuna", chosenAt: "2026-12-09T10:00:00.000Z" };
+    const host = { environmentId: atlas, label: "Atlas", chosenAt: "2026-12-09T10:00:00.000Z" };
     const selected = selectTots(
       new Map([
         [promini, { ...settings([on(promini), yui]), homeTotHost: host }],
-        [asuna, { ...settings([on(asuna)]), homeTotHost: host }],
+        [atlas, { ...settings([on(atlas)]), homeTotHost: host }],
       ]),
     );
     expect(selected.map((entry) => [entry.environmentId, entry.tot.id])).toEqual([
-      [asuna, "home"],
+      [atlas, "home"],
       [promini, "yui"],
     ]);
   });
@@ -211,8 +211,8 @@ describe("selectTots", () => {
 });
 
 describe("Home's always-on machine", () => {
-  const asuna = EnvironmentId.make("asuna");
-  const carson11 = EnvironmentId.make("carson11");
+  const atlas = EnvironmentId.make("atlas");
+  const desk = EnvironmentId.make("desk");
   const laptop = EnvironmentId.make("laptop");
   const choice = (environmentId: EnvironmentId, chosenAt: string) => ({
     environmentId,
@@ -235,79 +235,73 @@ describe("Home's always-on machine", () => {
   it("asks nothing with one machine, and asks once two are connected without a choice", () => {
     expect(needsHomeHostChoice(null, 1)).toBe(false);
     expect(needsHomeHostChoice(null, 2)).toBe(true);
-    expect(needsHomeHostChoice(choice(asuna, "2026-12-09T10:00:00.000Z"), 3)).toBe(false);
+    expect(needsHomeHostChoice(choice(atlas, "2026-12-09T10:00:00.000Z"), 3)).toBe(false);
   });
 
   it("recommends the online machine that stays on, then a server, then one already running Home", () => {
     expect(
       recommendHomeHost([
-        candidate(carson11, { homeOn: true }),
+        candidate(desk, { homeOn: true }),
         candidate(laptop, { alwaysOn: false, homeOn: true }),
-        candidate(asuna, { alwaysOn: true, machine: "server", homeOn: true }),
+        candidate(atlas, { alwaysOn: true, machine: "server", homeOn: true }),
       ]),
-    ).toBe(asuna);
-    expect(recommendHomeHost([candidate(carson11), candidate(asuna, { machine: "server" })])).toBe(
-      asuna,
+    ).toBe(atlas);
+    expect(recommendHomeHost([candidate(desk), candidate(atlas, { machine: "server" })])).toBe(
+      atlas,
     );
-    expect(recommendHomeHost([candidate(laptop), candidate(carson11, { homeOn: true })])).toBe(
-      carson11,
-    );
-    expect(recommendHomeHost([candidate(asuna)])).toBe(asuna);
+    expect(recommendHomeHost([candidate(laptop), candidate(desk, { homeOn: true })])).toBe(desk);
+    expect(recommendHomeHost([candidate(atlas)])).toBe(atlas);
   });
 
   it("never recommends a machine that is offline, even the one that stays on", () => {
     expect(
       recommendHomeHost([
-        candidate(asuna, { online: false, alwaysOn: true, machine: "server" }),
-        candidate(carson11),
+        candidate(atlas, { online: false, alwaysOn: true, machine: "server" }),
+        candidate(desk),
       ]),
-    ).toBe(carson11);
-    expect(recommendHomeHost([candidate(asuna, { online: false })])).toBeNull();
+    ).toBe(desk);
+    expect(recommendHomeHost([candidate(atlas, { online: false })])).toBeNull();
   });
 
   it("keeps Home where the newest choice says and copies it to machines that missed it", () => {
-    const first = choice(carson11, "2026-12-01T10:00:00.000Z");
-    const moved = choice(asuna, "2026-12-09T10:00:00.000Z");
+    const first = choice(desk, "2026-12-01T10:00:00.000Z");
+    const moved = choice(atlas, "2026-12-09T10:00:00.000Z");
     const host = newestHomeTotHost([first, null, moved, undefined]);
     expect(host).toEqual(moved);
     expect(
       homeTotHostSyncTargets(
         host,
         new Map([
-          [asuna, { homeTotHost: moved }],
-          [carson11, { homeTotHost: first }],
+          [atlas, { homeTotHost: moved }],
+          [desk, { homeTotHost: first }],
           [laptop, { homeTotHost: null }],
         ]),
       ),
-    ).toEqual([carson11, laptop]);
+    ).toEqual([desk, laptop]);
     expect(homeTotHostSyncTargets(null, new Map([[laptop, { homeTotHost: null }]]))).toEqual([]);
   });
 
   it("places Home here, elsewhere, or anywhere before a choice", () => {
-    const host = choice(asuna, "2026-12-09T10:00:00.000Z");
-    expect(homeTotPlacement(host, asuna)).toBe("here");
-    expect(homeTotPlacement(host, carson11)).toBe("elsewhere");
-    expect(homeTotPlacement(null, carson11)).toBe("unset");
+    const host = choice(atlas, "2026-12-09T10:00:00.000Z");
+    expect(homeTotPlacement(host, atlas)).toBe("here");
+    expect(homeTotPlacement(host, desk)).toBe("elsewhere");
+    expect(homeTotPlacement(null, desk)).toBe("unset");
   });
 
   it("moves Home's memory as it is, or beside the memory Home already has there", () => {
     const moved = [
-      { path: "MEMORY.md", content: "Carson likes short answers." },
-      { path: "memory/projects.md", content: "Rulid runs on Asuna." },
+      { path: "MEMORY.md", content: "The user likes short answers." },
+      { path: "memory/projects.md", content: "The website runs on Atlas." },
     ];
-    expect(homeMemoryMoveFiles(moved, [], "Carson11")).toEqual(moved);
-    expect(homeMemoryMoveFiles(moved, [{ path: "MEMORY.md", content: "  " }], "Carson11")).toEqual(
+    expect(homeMemoryMoveFiles(moved, [], "Desk")).toEqual(moved);
+    expect(homeMemoryMoveFiles(moved, [{ path: "MEMORY.md", content: "  " }], "Desk")).toEqual(
       moved,
     );
     expect(
-      homeMemoryMoveFiles(
-        moved,
-        [{ path: "MEMORY.md", content: "Asuna's own notes." }],
-        "Carson11",
-      ),
+      homeMemoryMoveFiles(moved, [{ path: "MEMORY.md", content: "Atlas's own notes." }], "Desk"),
     ).toEqual([
-      { path: "memory/from-carson11/MEMORY.md", content: "Carson likes short answers." },
-      { path: "memory/from-carson11/projects.md", content: "Rulid runs on Asuna." },
+      { path: "memory/from-desk/MEMORY.md", content: "The user likes short answers." },
+      { path: "memory/from-desk/projects.md", content: "The website runs on Atlas." },
     ]);
   });
 });

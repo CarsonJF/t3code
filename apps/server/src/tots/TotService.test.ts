@@ -44,7 +44,7 @@ const avatar = { color: "#123456" };
 const thisMachine = EnvironmentId.make("this-machine");
 const homeHost = (environmentId: string, chosenAt = "2026-12-09T10:00:00.000Z") => ({
   environmentId: EnvironmentId.make(environmentId),
-  label: environmentId === "this-machine" ? "This machine" : "Asuna",
+  label: environmentId === "this-machine" ? "This machine" : "Atlas",
   chosenAt,
 });
 
@@ -292,11 +292,11 @@ it.effect("turning a Tot off revokes its reach, holds its queue and stops its ru
 });
 
 it.effect("Home starts only on the machine chosen to keep it", () => {
-  const { layer, launched } = makeTots({ homeTotHost: homeHost("asuna") });
+  const { layer, launched } = makeTots({ homeTotHost: homeHost("atlas") });
   return Effect.gen(function* () {
     const tots = yield* TotService.TotService;
     const refused = yield* Effect.flip(tots.enable(HOME_TOT_ID, modelSelection));
-    expect(refused.message).toBe("Home lives on Asuna. Move Home to this machine first.");
+    expect(refused.message).toBe("Home lives on Atlas. Move Home to this machine first.");
     expect(launched).toHaveLength(0);
     // Other Tots are not bound to Home's machine.
     yield* create("Work bot");
@@ -328,7 +328,7 @@ it.effect(
       const settings = yield* ServerSettings.ServerSettingsService;
       const { threadId } = yield* tots.enable(HOME_TOT_ID, modelSelection);
       running.add(threadId);
-      yield* settings.updateSettings({ homeTotHost: homeHost("asuna") });
+      yield* settings.updateSettings({ homeTotHost: homeHost("atlas") });
       yield* Effect.yieldNow;
       const home = (yield* tots.list).find((tot) => tot.id === HOME_TOT_ID)!;
       expect(home.threadId).toBeNull();
@@ -348,7 +348,7 @@ it.effect(
 
 it.effect("a Home left on at start while another machine keeps it turns off", () => {
   const { layer } = makeTots({
-    homeTotHost: homeHost("asuna"),
+    homeTotHost: homeHost("atlas"),
     tots: [
       { ...DEFAULT_HOME_TOT, projectId: totProjectId, threadId: ThreadId.make("tot:home:old") },
     ],

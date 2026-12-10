@@ -8,7 +8,7 @@ import { render } from "../../../test/render";
 import { TotsSetupGuideEntry } from "./TotsSetupGuide";
 
 const laptop = EnvironmentId.make("laptop");
-const asuna = EnvironmentId.make("asuna");
+const atlas = EnvironmentId.make("atlas");
 
 const state = vi.hoisted(() => ({
   completed: false as boolean | null,
@@ -46,8 +46,8 @@ function setup(completed: boolean | null) {
       homeOn: true,
     },
     {
-      environmentId: asuna,
-      label: "Asuna",
+      environmentId: atlas,
+      label: "Atlas",
       online: true,
       alwaysOn: true,
       machine: "server",
@@ -104,9 +104,9 @@ describe("TotsSetupGuideEntry", () => {
       .element(page.getByText("Which machine should be always on for Home?", { exact: true }))
       .toBeVisible();
     await expect.element(page.getByText("Recommended")).toBeVisible();
-    await expect.element(page.getByRole("radio", { name: /Asuna/ })).toBeChecked();
+    await expect.element(page.getByRole("radio", { name: /Atlas/ })).toBeChecked();
     await userEvent.click(page.getByRole("button", { name: "Continue" }));
-    expect(state.chooseHomeHost).toHaveBeenCalledWith(asuna, "Asuna");
+    expect(state.chooseHomeHost).toHaveBeenCalledWith(atlas, "Atlas");
     await expect.element(page.getByText("Create your first Tot")).toBeVisible();
 
     await userEvent.click(page.getByRole("button", { name: "Continue" }));
