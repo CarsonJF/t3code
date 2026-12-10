@@ -166,7 +166,6 @@ export function installChatRouteCommands(router: AnyRouter): () => void {
     }
   };
 
-
   const previewCommand =
     (action: PreviewAction): CommandHandler =>
     (event) => {
