@@ -211,7 +211,6 @@ const run = <A, E>(
             subscribeList: () => Stream.never,
           }),
           Layer.mock(PeerLinks.PeerLinks)({
-            enabled: Effect.succeed(true),
             names: Effect.succeed([{ environmentId: box, label: "Box" }]),
           }),
           Layer.mock(PeerMcpClient.PeerMcpClient)({
