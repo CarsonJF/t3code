@@ -56,7 +56,7 @@ import { useTerminalUiStateStore } from "../terminalUiStateStore";
 import { useThreadSelectionStore } from "../threadSelectionStore";
 import { readLocalApi } from "../localApi";
 import type { Project } from "../types";
-import { threadGroupActions, useThreadGroupsStore } from "../threadGroupsStore";
+import { threadGroupActions, useShownThreadGroups } from "../threadGroupsStore";
 import Sidebar from "./Sidebar";
 import { THREAD_JUMP_HINT_SHOW_DELAY_MS } from "./Sidebar.logic";
 import { SortableThreadRow } from "./sidebar/SidebarThreadRow";
@@ -475,7 +475,7 @@ describe("sidebar thread groups", () => {
     ];
     const show = vi.fn().mockResolvedValue("move-up");
     using move = vi.spyOn(threadGroupActions, "move").mockImplementation(() => {});
-    vi.mocked(useThreadGroupsStore).mockReturnValue({
+    vi.mocked(useShownThreadGroups).mockReturnValue({
       groups,
       collapsed: { collapsed: true },
       byEnvironment: new Map([
