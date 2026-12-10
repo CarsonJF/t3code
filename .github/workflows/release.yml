@@ -134,11 +134,6 @@ jobs:
             !/.repos/
           sparse-checkout-cone-mode: false
 
-      - name: Use the BoopFace read key
-        uses: ./.github/actions/boopface-key
-        with:
-          key: ${{ secrets.BOOPFACE_READ_KEY }}
-
       - name: Setup dependencies
         uses: ./.github/actions/setup-ci-deps
         with:
@@ -263,11 +258,6 @@ jobs:
             !/.repos/
           sparse-checkout-cone-mode: false
 
-      - name: Use the BoopFace read key
-        uses: ./.github/actions/boopface-key
-        with:
-          key: ${{ secrets.BOOPFACE_READ_KEY }}
-
       - name: Setup dependencies
         uses: ./.github/actions/setup-ci-deps
         with:
@@ -299,11 +289,6 @@ jobs:
             /*
             !/.repos/
           sparse-checkout-cone-mode: false
-
-      - name: Use the BoopFace read key
-        uses: ./.github/actions/boopface-key
-        with:
-          key: ${{ secrets.BOOPFACE_READ_KEY }}
 
       - name: Setup dependencies
         uses: ./.github/actions/setup-ci-deps
@@ -344,11 +329,6 @@ jobs:
             /*
             !/.repos/
           sparse-checkout-cone-mode: false
-
-      - name: Use the BoopFace read key
-        uses: ./.github/actions/boopface-key
-        with:
-          key: ${{ secrets.BOOPFACE_READ_KEY }}
 
       - name: Setup dependencies
         uses: ./.github/actions/setup-ci-deps
@@ -408,11 +388,6 @@ jobs:
             /*
             !/.repos/
           sparse-checkout-cone-mode: false
-
-      - name: Use the BoopFace read key
-        uses: ./.github/actions/boopface-key
-        with:
-          key: ${{ secrets.BOOPFACE_READ_KEY }}
 
       - name: Setup dependencies
         uses: ./.github/actions/setup-ci-deps
@@ -487,11 +462,6 @@ jobs:
             /*
             !/.repos/
           sparse-checkout-cone-mode: false
-
-      - name: Use the BoopFace read key
-        uses: ./.github/actions/boopface-key
-        with:
-          key: ${{ secrets.BOOPFACE_READ_KEY }}
 
       - name: Setup dependencies
         uses: ./.github/actions/setup-ci-deps
@@ -611,11 +581,6 @@ jobs:
         with:
           name: release-dependency-verification
           path: ${{ runner.temp }}/pnpm-metadata
-
-      - name: Use the BoopFace read key
-        uses: ./.github/actions/boopface-key
-        with:
-          key: ${{ secrets.BOOPFACE_READ_KEY }}
 
       - name: Setup dependencies
         uses: ./.github/actions/setup-ci-deps
@@ -914,11 +879,6 @@ jobs:
           script: |
             const { assertNightlyOrder } = require('./.github/scripts/check-nightly-release.cjs');
             await assertNightlyOrder({ github, context, tag: process.env.RELEASE_TAG });
-
-      - name: Use the BoopFace read key
-        uses: ./.github/actions/boopface-key
-        with:
-          key: ${{ secrets.BOOPFACE_READ_KEY }}
 
       - name: Setup dependencies
         uses: ./.github/actions/setup-ci-deps
@@ -1222,11 +1182,6 @@ jobs:
             const { assertNightlyOrder } = require('./.github/scripts/check-nightly-release.cjs');
             await assertNightlyOrder({ github, context, tag: process.env.RELEASE_TAG });
 
-      - name: Use the BoopFace read key
-        uses: ./.github/actions/boopface-key
-        with:
-          key: ${{ secrets.BOOPFACE_READ_KEY }}
-
       - name: Setup Node.js
         uses: ./.github/actions/setup-ci-deps
         with:
@@ -1312,11 +1267,6 @@ jobs:
             !/.repos/
           sparse-checkout-cone-mode: false
 
-      - name: Use the BoopFace read key
-        uses: ./.github/actions/boopface-key
-        with:
-          key: ${{ secrets.BOOPFACE_READ_KEY }}
-
       - name: Setup dependencies
         uses: ./.github/actions/setup-ci-deps
         with:
@@ -1338,11 +1288,6 @@ jobs:
 
       - name: Align package versions to release version
         run: node scripts/update-release-package-versions.ts "${{ needs.preflight.outputs.version }}"
-
-      - name: Use the BoopFace read key
-        uses: ./.github/actions/boopface-key
-        with:
-          key: ${{ secrets.BOOPFACE_READ_KEY }}
 
       - name: Refresh release lockfile
         run: vp install --lockfile-only --ignore-scripts
@@ -1439,11 +1384,6 @@ jobs:
             const { assertNightlyOrder } = require('./.github/scripts/check-nightly-release.cjs');
             await assertNightlyOrder({ github, context, tag: process.env.RELEASE_TAG });
 
-      - name: Use the BoopFace read key
-        uses: ./.github/actions/boopface-key
-        with:
-          key: ${{ secrets.BOOPFACE_READ_KEY }}
-
       - name: Setup Vite+
         uses: ./.github/actions/setup-ci-deps
         with:
@@ -1511,11 +1451,6 @@ jobs:
             /*
             !/.repos/
           sparse-checkout-cone-mode: false
-
-      - name: Use the BoopFace read key
-        uses: ./.github/actions/boopface-key
-        with:
-          key: ${{ secrets.BOOPFACE_READ_KEY }}
 
       - name: Setup dependencies
         uses: ./.github/actions/setup-ci-deps
@@ -1608,11 +1543,6 @@ jobs:
           script: |
             const { assertNightlyOrder } = require('./.github/scripts/check-nightly-release.cjs');
             await assertNightlyOrder({ github, context, tag: process.env.RELEASE_TAG });
-
-      - name: Use the BoopFace read key
-        uses: ./.github/actions/boopface-key
-        with:
-          key: ${{ secrets.BOOPFACE_READ_KEY }}
 
       - name: Setup Vite+
         uses: ./.github/actions/setup-ci-deps
@@ -1743,11 +1673,6 @@ jobs:
           script: |
             const { assertNightlyOrder } = require('./.github/scripts/check-nightly-release.cjs');
             await assertNightlyOrder({ github, context, tag: process.env.RELEASE_TAG });
-
-      - name: Use the BoopFace read key
-        uses: ./.github/actions/boopface-key
-        with:
-          key: ${{ secrets.BOOPFACE_READ_KEY }}
 
       - name: Setup dependencies
         uses: ./.github/actions/setup-ci-deps
