@@ -6,7 +6,7 @@ import type { EnvironmentId, ProjectId, ThreadId } from "@t3tools/contracts";
 import {
   promptNewThreadGroup,
   threadGroupActions,
-  useThreadGroupsView,
+  useShownThreadGroupsView,
 } from "../../state/thread-groups";
 
 const SET_PREFIX = "thread-group:set:";
@@ -18,7 +18,7 @@ export function useThreadGroupMenu(thread: {
   readonly projectId: ProjectId;
   readonly createdAt: string;
 }) {
-  const view = useThreadGroupsView();
+  const view = useShownThreadGroupsView();
   const state = view.byEnvironment.get(thread.environmentId);
   if (state === undefined || !view.writableEnvironmentIds.has(thread.environmentId)) {
     return { actions: [] as MenuAction[], onAction: (_event: string) => {} };

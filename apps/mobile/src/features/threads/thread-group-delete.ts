@@ -3,7 +3,7 @@ import {
   threadGroupProjectCount,
   type ThreadGroupsByEnvironment,
 } from "@t3tools/client-runtime/thread-groups";
-import type { EnvironmentId, ThreadGroup } from "@t3tools/contracts";
+import type { EnvironmentId, SettingsThreadGroup } from "@t3tools/contracts";
 
 const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
 
@@ -17,7 +17,7 @@ export interface ThreadGroupDeleteChoice {
  * holding the group is the default, and a second choice removes it from every machine.
  */
 export function threadGroupDeletePrompt(input: {
-  readonly group: ThreadGroup;
+  readonly group: SettingsThreadGroup;
   readonly threadCount: number;
   readonly byEnvironment: ThreadGroupsByEnvironment;
   readonly labelOf: (environmentId: EnvironmentId) => string;
