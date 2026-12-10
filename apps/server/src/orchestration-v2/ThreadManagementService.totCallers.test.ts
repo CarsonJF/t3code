@@ -258,7 +258,7 @@ describe("a Tot's Who can ask list", () => {
       label: "Tot to Tot from a linked machine",
       input: {
         linkedSender: {
-          environmentId: EnvironmentId.make("env:asuna"),
+          environmentId: EnvironmentId.make("env:atlas"),
           threadId: ThreadId.make("tot:t3bot:1"),
           title: "T3Bot",
         },
@@ -266,7 +266,7 @@ describe("a Tot's Who can ask list", () => {
     },
     {
       label: "a linked machine that names no sender thread",
-      input: { caller: { origin: "linked", id: "carson11" } },
+      input: { caller: { origin: "linked", id: "workstation" } },
     },
     {
       label: "a webhook monitor",
