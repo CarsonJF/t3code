@@ -15,7 +15,7 @@ import type { EnvironmentThreadShell } from "../state/models.ts";
 import {
   type HomeHostCandidate,
   homeTotHostSyncTargets,
-  homeTotMoveUpdate,
+  homeMemoryMoveFiles,
   homeTotPlacement,
   isTotProject,
   needsHomeHostChoice,
@@ -290,21 +290,24 @@ describe("Home's always-on machine", () => {
     expect(homeTotPlacement(null, carson11)).toBe("unset");
   });
 
-  it("moves Home's name, face, scope and instructions, never its thread or project", () => {
-    const from: Tot = {
-      ...DEFAULT_HOME_TOT,
-      name: "Butler",
-      avatar: { color: "#112233", shape: "gem" },
-      instructions: "Keep the house running.",
-      projectId: ProjectId.make("project:home"),
-      threadId: ThreadId.make("tot:home:1"),
-    };
-    expect(homeTotMoveUpdate(from)).toEqual({
-      id: "home",
-      name: "Butler",
-      avatar: { color: "#112233", shape: "gem" },
-      scope: "all",
-      instructions: "Keep the house running.",
-    });
+  it("moves Home's memory as it is, or beside the memory Home already has there", () => {
+    const moved = [
+      { path: "MEMORY.md", content: "Carson likes short answers." },
+      { path: "memory/projects.md", content: "Rulid runs on Asuna." },
+    ];
+    expect(homeMemoryMoveFiles(moved, [], "Carson11")).toEqual(moved);
+    expect(homeMemoryMoveFiles(moved, [{ path: "MEMORY.md", content: "  " }], "Carson11")).toEqual(
+      moved,
+    );
+    expect(
+      homeMemoryMoveFiles(
+        moved,
+        [{ path: "MEMORY.md", content: "Asuna's own notes." }],
+        "Carson11",
+      ),
+    ).toEqual([
+      { path: "memory/from-carson11/MEMORY.md", content: "Carson likes short answers." },
+      { path: "memory/from-carson11/projects.md", content: "Rulid runs on Asuna." },
+    ]);
   });
 });

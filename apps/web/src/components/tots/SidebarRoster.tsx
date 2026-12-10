@@ -64,6 +64,7 @@ import {
 import { TotAvatar } from "./TotAvatar";
 import { moveTotOrder, orderTots, totOrderKey, withVisibleTotKeys } from "./totsSidebarOrder";
 import { useAvatarLibrarySync } from "./useAvatarLibrarySync";
+import { useHomeTotHostSync } from "./useHomeTotHost";
 import { useTotActions } from "./useTotActions";
 import "./sidebarRoster.css";
 
@@ -216,6 +217,7 @@ export const SidebarRoster = memo(function SidebarRoster() {
     tots.map((entry) => entry.environmentId),
     tots.map((entry) => JSON.stringify(entry.tot.avatar)).join(),
   );
+  useHomeTotHostSync();
   const companions = useCompanions();
   const shells = useQuietThreadShells();
   const inbox = useNeedsYou();
