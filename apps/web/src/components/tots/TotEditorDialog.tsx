@@ -452,7 +452,7 @@ function TotEditorDialog(props: { readonly target: TotEditorTarget }) {
                   <Textarea
                     id="tot-instructions"
                     value={instructions}
-                    placeholder="Warm and brief. Owns everything Cardinal Systems."
+                    placeholder="Warm and brief. Owns the home projects."
                     onChange={(event) => setInstructions(event.target.value)}
                   />
                 </div>

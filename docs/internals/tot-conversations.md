@@ -7,7 +7,7 @@ Owner: T3Bot
 
 Tots can message each other, but the reply never comes back. On 2026-11-17 T3Bot asked
 Yui a question with `t3_thread_send`, ended its turn, and never learned the answer until
-Carson pointed at it.
+the user pointed at it.
 
 Revision 1 of this doc blamed a missing mechanism. That was wrong. The mechanism exists:
 `t3_thread_send` already records a `sent` watch for the run it starts
@@ -15,7 +15,7 @@ Revision 1 of this doc blamed a missing mechanism. That was wrong. The mechanism
 `TotWatchService.observe` already reports when that run ends
 (`apps/server/src/tots/TotWatchService.ts:187-201`). What happens is a setting: `sent`
 reports are dropped unless the Tot's `watchReports` is `explicit`
-(`apps/server/src/tots/totWatchReports.ts:74-76`), and every Tot on Asuna uses the
+(`apps/server/src/tots/totWatchReports.ts:74-76`), and every Tot on that host uses the
 default, `launched`. The watch is then removed when the run ends whether or not a report
 went out (`TotWatchService.ts:191-193`), so the answer disappears silently.
 
@@ -172,7 +172,7 @@ cap and the per-Tot wake budget are the cost control.
 - Optional fields on `GroupChat` are safe (the pattern already exists: `watchReports`,
   `packages/contracts/src/tots.ts:153`). No counter moves into settings.
 - `t3_group_chat_say` stays as an alias of `t3_room_say`.
-- Tot-opened rooms are hidden from the default sidebar list until Carson opts in.
+- Tot-opened rooms are hidden from the default sidebar list until the user opts in.
 
 ## Slices
 

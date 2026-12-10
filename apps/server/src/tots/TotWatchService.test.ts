@@ -34,7 +34,7 @@ import * as TotWatchService from "./TotWatchService.ts";
 import * as TotWorkService from "./TotWorkService.ts";
 import type { WatchedThreadState } from "./totWatchTransitions.ts";
 
-const environmentId = EnvironmentId.make("asuna-env");
+const environmentId = EnvironmentId.make("atlas-env");
 const promini = EnvironmentId.make("promini-env");
 const homeThread = ThreadId.make("tot:home:current");
 const yuiThread = ThreadId.make("tot:yui:current");
@@ -316,7 +316,7 @@ const makeHarness = (initial: ReadonlyArray<Tot>, remote?: RemoteOptions) => {
         ),
         Layer.mock(ServerEnvironment.ServerEnvironment)({
           getEnvironmentId: Effect.succeed(environmentId),
-          getDescriptor: Effect.succeed({ label: "Asuna" } as never),
+          getDescriptor: Effect.succeed({ label: "Atlas" } as never),
         }),
         Layer.mock(PeerForwarding.PeerForwarding)({
           waitForThread: remote?.waitForThread ?? (() => Effect.never),
@@ -435,7 +435,7 @@ it.effect("a thread a Tot launched reports once when it completes", () => {
     expect(reports[0]!.lines).toHaveLength(1);
     expect(reports[0]!.lines[0]).toContain("- Finished: ");
     expect(reports[0]!.lines[0]).toContain(launched);
-    expect(reports[0]!.lines[0]).toContain(" on Asuna");
+    expect(reports[0]!.lines[0]).toContain(" on Atlas");
     yield* flush;
     expect(reports).toHaveLength(1);
   }).pipe(Effect.provide(layer));
