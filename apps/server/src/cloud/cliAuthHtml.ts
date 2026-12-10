@@ -1,3 +1,5 @@
+import { PRODUCT_DISPLAY_NAME } from "@t3tools/shared/productIdentity";
+
 export type LoopbackAuthorizationStage = "dev" | "nightly" | "latest";
 
 declare const __T3CODE_BUILD_CHANNEL__: "nightly" | "latest" | undefined;
@@ -8,8 +10,8 @@ function resolveLoopbackAuthorizationStage(): LoopbackAuthorizationStage {
 
 const stageBrands = {
   dev: "T3 Code (Dev)",
-  nightly: "T3 Code (Nightly)",
-  latest: "T3 Code",
+  nightly: PRODUCT_DISPLAY_NAME,
+  latest: PRODUCT_DISPLAY_NAME,
 } as const satisfies Record<LoopbackAuthorizationStage, string>;
 
 export function renderLoopbackAuthorizationCompleteHtml(
