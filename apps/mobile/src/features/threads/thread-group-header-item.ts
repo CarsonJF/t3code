@@ -1,4 +1,4 @@
-import type { ThreadGroup } from "@t3tools/contracts";
+import type { SettingsThreadGroup } from "@t3tools/contracts";
 
 export type ThreadGroupHeaderStatus =
   | "approval"
@@ -17,7 +17,7 @@ export interface ThreadGroupHeaderStatusCount {
 export interface ThreadListV2GroupListItem {
   readonly type: "v2-thread-group";
   readonly key: string;
-  readonly group: ThreadGroup;
+  readonly group: SettingsThreadGroup;
   readonly count: number;
   readonly expanded: boolean;
   /** Per-status counts while collapsed; empty when open. */
