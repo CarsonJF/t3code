@@ -1,12 +1,16 @@
 import {
   type EnvironmentId,
+  type EnvironmentMachineKind,
   type GroupChat,
   HOME_TOT_ID,
+  type HomeTotHost,
+  homeTotRunsOn,
   type ProjectId,
   type ServerSettings,
   type ThreadId,
   type Tot,
   type TotFaceState,
+  type TotMemoryFile,
 } from "@t3tools/contracts";
 
 import type { EnvironmentThreadShell } from "../state/models.ts";
@@ -93,7 +97,8 @@ export interface EnvironmentTot {
 
 /**
  * Every Tot across connected environments: Home first, then by name. Each
- * server decodes a default Home, so one never turned on stays out of lists.
+ * server decodes a default Home, so one never turned on stays out of lists,
+ * and so does Home on a machine the user did not choose to keep it on.
  */
 export function selectTots(
   settingsByEnvironment: ReadonlyMap<EnvironmentId, ServerSettings>,
@@ -102,6 +107,7 @@ export function selectTots(
   for (const [environmentId, settings] of settingsByEnvironment) {
     for (const tot of settings.tots) {
       if (tot.id === HOME_TOT_ID && tot.threadId === null && tot.projectId === null) continue;
+      if (tot.id === HOME_TOT_ID && !homeTotRunsOn(settings.homeTotHost, environmentId)) continue;
       entries.push({ environmentId, tot });
     }
   }
@@ -195,4 +201,97 @@ export function withoutTotProjects<
     (project) => !owned.has(`${project.environmentId}\u0000${project.id}`),
   );
   return kept.length === projects.length ? projects : kept;
+}
+
+/** The newest Home host choice any machine holds; machines that missed a choice still hold an older one. */
+export function newestHomeTotHost(
+  choices: Iterable<HomeTotHost | null | undefined>,
+): HomeTotHost | null {
+  let newest: HomeTotHost | null = null;
+  for (const choice of choices) {
+    if (choice == null) continue;
+    if (newest === null || choice.chosenAt > newest.chosenAt) newest = choice;
+  }
+  return newest;
+}
+
+/** Connected machines that hold an older Home host choice than `host`, or none. */
+export function homeTotHostSyncTargets(
+  host: HomeTotHost | null,
+  settingsByEnvironment: ReadonlyMap<EnvironmentId, Pick<ServerSettings, "homeTotHost">>,
+): ReadonlyArray<EnvironmentId> {
+  if (host === null) return [];
+  return [...settingsByEnvironment]
+    .filter(([, settings]) => (settings.homeTotHost?.chosenAt ?? "") < host.chosenAt)
+    .map(([environmentId]) => environmentId);
+}
+
+export interface HomeHostCandidate {
+  readonly environmentId: EnvironmentId;
+  readonly label: string;
+  readonly online: boolean;
+  /** The server's own uptime measurement; undefined until it has one. */
+  readonly alwaysOn: boolean | undefined;
+  readonly machine: EnvironmentMachineKind;
+  /** Home is on there now. */
+  readonly homeOn: boolean;
+}
+
+/**
+ * The machine to suggest for Home: online first, then one that measured itself always on,
+ * then a server, then one already running Home. Null when none is online.
+ */
+export function recommendHomeHost(
+  candidates: ReadonlyArray<HomeHostCandidate>,
+): EnvironmentId | null {
+  const score = (candidate: HomeHostCandidate) =>
+    (candidate.alwaysOn === true ? 4 : candidate.alwaysOn === false ? -4 : 0) +
+    (candidate.machine === "server" ? 2 : 0) +
+    (candidate.homeOn ? 1 : 0);
+  let best: HomeHostCandidate | null = null;
+  for (const candidate of candidates) {
+    if (!candidate.online) continue;
+    if (best === null || score(candidate) > score(best)) best = candidate;
+  }
+  return best?.environmentId ?? null;
+}
+
+/** Ask where Home lives once there is a choice to make: two machines or more, and no answer yet. */
+export const needsHomeHostChoice = (
+  host: HomeTotHost | null,
+  connectedEnvironments: number,
+): boolean => host === null && connectedEnvironments > 1;
+
+/**
+ * Where Home stands on one machine. `elsewhere`: the user keeps Home on another machine, so
+ * this one keeps its Home off, with its thread and memory left in place.
+ */
+export function homeTotPlacement(
+  host: HomeTotHost | null,
+  environmentId: EnvironmentId,
+): "unset" | "here" | "elsewhere" {
+  if (host === null) return "unset";
+  return host.environmentId === environmentId ? "here" : "elsewhere";
+}
+
+/**
+ * The memory files moving Home writes on its new machine. Where Home there already remembers
+ * something, the moved files go in a folder of their own instead of over it.
+ */
+export function homeMemoryMoveFiles(
+  moved: ReadonlyArray<TotMemoryFile>,
+  existing: ReadonlyArray<TotMemoryFile>,
+  fromLabel: string,
+): ReadonlyArray<TotMemoryFile> {
+  if (existing.every((file) => file.content.trim() === "")) return moved;
+  const source =
+    fromLabel
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 40) || "other-machine";
+  return moved.map((file) => ({
+    path: `memory/from-${source}/${file.path.replace(/^memory\//, "")}`,
+    content: file.content,
+  }));
 }
