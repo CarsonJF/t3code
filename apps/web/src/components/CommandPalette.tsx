@@ -71,7 +71,6 @@ import {
   ArrowLeftIcon,
   BotIcon,
   BugIcon,
-  BotIcon,
   ChartNoAxesColumnIcon,
   InboxIcon,
   CheckIcon,
