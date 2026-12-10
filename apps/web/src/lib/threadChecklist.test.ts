@@ -9,7 +9,7 @@ const BUGS = [
   "Doc: [t.0](https://docs.google.com/document/d/1AbC_xyz/edit?tab=t.0) | mirror: `doc\\doc.md`",
   "",
   "Agents: add items under Open. Move an item to *Fixed, please verify* when you think it works;",
-  "Carson moves it to Done.  Keep each item to one line.",
+  "Alex moves it to Done.  Keep each item to one line.",
   "",
   "## Open",
   "",

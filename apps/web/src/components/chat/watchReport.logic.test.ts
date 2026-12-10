@@ -8,12 +8,12 @@ const link = (title: string, threadId = "thread-1") =>
 
 describe("watchReportLines", () => {
   it("reads a report's bullets as label and detail segments", () => {
-    expect(watchReportLines(`${HEADER}\n- Completed: ${link("Fix the bell")} on Asuna`)).toEqual([
+    expect(watchReportLines(`${HEADER}\n- Completed: ${link("Fix the bell")} on Atlas`)).toEqual([
       {
         label: "Completed",
         detail: [
           { kind: "link", href: "t3-thread://v1/environment-1/thread-1", label: "Fix the bell" },
-          { kind: "text", text: " on Asuna" },
+          { kind: "text", text: " on Atlas" },
         ],
       },
     ]);
@@ -22,14 +22,14 @@ describe("watchReportLines", () => {
   it("accepts leading whitespace and any letter case", () => {
     expect(
       watchReportLines(
-        `\n  \t${HEADER.toUpperCase()}\n  - Failed: ${link("Broken build")} on Asuna`,
+        `\n  \t${HEADER.toUpperCase()}\n  - Failed: ${link("Broken build")} on Atlas`,
       ),
     ).toEqual([
       {
         label: "Failed",
         detail: [
           { kind: "link", href: "t3-thread://v1/environment-1/thread-1", label: "Broken build" },
-          { kind: "text", text: " on Asuna" },
+          { kind: "text", text: " on Atlas" },
         ],
       },
     ]);
@@ -37,19 +37,19 @@ describe("watchReportLines", () => {
 
   it("accepts an unlabeled link and an angle-bracketed destination", () => {
     expect(
-      watchReportLines(`${HEADER}\n- Completed: <t3-thread://v1/environment-1/thread-1> on Asuna`),
+      watchReportLines(`${HEADER}\n- Completed: <t3-thread://v1/environment-1/thread-1> on Atlas`),
     ).toEqual([
       {
         label: "Completed",
         detail: [
           { kind: "link", href: "t3-thread://v1/environment-1/thread-1", label: null },
-          { kind: "text", text: " on Asuna" },
+          { kind: "text", text: " on Atlas" },
         ],
       },
     ]);
     expect(
       watchReportLines(
-        `${HEADER}\n- Failed: [Broken build](<t3-thread://v1/environment-1/thread-1>) on Asuna`,
+        `${HEADER}\n- Failed: [Broken build](<t3-thread://v1/environment-1/thread-1>) on Atlas`,
       ),
     ).toEqual([
       {
@@ -60,7 +60,7 @@ describe("watchReportLines", () => {
             href: "t3-thread://v1/environment-1/thread-1",
             label: "Broken build",
           },
-          { kind: "text", text: " on Asuna" },
+          { kind: "text", text: " on Atlas" },
         ],
       },
     ]);
@@ -70,9 +70,9 @@ describe("watchReportLines", () => {
     const text = [
       HEADER,
       "",
-      `- Needs approval: ${link("Deploy")} on Asuna`,
+      `- Needs approval: ${link("Deploy")} on Atlas`,
       "A note the agent wrote.",
-      `- Asks a question: ${link("Which color?")} on Asuna`,
+      `- Asks a question: ${link("Which color?")} on Atlas`,
     ].join("\n");
     expect(watchReportLines(text)?.map((line) => line.label)).toEqual([
       "Needs approval",
@@ -82,12 +82,12 @@ describe("watchReportLines", () => {
 
   it("keeps a colon inside a thread title", () => {
     expect(
-      watchReportLines(`${HEADER}\n- Completed: ${link("Fix: the bell")} on Asuna`)?.[0],
+      watchReportLines(`${HEADER}\n- Completed: ${link("Fix: the bell")} on Atlas`)?.[0],
     ).toEqual({
       label: "Completed",
       detail: [
         { kind: "link", href: "t3-thread://v1/environment-1/thread-1", label: "Fix: the bell" },
-        { kind: "text", text: " on Asuna" },
+        { kind: "text", text: " on Atlas" },
       ],
     });
   });
