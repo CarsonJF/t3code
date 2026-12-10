@@ -19,7 +19,7 @@ import { useMemo, useState, useSyncExternalStore } from "react";
 
 import { scopedProjectKey, scopedThreadKey } from "../../lib/scopedEntities";
 import { useOlderSettledShelf, useOlderSettledShelfGrowth } from "../../state/olderSettledShelf";
-import { useCollapsedThreadGroups, useThreadGroupsView } from "../../state/thread-groups";
+import { useCollapsedThreadGroups, useShownThreadGroupsView } from "../../state/thread-groups";
 import type { PendingNewTask } from "../../state/use-pending-new-tasks";
 import {
   buildThreadListV2Items,
@@ -438,7 +438,7 @@ export function useThreadListV2(input: {
     input.shelfPreferencesLoaded,
     messages,
   ]);
-  const threadGroups = useThreadGroupsView();
+  const threadGroups = useShownThreadGroupsView();
   const collapsedThreadGroups = useCollapsedThreadGroups().collapsed;
   const items = useMemo(
     () =>
