@@ -11,7 +11,7 @@ import { HOME_TOT_ID, type EnvironmentId, type Tot, type TotId } from "@t3tools/
 import { useNavigate } from "@tanstack/react-router";
 import { buildThreadRouteParams } from "../../threadRoutes";
 import { T, useGT, Var } from "gt-react";
-import { ChevronLeftIcon, CompassIcon, PlusIcon } from "lucide-react";
+import { ChevronLeftIcon, PlusIcon } from "lucide-react";
 import { useState } from "react";
 import type { EnvironmentGroupChat } from "@t3tools/client-runtime/tots";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
@@ -23,13 +23,12 @@ import {
   useHomeTotHost,
   useTotHosts,
   useTots,
-  useTotsGuideCompleted,
 } from "../../state/tots";
 import { GroupChatAvatar, useGroupChatMembers } from "../tots/GroupChatAvatar";
 import { openGroupChatEditor } from "../tots/GroupChatEditorDialog";
 import { HomeHostPicker } from "../tots/HomeHostPicker";
 import { TotAvatar } from "../tots/TotAvatar";
-import { TotsSetupGuide } from "../tots/TotsSetupGuide";
+import { TotsSetupGuideEntry } from "../tots/TotsSetupGuide";
 import { useHomeTotHostActions } from "../tots/useHomeTotHost";
 import { TotSettingsHost } from "../tots/TotSettingsPanel";
 import { useGroupChatActions } from "../tots/useGroupChatActions";
@@ -168,20 +167,11 @@ function TotSettingsPageSection(props: {
 }
 
 function TotsList(props: { readonly environmentId: EnvironmentId | null }) {
-  const gt = useGT();
   const searchableSetting = useSearchableSetting();
   const { environmentId } = props;
   const hosts = useTotHosts();
   const tots = useTots();
-  const guideCompleted = useTotsGuideCompleted();
-  const homeActions = useHomeTotHostActions();
-  // Null until the user opens or closes it here; until then it shows once, on first visit.
-  const [guideOpen, setGuideOpen] = useState<boolean | null>(null);
-  const showGuide = guideOpen ?? guideCompleted === false;
-  const closeGuide = () => {
-    setGuideOpen(false);
-    if (guideCompleted !== true) void homeActions.completeGuide();
-  };
+
   // The default machine, plus every other machine already running Tots.
   const machines = hosts.filter(
     (host) =>
@@ -195,10 +185,7 @@ function TotsList(props: { readonly environmentId: EnvironmentId | null }) {
         headerAction={
           environmentId === null ? undefined : (
             <div className="flex items-center gap-1.5">
-              <Button size="xs" variant="outline" onClick={() => setGuideOpen(true)}>
-                <CompassIcon />
-                {gt`Setup guide`}
-              </Button>
+              <TotsSetupGuideEntry environmentId={environmentId} />
               <Button
                 size="xs"
                 variant="outline"
@@ -236,9 +223,6 @@ function TotsList(props: { readonly environmentId: EnvironmentId | null }) {
       </SettingsSection>
       <TotMemoryTidySettings />
       <GroupChatsSection environmentId={environmentId} />
-      {environmentId === null ? null : (
-        <TotsSetupGuide open={showGuide} environmentId={environmentId} onClose={closeGuide} />
-      )}
     </SettingsPageContainer>
   );
 }
