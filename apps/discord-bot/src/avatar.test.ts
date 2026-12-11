@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off - The face cache is tested against a real temporary directory.
+// oxlint-disable effecttsgo/node-builtin-import -- The face cache is tested against a real temporary directory.
 import * as NodeFS from "node:fs";
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";

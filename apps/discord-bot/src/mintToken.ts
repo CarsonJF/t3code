@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off - PKCE needs node:crypto, outside any Effect runtime.
+// oxlint-disable effecttsgo/node-builtin-import -- PKCE needs node:crypto, outside any Effect runtime.
 import * as NodeCrypto from "node:crypto";
 
 /** RFC 8252 loopback redirects: the port is not compared for http, so nothing must listen here. */
