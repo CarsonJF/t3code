@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off - The webhook state is tested against a real temporary file.
+// oxlint-disable effecttsgo/node-builtin-import -- The webhook state is tested against a real temporary file.
 import * as NodeFS from "node:fs";
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";

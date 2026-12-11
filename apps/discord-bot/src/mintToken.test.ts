@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off - The test recomputes the PKCE challenge with node:crypto.
+// oxlint-disable effecttsgo/node-builtin-import -- The test recomputes the PKCE challenge with node:crypto.
 import * as NodeCrypto from "node:crypto";
 import { describe, expect, it } from "vite-plus/test";
 
