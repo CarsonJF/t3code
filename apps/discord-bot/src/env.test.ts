@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off - Asserts the cache path a plain Node service resolves.
+// oxlint-disable effecttsgo/node-builtin-import -- Asserts the cache path a plain Node service resolves.
 import * as NodePath from "node:path";
 
 import { describe, expect, it } from "vite-plus/test";
