@@ -114,4 +114,26 @@ describe("buildSidebarThreadMenuItems", () => {
       "delete",
     ]);
   });
+
+  it("puts the fork's thread groups in Organize, open to read-only clients", () => {
+    const items = buildSidebarThreadMenuItems({
+      ...baseState,
+      canOperate: false,
+      canMoveWorkspace: true,
+      threadGroups: {
+        groups: [{ id: "g1", name: "Work" }],
+        currentGroupId: "g1",
+      },
+      confirmsDelete: false,
+    });
+    const organize = items.find((item) => item.id === "organize");
+    const move = organize?.children?.find((item) => item.id === "sidebar-group");
+    expect(move?.disabled).toBeFalsy();
+    expect(move?.children?.map((item) => item.id)).toEqual([
+      "sidebar-group:none",
+      "sidebar-group:set:g1",
+      "sidebar-group:new",
+    ]);
+    expect(move?.children?.map((item) => item.checked)).toEqual([false, true, undefined]);
+  });
 });
