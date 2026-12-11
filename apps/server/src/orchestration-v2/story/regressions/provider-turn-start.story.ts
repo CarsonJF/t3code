@@ -1,5 +1,5 @@
 import { assert, describe, it } from "@effect/vitest";
-import type { ThreadId } from "@t3tools/contracts";
+import { ThreadId, TOT_WORKER_NOTE } from "@t3tools/contracts";
 import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
 import * as Duration from "effect/Duration";
 
@@ -91,6 +91,36 @@ describe("Regressions: Provider turn startup", () => {
         assert.isEmpty(contextHandoffs);
         assert.equal(turnItems.findLast((item) => item.type === "error")?.failure?.message, detail);
       }),
+    );
+  });
+
+  it.effect("tells a Tot's worker a Tot is waiting, only on a Tot-launched thread", () => {
+    const totThread = ThreadId.make("tot-launched:yui:job");
+    const plainThread = Thread.ref("plain-worker");
+    const escapedNote = TOT_WORKER_NOTE.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return scripted(
+      Story.when(Thread.create(totThread)),
+      Story.when(
+        Thread.send(totThread, "Do the job", { createdBy: "agent", creationSource: "mcp" }),
+      ),
+      Story.call(Provider.openSession, { threadId: totThread }),
+      Story.succeed(Provider.openSession),
+      Story.turnStarts(totThread, new RegExp(escapedNote)),
+      Story.emit(Provider.turnCompleted(totThread)),
+      Story.emit(Provider.streamEnded(totThread)),
+
+      Story.when(Thread.create(plainThread)),
+      Story.when(
+        Thread.send(plainThread, "Do the job", { createdBy: "agent", creationSource: "mcp" }),
+      ),
+      Story.call(Provider.openSession, { threadId: plainThread }),
+      Story.succeed(Provider.openSession),
+      Story.turnStarts(
+        plainThread,
+        "[T3 Code: this message came through T3 Code's tools, not from the user typing in this chat.]\n\nDo the job",
+      ),
+      Story.emit(Provider.turnCompleted(plainThread)),
+      Story.emit(Provider.streamEnded(plainThread)),
     );
   });
 
