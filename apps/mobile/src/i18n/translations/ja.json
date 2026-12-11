@@ -6740,6 +6740,7 @@
   "e10f24b8aaffb6cc": [["host"], " のトンネルへの安全な接続に失敗しました"],
   "89afd6fd3f7e1da0": [["host"], " のトンネルが接続を拒否しました"],
   "b55a208cde6310e5": [["host"], " が時間内に応答しませんでした"],
+  "281ddaae2a00512c": ["This device no longer has its sign-in for ", ["host"]],
   "0e7c41f9168ff3d4": "このデバイスは接続を準備できませんでした",
   "232d79ff914c910d": "T3 Connect がこのデバイスのサインインを受け付けませんでした",
   "c987a6d0235cc6c4": "このデバイスから T3 Connect に接続できません",
@@ -6795,6 +6796,7 @@
   ],
   "3819e28f9f4791d8": [["host"], " で T3 Code を開くか再起動してください。"],
   "9bf7e48e6694d2cf": [["host"], " がスリープしておらず、オンラインであることを確認してください。"],
+  "9b8e06d50c2d3605": ["Pair this device again with a new pairing link from ", ["host"], "."],
   "66be29976146fa46": "このデバイスで T3 Code を再起動してください。",
   "a06bdd94d9a766d7": [
     "失敗が続く場合は、このデバイスから ",
