@@ -513,6 +513,7 @@ const layerScheduledTasksForCleanup = RuntimeLayer.layerScheduledTask.pipe(
       Scheduler.layer,
       layerTerminalManagerTest,
       ProviderRegistry.layerEmpty,
+      layerServerEnvironmentTest,
     ),
   ),
 );
@@ -4885,6 +4886,8 @@ const layerScratchPromotionTest = ThreadWorkspaceService.layer.pipe(
       isScratchProject: (projectId) => Effect.succeed(projectId === SCRATCH_PROJECT_ID),
       folderForThread: () => Effect.succeedNone,
       namedProjectsRoot: "/projects",
+      ensureTotProject: () => Effect.die("unused ensureTotProject"),
+      ensureRoomProject: () => Effect.die("unused ensureRoomProject"),
       createNamedProject: () => Effect.die("unused createNamedProject"),
     }),
   ),
