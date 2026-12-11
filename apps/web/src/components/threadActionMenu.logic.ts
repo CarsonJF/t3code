@@ -366,6 +366,7 @@ export function buildSidebarThreadMenuItems(
   state: SidebarThreadMenuState,
   resolve: MessageResolver = m,
 ): ReadonlyArray<ContextMenuItem<ThreadActionMenuId>> {
+  const { threadGroups } = state;
   const status: ReadonlyArray<ContextMenuItem<ThreadActionMenuId>> = [
     ...(state.supports.pinning
       ? [
@@ -419,6 +420,27 @@ export function buildSidebarThreadMenuItems(
           ...(state.grouped
             ? [{ id: "ungroup" as const, label: resolve(msg("Remove from group")) }]
             : []),
+        ]
+      : []),
+    ...(threadGroups
+      ? [
+          {
+            id: "sidebar-group" as const,
+            label: "Move to group",
+            children: [
+              {
+                id: "sidebar-group:none" as const,
+                label: "No group",
+                checked: threadGroups.currentGroupId === null,
+              },
+              ...threadGroups.groups.map((group) => ({
+                id: `sidebar-group:set:${group.id}` as const,
+                label: group.name,
+                checked: group.id === threadGroups.currentGroupId,
+              })),
+              { id: "sidebar-group:new" as const, label: "New group…", separatorBefore: true },
+            ],
+          },
         ]
       : []),
     ...(state.canMoveWorkspace
