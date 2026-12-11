@@ -1,4 +1,3 @@
-// @effect-diagnostics extendsNativeError:off nodeBuiltinImport:off - discord.js error classes are matched, not thrown.
 import {
   ApplicationIntegrationType,
   ChannelType,
