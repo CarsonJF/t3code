@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off globalDate:off - The bridge logs JSON lines with plain Node, outside any Effect runtime.
+// oxlint-disable effecttsgo/node-builtin-import, effecttsgo/global-date -- The bridge logs JSON lines with plain Node, outside any Effect runtime.
 import * as NodeFS from "node:fs";
 
 export type LogFields = Readonly<Record<string, unknown>>;
