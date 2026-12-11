@@ -1,4 +1,4 @@
-// @effect-diagnostics globalTimers:off -- The reset countdown and auto-cycle timers drive a native Electron object outside any Effect fiber.
+// oxlint-disable effecttsgo/global-timers -- The reset countdown and auto-cycle timers drive a native Electron object outside any Effect fiber.
 import type { TouchBarState } from "@t3tools/contracts";
 import {
   buildTouchBarView,

@@ -52,7 +52,7 @@ const MAX_CLOSED_WORK = 40;
 
 /** The most recent tidy time at or before `nowMs`, in local time. */
 export const latestTidySlot = (nowMs: number): number => {
-  // @effect-diagnostics-next-line globalDate:off - the slot is a wall-clock hour in the server's own timezone.
+  // oxlint-disable-next-line effecttsgo/global-date -- the slot is a wall-clock hour in the server's own timezone.
   const slot = new Date(nowMs);
   slot.setHours(TIDY_HOUR, TIDY_MINUTE, 0, 0);
   if (slot.getTime() > nowMs) slot.setDate(slot.getDate() - 1);
