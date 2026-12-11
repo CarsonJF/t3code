@@ -7172,6 +7172,7 @@
   "e10f24b8aaffb6cc": ["A conexão segura com o túnel de ", ["host"], " falhou"],
   "89afd6fd3f7e1da0": ["O túnel de ", ["host"], " recusou a conexão"],
   "b55a208cde6310e5": [["host"], " não respondeu a tempo"],
+  "281ddaae2a00512c": ["This device no longer has its sign-in for ", ["host"]],
   "0e7c41f9168ff3d4": "Este dispositivo não conseguiu preparar a conexão",
   "232d79ff914c910d": "O T3 Connect não aceitou o login deste dispositivo",
   "c987a6d0235cc6c4": "Este dispositivo não consegue acessar o T3 Connect",
@@ -7229,6 +7230,7 @@
   ],
   "3819e28f9f4791d8": ["Abra ou reinicie o T3 Code em ", ["host"], "."],
   "9bf7e48e6694d2cf": ["Verifique se ", ["host"], " está ativo e online."],
+  "9b8e06d50c2d3605": ["Pair this device again with a new pairing link from ", ["host"], "."],
   "66be29976146fa46": "Reinicie o T3 Code neste dispositivo.",
   "a06bdd94d9a766d7": [
     "Se continuar falhando, remova ",
