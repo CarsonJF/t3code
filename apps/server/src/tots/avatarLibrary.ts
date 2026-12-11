@@ -103,6 +103,9 @@ const writeItem = Effect.fn("avatarLibrary.writeItem")(function* (
   const target = yield* itemPath(kind, id);
   yield* fileSystem.makeDirectory(path.dirname(target), { recursive: true }).pipe(
     Effect.andThen(fileSystem.writeFileString(target, prettyJson(item))),
+    Effect.tapError((cause) =>
+      Effect.logWarning("Saving an avatar library item failed", { kind, cause }),
+    ),
     Effect.mapError(() => new TotError({ message: `The ${kind} could not be saved.` })),
   );
 });
@@ -129,9 +132,12 @@ export const removeAvatarLibraryItem = Effect.fn("avatarLibrary.remove")(functio
   const target = yield* itemPath(kind, id);
   const exists = yield* fileSystem.exists(target).pipe(Effect.orElseSucceed(() => false));
   if (!exists) return yield* new TotError({ message: `No ${kind} named "${id}".` });
-  yield* fileSystem
-    .remove(target)
-    .pipe(Effect.mapError(() => new TotError({ message: `The ${kind} could not be deleted.` })));
+  yield* fileSystem.remove(target).pipe(
+    Effect.tapError((cause) =>
+      Effect.logWarning("Removing an avatar library item failed", { kind, cause }),
+    ),
+    Effect.mapError(() => new TotError({ message: `The ${kind} could not be deleted.` })),
+  );
 });
 
 /** Writes one item to `file` as an export another environment can import. */
@@ -157,6 +163,9 @@ export const exportAvatarLibraryItem = Effect.fn("avatarLibrary.export")(functio
   const target = path.resolve(file);
   yield* fileSystem.makeDirectory(path.dirname(target), { recursive: true }).pipe(
     Effect.andThen(fileSystem.writeFileString(target, prettyJson(item))),
+    Effect.tapError((cause) =>
+      Effect.logWarning("Exporting an avatar library item failed", { cause }),
+    ),
     Effect.mapError(() => new TotError({ message: `Could not write ${target}.` })),
   );
   return target;
