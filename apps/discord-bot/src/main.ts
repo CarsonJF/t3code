@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off globalDate:off globalTimers:off - A plain Node service entry point with no Effect runtime.
+// oxlint-disable effecttsgo/global-timers -- A plain Node service entry point with no Effect runtime.
 import * as NodeReadlinePromises from "node:readline/promises";
 
 import { startDiscordBridge } from "./discord.ts";
