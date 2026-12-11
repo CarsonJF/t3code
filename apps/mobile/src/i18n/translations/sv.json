@@ -7140,6 +7140,7 @@
   "e10f24b8aaffb6cc": ["Den säkra anslutningen till tunneln för ", ["host"], " misslyckades"],
   "89afd6fd3f7e1da0": ["Tunneln för ", ["host"], " nekade anslutningen"],
   "b55a208cde6310e5": [["host"], " svarade inte i tid"],
+  "281ddaae2a00512c": ["This device no longer has its sign-in for ", ["host"]],
   "0e7c41f9168ff3d4": "Den här enheten kunde inte förbereda anslutningen",
   "232d79ff914c910d": "T3 Connect godtog inte den här enhetens inloggning",
   "c987a6d0235cc6c4": "Den här enheten når inte T3 Connect",
@@ -7197,6 +7198,7 @@
   ],
   "3819e28f9f4791d8": ["Öppna eller starta om T3 Code på ", ["host"], "."],
   "9bf7e48e6694d2cf": ["Se till att ", ["host"], " är vaken och online."],
+  "9b8e06d50c2d3605": ["Pair this device again with a new pairing link from ", ["host"], "."],
   "66be29976146fa46": "Starta om T3 Code på den här enheten.",
   "a06bdd94d9a766d7": [
     "Om det fortsätter att misslyckas, ta bort ",
