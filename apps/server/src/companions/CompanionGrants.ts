@@ -162,6 +162,7 @@ const make = Effect.gen(function* () {
     store.set(SECRET_NAME, new TextEncoder().encode(JSON.stringify(next))).pipe(
       Effect.andThen(Ref.set(records, next)),
       Effect.andThen(PubSub.publish(changed, undefined)),
+      Effect.tapError((cause) => Effect.logWarning("Saving companion grants failed", { cause })),
       Effect.mapError(
         () => new ExternalCompanionError({ message: "The grant could not be saved." }),
       ),
