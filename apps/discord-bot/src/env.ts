@@ -1,4 +1,4 @@
-// @effect-diagnostics extendsNativeError:off nodeBuiltinImport:off - Standalone Node service, not Effect code; the cache path is a plain path join.
+// oxlint-disable effecttsgo/extends-native-error, effecttsgo/node-builtin-import -- Standalone Node service, not Effect code; the cache path is a plain path join.
 import * as NodePath from "node:path";
 
 import type { BridgeEnvironment } from "./environments.ts";

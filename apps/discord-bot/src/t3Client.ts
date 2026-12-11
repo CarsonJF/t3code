@@ -1,4 +1,4 @@
-// @effect-diagnostics extendsNativeError:off - Transport errors are plain locals of a standalone client.
+// oxlint-disable effecttsgo/extends-native-error -- Transport errors are plain locals of a standalone client.
 /** The MCP protocol revision this client speaks, matching the server's transport. */
 const MCP_PROTOCOL_VERSION = "2025-06-18";
 
