@@ -248,6 +248,135 @@ describe("DesktopConnectionCatalogStore", () => {
     ),
   );
 
+  it.effect(
+    "lists saved environments without their sign-in after the safeStorage key changes",
+    () =>
+      Effect.gen(function* () {
+        const path = yield* Path.Path;
+        const fileSystem = yield* FileSystem.FileSystem;
+        const baseDir = yield* fileSystem.makeTempDirectoryScoped({
+          prefix: "t3-desktop-connection-catalog-test-",
+        });
+        const key = yield* Ref.make("pre-rename-app-key");
+        const store = yield* DesktopConnectionCatalogStore.DesktopConnectionCatalogStore.pipe(
+          Effect.provide(layerFor(baseDir, true, key)),
+        );
+        const stateDir = path.join(baseDir, "userdata");
+        const routesPath = path.join(stateDir, "connection-catalog.routes.json");
+        const catalog = {
+          schemaVersion: 1,
+          targets: [
+            {
+              _tag: "BearerConnectionTarget",
+              environmentId: "asuna",
+              label: "Asuna",
+              connectionId: "bearer:asuna",
+            },
+          ],
+          profiles: [
+            {
+              _tag: "BearerConnectionProfile",
+              connectionId: "bearer:asuna",
+              environmentId: "asuna",
+              label: "Asuna",
+              httpBaseUrl: "https://asuna.example",
+              wsBaseUrl: "wss://asuna.example",
+            },
+          ],
+          credentials: [
+            {
+              connectionId: "bearer:asuna",
+              credential: { _tag: "BearerConnectionCredential", token: "paired-token" },
+            },
+          ],
+          remoteDpopTokens: [],
+          disabledEnvironmentIds: [],
+          pinnedEnvironmentIds: ["asuna"],
+        };
+        assert.isTrue(yield* store.set(JSON.stringify(catalog)));
+        // A catalog saved by a build without routes gets them on its next successful read.
+        yield* fileSystem.remove(routesPath);
+        yield* store.get;
+        assert.notInclude(yield* fileSystem.readFileString(routesPath), "paired-token");
+
+        yield* Ref.set(key, "c3-app-key");
+        const recovered = yield* store.get.pipe(
+          Effect.flatMap((value) => decodeConnectionCatalog(Option.getOrThrow(value))),
+        );
+        assert.deepStrictEqual(
+          recovered.targets.map((target) => target.environmentId),
+          ["asuna"],
+        );
+        assert.equal(recovered.profiles.length, 1);
+        assert.deepStrictEqual(recovered.credentials, []);
+        assert.deepStrictEqual(recovered.pinnedEnvironmentIds, [EnvironmentId.make("asuna")]);
+      }).pipe(Effect.provide(NodeServices.layer)),
+  );
+
+  it.effect(
+    "keeps saved environments from the legacy registry when neither catalog nor routes can be read",
+    () =>
+      Effect.gen(function* () {
+        const path = yield* Path.Path;
+        const fileSystem = yield* FileSystem.FileSystem;
+        const baseDir = yield* fileSystem.makeTempDirectoryScoped({
+          prefix: "t3-desktop-connection-catalog-test-",
+        });
+        const key = yield* Ref.make("pre-rename-app-key");
+        const store = yield* DesktopConnectionCatalogStore.DesktopConnectionCatalogStore.pipe(
+          Effect.provide(layerFor(baseDir, true, key)),
+        );
+        const stateDir = path.join(baseDir, "userdata");
+        assert.isTrue(
+          yield* store.set(
+            '{"schemaVersion":1,"targets":[],"profiles":[],"credentials":[],"remoteDpopTokens":[],"disabledEnvironmentIds":[]}',
+          ),
+        );
+        // A catalog saved by a build before routes existed has no routes file; the legacy
+        // registry is then the only place still naming the saved environments.
+        yield* fileSystem.remove(path.join(stateDir, "connection-catalog.routes.json"));
+        yield* fileSystem.writeFileString(
+          path.join(stateDir, "saved-environments.json"),
+          yield* encodeLegacySavedEnvironments({
+            version: 1,
+            records: [
+              {
+                environmentId: "asuna",
+                label: "Asuna",
+                httpBaseUrl: "https://asuna.example",
+                wsBaseUrl: "wss://asuna.example",
+                createdAt: "2026-06-01T00:00:00.000Z",
+                lastConnectedAt: null,
+                encryptedBearerToken: Base64.encode(
+                  textEncoder.encode("encrypted:pre-rename-app-key:paired-token"),
+                ),
+              },
+              {
+                environmentId: "relay-environment",
+                label: "Relay",
+                httpBaseUrl: "https://relay.example.com/",
+                wsBaseUrl: "wss://relay.example.com/",
+                createdAt: "2026-06-01T00:00:00.000Z",
+                lastConnectedAt: null,
+                relayManaged: { relayUrl: "https://relay-control.example.com/" },
+              },
+            ],
+          }),
+        );
+
+        yield* Ref.set(key, "c3-app-key");
+        const recovered = yield* store.get.pipe(
+          Effect.flatMap((value) => decodeConnectionCatalog(Option.getOrThrow(value))),
+        );
+        assert.deepStrictEqual(
+          recovered.targets.map((target) => target.environmentId),
+          ["asuna", "relay-environment"],
+        );
+        assert.equal(recovered.profiles.length, 1);
+        assert.deepStrictEqual(recovered.credentials, []);
+      }).pipe(Effect.provide(NodeServices.layer)),
+  );
+
   it.effect("preserves a catalog encrypted with a lost key and starts a fresh one", () =>
     Effect.gen(function* () {
       const path = yield* Path.Path;
@@ -266,7 +395,10 @@ describe("DesktopConnectionCatalogStore", () => {
       yield* Ref.set(key, "regenerated-key");
 
       const results = yield* Effect.all([store.get, store.get], { concurrency: "unbounded" });
-      assert.deepStrictEqual(results, [Option.none(), Option.none()]);
+      const routes = Option.some(
+        '{"schemaVersion":1,"targets":[],"profiles":[],"credentials":[],"remoteDpopTokens":[]}',
+      );
+      assert.deepStrictEqual(results, [routes, routes]);
       const findBackups = Effect.gen(function* () {
         const backups: Array<string> = [];
         for (const name of yield* fileSystem.readDirectory(stateDir)) {
