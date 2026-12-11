@@ -10,7 +10,7 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Path from "effect/Path";
-// @effect-diagnostics-next-line nodeBuiltinImport:off -- the home is resolved before Electron is ready, like DesktopPreReadyFileSystem.
+// oxlint-disable-next-line effecttsgo/node-builtin-import -- the home is resolved before Electron is ready, like DesktopPreReadyFileSystem.
 import * as NodeFS from "node:fs";
 
 import * as DesktopAppSettings from "../settings/DesktopAppSettings.ts";
