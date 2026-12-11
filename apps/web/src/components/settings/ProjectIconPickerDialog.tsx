@@ -125,7 +125,10 @@ function ProjectIconPickerBody({
   const emojiChosen = customEmojiEntered
     ? !invalidCustomEmoji
     : PROJECT_EMOJIS.some((option) => option.emoji === emoji);
-  const canSave = (mode !== "monogram" || validMonogram) && (mode !== "emoji" || emojiChosen);
+  const canSave =
+    (mode !== "monogram" || validMonogram) &&
+    (mode !== "emoji" || emojiChosen) &&
+    (mode !== "image" || imageDataUrl !== null);
   const save = () => {
     if (!canSave) return;
     onSelect(
@@ -139,8 +142,6 @@ function ProjectIconPickerBody({
     );
     onClose();
   };
-  const canSave =
-    mode === "monogram" ? validMonogram : mode === "image" ? imageDataUrl !== null : true;
   const chooseImage = async (file: File | undefined) => {
     if (!file) return;
     try {
