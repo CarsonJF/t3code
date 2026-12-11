@@ -153,7 +153,11 @@ function headline(
   }
   switch (located.hop) {
     case "device":
-      return resolve(msg("This device could not prepare the connection"));
+      // Only a missing saved credential fails sign-in on this device, e.g. after the app's
+      // safeStorage key changed and the catalog kept its routes but not their tokens.
+      return failure?.reason === "authentication"
+        ? resolve(msg`This device no longer has its sign-in for ${{ host }}`)
+        : resolve(msg("This device could not prepare the connection"));
     case "relay":
       return failure?.reason === "authentication"
         ? resolve(msg("T3 Connect did not accept this device's sign-in"))
@@ -295,6 +299,9 @@ function steps(
   }
   switch (located.hop) {
     case "device":
+      if (failure?.reason === "authentication") {
+        return [resolve(msg`Pair this device again with a new pairing link from ${{ host }}.`)];
+      }
       return [
         resolve(msg("Restart T3 Code on this device.")),
         resolve(msg`If it keeps failing, remove ${{ host }} from this device and add it again.`),
