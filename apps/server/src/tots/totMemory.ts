@@ -59,6 +59,7 @@ export const writeTotMemory = Effect.fn("totMemory.write")(function* (
     const target = path.join(root, ...file.path.split("/"));
     yield* fileSystem.makeDirectory(path.dirname(target), { recursive: true }).pipe(
       Effect.andThen(fileSystem.writeFileString(target, file.content)),
+      Effect.tapError((cause) => Effect.logWarning("Saving Tot memory failed", { cause })),
       Effect.mapError(() => new TotError({ message: "Memory could not be saved." })),
     );
   }
