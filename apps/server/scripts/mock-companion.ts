@@ -3,7 +3,7 @@
  * `node apps/server/scripts/mock-companion.ts [--port 4790] [--token mock-token]`.
  * It stores each post and answers it. Each stdin line is sent as an event, such as {"type":"avatar.state","state":"working"}.
  */
-// @effect-diagnostics-next-line nodeBuiltinImport:off -- NodeHttpServer.layer takes Node's own createServer.
+// oxlint-disable-next-line effecttsgo/node-builtin-import -- NodeHttpServer.layer takes Node's own createServer.
 import * as NodeHttp from "node:http";
 import * as NodeReadline from "node:readline";
 

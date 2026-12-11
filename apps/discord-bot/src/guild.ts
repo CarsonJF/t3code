@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off - The webhook cache is one JSON file read with plain Node.
+// oxlint-disable effecttsgo/node-builtin-import -- The webhook cache is one JSON file read with plain Node.
 import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";
 
