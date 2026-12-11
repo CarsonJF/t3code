@@ -192,7 +192,7 @@ it.effect("refuses the full GLM and does not call a model when nothing changed",
 });
 
 it("finds the latest 03:30 slot in local time", () => {
-  // @effect-diagnostics globalDate:off - local wall-clock slots need the platform timezone.
+  // oxlint-disable effecttsgo/global-date -- local wall-clock slots need the platform timezone.
   const at = new Date(2026, 10, 25, 3, 29).getTime();
   expect(TotMemoryTidyJob.latestTidySlot(at)).toBe(new Date(2026, 10, 24, 3, 30).getTime());
   const later = new Date(2026, 10, 25, 9, 0).getTime();
