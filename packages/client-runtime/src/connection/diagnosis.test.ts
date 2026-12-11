@@ -7,6 +7,7 @@ import { describe, expect, it } from "@effect/vitest";
 
 import { presentConnectionDiagnosis } from "./diagnosis.ts";
 import {
+  credentialMissingError,
   mapManagedRelayError,
   mapRemoteDpopEnvironmentError,
   mapRemoteEnvironmentError,
@@ -55,6 +56,14 @@ const results = (state: SupervisorConnectionState, via?: "relay" | "direct") =>
   diagnose(state, via)?.hops.map((hop) => `${hop.hop}:${hop.result}`);
 
 describe("presentConnectionDiagnosis", () => {
+  it("asks to pair again when this device lost the saved sign-in", () => {
+    const diagnosis = diagnose(backoff(credentialMissingError("bearer:mac-mini")), "direct");
+    expect(diagnosis?.headline).toBe("This device no longer has its sign-in for Mac mini");
+    expect(diagnosis?.steps).toEqual([
+      "Pair this device again with a new pairing link from Mac mini.",
+    ]);
+  });
+
   it("tells a working tunnel apart from T3 Code not answering", () => {
     expect(diagnose(backoff(unavailable("origin_unreachable")))?.headline).toBe(
       "Tunnel works, but T3 Code on Mac mini did not answer",
