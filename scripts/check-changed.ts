@@ -571,9 +571,10 @@ const checkChanged = Effect.fn("checkChanged")(function* (input: {
       path.basename(file) === "package.json",
   );
 
-  // Resolve without the lockfile in a temp copy to preserve the working tree and lockfile.
-  // Copy mobile modules too: they are file: dependencies, not workspace packages.
-  // Cached registry metadata limits this to patches stranded by local changes, not registry drift.
+  // Resolve in a temp copy, lockfile included, to preserve the working tree:
+  // only locally changed manifests re-resolve, so a stranded patch still fails
+  // while registry drift on unchanged edges cannot. Mobile modules are file:
+  // dependencies, not workspace packages, so they are copied too.
   const checkPatches = Effect.scoped(
     Effect.gen(function* () {
       const temp = yield* fs.makeTempDirectoryScoped({ prefix: "t3-patch-check-" });
@@ -584,6 +585,7 @@ const checkChanged = Effect.fn("checkChanged")(function* (input: {
       });
       yield* copy("package.json");
       yield* copy("pnpm-workspace.yaml");
+      if (yield* fs.exists(inRoot("pnpm-lock.yaml"))) yield* copy("pnpm-lock.yaml");
       for (const pkg of packages) yield* copy(`${pkg.dir}/package.json`);
       const modulesDir = "apps/mobile/modules";
       if (yield* fs.exists(inRoot(modulesDir))) {
