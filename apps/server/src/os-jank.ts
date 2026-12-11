@@ -27,6 +27,7 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as NodeChildProcess from "node:child_process";
 import * as NodeModule from "node:module";
 import * as NodeOS from "node:os";
+import { recordsForkMigrations } from "@t3tools/shared/forkHomeDatabase";
 import { resolveDefaultHomeDir } from "@t3tools/shared/productIdentity";
 
 // A single-executable server resolves packages on disk only through `require`.
@@ -337,6 +338,7 @@ export const resolveDefaultBaseDir = Effect.fn(function* (homeDirectory: string)
     homeDirectory,
     joinPath: join,
     exists: (path) => fileSystem.exists(path).pipe(Effect.orElseSucceed(() => false)),
+    recordsForkMigrations: (path) => Effect.sync(() => recordsForkMigrations(path)),
   });
 });
 
