@@ -53,6 +53,20 @@ const decodeRuntimeConnectionCatalogDocumentJson = Schema.decodeEffect(
   RuntimeConnectionCatalogDocumentJson,
 );
 
+// The secret-free part of a catalog, kept in plain text next to it. When the safeStorage key
+// changes (the app's identity changed, or the OS keyring lost it), these routes still list every
+// saved environment, so each one shows as needing a new pairing instead of disappearing.
+const CatalogRoutes = Schema.Struct({
+  schemaVersion: Schema.Unknown,
+  targets: Schema.optionalKey(Schema.Array(Schema.Unknown)),
+  profiles: Schema.optionalKey(Schema.Array(Schema.Unknown)),
+  disabledEnvironmentIds: Schema.optionalKey(Schema.Array(Schema.Unknown)),
+  removedEnvironmentIds: Schema.optionalKey(Schema.Array(Schema.Unknown)),
+  pinnedEnvironmentIds: Schema.optionalKey(Schema.Array(Schema.Unknown)),
+});
+const decodeCatalogRoutes = Schema.decodeEffect(fromLenientJson(CatalogRoutes));
+const encodeCatalogRoutes = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
+
 const DesktopConnectionCatalogStoreWriteOperation = Schema.Literals([
   "create-temporary-file-name",
   "encode-document",
@@ -340,17 +354,18 @@ const migrateSavedEnvironmentRecords = Effect.fn(
         wsBaseUrl: record.wsBaseUrl,
       }),
     );
-    const token = yield* savedEnvironments.getSecret(record.environmentId).pipe(
-      Effect.mapError(
-        (cause) =>
-          new DesktopConnectionCatalogStoreMigrationError({
-            operation: "read-legacy-secret",
-            catalogPath,
-            environmentId: record.environmentId,
-            cause,
-          }),
-      ),
-    );
+    // A secret saved under another app identity cannot be read back on this one; the route
+    // still migrates, so the environment lists as needing a new pairing instead of vanishing.
+    const token = yield* savedEnvironments
+      .getSecret(record.environmentId)
+      .pipe(
+        Effect.catch((cause) =>
+          Effect.logWarning(
+            "Could not read a saved environment sign-in; keeping its route without one.",
+            { catalogPath, environmentId: record.environmentId, cause },
+          ).pipe(Effect.as(Option.none<string>())),
+        ),
+      );
     if (Option.isSome(token)) {
       credentials.push({
         connectionId: id,
@@ -379,6 +394,7 @@ export const make = Effect.gen(function* () {
   const random = yield* SecureRandom.SecureRandom;
   const savedEnvironments = yield* DesktopSavedEnvironments.DesktopSavedEnvironments;
   const catalogPath = path.join(environment.stateDir, "connection-catalog.json");
+  const routesPath = path.join(environment.stateDir, "connection-catalog.routes.json");
   const encryptionAvailable = safeStorage.isEncryptionAvailable.pipe(
     Effect.mapError(
       (cause) =>
@@ -407,6 +423,70 @@ export const make = Effect.gen(function* () {
       keptPath,
     });
   });
+
+  const writeRoutes = Effect.fn("desktop.connectionCatalogStore.writeRoutes")(
+    function* (catalog: string) {
+      const routes = yield* decodeCatalogRoutes(catalog);
+      const contents = yield* encodeCatalogRoutes({
+        ...routes,
+        targets: routes.targets ?? [],
+        profiles: routes.profiles ?? [],
+        credentials: [],
+        remoteDpopTokens: [],
+      });
+      const suffix = (yield* random.uuidV4()).replace(/-/g, "");
+      yield* writeDocument({ fileSystem, path, catalogPath: routesPath, contents, suffix });
+    },
+    (effect) =>
+      effect.pipe(
+        Effect.catch((error) =>
+          Effect.logWarning("Could not save the connection catalog routes.", { routesPath, error }),
+        ),
+      ),
+  );
+
+  const readRoutes = fileSystem.readFileString(routesPath).pipe(
+    Effect.option,
+    Effect.flatMap(
+      Option.match({
+        onNone: () => Effect.succeedNone,
+        onSome: (contents) =>
+          decodeCatalogRoutes(contents).pipe(
+            Effect.as(Option.some(contents)),
+            Effect.orElseSucceed(() => Option.none<string>()),
+          ),
+      }),
+    ),
+  );
+
+  // The routes cover catalogs this build wrote. For one saved before they existed, the legacy
+  // registry still names each environment; its sign-ins come along only where they can be read.
+  const catalogFromLegacyRegistry = Effect.fn(
+    "desktop.connectionCatalogStore.catalogFromLegacyRegistry",
+  )(function* () {
+    const records = yield* savedEnvironments.getRegistry.pipe(Effect.option);
+    if (Option.isNone(records) || records.value.length === 0) {
+      return Option.none<string>();
+    }
+    const catalog = yield* migrateSavedEnvironmentRecords(
+      records.value,
+      savedEnvironments,
+      catalogPath,
+    ).pipe(Effect.option);
+    if (Option.isNone(catalog)) {
+      return Option.none<string>();
+    }
+    return yield* encodeRuntimeConnectionCatalogDocumentJson(catalog.value).pipe(Effect.option);
+  });
+
+  const recoverCatalogRoutes = readRoutes.pipe(
+    Effect.flatMap(
+      Option.match({
+        onNone: () => catalogFromLegacyRegistry(),
+        onSome: (routes) => Effect.succeedSome(routes),
+      }),
+    ),
+  );
 
   const writeCatalog = Effect.fn("desktop.connectionCatalogStore.writeCatalog")(function* (
     catalog: string,
@@ -444,6 +524,7 @@ export const make = Effect.gen(function* () {
       contents: `${encoded}\n`,
       suffix,
     });
+    yield* writeRoutes(catalog);
   });
 
   // Electron regenerates its key when the OS keyring entry is lost, orphaning the catalog for
@@ -493,7 +574,7 @@ export const make = Effect.gen(function* () {
         Effect.catchTags({
           ElectronSafeStorageDecryptError: (error) =>
             preserveUndecryptableCatalog(snapshot.raw, encryptedCatalog, error).pipe(
-              Effect.as(Option.none<string>()),
+              Effect.andThen(recoverCatalogRoutes),
             ),
         }),
       );
@@ -519,7 +600,7 @@ export const make = Effect.gen(function* () {
 
   const migrateLegacyCatalog = Effect.gen(function* () {
     if (!(yield* encryptionAvailable)) {
-      return Option.none<string>();
+      return yield* catalogFromLegacyRegistry();
     }
     const records = yield* savedEnvironments.getRegistry.pipe(
       Effect.mapError(
@@ -565,9 +646,17 @@ export const make = Effect.gen(function* () {
         return yield* migrateLegacyCatalog;
       }
       if (!(yield* encryptionAvailable)) {
-        return Option.none<string>();
+        return yield* recoverCatalogRoutes;
       }
-      return yield* decryptDocument(document.value);
+      const catalog = yield* decryptDocument(document.value);
+      // Catalogs saved before the routes existed get them on their first read.
+      if (
+        Option.isSome(catalog) &&
+        !(yield* fileSystem.exists(routesPath).pipe(Effect.orElseSucceed(() => true)))
+      ) {
+        yield* writeRoutes(catalog.value);
+      }
+      return catalog;
     }).pipe(Effect.withSpan("desktop.connectionCatalogStore.get")),
     set: Effect.fn("desktop.connectionCatalogStore.set")(function* (catalog) {
       if (!(yield* encryptionAvailable)) {
