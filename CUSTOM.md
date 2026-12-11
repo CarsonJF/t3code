@@ -152,9 +152,13 @@ Kept on purpose, so they are shared with T3 Code:
   service per machine.
 - `@t3tools/*` package names, which keep rebases cheap.
 
-A profile from an earlier build of this fork (or from T3 Code) seeds the new one once: the
-Windows `Local State` (the safeStorage key) is copied from `t3code-v2`, and Local Storage is
-imported from it.
+A profile from an earlier build of this fork (or from T3 Code) seeds the new `c3code` one
+once, on every platform: `Local State` and `Preferences` are copied from the newest of
+`t3code-v2`, `T3 Code (Alpha)` and `t3code`, only while the new profile has no `Local State`
+of its own, and Chromium databases are never copied. On Windows that carries the safeStorage
+key, so saved sign-ins keep decrypting. On macOS and Linux the key lives in the Keychain or
+keyring under the old app's name, so it does not carry; see the migration contract below.
+Local Storage is imported from V1 profiles as before.
 
 ## Installing
 
@@ -193,13 +197,56 @@ first needs the one-time archive install above.
 
 ### Upgrading from a build before the rename
 
-Builds before C3 Code (Tots) used `~/.t3` as the T3 home, the same folder as T3 Code. When
-`T3CODE_HOME` is unset and `~/.c3` does not exist, the renamed build keeps using `~/.t3` if it
-holds state only this fork writes (`tots/` or `avatars/`); an official T3 Code home has
-neither, so it is never adopted. A home without Tots or avatars starts empty in `~/.c3`;
-nothing is lost, and setting `T3CODE_HOME` to the old folder brings the data back. The Windows
-and macOS apps install as a new app next to the old one; uninstall "T3 Code (Nightly)" once the
-new one shows your threads (uninstalling keeps the data).
+Builds before C3 Code (Tots) used `~/.t3` as the T3 home, the same folder as T3 Code. The
+renamed build adopts that home in place (never a copy) when `T3CODE_HOME` is unset, `~/.c3`
+holds no state yet (no `userdata/settings.json` or `userdata/statev2.sqlite`, in `userdata/`
+or `dev/`), and `~/.t3` is provably a fork home: it has `tots/`, `avatars/` or
+`userdata/thread-groups-history.json`, or its `statev2.sqlite` (in `userdata/` or `dev/`)
+records a fork-only migration
+(`FORK_ONLY_MIGRATION_NAMES` in `packages/shared/src/productIdentity.ts`, read read-only by
+`forkHomeDatabase.ts`). A stock upstream home records none of those, so it is never adopted;
+a fresh empty `~/.c3` left by a first launch does not block adoption, and a `~/.c3` with real
+state always wins. `T3CODE_HOME` overrides everything. The Windows and macOS apps install as
+a new app next to the old one; uninstall "T3 Code (Nightly)" once the new one shows your
+threads (uninstalling keeps the data).
+
+#### Migration contract
+
+What carries over automatically:
+
+- The adopted home itself: settings, the database (threads, Tots, groups, schedules), and
+  the host identity files pairing depends on (environment id, host signing key, peer-link
+  credentials). Because the home is used in place, not cloned, machines linked to this one
+  stay linked, and this machine's links to pre-rename fork builds keep working: the wire
+  protocol did not change with the rename. Run one T3-family server per home at a time; two
+  apps sharing one adopted home would present one identity twice.
+- The Electron profile preferences above, and on Windows the safeStorage key inside
+  `Local State`, so connection-catalog tokens and the T3 Connect sign-in decrypt as before.
+- Every saved environment stays listed even when its sign-in cannot be read: each catalog
+  save also writes a secret-free `connection-catalog.routes.json` next to the encrypted
+  catalog (targets, profiles, pinned and disabled ids; credentials and relay tokens are
+  emptied), backfilled on the first successful read. When the catalog cannot be decrypted
+  under the current app identity, the store serves those routes (or, for catalogs saved
+  before routes existed, the routes in the legacy `saved-environments.json` registry) with
+  no credentials, after preserving the undecryptable catalog as a `.undecryptable` backup.
+
+What needs one action from the user:
+
+- On macOS and Linux, sign-ins in the old Electron profile (connection-catalog tokens, the
+  T3 Connect session) are tied to the old app's Keychain/keyring entry and cannot be read by
+  the renamed app. Each affected environment shows as disconnected with a "pair again"
+  prompt instead of disappearing: pair it again with a new pairing link from that host, and
+  sign in to T3 Connect again. Links _to_ an upgraded machine are unaffected, because they
+  depend on the home's host identity, not on the Electron profile.
+- If neither a routes file nor a legacy registry names an environment (a catalog saved
+  before routes existed, with no registry), add it again from its host as usual.
+
+What never carries:
+
+- Chromium databases, cookies and caches (the V1 Local Storage import excepted, as before),
+  and Keychain/keyring secrets issued to the old app identity.
+- A home copied or cloned to a second folder while the old app still runs: two copies of
+  one host identity invalidate pairing. Adopt in place, or stop the old app first.
 
 ### Android
 

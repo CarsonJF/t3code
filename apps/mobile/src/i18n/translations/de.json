@@ -7149,6 +7149,7 @@
   "e10f24b8aaffb6cc": ["Sichere Verbindung zum Tunnel von ", ["host"], " fehlgeschlagen"],
   "89afd6fd3f7e1da0": ["Der Tunnel von ", ["host"], " hat die Verbindung abgelehnt"],
   "b55a208cde6310e5": [["host"], " hat nicht rechtzeitig geantwortet"],
+  "281ddaae2a00512c": ["This device no longer has its sign-in for ", ["host"]],
   "0e7c41f9168ff3d4": "Dieses Gerät konnte die Verbindung nicht vorbereiten",
   "232d79ff914c910d": "T3 Connect hat die Anmeldung dieses Geräts nicht akzeptiert",
   "c987a6d0235cc6c4": "Dieses Gerät kann T3 Connect nicht erreichen",
@@ -7206,6 +7207,7 @@
   ],
   "3819e28f9f4791d8": ["Öffne T3 Code auf ", ["host"], " oder starte es neu."],
   "9bf7e48e6694d2cf": ["Stelle sicher, dass ", ["host"], " wach und online ist."],
+  "9b8e06d50c2d3605": ["Pair this device again with a new pairing link from ", ["host"], "."],
   "66be29976146fa46": "Starte T3 Code auf diesem Gerät neu.",
   "a06bdd94d9a766d7": [
     "Wenn es weiter fehlschlägt, entferne ",
