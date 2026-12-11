@@ -16,6 +16,16 @@
         },
         {
           "glass": false,
+          "image-name": "tot-home.png",
+          "name": "Tot Home",
+          "opacity": 1,
+          "position": {
+            "scale": 1.5714,
+            "translation-in-points": [0, 454]
+          }
+        },
+        {
+          "glass": false,
           "image-name": "cloud-upper-right.svg",
           "name": "Cloud Upper Right",
           "opacity": 1,
