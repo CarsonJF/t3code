@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off - The bridge caches rendered faces on disk with plain Node.
+// oxlint-disable effecttsgo/node-builtin-import -- The bridge caches rendered faces on disk with plain Node.
 import * as NodeCrypto from "node:crypto";
 import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";
