@@ -1,5 +1,6 @@
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
+import { recordsForkMigrations } from "@t3tools/shared/forkHomeDatabase";
 import { resolveDefaultHomeDir } from "@t3tools/shared/productIdentity";
 
 export type JoinPath = (first: string, ...segments: string[]) => string;
@@ -23,6 +24,7 @@ export function resolveDesktopBaseDir(input: {
       resolveDefaultHomeDir({
         ...input,
         exists: (path) => Effect.sync(() => input.exists(path)),
+        recordsForkMigrations: (path) => Effect.sync(() => recordsForkMigrations(path)),
       }),
     ),
   );
