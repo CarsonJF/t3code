@@ -1,6 +1,5 @@
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
-import { recordsForkMigrations } from "@t3tools/shared/forkHomeDatabase";
 import { resolveDefaultHomeDir } from "@t3tools/shared/productIdentity";
 
 export type JoinPath = (first: string, ...segments: string[]) => string;
@@ -17,14 +16,13 @@ export function resolveDesktopBaseDir(input: {
   readonly homeDirectory: string;
   readonly joinPath: JoinPath;
   readonly t3Home: Option.Option<string>;
-  readonly exists: (path: string) => boolean;
+  readonly modifiedAt: (path: string) => number | undefined;
 }): string {
   return Option.getOrElse(normalizeConfiguredBaseDir(input.t3Home), () =>
     Effect.runSync(
       resolveDefaultHomeDir({
         ...input,
-        exists: (path) => Effect.sync(() => input.exists(path)),
-        recordsForkMigrations: (path) => Effect.sync(() => recordsForkMigrations(path)),
+        modifiedAt: (path) => Effect.sync(() => input.modifiedAt(path)),
       }),
     ),
   );
