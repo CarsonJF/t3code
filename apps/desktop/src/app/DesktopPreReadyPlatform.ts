@@ -47,7 +47,7 @@ export const resolveEarlyLinuxElectronOptionsFromProcess = (
     homeDirectory,
     joinPath: NodePath.posix.join,
     readFileString: (path) => NodeFS.readFileSync(path, "utf8"),
-    pathExists: NodeFS.existsSync,
+    modifiedAt: (path) => NodeFS.statSync(path, { throwIfNoEntry: false })?.mtimeMs,
   });
 
 export class DesktopPreReadyElectronOptions extends Context.Service<
@@ -86,7 +86,7 @@ export const make = Effect.gen(function* () {
         joinPath: NodePath.posix.join,
         commandLine: Electron.app.commandLine,
         readFileString: (path) => NodeFS.readFileSync(path, "utf8"),
-        pathExists: NodeFS.existsSync,
+        modifiedAt: (path) => NodeFS.statSync(path, { throwIfNoEntry: false })?.mtimeMs,
         writeFileString: (path, value) => {
           NodeFS.mkdirSync(NodePath.posix.dirname(path), { recursive: true });
           NodeFS.writeFileSync(path, value, "utf8");
