@@ -152,10 +152,6 @@
       "types": "./src/windowsSystem.ts",
       "import": "./src/windowsSystem.ts"
     },
-    "./forkHomeDatabase": {
-      "types": "./src/forkHomeDatabase.ts",
-      "import": "./src/forkHomeDatabase.ts"
-    },
     "./envTrampoline": {
       "types": "./src/envTrampoline.ts",
       "import": "./src/envTrampoline.ts"

@@ -1,5 +1,3 @@
-import { PRODUCT_STAGE_LABEL } from "@t3tools/shared/productIdentity";
-
 const NIGHTLY_SERVER_VERSION_PATTERN = /^[^-+]+-(?:nightly|preview)\.\d{8}\.\d+(?:\.\d+)?$/;
 
 export function formatAppDisplayName(input: {
@@ -25,9 +23,8 @@ export function resolveWebAppStageLabel(input: {
   readonly development: boolean;
 }): string {
   return (
-    resolveHostedAppChannelLabel(input.hostedAppChannel) ??
     // oxlint-disable-next-line t3code/no-untranslated-copy -- release channel name, part of the product name
-    (input.development ? "Dev" : PRODUCT_STAGE_LABEL)
+    resolveHostedAppChannelLabel(input.hostedAppChannel) ?? (input.development ? "Dev" : "Beta")
   );
 }
 
@@ -37,7 +34,8 @@ export function resolveServerBackedAppStageLabel(input: {
 }): string {
   return input.primaryServerVersion &&
     NIGHTLY_SERVER_VERSION_PATTERN.test(input.primaryServerVersion)
-    ? PRODUCT_STAGE_LABEL
+    ? // oxlint-disable-next-line t3code/no-untranslated-copy -- release channel name, part of the product name
+      "Nightly"
     : input.fallbackStageLabel;
 }
 

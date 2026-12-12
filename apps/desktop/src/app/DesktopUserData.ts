@@ -3,7 +3,6 @@ import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as PlatformError from "effect/PlatformError";
 import * as Schema from "effect/Schema";
-import { DESKTOP_USER_DATA_DIR_NAME } from "@t3tools/shared/productIdentity";
 
 export class DesktopUserDataInitializationError extends Schema.TaggedError<DesktopUserDataInitializationError>()(
   "DesktopUserDataInitializationError",
@@ -32,22 +31,17 @@ export class DesktopUserDataInitializationError extends Schema.TaggedError<Deskt
   }
 }
 
-// Small preference files only, never Chromium databases, which are locked while the old app runs.
-const LEGACY_PROFILE_FILES = ["Local State", "Preferences"];
-
-/**
- * The first launch seeds a new profile from the newest legacy one, never over an existing one.
- * On Windows `Local State` carries the DPAPI-wrapped safeStorage key, so secrets keep decrypting.
- * On macOS and Linux that key lives in the Keychain or keyring under the app's name, which the
- * rename changed, so those secrets need signing in or pairing again instead.
- */
 export const resolveUserDataPath = Effect.fn("desktop.userData.resolveUserDataPath")(
-  function* (input: { readonly appDataDirectory: string; readonly isDevelopment: boolean }) {
+  function* (input: {
+    readonly appDataDirectory: string;
+    readonly isDevelopment: boolean;
+    readonly platform: NodeJS.Platform;
+  }) {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const names = input.isDevelopment
       ? { current: "t3code-dev", legacy: "T3 Code (Dev)" }
-      : { current: DESKTOP_USER_DATA_DIR_NAME, legacy: "T3 Code (Alpha)" };
+      : { current: "t3code-v2", legacy: "T3 Code (Alpha)" };
     const destinationPath = path.join(input.appDataDirectory, names.current);
     const legacyPath = path.join(input.appDataDirectory, names.legacy);
     const inspect = (resourcePath: string) =>
@@ -61,17 +55,28 @@ export const resolveUserDataPath = Effect.fn("desktop.userData.resolveUserDataPa
     if (input.isDevelopment) {
       return (yield* inspect(legacyPath)) ? legacyPath : destinationPath;
     }
-    if (yield* inspect(path.join(destinationPath, "Local State"))) return destinationPath;
-    // The profile of a build before the C3 Code rename comes first.
-    let sourcePath: string | undefined;
-    for (const name of ["t3code-v2", names.legacy, "t3code"]) {
-      const candidate = path.join(input.appDataDirectory, name);
-      if (yield* inspect(path.join(candidate, "Local State"))) {
-        sourcePath = candidate;
+    // Chromium databases require their own profile for each running version.
+    if (input.platform !== "win32") return destinationPath;
+    const destinationState = path.join(destinationPath, "Local State");
+    if (yield* inspect(destinationState)) return destinationPath;
+    // "c3code" is the profile of the builds that were briefly a separate "C3 Code" app.
+    let sourceState: string | undefined;
+    for (const name of ["c3code", names.legacy, "t3code"]) {
+      const candidate = path.join(input.appDataDirectory, name, "Local State");
+      if (yield* inspect(candidate)) {
+        sourceState = candidate;
         break;
       }
     }
-    if (sourcePath === undefined) return destinationPath;
+    if (sourceState === undefined) return destinationPath;
+    // Windows safeStorage keys live here. Copy only these preferences, never locked databases.
+    const state = yield* fs
+      .readFileString(sourceState)
+      .pipe(
+        Effect.mapError((cause) =>
+          DesktopUserDataInitializationError.fromFileSystem(cause, "read", sourceState),
+        ),
+      );
     yield* fs
       .makeDirectory(destinationPath, { recursive: true })
       .pipe(
@@ -83,27 +88,15 @@ export const resolveUserDataPath = Effect.fn("desktop.userData.resolveUserDataPa
           ),
         ),
       );
-    for (const name of LEGACY_PROFILE_FILES) {
-      const source = path.join(sourcePath, name);
-      if (!(yield* inspect(source))) continue;
-      const contents = yield* fs
-        .readFileString(source)
-        .pipe(
-          Effect.mapError((cause) =>
-            DesktopUserDataInitializationError.fromFileSystem(cause, "read", source),
-          ),
-        );
-      const destination = path.join(destinationPath, name);
-      yield* fs.writeFileString(destination, contents, { flag: "wx" }).pipe(
-        Effect.catchIf(
-          (error) => error.reason._tag === "AlreadyExists",
-          () => Effect.void,
-        ),
-        Effect.mapError((cause) =>
-          DesktopUserDataInitializationError.fromFileSystem(cause, "write", destination),
-        ),
-      );
-    }
+    yield* fs.writeFileString(destinationState, state, { flag: "wx" }).pipe(
+      Effect.catchIf(
+        (error) => error.reason._tag === "AlreadyExists",
+        () => Effect.void,
+      ),
+      Effect.mapError((cause) =>
+        DesktopUserDataInitializationError.fromFileSystem(cause, "write", destinationState),
+      ),
+    );
     return destinationPath;
   },
 );
