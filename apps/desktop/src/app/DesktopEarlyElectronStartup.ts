@@ -20,7 +20,7 @@ interface EarlyDesktopSettingsInput {
   readonly homeDirectory: string;
   readonly joinPath: JoinPath;
   readonly readFileString: (path: string) => string;
-  readonly pathExists: (path: string) => boolean;
+  readonly modifiedAt: (path: string) => number | undefined;
 }
 
 type EarlyLinuxElectronOptionsInput = EarlyDesktopSettingsInput;
@@ -53,14 +53,14 @@ function resolveEarlyDesktopSettingsPath(input: {
   readonly env: NodeJS.ProcessEnv;
   readonly homeDirectory: string;
   readonly joinPath: JoinPath;
-  readonly pathExists: (path: string) => boolean;
+  readonly modifiedAt: (path: string) => number | undefined;
 }): string {
   const t3Home = Option.fromUndefinedOr(input.env.T3CODE_HOME);
   const baseDir = resolveDesktopBaseDir({
     homeDirectory: input.homeDirectory,
     joinPath: input.joinPath,
     t3Home,
-    exists: input.pathExists,
+    modifiedAt: input.modifiedAt,
   });
   const stateDir = resolveDesktopStateDir({
     baseDir,

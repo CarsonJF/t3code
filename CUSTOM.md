@@ -1,7 +1,8 @@
-# C3 Code (Tots): how the fork is built
+# The custom fork: how it is built
 
-C3 Code (Tots) is an unofficial fork of T3 Code, not affiliated with T3 Tools. This fork ships
-**latest upstream nightly + the commits on `custom`** as Windows x64 and
+**Installing this fork REPLACES official T3 Code and shares its data.** It ships under T3
+Code's name, app id and data folder. It is unofficial and not affiliated with T3 Tools. This
+fork ships **latest upstream nightly + the commits on `custom`** as Windows x64 and
 macOS desktop builds that auto-update from this fork's releases, an Android APK, and a
 Linux x64 CLI archive (the server runtime, and the WSL backend in the Windows installer).
 Every build's updater points at this fork, so the clients' "Update everything" action moves
@@ -129,52 +130,32 @@ every database that had recorded 99 refused to start.
 
 ## Identity
 
-Everything that would collide with an official T3 Code install is set in
-`packages/shared/src/productIdentity.ts` (plus the preview variant in
-`apps/mobile/app.config.ts` and the literals in `apps/desktop/scripts/electron-launcher.mjs`), so a
-rebase touches few lines:
+The app is T3 Code to the operating system: the same product name, app id
+(`com.t3tools.t3code`, macOS bundle id, Windows AppUserModelID and NSIS GUID), install folder,
+Electron profile (`t3code-v2`), `t3code://` scheme, `t3` CLI, background service, default home
+`~/.t3` and `T3-Code-*` artifact names. It therefore installs over official T3 Code and reads
+its data. Going back to official T3 Code is not supported (the fork numbers database
+migrations differently, see above), so back up `~/.t3` before the first install.
 
-- Name "C3 Code (Tots)", app id `io.github.carsonjf.c3code` (macOS bundle id, Windows
-  AppUserModelID and NSIS GUID), package name `c3code` (Windows install folder and updater cache),
-  Electron profile `c3code`, and artifacts named `C3-Code-*`.
-- Default T3 home `~/.c3`, so the fork never migrates an official install's database with its
-  renumbered migrations. `T3CODE_HOME` overrides it.
-- Telemetry (product analytics and relay tracing) is off unless `T3CODE_TELEMETRY_ENABLED=true`.
-- The update feed defaults to this repository even without `T3CODE_DESKTOP_UPDATE_REPOSITORY`.
-
-Kept on purpose, so they are shared with T3 Code:
-
-- The `t3code://` desktop scheme and the Android preview ids (`com.t3tools.t3code.preview`,
-  `t3code-preview`): T3 Connect's sign-in allowlist (upstream's Clerk) names them. With both
-  apps installed, an OS-level `t3code://` link opens whichever registered last.
-- The `t3` CLI, its `t3code.service` / `com.t3tools.t3code.service` background service and the
-  default port 3773 (the desktop scans upward when it is taken). Run one T3-family background
-  service per machine.
-- `@t3tools/*` package names, which keep rebases cheap.
-
-A profile from an earlier build of this fork (or from T3 Code) seeds the new `c3code` one
-once, on every platform: `Local State` and `Preferences` are copied from the newest of
-`t3code-v2`, `T3 Code (Alpha)` and `t3code`, only while the new profile has no `Local State`
-of its own, and Chromium databases are never copied. On Windows that carries the safeStorage
-key, so saved sign-ins keep decrypting. On macOS and Linux the key lives in the Keychain or
-keyring under the old app's name, so it does not carry; see the migration contract below.
-Local Storage is imported from V1 profiles as before.
+The fork's own defaults are in `packages/shared/src/productIdentity.ts`: telemetry (product
+analytics and relay tracing) is off unless `T3CODE_TELEMETRY_ENABLED=true`, and the update feed
+is this repository even without `T3CODE_DESKTOP_UPDATE_REPOSITORY`.
 
 ## Installing
 
+Once installed, desktop apps and the Linux server update themselves from this fork.
+
 ### Windows
 
-Download `C3-Code-<version>-x64.exe` from the newest release and run it. It installs as
-**C3 Code (Tots)** next to any official T3 Code. SmartScreen warns because it is unsigned: More
-info, then Run anyway. From then on the app updates from this fork's releases.
+Download `T3-Code-<version>-x64.exe` from the newest release and run it. SmartScreen warns
+because it is unsigned: More info, then Run anyway.
 
 ### macOS
 
-Download `C3-Code-<version>-arm64.dmg` (Apple silicon) or `-x64.dmg` (Intel) and drag the app to
-Applications; it sits next to an official T3 Code. Once: open it, dismiss the "cannot verify"
+Download `T3-Code-<version>-arm64.dmg` (Apple silicon) or `-x64.dmg` (Intel) and drag the app to
+Applications, replacing any T3 Code (Nightly). Once: open it, dismiss the "cannot verify"
 dialog, then System Settings > Privacy & Security > Open Anyway (or run
-`xattr -dr com.apple.quarantine "/Applications/C3 Code (Tots).app"`). After that it
-auto-updates from this fork.
+`xattr -dr com.apple.quarantine "/Applications/T3 Code (Nightly).app"`).
 
 ### Linux (server)
 
@@ -183,79 +164,55 @@ pinned runtime, then let it own the background service:
 
 ```bash
 V=<version>
-mkdir -p "$HOME/.c3/runtime/versions/$V"
-tar -xzf "t3-$V-linux-x64.tar.gz" -C "$HOME/.c3/runtime/versions/$V" --strip-components=1
-printf '%s\n' "$V" > "$HOME/.c3/runtime/versions/$V/.install-complete"
-ln -sfn "$HOME/.c3/runtime/versions/$V/t3" "$HOME/.local/bin/t3"
+mkdir -p "$HOME/.t3/runtime/versions/$V"
+tar -xzf "t3-$V-linux-x64.tar.gz" -C "$HOME/.t3/runtime/versions/$V" --strip-components=1
+printf '%s\n' "$V" > "$HOME/.t3/runtime/versions/$V/.install-complete"
+ln -sfn "$HOME/.t3/runtime/versions/$V/t3" "$HOME/.local/bin/t3"
 "$HOME/.local/bin/t3" service install
 ```
 
-From then on the server follows this fork's nightly releases. `t3 update` from a terminal,
-or the desktop/web "Update everything" action, moves every environment to the newest
-release; environments already on it are skipped. A server restored from a stock install
-first needs the one-time archive install above.
-
-### Upgrading from a build before the rename
-
-Builds before C3 Code (Tots) used `~/.t3` as the T3 home, the same folder as T3 Code. The
-renamed build adopts that home in place (never a copy) when `T3CODE_HOME` is unset, `~/.c3`
-holds no state yet (no `userdata/settings.json` or `userdata/statev2.sqlite`, in `userdata/`
-or `dev/`), and `~/.t3` is provably a fork home: it has `tots/`, `avatars/` or
-`userdata/thread-groups-history.json`, or its `statev2.sqlite` (in `userdata/` or `dev/`)
-records a fork-only migration
-(`FORK_ONLY_MIGRATION_NAMES` in `packages/shared/src/productIdentity.ts`, read read-only by
-`forkHomeDatabase.ts`). A stock upstream home records none of those, so it is never adopted;
-a fresh empty `~/.c3` left by a first launch does not block adoption, and a `~/.c3` with real
-state always wins. `T3CODE_HOME` overrides everything. The Windows and macOS apps install as
-a new app next to the old one; uninstall "T3 Code (Nightly)" once the new one shows your
-threads (uninstalling keeps the data).
-
-#### Migration contract
-
-What carries over automatically:
-
-- The adopted home itself: settings, the database (threads, Tots, groups, schedules), and
-  the host identity files pairing depends on (environment id, host signing key, peer-link
-  credentials). Because the home is used in place, not cloned, machines linked to this one
-  stay linked, and this machine's links to pre-rename fork builds keep working: the wire
-  protocol did not change with the rename. Run one T3-family server per home at a time; two
-  apps sharing one adopted home would present one identity twice.
-- The Electron profile preferences above, and on Windows the safeStorage key inside
-  `Local State`, so connection-catalog tokens and the T3 Connect sign-in decrypt as before.
-- Every saved environment stays listed even when its sign-in cannot be read: each catalog
-  save also writes a secret-free `connection-catalog.routes.json` next to the encrypted
-  catalog (targets, profiles, pinned and disabled ids; credentials and relay tokens are
-  emptied), backfilled on the first successful read. When the catalog cannot be decrypted
-  under the current app identity, the store serves those routes (or, for catalogs saved
-  before routes existed, the routes in the legacy `saved-environments.json` registry) with
-  no credentials, after preserving the undecryptable catalog as a `.undecryptable` backup.
-
-What needs one action from the user:
-
-- On macOS and Linux, sign-ins in the old Electron profile (connection-catalog tokens, the
-  T3 Connect session) are tied to the old app's Keychain/keyring entry and cannot be read by
-  the renamed app. Each affected environment shows as disconnected with a "pair again"
-  prompt instead of disappearing: pair it again with a new pairing link from that host, and
-  sign in to T3 Connect again. Links _to_ an upgraded machine are unaffected, because they
-  depend on the home's host identity, not on the Electron profile.
-- If neither a routes file nor a legacy registry names an environment (a catalog saved
-  before routes existed, with no registry), add it again from its host as usual.
-
-What never carries:
-
-- Chromium databases, cookies and caches (the V1 Local Storage import excepted, as before),
-  and Keychain/keyring secrets issued to the old app identity.
-- A home copied or cloned to a second folder while the old app still runs: two copies of
-  one host identity invalidate pairing. Adopt in place, or stop the old app first.
+`t3 update` from a terminal, or the desktop/web "Update everything" action, moves every
+environment to the newest release; environments already on it are skipped. A server restored
+from a stock install first needs the one-time archive install above.
 
 ### Android
 
-Download `C3-Code-Tots-<version>-android-arm64.apk` on the phone and open it; allow
+Download `T3-Code-Custom-<version>-android-arm64.apk` on the phone and open it; allow
 "Install unknown apps" for the browser or file manager when asked. It installs as
-**C3 Code (Tots)** (`com.t3tools.t3code.preview`) next to the store app, so pair it again
-and sign in to T3 Connect again. Scan pairing QR codes with the app's own scanner (the
-system camera opens the store app). Updates are manual: install the newer APK over the old
-one; data is kept. No push notifications (no Firebase config).
+**T3 Code Preview** (`com.t3tools.t3code.preview`) next to the store app. Scan pairing QR
+codes with the app's own scanner (the system camera opens the store app). Updates are manual:
+install the newer APK over the old one; data is kept. No push notifications (no Firebase
+config).
+
+## Coming from C3 Code (Tots)
+
+For a short time the fork shipped as a separate app, "C3 Code (Tots)"
+(`io.github.carsonjf.c3code`, home `~/.c3`, profile `c3code`). Nothing below deletes or moves
+any of its data.
+
+**Which home opens.** With `T3CODE_HOME` unset, `~/.t3` opens, except that `~/.c3` opens when
+it is the only one with state or its database was written more recently. State means a
+database or `settings.json` in `userdata/`. The home is used where it is, never copied: keep
+it, because its database records paths inside it. The other home stays on disk untouched; the
+two cannot be merged. To open a specific one, set `T3CODE_HOME` to it and restart the app
+(macOS: `launchctl setenv T3CODE_HOME "$HOME/.t3"`; Windows: `setx T3CODE_HOME
+%USERPROFILE%\.t3`). Run only one server per home.
+
+**Desktop: install T3 Code by hand once**, as under [Installing](#installing), then quit and
+uninstall C3 Code (Tots). Uninstalling keeps the data. C3 Code's own updater offers the new
+release but cannot turn itself into T3 Code: on macOS the install fails ("Desktop updater
+install operation reported an error") and nothing changes; on Windows the downloaded installer
+installs T3 Code as a separate app and leaves C3 Code in place.
+
+**What may need pairing or signing in again.** Server pairings, linked machines and saved
+settings live in the home, so they carry. A desktop's own saved sign-ins (connections to other
+machines, the T3 Connect session) are encrypted per app: on Windows they normally carry; on
+macOS and Linux an environment saved or re-paired in C3 Code shows "pair again".
+
+**Linux server** installed from a C3 Code build: nothing to do. Its service sets
+`T3CODE_HOME`, and updates keep that home.
+
+**Android:** install the APK over the old one. The app id never changed, so data is kept.
 
 ## Signing keys
 
