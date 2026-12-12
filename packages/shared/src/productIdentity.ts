@@ -1,39 +1,21 @@
 import * as Effect from "effect/Effect";
 
-// C3 Code (Tots) is an unofficial fork of T3 Code. These are the names and identifiers that
-// would otherwise collide with an official install, kept in one file so rebases stay cheap.
-export const PRODUCT_BASE_NAME = "C3 Code";
-export const PRODUCT_STAGE_LABEL = "Tots";
-export const PRODUCT_DISPLAY_NAME = `${PRODUCT_BASE_NAME} (${PRODUCT_STAGE_LABEL})`;
-/** Bundle id, Windows AppUserModelID and (hashed) NSIS GUID of the packaged desktop app. */
-export const DESKTOP_APP_ID = "io.github.carsonjf.c3code";
-/** Electron profile directory under the OS app-data folder. */
-export const DESKTOP_USER_DATA_DIR_NAME = "c3code";
-/** Default T3 home under the user's home directory; T3CODE_HOME overrides it. */
-export const DEFAULT_HOME_DIR_NAME = ".c3";
-const PRE_RENAME_HOME_DIR_NAME = ".t3";
-// Paths only this fork writes, so an official T3 Code home is never adopted by them alone.
-const FORK_HOME_MARKERS = [["tots"], ["avatars"], ["userdata", "thread-groups-history.json"]];
-// A first launch can leave an empty home behind; only these make one worth keeping.
-const HOME_STATE_FILES = [
-  ["userdata", "settings.json"],
-  ["userdata", "statev2.sqlite"],
-  ["dev", "settings.json"],
-  ["dev", "statev2.sqlite"],
-];
-/** Migrations only this fork records. Every fork database since migration 99 holds one. */
-export const FORK_ONLY_MIGRATION_NAMES: ReadonlyArray<string> = [
-  "ScheduledTaskCreatedByTot",
-  "ScheduledTaskModelPinned",
-  "ScheduledTaskPrecheck",
-  "TotObjectives",
-  "ScheduledTaskReadOnly",
-];
+// The fork ships under T3 Code's identity: installing it replaces an official install and shares
+// its data. These are the few defaults where it differs, kept in one file so rebases stay cheap.
+
+/** Product analytics and relay tracing stay off unless `T3CODE_TELEMETRY_ENABLED=true`. */
+export const TELEMETRY_ON_BY_DEFAULT = false;
+/** Where packaged builds look for updates when the build sets no repository. */
+export const UPDATE_REPOSITORY = "CarsonJF/t3code";
+
+/** Written while the fork was briefly a separate "C3 Code" app; never written now. */
+const C3_HOME_DIR_NAME = ".c3";
+const DATABASE_FILES = ["statev2.sqlite", "statev2.sqlite-wal", "state.sqlite"];
 
 /**
- * `~/.c3`, unless it holds no state yet and `~/.t3` is a pre-rename fork home. The old home is
- * used in place, never copied: its environment id, signing key and peer-link credentials must
- * stay with exactly one running server, or linked machines see one identity twice.
+ * `~/.t3`, unless `~/.c3` is the only home with state, or the one used more recently. The home is
+ * used in place, never copied or moved: its host identity must stay with one server, and the
+ * database records absolute paths into it. Nothing in the other home is touched.
  */
 export const resolveDefaultHomeDir = Effect.fn("productIdentity.resolveDefaultHomeDir")(function* <
   E,
@@ -41,27 +23,25 @@ export const resolveDefaultHomeDir = Effect.fn("productIdentity.resolveDefaultHo
 >(input: {
   readonly homeDirectory: string;
   readonly joinPath: (first: string, ...segments: string[]) => string;
-  readonly exists: (path: string) => Effect.Effect<boolean, E, R>;
-  /** Whether the database records one of FORK_ONLY_MIGRATION_NAMES; false when unreadable. */
-  readonly recordsForkMigrations: (databasePath: string) => Effect.Effect<boolean, E, R>;
+  /** Modification time in milliseconds, or undefined when the file does not exist. */
+  readonly modifiedAt: (path: string) => Effect.Effect<number | undefined, E, R>;
 }) {
-  const home = input.joinPath(input.homeDirectory, DEFAULT_HOME_DIR_NAME);
-  for (const segments of HOME_STATE_FILES) {
-    if (yield* input.exists(input.joinPath(home, ...segments))) return home;
-  }
-  const preRename = input.joinPath(input.homeDirectory, PRE_RENAME_HOME_DIR_NAME);
-  for (const segments of FORK_HOME_MARKERS) {
-    if (yield* input.exists(input.joinPath(preRename, ...segments))) return preRename;
-  }
-  for (const subdir of ["userdata", "dev"]) {
-    const database = input.joinPath(preRename, subdir, "statev2.sqlite");
-    if ((yield* input.exists(database)) && (yield* input.recordsForkMigrations(database))) {
-      return preRename;
+  /** When the home's database was last written; 0 with only settings, undefined with neither. */
+  const lastUsed = Effect.fnUntraced(function* (home: string) {
+    let newest: number | undefined;
+    for (const name of DATABASE_FILES) {
+      const time = yield* input.modifiedAt(input.joinPath(home, "userdata", name));
+      if (time !== undefined) newest = Math.max(newest ?? 0, time);
     }
-  }
-  return home;
+    if (newest !== undefined) return newest;
+    const settings = yield* input.modifiedAt(input.joinPath(home, "userdata", "settings.json"));
+    return settings === undefined ? undefined : 0;
+  });
+
+  const home = input.joinPath(input.homeDirectory, ".t3");
+  const c3Home = input.joinPath(input.homeDirectory, C3_HOME_DIR_NAME);
+  const c3 = yield* lastUsed(c3Home);
+  if (c3 === undefined) return home;
+  const t3 = yield* lastUsed(home);
+  return t3 === undefined || c3 > t3 ? c3Home : home;
 });
-/** Product analytics and relay tracing stay off unless `T3CODE_TELEMETRY_ENABLED=true`. */
-export const TELEMETRY_ON_BY_DEFAULT = false;
-/** Where packaged builds look for updates when the build sets no repository. */
-export const UPDATE_REPOSITORY = "CarsonJF/t3code";

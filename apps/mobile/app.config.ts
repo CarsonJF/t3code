@@ -80,9 +80,8 @@ const VARIANT_CONFIG = {
     relyingParty: "clerk.t3.codes",
     assets: DEVELOPMENT_ASSETS,
   },
-  // C3 Code (Tots) ships this variant. Its IDs stay: T3 Connect's sign-in allowlist names them.
   preview: {
-    appName: "C3 Code (Tots)",
+    appName: "T3 Code Preview",
     scheme: "t3code-preview",
     iosBundleIdentifier: "com.t3tools.t3code.preview",
     androidPackage: "com.t3tools.t3code.preview",
