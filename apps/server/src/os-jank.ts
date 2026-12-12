@@ -23,7 +23,6 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- the shared login shell probe runs synchronously through execFileSync.
 import * as NodeChildProcess from "node:child_process";
 import * as NodeOS from "node:os";
-import { recordsForkMigrations } from "@t3tools/shared/forkHomeDatabase";
 import { resolveDefaultHomeDir } from "@t3tools/shared/productIdentity";
 
 function logPathHydrationWarning(message: string, error?: unknown): void {
@@ -307,8 +306,11 @@ export const resolveDefaultBaseDir = Effect.fn(function* (homeDirectory: string)
   return yield* resolveDefaultHomeDir({
     homeDirectory,
     joinPath: join,
-    exists: (path) => fileSystem.exists(path).pipe(Effect.orElseSucceed(() => false)),
-    recordsForkMigrations: (path) => Effect.sync(() => recordsForkMigrations(path)),
+    modifiedAt: (path) =>
+      fileSystem.stat(path).pipe(
+        Effect.map((info) => Option.getOrUndefined(info.mtime)?.getTime()),
+        Effect.orElseSucceed(() => undefined),
+      ),
   });
 });
 
