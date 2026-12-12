@@ -1374,11 +1374,12 @@ export default function ChatView(props: ChatViewProps) {
   const canReuseTerminal = activeThreadKnownSessionsRaw !== null;
   const previewPanelOpen = activeRightPanelSurface?.kind === "preview" && browserAvailable;
   const rightPanelOpen = rightPanelState.isOpen;
-  const totSettingsPanelOpen =
-    isTotThread && rightPanelOpen && activeRightPanelKind === "tot-settings";
+  const totSettingsPanelOpen = isTotThread && activeRightPanelSurface?.kind === "tot-settings";
   const toggleTotSettingsPanel = useStableCallback(() => {
     if (!activeThreadRef) return;
-    useRightPanelStore.getState().toggle(activeThreadRef, "tot-settings");
+    const store = useRightPanelStore.getState();
+    if (totSettingsPanelOpen) store.close(activeThreadRef);
+    else store.open(activeThreadRef, "tot-settings");
   });
   const { active: panelAnimationsActive, durationMs: panelAnimationDurationMs } =
     usePanelAnimationSettings();
