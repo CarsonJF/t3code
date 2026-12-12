@@ -650,7 +650,7 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-  # APP_VARIANT=preview: "C3 Code (Tots)", package com.t3tools.t3code.preview and scheme
+  # APP_VARIANT=preview: package com.t3tools.t3code.preview and scheme
   # t3code-preview, so it installs beside the store app (com.t3tools.t3code,
   # signed by upstream). OTA updates are off; they would pull upstream's JS.
   build_android:
@@ -755,7 +755,7 @@ jobs:
           tools="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)"
           printf '%s' "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/release.p12"
           mkdir release-android
-          apk="release-android/C3-Code-Tots-${VERSION}-android-arm64.apk"
+          apk="release-android/T3-Code-Custom-${VERSION}-android-arm64.apk"
           "$tools/apksigner" sign --ks "$RUNNER_TEMP/release.p12" --ks-type PKCS12 --ks-key-alias t3code-custom \
             --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEYSTORE_PASSWORD \
             --out "$apk" apps/mobile/android/app/build/outputs/apk/release/app-release.apk
@@ -837,7 +837,7 @@ jobs:
             git -C repo tag -f "$RELEASE_TAG" "$SHA"
             git -C repo push -f origin "refs/tags/$RELEASE_TAG"
             gh release create "$RELEASE_TAG" -R "$GITHUB_REPOSITORY" --verify-tag --prerelease --latest=false \
-              --title "C3 Code (Tots) ${VERSION} (${SHA:0:12})" --notes "Publishing..." dist/*
+              --title "T3 Code Nightly ${VERSION} + custom (${SHA:0:12})" --notes "Publishing..." dist/*
           else
             # Binaries before manifests, so no updater sees a feed whose files are missing.
             find dist -maxdepth 1 -type f ! -name '*.yml' -print0 | xargs -0 gh release upload "$RELEASE_TAG" -R "$GITHUB_REPOSITORY" --clobber
@@ -850,7 +850,7 @@ jobs:
           grep -q '\.apk$' <<<"$assets" && platforms+=("Android arm64")
           grep -qE '^t3-.*-linux-x64\.tar\.gz$' <<<"$assets" && platforms+=("Linux x64 CLI")
           list="$(IFS=,; echo "${platforms[*]}" | sed 's/,/, /g')"
-          notes="C3 Code (Tots), an unofficial fork of T3 Code (not affiliated with T3 Tools): upstream nightly [${UPSTREAM_TAG}](https://github.com/${UPSTREAM_REPO}/releases/tag/${UPSTREAM_TAG}) plus the commits on \`custom\` (${SHA:0:12}). Platforms: ${list}. Unsigned or self-signed; see the README to install."
+          notes="Unofficial fork of T3 Code (not affiliated with T3 Tools); installing it replaces official T3 Code and shares its data. Upstream nightly [${UPSTREAM_TAG}](https://github.com/${UPSTREAM_REPO}/releases/tag/${UPSTREAM_TAG}) plus the commits on \`custom\` (${SHA:0:12}). Platforms: ${list}. Unsigned or self-signed; see the README to install."
           gh release edit "$RELEASE_TAG" -R "$GITHUB_REPOSITORY" --notes "$notes"
 
       - name: Close failure issue
