@@ -1087,7 +1087,8 @@ describe("source file highlight quoting", () => {
 });
 
 describe("media step controls", () => {
-  const image = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="2" height="2"/>';
+  // A real URL: the panel appends a file-revision query, which would corrupt a data: URL.
+  const image = "/favicon-16x16.png";
   const folder = (names: ReadonlyArray<string>): ReadonlyArray<ProjectEntry> =>
     names.map((name) => ({ path: `shots/${name}`, kind: "file" as const }));
   const showImage = () => {
