@@ -68,7 +68,7 @@ import type { ThreadListProvider } from "../../state/thread-list-environments";
 import type { ThreadMoveAvailability } from "./threadOrder";
 import {
   threadGroupListItemsAreEqual,
-  type ThreadListV2GroupListItem,
+  type ThreadListV2ThreadGroupListItem,
 } from "./thread-group-header-item";
 
 import { relativeTime } from "../../lib/time";
@@ -452,7 +452,7 @@ export type ThreadListV2ListItem =
   | ThreadListV2WorkingShelfListItem
   | ThreadListV2SnoozedShelfListItem
   | ThreadListV2SettledShelfListItem
-  | ThreadListV2GroupListItem;
+  | ThreadListV2ThreadGroupListItem;
 
 export function isThreadListV2ListItem(value: {
   readonly type: string;
