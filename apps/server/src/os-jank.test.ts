@@ -6,7 +6,6 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- Observe the existing synchronous shell probe without launching the user's login shell.
 import * as NodeChildProcess from "node:child_process";
-import * as NodeSqlite from "node:sqlite";
 import { assert, vi } from "vite-plus/test";
 
 import { fixPath, refreshWindowsPath, resolveBaseDir } from "./os-jank.ts";
@@ -93,85 +92,109 @@ effectIt.effect("falls back to existing CLI dirs when probes return no PATH", ()
   }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
 );
 
-const writeMigrationHistory = (databasePath: string, names: ReadonlyArray<string>) => {
-  const db = new NodeSqlite.DatabaseSync(databasePath);
-  db.exec("CREATE TABLE effect_sql_migrations (migration_id INTEGER PRIMARY KEY, name TEXT)");
-  const insert = db.prepare("INSERT INTO effect_sql_migrations VALUES (?, ?)");
-  names.forEach((name, index) => insert.run(index + 98, name));
-  db.close();
-};
-
-// The fork moved its default home from ~/.t3 to ~/.c3; a home with fork-only state carries over.
-effectIt.effect("adopts a pre-rename fork home unless ~/.c3 already holds state", () =>
+// Each file is [path, when it was last written]. ~/.c3 is from the builds that were briefly a
+// separate "C3 Code" app.
+effectIt.effect("opens ~/.t3, or ~/.c3 when only it has state or it was used more recently", () =>
   Effect.gen(function* () {
     const fileSystem = yield* FileSystem.FileSystem;
-    const forkHistory = ["ActiveShellIndexIndexes", "ScheduledTaskCreatedByTot"];
-    const stockHistory = ["ActiveShellIndexIndexes", "BackgroundRecoveryIndexes"];
     const cases: ReadonlyArray<{
       readonly name: string;
-      readonly dirs: ReadonlyArray<string>;
-      readonly files?: ReadonlyArray<string>;
-      readonly history?: ReadonlyArray<string>;
-      readonly historyPath?: string;
+      readonly files: ReadonlyArray<readonly [string, number]>;
       readonly raw?: string;
       readonly expected: string;
     }> = [
-      { name: "nothing", dirs: [], expected: ".c3" },
-      { name: "empty old home", dirs: [".t3/userdata"], expected: ".c3" },
-      { name: "tots marker", dirs: [".t3/tots"], expected: ".t3" },
-      { name: "avatars marker", dirs: [".t3/avatars"], expected: ".t3" },
+      { name: "nothing", files: [], expected: ".t3" },
+      { name: "never on C3", files: [[".t3/userdata/statev2.sqlite", 1]], expected: ".t3" },
       {
-        name: "markerless fork home",
-        dirs: [".t3/userdata/secrets", ".t3/userdata/providers"],
-        files: [".t3/userdata/settings.json"],
-        history: forkHistory,
+        name: "only an official V1 home",
+        files: [[".t3/userdata/state.sqlite", 1]],
         expected: ".t3",
       },
       {
-        name: "markerless dev fork home",
-        dirs: [".t3/dev"],
-        files: [".t3/dev/settings.json"],
-        history: forkHistory,
-        historyPath: ".t3/dev/statev2.sqlite",
+        name: "C3 adopted ~/.t3 and left an empty ~/.c3",
+        files: [
+          [".t3/userdata/statev2.sqlite", 1],
+          [".c3/userdata/desktop-settings.json", 9],
+        ],
         expected: ".t3",
       },
       {
-        name: "fresh empty ~/.c3 next to a fork home",
-        dirs: [".c3/userdata/logs", ".t3/userdata"],
-        files: [".c3/userdata/desktop-settings.json", ".t3/userdata/settings.json"],
-        history: forkHistory,
-        expected: ".t3",
-      },
-      {
-        name: "stock T3 Code home",
-        dirs: [".t3/userdata/secrets", ".t3/userdata/providers"],
-        files: [".t3/userdata/settings.json"],
-        history: stockHistory,
+        name: "fresh C3 install",
+        files: [[".c3/userdata/statev2.sqlite", 1]],
         expected: ".c3",
       },
       {
-        name: "~/.c3 with state",
-        dirs: [".c3/userdata", ".t3/tots", ".t3/userdata"],
-        files: [".c3/userdata/settings.json"],
-        history: forkHistory,
+        name: "C3 data beside a ~/.t3 without state",
+        files: [
+          [".c3/userdata/settings.json", 1],
+          [".t3/userdata/desktop-settings.json", 9],
+        ],
         expected: ".c3",
       },
-      { name: "T3CODE_HOME", dirs: [".t3/tots"], raw: "explicit", expected: "explicit" },
+      {
+        name: "~/.t3 cloned into ~/.c3 and used there",
+        files: [
+          [".t3/userdata/statev2.sqlite", 1],
+          [".c3/userdata/statev2.sqlite", 2],
+        ],
+        expected: ".c3",
+      },
+      {
+        name: "~/.t3 used since C3",
+        files: [
+          [".c3/userdata/statev2.sqlite", 1],
+          [".t3/userdata/statev2.sqlite", 2],
+        ],
+        expected: ".t3",
+      },
+      {
+        name: "recent C3 writes still in the write-ahead log",
+        files: [
+          [".c3/userdata/statev2.sqlite", 1],
+          [".c3/userdata/statev2.sqlite-wal", 3],
+          [".t3/userdata/statev2.sqlite", 2],
+        ],
+        expected: ".c3",
+      },
+      {
+        name: "a database outranks newer settings in ~/.t3",
+        files: [
+          [".c3/userdata/statev2.sqlite", 1],
+          [".t3/userdata/settings.json", 9],
+        ],
+        expected: ".c3",
+      },
+      {
+        name: "a database outranks newer settings in ~/.c3",
+        files: [
+          [".t3/userdata/statev2.sqlite", 1],
+          [".c3/userdata/settings.json", 9],
+        ],
+        expected: ".t3",
+      },
+      {
+        name: "equally recent",
+        files: [
+          [".c3/userdata/statev2.sqlite", 1],
+          [".t3/userdata/statev2.sqlite", 1],
+        ],
+        expected: ".t3",
+      },
+      {
+        name: "T3CODE_HOME",
+        files: [[".c3/userdata/statev2.sqlite", 1]],
+        raw: "explicit",
+        expected: "explicit",
+      },
     ];
 
     for (const testCase of cases) {
       const home = yield* fileSystem.makeTempDirectoryScoped();
-      for (const dir of testCase.dirs) {
-        yield* fileSystem.makeDirectory(`${home}/${dir}`, { recursive: true });
-      }
-      for (const file of testCase.files ?? []) {
-        yield* fileSystem.writeFileString(`${home}/${file}`, "{}");
-      }
-      if (testCase.history !== undefined) {
-        writeMigrationHistory(
-          `${home}/${testCase.historyPath ?? ".t3/userdata/statev2.sqlite"}`,
-          testCase.history,
-        );
+      for (const [file, day] of testCase.files) {
+        const path = `${home}/${file}`;
+        yield* fileSystem.makeDirectory(path.slice(0, path.lastIndexOf("/")), { recursive: true });
+        yield* fileSystem.writeFileString(path, "");
+        yield* fileSystem.utimes(path, day * 86_400, day * 86_400);
       }
       const baseDir = yield* resolveBaseDir(
         testCase.raw === undefined ? undefined : `${home}/${testCase.raw}`,
