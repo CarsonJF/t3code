@@ -338,6 +338,9 @@ function UserVideoAttachment({
 export function UserMessageRow({ row }: { row: Extract<TimelineRow, { kind: "message" }> }) {
   const ctx = use(TimelineRowCtx);
   const roomSpeaker = useRoomSpeaker(ctx.threadRef, row.message);
+  const item = row.projectedItem?.item;
+  const modelSwitch = item?.type === "user_message" ? item.modelSwitch : undefined;
+  const note = useModelSwitchNote(ctx.activeThreadEnvironmentId, modelSwitch);
   if (roomSpeaker?.kind === "notice") {
     return (
       <div className="px-1 py-1 text-center text-muted-foreground text-xs">{row.message.text}</div>
@@ -362,9 +365,6 @@ export function UserMessageRow({ row }: { row: Extract<TimelineRow, { kind: "mes
       </div>
     );
   }
-  const item = row.projectedItem?.item;
-  const modelSwitch = item?.type === "user_message" ? item.modelSwitch : undefined;
-  const note = useModelSwitchNote(ctx.activeThreadEnvironmentId, modelSwitch);
   const watchReport = watchReportLines(row.message.text);
   const specialRow =
     watchReport !== null ? (
