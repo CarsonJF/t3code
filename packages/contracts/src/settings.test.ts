@@ -9,7 +9,6 @@ import {
   ProviderInstanceId,
 } from "./providerInstance.ts";
 import {
-  ClientSettingsPatch,
   ClientSettingsSchema,
   ClaudeSettings,
   DEFAULT_SERVER_SETTINGS,
@@ -24,7 +23,6 @@ import {
 } from "./settings.ts";
 
 const decodeClientSettings = Schema.decodeUnknownSync(ClientSettingsSchema);
-const decodeClientSettingsPatch = Schema.decodeUnknownSync(ClientSettingsPatch);
 const encodeClientSettings = Schema.encodeSync(ClientSettingsSchema);
 const decodeServerSettings = Schema.decodeUnknownSync(ServerSettings);
 const encodeProviderInstanceEnvironment = Schema.encodeSync(ProviderInstanceEnvironment);
@@ -375,14 +373,14 @@ describe("server model preferences", () => {
   it("gives existing settings the lower default volume and the classic sound", () => {
     expect(decodeClientSettings({}).notificationVolume).toBe(40);
     expect(decodeClientSettings({}).notificationSound).toBe("classic");
-    expect(decodeClientSettingsPatch({})).not.toHaveProperty("notificationVolume");
+    expect(decodeClientSettings({ notificationSound: "classic" }).notificationVolume).toBe(40);
   });
 
   it("rejects out-of-range volumes and unknown sounds", () => {
-    expect(() => decodeClientSettingsPatch({ notificationVolume: 101 })).toThrow();
-    expect(() => decodeClientSettingsPatch({ notificationVolume: -1 })).toThrow();
-    expect(() => decodeClientSettingsPatch({ notificationSound: "airhorn" })).toThrow();
-    expect(decodeClientSettingsPatch({ notificationVolume: 0 }).notificationVolume).toBe(0);
+    expect(() => decodeClientSettings({ notificationVolume: 101 })).toThrow();
+    expect(() => decodeClientSettings({ notificationVolume: -1 })).toThrow();
+    expect(() => decodeClientSettings({ notificationSound: "airhorn" })).toThrow();
+    expect(decodeClientSettings({ notificationVolume: 0 }).notificationVolume).toBe(0);
   });
 });
 
