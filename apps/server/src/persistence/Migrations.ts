@@ -338,7 +338,7 @@ const reorderedMigrationNames = new Set<string>(
 );
 
 /** The history with its reordered rows dropped when startup will replay them, else unchanged. */
-export function withoutReorderedMigrations<Row extends MigrationRow>(
+function withoutReorderedMigrations<Row extends MigrationRow>(
   recorded: ReadonlyArray<Row>,
 ): ReadonlyArray<Row> {
   const reordered = recorded.filter((row) => row.id >= FIRST_REORDERED_MIGRATION_ID);
