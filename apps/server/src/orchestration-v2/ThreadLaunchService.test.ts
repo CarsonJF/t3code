@@ -194,6 +194,9 @@ const makeLaunchFixture = (options: LaunchFixtureOptions) => {
       generateThreadTitle: () => Effect.succeed({ title: "Generated title" }),
       generateBranchName:
         options.generateBranchName ?? (() => Effect.succeed({ branch: "generated-branch" })),
+      generateReplySuggestions: () => Effect.die("unused"),
+      generateAvatarFigure: () => Effect.die("unused"),
+      generateMemoryTidy: () => Effect.die("unused"),
     }),
     options.taskFolders ??
       layerTaskFoldersWithGit({
@@ -209,6 +212,8 @@ const makeLaunchFixture = (options: LaunchFixtureOptions) => {
       folderForThread: () => Effect.succeedNone,
       namedProjectsRoot: "/projects",
       createNamedProject: () => Effect.die("unused"),
+      ensureTotProject: () => Effect.die("unused"),
+      ensureRoomProject: () => Effect.die("unused"),
     }),
   );
   const layerLaunch = ThreadLaunch.layer.pipe(
@@ -883,4 +888,3 @@ it.live("keeps a Tot thread's name when the user first writes to it", () =>
     }),
   ),
 );
-
