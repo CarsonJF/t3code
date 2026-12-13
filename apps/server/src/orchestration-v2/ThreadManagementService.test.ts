@@ -521,7 +521,13 @@ it.effect("waitForThread until attention returns when the run stops for an appro
     const run = (yield* orchestrator.getThreadProjection(threadId)).runs[0]!;
 
     const attentive = yield* threads
-      .waitForThread({ projectId, threadId, runId: run.id, timeoutMs: 60_000, untilAttention: true })
+      .waitForThread({
+        projectId,
+        threadId,
+        runId: run.id,
+        timeoutMs: 60_000,
+        untilAttention: true,
+      })
       .pipe(Effect.forkChild);
     const plain = yield* threads
       .waitForThread({ projectId, threadId, runId: run.id, timeoutMs: 60_000 })
@@ -623,7 +629,13 @@ it.effect("waitForThread until attention wakes for an approval a running run ope
     });
 
     const attentive = yield* threads
-      .waitForThread({ projectId, threadId, runId: run.id, timeoutMs: 60_000, untilAttention: true })
+      .waitForThread({
+        projectId,
+        threadId,
+        runId: run.id,
+        timeoutMs: 60_000,
+        untilAttention: true,
+      })
       .pipe(Effect.forkChild);
     yield* TestClock.adjust("50 millis");
     expect(attentive.pollUnsafe()).toBeUndefined();
