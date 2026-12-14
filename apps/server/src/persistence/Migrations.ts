@@ -162,6 +162,11 @@ import Migration0141 from "./Migrations/141_DropUnusedNodeAndTurnItemIndexes.ts"
 import Migration0142 from "./Migrations/142_EffectClaimIndex.ts";
 import Migration0143 from "./Migrations/143_ActiveShellIndexDelegatedFrom.ts";
 import Migration0144 from "./Migrations/144_TurnItemFoldPlanningIndexes.ts";
+import Migration0145 from "./Migrations/145_LimitRecoveryWakeIndex.ts";
+import Migration0146 from "./Migrations/146_PendingHandoffIndex.ts";
+import Migration0147 from "./Migrations/147_ThreadWorktreeLookupIndex.ts";
+import Migration0148 from "./Migrations/148_IssueThreadIndex.ts";
+import Migration0149 from "./Migrations/149_ScheduledTaskSendMode.ts";
 
 const migrationEntries = [
   [1, "OrchestrationEvents", Migration0001],
@@ -311,6 +316,11 @@ const migrationEntries = [
   [142, "EffectClaimIndex", Migration0142],
   [143, "ActiveShellIndexDelegatedFrom", Migration0143],
   [144, "TurnItemFoldPlanningIndexes", Migration0144],
+  [145, "LimitRecoveryWakeIndex", Migration0145],
+  [146, "PendingHandoffIndex", Migration0146],
+  [147, "ThreadWorktreeLookupIndex", Migration0147],
+  [148, "IssueThreadIndex", Migration0148],
+  [149, "ScheduledTaskSendMode", Migration0149],
 ] as const;
 
 export const migrationManifest = migrationEntries.map(([id, name]) => [id, name] as const);
