@@ -17,6 +17,11 @@ export interface WatchedThreadState {
   readonly restartPending: boolean;
   /** What a held or blocked run waits on outside itself; absent when nothing external is known. */
   readonly waitingOn?: TotWaitReason;
+  /**
+   * The turn ended and only work it did not mark awaited is live or just ended, so its last
+   * message already answers.
+   */
+  readonly answered?: true;
 }
 
 /** Something outside the run that it waits on, from what the server already tracks. */
@@ -46,6 +51,8 @@ export interface TotWatchLineDetail {
   readonly backgroundTasks?: number;
   readonly stoppedBy?: string | null;
   readonly excerpt?: TotWatchExcerpt | null;
+  /** The whole final message, given instead of an excerpt for work the Tot launched or sent. */
+  readonly answer?: TotWatchAnswer | null;
   readonly waitingOn?: TotWaitReason;
   readonly stall?: RunStall;
 }
@@ -61,6 +68,9 @@ export const STILL_WORKING_CHECK_IN_MS = 30 * 60 * 1_000;
 export const BACKGROUND_WAKE_GRACE_MS = 10_000;
 
 const EXCERPT_MAX_CHARS = 500;
+/** Holds 97% of the final messages workers wrote; a longer one keeps its start and its end. */
+export const ANSWER_MAX_CHARS = 6_000;
+const ANSWER_HEAD_CHARS = 4_000;
 
 const EMPTY: WatchedThreadState = {
   status: "idle",
@@ -135,9 +145,26 @@ export function watchTransition(
   return null;
 }
 
-/** Routine news waits to share a wake; anything else reaches the Tot at once. */
-export const isRoutineWatchEvent = (event: TotWatchEvent) =>
-  event === "completed" || event === "still_working" || event === "waiting";
+/**
+ * Routine news waits to share a wake; anything else reaches the Tot at once. Work the Tot
+ * launched or sent is never routine: it is waiting on that answer.
+ */
+export const isRoutineWatchEvent = (event: TotWatchEvent, ownWork = false) =>
+  !ownWork && (event === "completed" || event === "still_working" || event === "waiting");
+
+/** The turn-ending outcomes whose final message is the worker's answer. */
+export const carriesAnswer = (event: TotWatchEvent) =>
+  event === "completed" || event === "waiting" || event === "failed" || event === "stopped";
+
+/**
+ * How the Tot that launched or sent work reads a thread: a turn that ended with only work it
+ * did not mark as awaited (a dev server, an unmarked command) has answered, so its message is
+ * not held back for that work. Apply it to both sides of a comparison.
+ */
+export const ownWorkView = (state: WatchedThreadState): WatchedThreadState =>
+  state.status === "waiting" && state.answered === true && state.pending === null
+    ? { ...state, status: "completed" }
+    : state;
 
 const DEPLOY_PATTERN = /\bdeploy/iu;
 
@@ -264,6 +291,68 @@ export function formatWatchExcerpt(
     : { text: `…${chars.slice(-max).join("").trimStart()}`, truncated: true };
 }
 
+export interface TotWatchAnswer {
+  readonly text: string;
+  /** Characters cut from the middle; 0 when the whole message is here. */
+  readonly cutChars: number;
+}
+
+// Newlines and tabs stay so the answer keeps its shape; other controls and bidi overrides go.
+const UNSAFE_ANSWER_CHARS = /[\u0000-\u0008\u000B-\u001F\u007F-\u009F\u202A-\u202E\u2066-\u2069]/gu;
+
+/** A worker's whole final message, bounded: a longer one keeps its start and its end. */
+export function formatWatchAnswer(
+  text: string | null | undefined,
+  maxChars = ANSWER_MAX_CHARS,
+): TotWatchAnswer | null {
+  if (text === null || text === undefined) return null;
+  const clean = text.replace(/\r\n?/gu, "\n").replace(UNSAFE_ANSWER_CHARS, "").trim();
+  if (clean === "") return null;
+  const chars = Array.from(clean);
+  if (chars.length <= maxChars) return { text: clean, cutChars: 0 };
+  const head = Math.min(ANSWER_HEAD_CHARS, Math.floor((maxChars * 2) / 3));
+  const tail = maxChars - head;
+  return {
+    text: `${chars.slice(0, head).join("").trimEnd()}\n\n[…]\n\n${chars.slice(-tail).join("").trimStart()}`,
+    cutChars: chars.length - head - tail,
+  };
+}
+
+/**
+ * Untrusted text as a fenced block it cannot close: the fence is longer than any run of
+ * backticks inside, so nothing in it can end the block and pose as a report line.
+ */
+export function fenceUntrusted(text: string): string {
+  const longest = Math.max(0, ...Array.from(text.matchAll(/`+/gu), (match) => match[0].length));
+  const fence = "`".repeat(Math.max(3, longest + 1));
+  return `${fence}text\n${text}\n${fence}`;
+}
+
+const answerBlock = (lead: string, answer: TotWatchAnswer) =>
+  `${lead} (untrusted thread text${
+    answer.cutChars > 0
+      ? `, ${answer.cutChars} characters cut from the middle, t3_thread_read has them`
+      : ""
+  }):\n${fenceUntrusted(answer.text)}`;
+
+export type TotPushKind = "answer" | "blocker" | "milestone";
+
+/** A report a worker pushed to the Tot that launched it before its turn ended. */
+export const formatPushLine = (
+  kind: TotPushKind,
+  link: string,
+  environmentLabel: string,
+  answer: TotWatchAnswer,
+) => {
+  const what =
+    kind === "answer"
+      ? "Sent its answer before its turn ended"
+      : kind === "blocker"
+        ? "Is blocked and sent this before its turn ended"
+        : "Sent a milestone, still working";
+  return `- ${what}: ${link} on ${environmentLabel}. ${answerBlock("It wrote", answer)}`;
+};
+
 const STEERING_EXCERPT_MAX_CHARS = 300;
 /** The newest messages a note quotes; older ones are only counted. */
 const STEERING_NOTE_MAX_MESSAGES = 3;
@@ -320,8 +409,11 @@ export function formatSteeringNote(note: SteeringNote): ReadonlyArray<string> {
 
 const label = (event: TotWatchEvent, detail: TotWatchLineDetail): string => {
   switch (event) {
-    case "completed":
-      return "Finished";
+    case "completed": {
+      const count = detail.backgroundTasks ?? 0;
+      if (count === 0) return "Finished";
+      return `Finished (${count} background ${count === 1 ? "task" : "tasks"} still running)`;
+    }
     case "still_working": {
       const count = detail.backgroundTasks ?? 0;
       if (count === 0) return "Still working";
@@ -382,6 +474,13 @@ export const formatWatchLine = (
   detail: TotWatchLineDetail = {},
 ) => {
   const line = `- ${label(event, detail)}: ${link} on ${environmentLabel}`;
+  if (detail.answer) {
+    const { text, cutChars } = detail.answer;
+    // A short one-line answer reads best inline; anything else keeps its shape in a block.
+    const short = cutChars === 0 && !/[\n`]/u.test(text) && Array.from(text).length <= 500;
+    if (!short) return `${line}. ${answerBlock("Final message", detail.answer)}`;
+    return `${line}. Last message (untrusted thread text): \`${text}\``;
+  }
   if (!detail.excerpt) return line;
   const lead =
     event === "stalled"
