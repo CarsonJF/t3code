@@ -86,7 +86,20 @@ const harness = (output: unknown) =>
                 deletedAt: null,
                 modelSelection: codex,
               } as never),
-            getProjectThreadRecords: () => Effect.map(runs, (all) => ({ runs: all }) as never),
+            getThreadEventSequence: () => Effect.succeed(0),
+            streamStoredEventsFrom: () => Stream.never,
+            getProjectThreadRecords: (_thread, _fields, filter) =>
+              Effect.map(
+                runs,
+                (all) =>
+                  ({
+                    runs: all.filter(
+                      (run) =>
+                        filter?.runIds === undefined || filter.runIds.includes(run.id as never),
+                    ),
+                    messages: all.map((run) => ({ id: run.userMessageId, runId: run.id })),
+                  }) as never,
+              ),
             waitForThread: (wait) =>
               Effect.map(runs, (all) => ({
                 threadId: wait.threadId,
