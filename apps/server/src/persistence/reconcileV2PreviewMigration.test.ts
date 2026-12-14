@@ -121,6 +121,8 @@ describe("V2 preview upgrade", () => {
         [140, "ScheduledTaskGateScript"],
         [141, "DropUnusedNodeAndTurnItemIndexes"],
         [142, "EffectClaimIndex"],
+        [143, "ActiveShellIndexDelegatedFrom"],
+        [144, "TurnItemFoldPlanningIndexes"],
       ]);
       assert.deepStrictEqual(yield* runMigrations(), []);
       assert.deepStrictEqual(yield* sql`SELECT * FROM orchestration_v2_legacy_imports`, imports);
