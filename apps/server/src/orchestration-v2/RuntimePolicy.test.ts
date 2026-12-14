@@ -26,16 +26,12 @@ import * as SqlitePersistence from "../persistence/Sqlite.ts";
 import * as ProviderInstanceRegistry from "../provider/ProviderInstanceRegistry.ts";
 import * as ServerSettings from "../serverSettings.ts";
 import * as GitVcsDriver from "../vcs/GitVcsDriver.ts";
+import * as ClaudeAdapter from "./Adapters/ClaudeAdapter.ts";
 import * as VcsProcess from "../vcs/VcsProcess.ts";
 import * as TaskFolderStore from "../workspace/TaskFolderStore.ts";
 import * as WorkspaceFolders from "../workspace/WorkspaceFolders.ts";
 import * as ProjectStore from "./ProjectStore.ts";
 import * as RuntimePolicy from "./RuntimePolicy.ts";
-import * as GitVcsDriver from "../vcs/GitVcsDriver.ts";
-import * as ClaudeAdapter from "./Adapters/ClaudeAdapter.ts";
-import * as WorkspaceFolders from "../workspace/WorkspaceFolders.ts";
-import * as TaskFolderStore from "../workspace/TaskFolderStore.ts";
-import * as SqlitePersistence from "../persistence/Sqlite.ts";
 
 const projectId = ProjectId.make("project:runtime-policy");
 const providerInstanceId = ProviderInstanceId.make("codex");
