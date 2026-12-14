@@ -8,6 +8,7 @@ import { SidebarProvider } from "../ui/sidebar";
 import { SidebarProgressBoard } from "./SidebarProgressBoard";
 
 const LOCAL = EnvironmentId.make("local");
+const OTHER = EnvironmentId.make("other");
 const board: ProgressBoardSettings = {
   environmentId: LOCAL,
   projectId: ProjectId.make("modpack"),
@@ -38,15 +39,29 @@ vi.mock(import("@tanstack/react-router"), async (original) => ({
   useNavigate: () => navigate,
 }));
 const updateSettings = vi.fn();
+let ownBoard: ProgressBoardSettings | null = board;
+let otherBoard: ProgressBoardSettings | null = null;
 vi.mock(import("../../hooks/useSettings"), async (original) => ({
   ...(await original()),
-  usePrimarySettings: ((select: (settings: { progressBoard: ProgressBoardSettings }) => unknown) =>
-    select({ progressBoard: board })) as never,
+  usePrimarySettings: ((
+    select: (settings: { progressBoard: ProgressBoardSettings | null }) => unknown,
+  ) => select({ progressBoard: ownBoard })) as never,
   useUpdatePrimarySettings: () => updateSettings,
 }));
 vi.mock(import("../../state/environments"), async (original) => ({
   ...(await original()),
-  useConnectedEnvironmentIds: () => [LOCAL],
+  useConnectedEnvironmentIds: () => [LOCAL, OTHER],
+  usePrimaryEnvironmentId: () => LOCAL,
+  useEnvironments: () =>
+    ({
+      environments: [
+        {
+          environmentId: OTHER,
+          label: "Other PC",
+          serverConfig: { settings: { progressBoard: otherBoard } },
+        },
+      ],
+    }) as never,
 }));
 vi.mock(import("../../state/entities"), async (original) => ({
   ...(await original()),
@@ -169,4 +184,31 @@ it("folds with the header, stays folded after a reload, and hides with one click
     expect(updateSettings).toHaveBeenCalledWith({ progressBoard: { ...board, hidden: true } });
   }
   localStorage.removeItem("t3code:sidebar:progress-expanded");
+});
+
+it("shows another machine's board until this one has its own, and hides it only here", async () => {
+  localStorage.removeItem("t3code:sidebar:progress-shared-hidden");
+  updateSettings.mockClear();
+  ownBoard = null;
+  otherBoard = { ...board, environmentId: OTHER, title: "December videos", hidden: true };
+  try {
+    {
+      await using screen = await render(<Harness />);
+      await expect.element(screen.getByText("December videos")).toBeInTheDocument();
+      await userEvent.click(screen.getByRole("button", { name: "Hide board" }));
+      expect(screen.getByTestId("sidebar-progress").query()).toBeNull();
+    }
+    {
+      await using screen = await render(<Harness />);
+      expect(screen.getByTestId("sidebar-progress").query()).toBeNull();
+    }
+    expect(updateSettings).not.toHaveBeenCalled();
+    ownBoard = { ...board, title: "Mine" };
+    await using screen = await render(<Harness />);
+    await expect.element(screen.getByText("Mine")).toBeInTheDocument();
+  } finally {
+    ownBoard = board;
+    otherBoard = null;
+    localStorage.removeItem("t3code:sidebar:progress-shared-hidden");
+  }
 });
