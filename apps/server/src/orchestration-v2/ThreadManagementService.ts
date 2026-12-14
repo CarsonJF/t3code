@@ -225,6 +225,8 @@ export interface ThreadManagementWaitInput {
   readonly untilOutput?: boolean;
   /** Also return when the run stops to wait on a question or an approval. */
   readonly untilAttention?: boolean;
+  /** Return as soon as the run leaves the queue: it started, or Send now moved its message. */
+  readonly untilStarted?: boolean;
 }
 
 export interface ThreadManagementWaitResult {
