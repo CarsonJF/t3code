@@ -24356,5 +24356,6 @@
   "c1e05ad0282c7fe9": "Introduce el archivo del tablero, como progress.json.",
   "8ae33011ed09e84c": "Usa una ruta dentro de la carpeta del proyecto, como progress.json.",
   "d41393c17ac444ad": "Usa un título más corto.",
-  "9b9c80c16424722f": ["Se usa el tablero configurado en ", ["machine"], ": ", ["path"], ". Si guardas otro abajo, lo sustituye solo en este equipo."]
+  "9b9c80c16424722f": ["Se usa el tablero configurado en ", ["machine"], ": ", ["path"], ". Si guardas otro abajo, lo sustituye solo en este equipo."],
+  "a2abf7c762846f68": "Imagen"
 }

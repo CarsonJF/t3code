@@ -26044,5 +26044,6 @@
   "c1e05ad0282c7fe9": "Podaj plik tablicy, na przykład progress.json.",
   "8ae33011ed09e84c": "Użyj ścieżki w folderze projektu, na przykład progress.json.",
   "d41393c17ac444ad": "Użyj krótszego tytułu.",
-  "9b9c80c16424722f": ["Używana jest tablica ustawiona na ", ["machine"], ": ", ["path"], ". Zapisana poniżej zastąpi ją tylko na tym komputerze."]
+  "9b9c80c16424722f": ["Używana jest tablica ustawiona na ", ["machine"], ": ", ["path"], ". Zapisana poniżej zastąpi ją tylko na tym komputerze."],
+  "a2abf7c762846f68": "Obraz"
 }
