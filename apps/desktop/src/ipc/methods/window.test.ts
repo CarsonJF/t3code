@@ -265,6 +265,8 @@ describe("toLocalBackendPath", () => {
 });
 
 describe("installRelayTelemetryEnabled", () => {
+  // This fork leaves telemetry off unless the environment opts in.
+  const optedIn = () => ({ T3CODE_TELEMETRY_ENABLED: "true" });
   // The renderer reads this over sync IPC, so the answer must not wait on the filesystem.
   const relayTelemetryEnabled = (
     env: NodeJS.ProcessEnv,
@@ -312,12 +314,12 @@ describe("installRelayTelemetryEnabled", () => {
         afterDiscovery: false,
       });
       // Undecided until the login shell is read, so the renderer asks again instead of opting out.
-      assert.deepEqual(yield* relayTelemetryEnabled({}), {
+      assert.deepEqual(yield* relayTelemetryEnabled(optedIn()), {
         beforeDiscovery: null,
         afterDiscovery: true,
       });
       assert.deepEqual(
-        yield* relayTelemetryEnabled({}, undefined, { T3CODE_TELEMETRY_ENABLED: "false" }),
+        yield* relayTelemetryEnabled(optedIn(), undefined, { T3CODE_TELEMETRY_ENABLED: "false" }),
         { beforeDiscovery: null, afterDiscovery: false },
       );
     }),
@@ -333,11 +335,11 @@ describe("installRelayTelemetryEnabled", () => {
       const after = function* (...args: Parameters<typeof relayTelemetryEnabled>) {
         return (yield* relayTelemetryEnabled(...args)).afterDiscovery;
       };
-      assert.isFalse(yield* after({}, policy({ telemetry: false })));
-      assert.isTrue(yield* after({}, policy({ webhookTasks: false })));
+      assert.isFalse(yield* after(optedIn(), policy({ telemetry: false })));
+      assert.isTrue(yield* after(optedIn(), policy({ webhookTasks: false })));
       // A policy that cannot be read fails closed.
       assert.isFalse(
-        yield* after({}, new ManagedPolicyFileError({ path: "/test", reason: "bad JSON" })),
+        yield* after(optedIn(), new ManagedPolicyFileError({ path: "/test", reason: "bad JSON" })),
       );
     }),
   );
