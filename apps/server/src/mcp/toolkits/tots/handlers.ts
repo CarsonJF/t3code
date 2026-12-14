@@ -90,6 +90,26 @@ const runStartedByPerson = Effect.fn("mcp.runStartedByPerson")(function* () {
 });
 
 export const layer = McpToolAccess.toLayer(TotToolkit, {
+  // A read-only worker may still hand back its answer.
+  t3_tot_report: McpToolAccess.actsAsCaller(
+    (input) =>
+      Effect.gen(function* () {
+        const scope = yield* McpInvocationContext.requireThreadScope(
+          yield* McpInvocationContext.McpInvocationContext,
+          "t3_tot_report",
+        );
+        const tot = yield* (yield* TotService.TotService)
+          .pushFromWorker(scope.thread.threadId, input.kind, input.text)
+          .pipe(
+            Effect.mapError(
+              (error) =>
+                new OrchestratorMcpFailure({ code: "capability_denied", message: error.message }),
+            ),
+          );
+        return { ok: true as const, tot };
+      }),
+    { restrictedRuns: "allowed" },
+  ),
   t3_tot_work: McpToolAccess.reads((input) =>
     Effect.gen(function* () {
       const action = input.action ?? "list";
