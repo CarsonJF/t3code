@@ -23940,14 +23940,6 @@
   "c38ec1ad5100c82e": "Manual update required",
   "bfd4ecb7c3b3287e": "Open downloads",
   "f463760dbdf1e4fa": ["Update T3 Code to ", ["version"], " manually on this machine."],
-  "280f5129804c69ed": [["label"], " (optional)"],
-  "025dcc42eb22e58a": "Open threads at your last message",
-  "3b2d9ef9d4799c03": "Opening threads",
-  "a4b4399b75cd2179": "Show your last message at the top with the reply below it, instead of jumping to the end.",
-  "1b8cfc667adcf52e": "Reset open threads at your last message to default",
-  "e49e4b1059a2797c": "scroll position anchor jump bottom end last message reply start reading",
-  "f2e105ed82b1ed6f": "Loading skipped items…",
-  "6b499328e2821246": "Load skipped items",
   "8e13d7c081a05ceb": "Edit group",
   "4ee6b4e9f9d6e111": "Change the group's name, icon, and color.",
   "6e2bc642c17e5d14": "Remove icon",
@@ -23962,5 +23954,10 @@
   "a20c235845dc6f7e": "Ideas and status",
   "f98a3eced4876b0c": "Fun and life",
   "99787fcc8906b220": "Emoji",
-  "9f218771174cc38d": "Monogram"
+  "9f218771174cc38d": "Monogram",
+  "e6c000033af5bbf0": "Choose a project to show the board.",
+  "c1e05ad0282c7fe9": "Enter the board file, such as progress.json.",
+  "8ae33011ed09e84c": "Use a path inside the project's folder, such as progress.json.",
+  "d41393c17ac444ad": "Use a shorter title.",
+  "9b9c80c16424722f": ["Using the board set on ", ["machine"], ": ", ["path"], ". Saving one below replaces it on this machine only."]
 }

@@ -24319,14 +24319,6 @@
   "c38ec1ad5100c82e": "Manuelles Update erforderlich",
   "bfd4ecb7c3b3287e": "Downloads öffnen",
   "f463760dbdf1e4fa": ["Aktualisiere T3 Code auf diesem Computer manuell auf ", ["version"], "."],
-  "280f5129804c69ed": [["label"], " (optional)"],
-  "025dcc42eb22e58a": "Threads bei deiner letzten Nachricht öffnen",
-  "3b2d9ef9d4799c03": "Threads öffnen",
-  "a4b4399b75cd2179": "Zeigt deine letzte Nachricht oben und die Antwort darunter, statt ans Ende zu springen.",
-  "1b8cfc667adcf52e": "Threads bei deiner letzten Nachricht öffnen auf Standard zurücksetzen",
-  "e49e4b1059a2797c": "scrollen position anker springen unten ende letzte nachricht antwort anfang lesen",
-  "f2e105ed82b1ed6f": "Übersprungene Einträge werden geladen…",
-  "6b499328e2821246": "Übersprungene Einträge laden",
   "8e13d7c081a05ceb": "Gruppe bearbeiten",
   "4ee6b4e9f9d6e111": "Ändere Name, Symbol und Farbe der Gruppe.",
   "6e2bc642c17e5d14": "Symbol entfernen",
@@ -24341,5 +24333,10 @@
   "a20c235845dc6f7e": "Ideen und Status",
   "f98a3eced4876b0c": "Freizeit und Leben",
   "99787fcc8906b220": "Emoji",
-  "9f218771174cc38d": "Monogramm"
+  "9f218771174cc38d": "Monogramm",
+  "e6c000033af5bbf0": "Wähle ein Projekt, um das Board anzuzeigen.",
+  "c1e05ad0282c7fe9": "Gib die Board-Datei ein, zum Beispiel progress.json.",
+  "8ae33011ed09e84c": "Verwende einen Pfad innerhalb des Projektordners, zum Beispiel progress.json.",
+  "d41393c17ac444ad": "Verwende einen kürzeren Titel.",
+  "9b9c80c16424722f": ["Das auf ", ["machine"], " festgelegte Board wird verwendet: ", ["path"], ". Ein unten gespeichertes ersetzt es nur auf diesem Rechner."]
 }

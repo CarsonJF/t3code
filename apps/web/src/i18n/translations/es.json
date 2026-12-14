@@ -24255,14 +24255,6 @@
     ["version"],
     " manualmente en este equipo."
   ],
-  "280f5129804c69ed": [["label"], " (opcional)"],
-  "025dcc42eb22e58a": "Abrir los hilos en tu último mensaje",
-  "3b2d9ef9d4799c03": "Abrir hilos",
-  "a4b4399b75cd2179": "Muestra tu último mensaje arriba con la respuesta debajo, en lugar de saltar al final.",
-  "1b8cfc667adcf52e": "Restablecer abrir los hilos en tu último mensaje",
-  "e49e4b1059a2797c": "desplazamiento posición anclar saltar abajo final último mensaje respuesta inicio leer",
-  "f2e105ed82b1ed6f": "Cargando elementos omitidos…",
-  "6b499328e2821246": "Cargar elementos omitidos",
   "8e13d7c081a05ceb": "Editar grupo",
   "4ee6b4e9f9d6e111": "Cambia el nombre, el icono y el color del grupo.",
   "6e2bc642c17e5d14": "Quitar icono",
@@ -24277,5 +24269,10 @@
   "a20c235845dc6f7e": "Ideas y estado",
   "f98a3eced4876b0c": "Ocio y vida",
   "99787fcc8906b220": "Emoji",
-  "9f218771174cc38d": "Monograma"
+  "9f218771174cc38d": "Monograma",
+  "e6c000033af5bbf0": "Elige un proyecto para mostrar el tablero.",
+  "c1e05ad0282c7fe9": "Introduce el archivo del tablero, como progress.json.",
+  "8ae33011ed09e84c": "Usa una ruta dentro de la carpeta del proyecto, como progress.json.",
+  "d41393c17ac444ad": "Usa un título más corto.",
+  "9b9c80c16424722f": ["Se usa el tablero configurado en ", ["machine"], ": ", ["path"], ". Si guardas otro abajo, lo sustituye solo en este equipo."]
 }
