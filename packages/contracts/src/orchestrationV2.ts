@@ -588,7 +588,9 @@ const iconKey = (icon: ProjectIconOverride | undefined) =>
     ? ""
     : icon.kind === "emoji"
       ? `emoji:${icon.emoji}`
-      : `${icon.kind}:${icon.kind === "lucide" ? icon.name : icon.text}:${icon.color}`;
+      : icon.kind === "image"
+        ? `image:${icon.dataUrl}`
+        : `${icon.kind}:${icon.kind === "lucide" ? icon.name : icon.text}:${icon.color}`;
 
 export const sameThreadGroup = (
   a: ThreadGroup | null | undefined,
