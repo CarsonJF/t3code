@@ -10,6 +10,7 @@ import {
 } from "../../hooks/useSettings";
 import { useProjects } from "../../state/entities";
 import { useEnvironmentIdentities } from "../../state/environments";
+import { useProgressBoard } from "../sidebar/useProgressBoard";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../ui/select";
@@ -27,6 +28,7 @@ export function ProgressBoardSettingsRow() {
   const board = usePrimarySettings((settings) => settings.progressBoard);
   const updateSettings = useUpdatePrimarySettings();
   const available = usePrimarySettingsAvailable();
+  const shown = useProgressBoard();
   const projects = useProjects().filter((project) => project.isScratch !== true);
   const identities = useEnvironmentIdentities();
   const savedKey = board ? projectKey(board.environmentId, board.projectId) : null;
@@ -54,6 +56,19 @@ export function ProgressBoardSettingsRow() {
   const changed =
     draft.key !== savedKey || path !== (board?.path ?? "") || title !== (board?.title ?? "");
   const hidden = board?.hidden === true;
+  // A greyed-out button alone reads as the board being refused, so say what is missing.
+  const started = draft.key !== null || path !== "" || title !== "";
+  const problem = !started
+    ? null
+    : !selected
+      ? gt`Choose a project to show the board.`
+      : path === ""
+        ? gt`Enter the board file, such as progress.json.`
+        : !isPath(path)
+          ? gt`Use a path inside the project's folder, such as progress.json.`
+          : title !== "" && !isTitle(title)
+            ? gt`Use a shorter title.`
+            : null;
   const save = () => {
     if (!selected || !valid) return;
     updateSettings({
@@ -74,6 +89,16 @@ export function ProgressBoardSettingsRow() {
       {...searchableSetting("progress-board")}
       description={gt`Pin a project's progress file to the top of the sidebar, so every video's progress shows in every thread. The file is a JSON list of {id, title, percent, stage, threadId}.`}
     >
+      {shown.board && shown.sharedFrom !== null ? (
+        <div className="mt-3 flex items-center justify-between gap-2" data-testid="progress-shared">
+          <p className="min-w-0 text-muted-foreground text-xs">
+            {gt`Using the board set on ${{ machine: shown.sharedFrom }}: ${{ path: shown.board.path }}. Saving one below replaces it on this machine only.`}
+          </p>
+          <Button size="sm" variant="outline" onClick={() => shown.setHidden(!shown.hidden)}>
+            {shown.hidden ? <T>Show board</T> : <T>Hide board</T>}
+          </Button>
+        </div>
+      ) : null}
       <div className="mt-3 grid gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <Select
           value={draft.key ?? ""}
@@ -123,6 +148,11 @@ export function ProgressBoardSettingsRow() {
           }}
         />
         <div className="flex items-center justify-end gap-2">
+          {problem ? (
+            <p role="status" className="mr-auto min-w-0 text-warning text-xs">
+              {problem}
+            </p>
+          ) : null}
           {board ? (
             <Button size="sm" variant="ghost-muted" disabled={!available} onClick={remove}>
               <T>Remove board</T>

@@ -1,3 +1,5 @@
+import type { EnvironmentId, ProgressBoardSettings } from "@t3tools/contracts";
+
 export interface ProgressBoardRow {
   readonly id: string;
   readonly title: string;
@@ -56,4 +58,28 @@ export function parseProgressBoard(contents: string): ReadonlyArray<ProgressBoar
     });
   }
   return rows;
+}
+
+/**
+ * The board a machine with none of its own borrows. One whose project's machine is connected comes
+ * first, then one its own machine shows; ties break by id so every render picks the same one.
+ */
+export function pickSharedProgressBoard(
+  machines: ReadonlyArray<{
+    readonly environmentId: EnvironmentId;
+    readonly board: ProgressBoardSettings | null;
+  }>,
+  connectedIds: ReadonlyArray<EnvironmentId>,
+): { readonly from: EnvironmentId; readonly board: ProgressBoardSettings } | null {
+  const rank = (board: ProgressBoardSettings) =>
+    (connectedIds.includes(board.environmentId) ? 0 : 2) + (board.hidden === true ? 1 : 0);
+  const [first] = machines
+    .flatMap((machine) =>
+      machine.board ? [{ from: machine.environmentId, board: machine.board }] : [],
+    )
+    .sort((a, b) => rank(a.board) - rank(b.board) || a.from.localeCompare(b.from));
+  if (!first) return null;
+  // Hiding is per machine, so the source's own choice does not carry over.
+  const { hidden: _hidden, ...board } = first.board;
+  return { from: first.from, board };
 }
