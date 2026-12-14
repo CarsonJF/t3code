@@ -13,7 +13,24 @@ servers to the custom release too.
 - `main`: pure mirror of `pingdotgg/t3code` main. Never commit to it; the pipeline force-updates it.
 - `custom` (default branch): the upstream nightly tag plus our commits. Our commits are
   everything on `custom` that is not on upstream main. CI files live only in new files
-  (`.github/workflows/custom-nightly.yml`, this file), so rebases never conflict on them.
+  (`.github/workflows/custom-nightly.yml`, `custom-pr-checks.yml`, this file), so rebases
+  never conflict on them.
+
+## Pull request checks
+
+`.github/workflows/custom-pr-checks.yml` runs on every pull request to `custom`, on
+GitHub-hosted `ubuntu-24.04` runners (free for this public repository, no secrets). It runs
+format, lint, types, knip, the generated GraphQL and i18n checks, and the full test suites of
+the packages the change affects (`.github/scripts/ci-changes.cjs`, the mapping
+`check:changed` uses), split into parallel jobs. `Check` is the one status to read. It does
+not build the apps or run the Rust or mobile native checks; the nightly builds the apps.
+It has no push trigger, so the nightly's pushes to `custom` do not start it.
+
+Let these runners do the full run. On a shared or small machine, run only quick local checks
+before pushing: the test files you touched (`vp test run <files>`) and
+`vp run check <paths of the touched packages>`. If you do run `check:changed`, always pass
+the base, `vp run check:changed origin/custom`: without one it compares against upstream and
+runs hundreds of test files.
 
 ## How the pipeline works
 
@@ -78,8 +95,8 @@ with no failed build closes it. A conflicted rebase is aborted, so `custom` is n
 half-rebased. Pushes use the `CUSTOM_NIGHTLY_DEPLOY_KEY` secret (a write deploy key), because
 `GITHUB_TOKEN` cannot push commits that touch workflow files.
 
-The job also re-disables every other workflow on the fork, so inherited upstream
-workflows never run here.
+The job also re-disables every workflow on the fork except these two custom ones, so
+inherited upstream workflows never run here.
 
 ## Pause / resume
 

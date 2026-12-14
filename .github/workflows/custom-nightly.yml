@@ -1,8 +1,8 @@
 # Fork-only pipeline: rebase `custom` onto the newest upstream nightly and ship
 # Windows x64, macOS (arm64 + x64) and Android builds of it, and ship again on
 # every merge to `custom` as <upstream version>.<N>. See CUSTOM.md.
-# Upstream's release workflows are disabled on this fork; this file must stay
-# the only active workflow.
+# Upstream's release workflows are disabled on this fork; this file and
+# custom-pr-checks.yml must stay the only active workflows.
 name: Custom nightly
 
 on:
@@ -164,17 +164,19 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       # Inherited upstream workflows would run (or queue forever on upstream's
-      # runners) when this job pushes. Re-disable any that upstream adds.
+      # runners) when this job pushes. Re-disable any that upstream adds, and keep
+      # the fork's own PR checks enabled.
       - name: Keep inherited workflows disabled
         if: steps.resolve.outputs.mode == 'full'
         run: |
           set -euo pipefail
           gh workflow list -R "$GITHUB_REPOSITORY" --all --json path,state \
-            -q '.[] | select(.state == "active" and .path != ".github/workflows/custom-nightly.yml") | .path' \
+            -q '.[] | select(.state == "active" and (.path | IN(".github/workflows/custom-nightly.yml", ".github/workflows/custom-pr-checks.yml") | not)) | .path' \
             | while read -r path; do
                 echo "Disabling $path"
                 gh workflow disable "$(basename "$path")" -R "$GITHUB_REPOSITORY"
               done
+          gh workflow enable custom-pr-checks.yml -R "$GITHUB_REPOSITORY" || echo "::warning::PR checks not enabled"
 
       - name: Checkout
         if: steps.resolve.outputs.mode == 'full'
