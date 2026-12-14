@@ -30,7 +30,7 @@ const ScheduledTaskIntervalMs = Schema.Int.check(Schema.isGreaterThan(0));
 
 const ScheduleWeekdays = Schema.Array(
   Schema.Int.check(Schema.isBetween({ minimum: 0, maximum: 6 })).annotate({
-    description: "Weekday. 0 is Sunday, 6 is Saturday.",
+    description: "0 is Sunday.",
   }),
 ).annotate({
   description: "Default: every day.",
