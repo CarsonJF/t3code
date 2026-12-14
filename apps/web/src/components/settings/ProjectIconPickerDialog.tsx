@@ -435,7 +435,10 @@ function ImagePane({
   };
   return (
     <div className="space-y-1.5">
-      <label htmlFor="project-icon-image" className="block text-xs font-medium text-muted-foreground">
+      <label
+        htmlFor="project-icon-image"
+        className="block text-xs font-medium text-muted-foreground"
+      >
         Image file
       </label>
       <Input
