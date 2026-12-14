@@ -95,10 +95,17 @@ const harness = (input: {
                 deletedAt: null,
                 modelSelection: input.threadModel ?? glm,
               } as never),
-            getProjectThreadRecords: (_thread, fields) =>
+            getThreadEventSequence: () => Effect.succeed(0),
+            streamStoredEventsFrom: () => Stream.never,
+            getProjectThreadRecords: (_thread, fields, filter) =>
               Effect.map(Ref.get(sent), (userMessageId) =>
                 (fields as ReadonlyArray<string>).includes("runs")
-                  ? ({ runs: runs(userMessageId) } as never)
+                  ? ({
+                      runs: runs(userMessageId).filter(
+                        (run) =>
+                          filter?.runIds === undefined || filter.runIds.includes(run.id as never),
+                      ),
+                    } as never)
                   : ({
                       turnItems: [limitError("run:1", "node:1"), limitError("run:2", "node:2")],
                       messages: [

@@ -1255,15 +1255,18 @@ export function resolveCollapsedGroupStatuses(
         ? null
         : raw === "limited"
           ? "failed"
-          : raw === "ready"
-            ? hasUnseenCompletion(thread)
-              ? "done"
-              : null
-            : raw === "waiting"
-              ? "waiting"
-              : raw === "preparing"
-                ? "working"
-                : raw;
+          : // Waiting on the user outside the thread still needs them, like a question.
+            raw === "action"
+            ? "input"
+            : raw === "ready"
+              ? hasUnseenCompletion(thread)
+                ? "done"
+                : null
+              : raw === "waiting"
+                ? "waiting"
+                : raw === "preparing"
+                  ? "working"
+                  : raw;
     if (status !== null) counts.set(status, (counts.get(status) ?? 0) + 1);
   }
   return COLLAPSED_GROUP_STATUS_ORDER.flatMap((status) => {
