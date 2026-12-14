@@ -44,7 +44,7 @@ import {
 import { showThreadUndoNotice } from "../home/thread-undo-notice";
 import { threadGroupDeletePrompt } from "./thread-group-delete";
 import type {
-  ThreadListV2ThreadGroupListItem,
+  ThreadListThreadGroupListItem,
   ThreadGroupHeaderStatus,
 } from "./thread-group-header-item";
 import {
@@ -373,7 +373,7 @@ function confirmDeleteThreadGroup(group: SettingsThreadGroup, threadCount: numbe
 }
 
 export const ThreadGroupHeader = memo(function ThreadGroupHeader(props: {
-  readonly item: ThreadListV2ThreadGroupListItem;
+  readonly item: ThreadListThreadGroupListItem;
   readonly pane?: "screen" | "sidebar";
 }) {
   const { group, count, expanded, statuses } = props.item;
