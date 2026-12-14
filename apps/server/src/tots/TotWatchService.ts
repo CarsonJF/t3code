@@ -44,8 +44,10 @@ import * as TotService from "./TotService.ts";
 import * as TotWorkService from "./TotWorkService.ts";
 import {
   BACKGROUND_WAKE_GRACE_MS,
+  carriesAnswer,
   EMPTY_STEERING_NOTE,
   formatSteeringNote,
+  formatWatchAnswer,
   formatWatchExcerpt,
   formatWatchLine,
   isRoutineWatchEvent,
@@ -53,6 +55,7 @@ import {
   noteRunActivity,
   noteSteeringMessage,
   noteSteeringRun,
+  ownWorkView,
   type RunActivity,
   runIsOver,
   type RunStall,
@@ -109,6 +112,8 @@ interface BackgroundHold {
   readonly graceUntil: number | null;
   /** The wait already reported, so the wake runs that keep waiting on it stay quiet. */
   readonly waitReported?: TotWaitReason;
+  /** The held turn's work was not marked awaited, so its message already answered. */
+  readonly answered?: boolean;
 }
 
 export class TotWatchService extends Context.Service<
@@ -211,6 +216,7 @@ const watchedStateFromShell = (shell: OrchestrationV2ThreadShell | null): Watche
     backgroundTasks,
     restartPending: false,
     ...(waitingOn === undefined ? {} : { waitingOn }),
+    ...(backgroundTasks > 0 && waitingOn === undefined ? { answered: true as const } : {}),
   };
 };
 
@@ -224,6 +230,7 @@ const watchedStateFromWait = (
   const holding = status === "completed" && backgroundTasks > 0;
   return {
     ...(holding && waitingOn !== undefined ? { waitingOn } : {}),
+    ...(holding && waitingOn === undefined ? { answered: true as const } : {}),
     status: holding ? "waiting" : status,
     pending: waited.attention ?? null,
     runId: waited.runId,
@@ -370,11 +377,11 @@ const make = Effect.gen(function* () {
 
   const enqueue = Effect.fnUntraced(function* (
     event: TotWatchEvent,
-    item: Omit<Outgoing, "urgent" | "queuedAt">,
+    { ownWork = false, ...item }: Omit<Outgoing, "urgent" | "queuedAt"> & { ownWork?: boolean },
   ) {
     outbox.push({
       ...item,
-      urgent: !isRoutineWatchEvent(event),
+      urgent: !isRoutineWatchEvent(event, ownWork),
       queuedAt: yield* Clock.currentTimeMillis,
     });
   });
@@ -429,7 +436,12 @@ const make = Effect.gen(function* () {
     const chained = hold !== undefined && (hold.runId === next.runId || wokenByWork);
     if (next.status === "waiting" && next.backgroundTasks > 0 && next.runId !== null) {
       if (chained) {
-        holds.set(threadId, { ...hold, runId: next.runId, graceUntil: null });
+        holds.set(threadId, {
+          ...hold,
+          runId: next.runId,
+          graceUntil: null,
+          answered: next.answered === true,
+        });
       } else {
         const endedAt = shell?.latestRunCompletedAt;
         const dueAt =
@@ -440,6 +452,7 @@ const make = Effect.gen(function* () {
           dueAt,
           checkedIn: firstLook && dueAt <= now,
           graceUntil: null,
+          answered: next.answered === true,
         });
       }
       return next;
@@ -448,7 +461,7 @@ const make = Effect.gen(function* () {
       const graceUntil = hold.graceUntil ?? now + BACKGROUND_WAKE_GRACE_MS;
       if (now < graceUntil) {
         holds.set(threadId, { ...hold, graceUntil });
-        return { ...next, status: "waiting" };
+        return { ...next, status: "waiting", ...(hold.answered ? { answered: true } : {}) };
       }
       holds.delete(threadId);
       return next;
@@ -466,6 +479,7 @@ const make = Effect.gen(function* () {
     event: TotWatchEvent,
     next: WatchedThreadState,
     stall: RunStall | null = null,
+    ownWork = false,
   ) {
     if (event === "stalled" && stall !== null) {
       return {
@@ -483,9 +497,10 @@ const make = Effect.gen(function* () {
         messageRunIds: [runId],
       })
       .pipe(Effect.orElseSucceed(() => ({ messages: [] })));
-    const excerpt = formatWatchExcerpt(
-      messages.findLast((message) => message.text.trim() !== "")?.text,
-    );
+    const lastText = messages.findLast((message) => message.text.trim() !== "")?.text;
+    // Work the Tot is waiting on carries its whole answer, so the Tot need not read the thread.
+    const answer = ownWork && carriesAnswer(event) ? formatWatchAnswer(lastText) : null;
+    const excerpt = answer === null ? formatWatchExcerpt(lastText) : null;
     const stoppedBy =
       event === "stopped"
         ? stoppedByFrom(
@@ -501,6 +516,7 @@ const make = Effect.gen(function* () {
         : null;
     return {
       excerpt,
+      answer,
       stoppedBy,
       backgroundTasks: next.backgroundTasks,
       ...(next.waitingOn === undefined ? {} : { waitingOn: next.waitingOn }),
@@ -719,14 +735,19 @@ const make = Effect.gen(function* () {
         sentRunsHere.add(run.id);
         const key = sentKey(tot.id, threadId, run.id);
         const prior = sentSeen.get(key) ?? sentRunBaseline(run.id);
-        const own = run.id === next.runId ? next : yield* passedRunState(threadId, run, next);
+        const own: WatchedThreadState =
+          run.id === next.runId ? next : yield* passedRunState(threadId, run, next);
         // A later run took over from a turn whose background work was still live.
         const overtaken =
           own.status === "completed" && run.id !== next.runId && prior.backgroundTasks > 0;
         const transition: TotWatchEvent | null =
-          overtaken || (isCheckIn && run.id === next.runId)
+          // Its answer already went out, so live work it left running needs no check-in.
+          overtaken || (isCheckIn && run.id === next.runId && own.answered !== true)
             ? "still_working"
-            : watchTransition(prior.runId === run.id ? prior : sentRunBaseline(run.id), own);
+            : watchTransition(
+                ownWorkView(prior.runId === run.id ? prior : sentRunBaseline(run.id)),
+                ownWorkView(own),
+              );
         const found = transition ?? (run.id === next.runId ? stallEvent : null);
         const event = repeatsWait(found, own) ? null : found;
         sentSeen.set(key, own);
@@ -751,10 +772,12 @@ const make = Effect.gen(function* () {
                 event,
                 overtaken ? { ...own, backgroundTasks: prior.backgroundTasks } : own,
                 stall,
+                true,
               ),
             ),
             source,
             ...(event === "stopped" ? { stopped: source } : {}),
+            ownWork: true,
           });
         }
       }
@@ -763,7 +786,13 @@ const make = Effect.gen(function* () {
       if (broad.length === 0 && !viaAll) continue;
       // A first look is only a baseline unless the Tot started this work itself.
       if (previous === undefined && !broad.some((watch) => watch.reason === "launched")) continue;
-      const found = (isCheckIn ? "still_working" : watchTransition(previous, next)) ?? stallEvent;
+      const ownWork = owner === tot.id || broad.some((watch) => watch.reason === "launched");
+      const view = ownWork ? ownWorkView : (state: WatchedThreadState) => state;
+      const found =
+        (isCheckIn && !(ownWork && next.answered === true)
+          ? "still_working"
+          : watchTransition(previous === undefined ? undefined : view(previous), view(next))) ??
+        stallEvent;
       const event = repeatsWait(found, next) ? null : found;
       if (event === null || event === "ended") continue;
       if (next.runId !== null && sentRunsHere.has(next.runId)) continue;
@@ -788,10 +817,11 @@ const make = Effect.gen(function* () {
           event,
           link,
           environmentLabel,
-          yield* localDetail(threadId, event, next, stall),
+          yield* localDetail(threadId, event, next, stall, ownWork),
         ),
         source,
         ...(event === "stopped" ? { stopped: source } : {}),
+        ownWork,
       });
     }
     const hold = holds.get(threadId);
@@ -1072,7 +1102,11 @@ const make = Effect.gen(function* () {
       ) {
         // One more look, in case the ended work is about to wake a new run.
         wakeGraceUsed = true;
-        next = { ...next, status: "waiting" };
+        next = {
+          ...next,
+          status: "waiting",
+          ...(previous.answered === true ? { answered: true } : {}),
+        };
       } else if (next.status !== "running") {
         hold = null;
         waitReported = undefined;
@@ -1122,9 +1156,16 @@ const make = Effect.gen(function* () {
       } else {
         running = null;
       }
+      const ownWork =
+        launchedByThisTot ||
+        target !== undefined ||
+        entries.some((each) => each.reason === "launched");
+      const view = ownWork ? ownWorkView : (state: WatchedThreadState) => state;
       const found: TotWatchEvent | null = baseline
         ? null
-        : ((checkIn ? "still_working" : watchTransition(prior, next)) ??
+        : ((checkIn && !(ownWork && next.answered === true)
+            ? "still_working"
+            : watchTransition(prior === undefined ? undefined : view(prior), view(next))) ??
           (stall === null ? null : next.waitingOn === undefined ? "stalled" : "waiting"));
       const event =
         found === "waiting" && next.status === "waiting" && next.waitingOn === waitReported
@@ -1193,29 +1234,31 @@ const make = Effect.gen(function* () {
           }
         }
         // Only this run's words: a later run may be the newest thing in the thread.
+        const lastText = lastItems?.findLast(
+          (item) =>
+            item.type === "assistant_message" && item.text !== null && item.runId === next.runId,
+        )?.text;
+        const answer = ownWork && carriesAnswer(event) ? formatWatchAnswer(lastText) : null;
         const excerpt =
           event === "stalled"
             ? formatWatchExcerpt(stall?.lastText, { maxChars: STALL_EXCERPT_MAX_CHARS })
-            : formatWatchExcerpt(
-                lastItems?.findLast(
-                  (item) =>
-                    item.type === "assistant_message" &&
-                    item.text !== null &&
-                    item.runId === next.runId,
-                )?.text,
-              );
+            : answer === null
+              ? formatWatchExcerpt(lastText)
+              : null;
         if (!personRun) {
           yield* enqueue(event, {
             totId,
             expectedThreadId: tot.threadId,
             line: formatWatchLine(event, link, label, {
               excerpt,
+              answer,
               backgroundTasks: next.backgroundTasks,
               ...(next.waitingOn === undefined ? {} : { waitingOn: next.waitingOn }),
               ...(stall === null ? {} : { stall: stall.stall }),
             }),
             source,
             ...(event === "stopped" ? { stopped: source } : {}),
+            ownWork,
           });
         }
       }

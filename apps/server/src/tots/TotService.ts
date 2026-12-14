@@ -31,13 +31,16 @@ import {
   TOT_MAX_DESIGNS,
   TOT_REPORT_MESSAGE_ID_PREFIX,
   TotError,
+  parseTotLaunchedThreadId,
   parseTotThreadId,
   LOOK_AROUND_DEFAULT_SCHEDULE,
   LOOK_AROUND_TITLE,
   scheduledTaskThreadMode,
   totSlug,
   totThreadId,
+  totWatchReportsOf,
 } from "@t3tools/contracts";
+import { formatThreadLink } from "@t3tools/shared/threadLinks";
 import { mergeTheme, totThemeProblem } from "@t3tools/shared/totTheme";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -69,6 +72,7 @@ import {
   saveAvatarTheme,
 } from "./avatarLibrary.ts";
 import { readTotMemory, writeTotMemory } from "./totMemory.ts";
+import { formatPushLine, formatWatchAnswer, type TotPushKind } from "./totWatchTransitions.ts";
 import { revertMemoryTidy as revertTidyFiles } from "./totMemoryTidyFiles.ts";
 import { findTotTemplate } from "@t3tools/shared/totTemplates";
 
@@ -80,6 +84,9 @@ export const MAX_UNATTENDED_PEER_REPORTS = 4;
 /** Longer than a typical agent turn, so a live exchange counts and a finished one is forgotten. */
 const PEER_EXCHANGE_QUIET_MS = 15 * 60 * 1_000;
 const MAX_REMEMBERED_REPORTS = 256;
+/** Enough for an answer, a blocker and a few milestones; past that, ending the turn reports. */
+export const MAX_WORKER_PUSHES = 5;
+const WORKER_PUSH_WINDOW_MS = 10 * 60 * 1_000;
 
 export type PeerExchangeStep = "hop" | "reset" | "unrelated";
 
@@ -190,6 +197,16 @@ export class TotService extends Context.Service<
       threadId: ThreadId,
     ) => Effect.Effect<boolean>;
     readonly setWatchAll: (id: TotId, on: boolean) => Effect.Effect<void, TotError>;
+    /**
+     * Wakes the Tot that launched `workerThreadId` here with what that worker sent before its
+     * turn ended, as untrusted text. Only while that Tot still watches it, a few times at most.
+     * Returns the Tot's name.
+     */
+    readonly pushFromWorker: (
+      workerThreadId: ThreadId,
+      kind: TotPushKind,
+      text: string,
+    ) => Effect.Effect<string, TotError>;
     /** Wakes the Tot, but only while `expectedThreadId` is still its current thread. */
     readonly report: (
       id: TotId,
@@ -211,7 +228,8 @@ const make = Effect.gen(function* () {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const config = yield* ServerConfig.ServerConfig;
-  const ownEnvironmentId = yield* (yield* ServerEnvironment.ServerEnvironment).getEnvironmentId;
+  const environment = yield* ServerEnvironment.ServerEnvironment;
+  const ownEnvironmentId = yield* environment.getEnvironmentId;
   const withFiles = <A, E>(
     effect: Effect.Effect<A, E, FileSystem.FileSystem | Path.Path | ServerConfig.ServerConfig>,
   ) =>
@@ -227,6 +245,8 @@ const make = Effect.gen(function* () {
   const ownStops = new Map<string, number>();
   const peerExchanges = new Map<string, { readonly hops: number; readonly lastAt: number }>();
   const reportSources = new Map<string, ReadonlySet<string>>();
+  /** When each worker thread pushed lately, so one worker cannot keep waking its Tot. */
+  const workerPushes = new Map<ThreadId, ReadonlyArray<number>>();
   const newId = random.uuidV4().pipe(Effect.orDie);
 
   const list = settings.getSettings.pipe(
@@ -795,6 +815,58 @@ const make = Effect.gen(function* () {
       .pipe(Effect.mapError(() => fail(`${tot.name} could not be woken.`)));
   }, locked);
 
+  const pushFromWorker = Effect.fn("TotService.pushFromWorker")(function* (
+    workerThreadId: ThreadId,
+    kind: TotPushKind,
+    text: string,
+  ) {
+    const totId = parseTotLaunchedThreadId(workerThreadId);
+    const tot = totId === null ? undefined : (yield* list).find((each) => each.id === totId);
+    // A thread id names its launcher; the watch proves that launcher is this environment's Tot.
+    const watching = tot?.watches.some(
+      (watch) => watch.environmentId === ownEnvironmentId && watch.threadId === workerThreadId,
+    );
+    if (tot === undefined || watching !== true) {
+      return yield* fail(
+        "Only a thread a Tot launched here, while that Tot still watches it, can report to it. End your turn instead: its end is reported.",
+      );
+    }
+    if (tot.threadId === null || totWatchReportsOf(tot) === "off") {
+      return yield* fail(`${tot.name} is off or has watch reports turned off.`);
+    }
+    const answer = formatWatchAnswer(text);
+    if (answer === null) return yield* fail("Write what the Tot needs to know.");
+    const now = yield* Clock.currentTimeMillis;
+    const recent = (workerPushes.get(workerThreadId) ?? []).filter(
+      (at) => now - at < WORKER_PUSH_WINDOW_MS,
+    );
+    if (recent.length >= MAX_WORKER_PUSHES) {
+      const seconds = Math.ceil((recent[0]! + WORKER_PUSH_WINDOW_MS - now) / 1_000);
+      return yield* fail(
+        `This thread already sent ${MAX_WORKER_PUSHES} reports in 10 minutes; the next can go in ${seconds} s. The end of your turn reaches ${tot.name} at once.`,
+      );
+    }
+    if (workerPushes.size >= MAX_REMEMBERED_REPORTS && !workerPushes.has(workerThreadId)) {
+      for (const oldest of workerPushes.keys()) {
+        workerPushes.delete(oldest);
+        break;
+      }
+    }
+    workerPushes.set(workerThreadId, [...recent, now]);
+    const shell = yield* threads
+      .getThreadShell(workerThreadId)
+      .pipe(Effect.orElseSucceed(() => null));
+    const source = { environmentId: ownEnvironmentId, threadId: workerThreadId };
+    const line = formatPushLine(
+      kind,
+      formatThreadLink(source, shell?.title),
+      (yield* environment.getDescriptor).label,
+      answer,
+    );
+    yield* report(tot.id, tot.threadId, [line], [source]);
+    return tot.name;
+  });
+
   // One-time upgrade: a Tot from before Who can ask gets the defaults written down, so the
   // links it already had keep working and a person sees, tightens or removes them.
   yield* seedWhoCanAsk(settings).pipe(
@@ -923,6 +995,7 @@ const make = Effect.gen(function* () {
       return expiresAt !== undefined && expiresAt >= now;
     }),
     setWatchAll,
+    pushFromWorker,
     report,
   });
 });
