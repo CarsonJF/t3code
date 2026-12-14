@@ -1,5 +1,6 @@
 import { assert, it } from "@effect/vitest";
 import type { ManagedPolicyDocument } from "@t3tools/contracts";
+import { TELEMETRY_ON_BY_DEFAULT } from "@t3tools/shared/productIdentity";
 import * as RelayTracing from "@t3tools/shared/relayTracing";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -34,7 +35,7 @@ it.effect("a policy with telemetry off stops relay tracing to T3 Connect", () =>
 );
 
 it("reports the server's relay tracing policy to clients", () => {
-  assert.isTrue(allowedFor({}, undefined));
+  assert.strictEqual(allowedFor({}, undefined), TELEMETRY_ON_BY_DEFAULT);
   assert.isFalse(allowedFor({ T3CODE_TELEMETRY_ENABLED: "false" }, undefined));
   assert.isFalse(allowedFor({ CI: "true" }, undefined));
   assert.isTrue(allowedFor({ CI: "true", T3CODE_TELEMETRY_ENABLED: "true" }, undefined));
