@@ -56,7 +56,11 @@ function renderExplicitProjectIcon(
 ): ReactNode | null {
   if (icon?.kind === "image") {
     return (
-      <img src={icon.dataUrl} alt="" className={cn("size-3.5 shrink-0 object-contain", className)} />
+      <img
+        src={icon.dataUrl}
+        alt=""
+        className={cn("size-3.5 shrink-0 object-contain", className)}
+      />
     );
   }
   if (icon?.kind === "monogram") {
@@ -75,11 +79,7 @@ function renderExplicitProjectIcon(
       className,
     );
     return (
-      <span
-        aria-hidden="true"
-        className={iconClassName}
-        style={projectIconColorStyle(project.projectIcon.color)}
-      >
+      <span aria-hidden="true" className={iconClassName} style={projectIconColorStyle(icon.color)}>
         <Suspense fallback={<DynamicProjectIconFallback />}>
           <LucideProjectIcon name={icon.name} className={cn("size-full", colorClassName)} />
         </Suspense>
