@@ -23926,5 +23926,16 @@
   "50423d47fe8e463f": "This copy can’t install updates. Run the AppImage directly or install the .deb on Ubuntu or Debian.",
   "c38ec1ad5100c82e": "Manual update required",
   "bfd4ecb7c3b3287e": "Open downloads",
-  "f463760dbdf1e4fa": ["Update T3 Code to ", ["version"], " manually on this machine."]
+  "f463760dbdf1e4fa": ["Update T3 Code to ", ["version"], " manually on this machine."],
+  "e6c000033af5bbf0": "Choose a project to show the board.",
+  "c1e05ad0282c7fe9": "Enter the board file, such as progress.json.",
+  "8ae33011ed09e84c": "Use a path inside the project's folder, such as progress.json.",
+  "d41393c17ac444ad": "Use a shorter title.",
+  "9b9c80c16424722f": [
+    "Using the board set on ",
+    ["machine"],
+    ": ",
+    ["path"],
+    ". Saving one below replaces it on this machine only."
+  ]
 }

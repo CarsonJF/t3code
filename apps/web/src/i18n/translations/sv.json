@@ -24068,5 +24068,16 @@
   "50423d47fe8e463f": "Den här kopian kan inte installera uppdateringar. Kör AppImage-filen direkt eller installera .deb-paketet på Ubuntu eller Debian.",
   "c38ec1ad5100c82e": "Manuell uppdatering krävs",
   "bfd4ecb7c3b3287e": "Öppna nedladdningssidan",
-  "f463760dbdf1e4fa": ["Uppdatera T3 Code till ", ["version"], " manuellt på den här datorn."]
+  "f463760dbdf1e4fa": ["Uppdatera T3 Code till ", ["version"], " manuellt på den här datorn."],
+  "e6c000033af5bbf0": "Välj ett projekt för att visa tavlan.",
+  "c1e05ad0282c7fe9": "Ange tavlans fil, till exempel progress.json.",
+  "8ae33011ed09e84c": "Använd en sökväg i projektets mapp, till exempel progress.json.",
+  "d41393c17ac444ad": "Använd en kortare titel.",
+  "9b9c80c16424722f": [
+    "Använder tavlan som är inställd på ",
+    ["machine"],
+    ": ",
+    ["path"],
+    ". En som du sparar nedan ersätter den bara på den här datorn."
+  ]
 }
