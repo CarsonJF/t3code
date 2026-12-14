@@ -21,6 +21,7 @@ import * as Layer from "effect/Layer";
 import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
 import * as ServerSettings from "../serverSettings.ts";
 import * as SqlitePersistence from "../persistence/Sqlite.ts";
+import * as CommandOutputHub from "./CommandOutputHub.ts";
 import * as CommandReceiptStore from "./CommandReceiptStore.ts";
 import * as Orchestrator from "./Orchestrator.ts";
 import * as ProviderSessionManager from "./ProviderSessionManager.ts";
@@ -84,6 +85,9 @@ const layerFor = (tot: Tot, dispatched: Array<Dispatch>, running = false) =>
       }),
     ),
     Layer.provide(Layer.mock(ProviderSessionManager.ProviderSessionManagerV2)({})),
+    Layer.provide(
+      Layer.mock(CommandOutputHub.CommandOutputHub)({ withLiveOutput: Effect.succeed }),
+    ),
     Layer.provide(
       Layer.mock(Orchestrator.OrchestratorV2)({
         getThreadShell: (threadId) =>
