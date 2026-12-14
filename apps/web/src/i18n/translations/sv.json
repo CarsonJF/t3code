@@ -24082,14 +24082,6 @@
   "c38ec1ad5100c82e": "Manuell uppdatering krävs",
   "bfd4ecb7c3b3287e": "Öppna nedladdningssidan",
   "f463760dbdf1e4fa": ["Uppdatera T3 Code till ", ["version"], " manuellt på den här datorn."],
-  "280f5129804c69ed": [["label"], " (valfritt)"],
-  "025dcc42eb22e58a": "Öppna trådar vid ditt senaste meddelande",
-  "3b2d9ef9d4799c03": "Öppna trådar",
-  "a4b4399b75cd2179": "Visar ditt senaste meddelande överst med svaret under, i stället för att hoppa till slutet.",
-  "1b8cfc667adcf52e": "Återställ öppna trådar vid ditt senaste meddelande",
-  "e49e4b1059a2797c": "rulla position ankare hoppa botten slut senaste meddelande svar början läsa",
-  "f2e105ed82b1ed6f": "Läser in överhoppade objekt…",
-  "6b499328e2821246": "Läs in överhoppade objekt",
   "8e13d7c081a05ceb": "Redigera grupp",
   "4ee6b4e9f9d6e111": "Ändra gruppens namn, ikon och färg.",
   "6e2bc642c17e5d14": "Ta bort ikon",
@@ -24104,5 +24096,10 @@
   "a20c235845dc6f7e": "Idéer och status",
   "f98a3eced4876b0c": "Fritid och liv",
   "99787fcc8906b220": "Emoji",
-  "9f218771174cc38d": "Monogram"
+  "9f218771174cc38d": "Monogram",
+  "e6c000033af5bbf0": "Välj ett projekt för att visa tavlan.",
+  "c1e05ad0282c7fe9": "Ange tavlans fil, till exempel progress.json.",
+  "8ae33011ed09e84c": "Använd en sökväg i projektets mapp, till exempel progress.json.",
+  "d41393c17ac444ad": "Använd en kortare titel.",
+  "9b9c80c16424722f": ["Använder tavlan som är inställd på ", ["machine"], ": ", ["path"], ". En som du sparar nedan ersätter den bara på den här datorn."]
 }
