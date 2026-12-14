@@ -131,6 +131,8 @@ Attach a Markdown file such as `BUGS.md` to a thread and work through it in the 
 
 Pin a project's progress file to the top of the sidebar, above **Needs you**, to see every video's progress from any thread. Choose the project and the file in **Settings → Appearance → Progress board**, or ask the agent to set it (it uses the `t3_progress_board_set` tool).
 
+Set the board once: every other machine that has none of its own shows it too, as long as it is connected to the machine the board was set on. A board you set on a machine replaces the shared one there, and hiding a board hides it only on the machine where you hide it.
+
 The file is a JSON list with one entry per video:
 
 ```json
