@@ -76,6 +76,7 @@ function scheduledTask(
     enabled: true,
     projectId: appProjectId,
     threadId: null,
+    sendMode: "queue",
     workspaceStrategy: { type: "root" },
     modelSelection: { instanceId: ProviderInstanceId.make("codex"), model: "gpt-5.4" },
     runtimeMode: "full-access",
