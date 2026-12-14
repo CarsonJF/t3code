@@ -14,7 +14,7 @@ export interface ThreadGroupHeaderStatusCount {
   readonly count: number;
 }
 
-export interface ThreadListV2ThreadGroupListItem {
+export interface ThreadListThreadGroupListItem {
   readonly type: "list-thread-group";
   readonly key: string;
   readonly group: SettingsThreadGroup;
@@ -38,8 +38,8 @@ function statusesAreEqual(
 }
 
 export function threadGroupListItemsAreEqual(
-  previous: ThreadListV2ThreadGroupListItem,
-  item: ThreadListV2ThreadGroupListItem,
+  previous: ThreadListThreadGroupListItem,
+  item: ThreadListThreadGroupListItem,
 ): boolean {
   return (
     previous.key === item.key &&
