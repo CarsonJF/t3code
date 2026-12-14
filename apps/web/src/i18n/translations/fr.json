@@ -24457,5 +24457,10 @@
         "stopped": "Arrêt de la recherche d’outils T3"
       }
     ]
-  ]
+  ],
+  "e6c000033af5bbf0": "Choisissez un projet pour afficher le tableau.",
+  "c1e05ad0282c7fe9": "Saisissez le fichier du tableau, par exemple progress.json.",
+  "8ae33011ed09e84c": "Utilisez un chemin situé dans le dossier du projet, par exemple progress.json.",
+  "d41393c17ac444ad": "Utilisez un titre plus court.",
+  "9b9c80c16424722f": ["Tableau utilisé : celui défini sur ", ["machine"], ", ", ["path"], ". Celui que vous enregistrez ci-dessous le remplace sur cette machine uniquement."]
 }
