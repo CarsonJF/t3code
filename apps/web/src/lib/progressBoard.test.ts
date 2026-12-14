@@ -1,6 +1,7 @@
+import { EnvironmentId, ProjectId } from "@t3tools/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
-import { parseProgressBoard } from "./progressBoard";
+import { parseProgressBoard, pickSharedProgressBoard } from "./progressBoard";
 
 describe("parseProgressBoard", () => {
   it("reads every field of a well-formed board", () => {
@@ -104,5 +105,38 @@ describe("parseProgressBoard", () => {
 
   it("reads a file saved with a byte order mark", () => {
     expect(parseProgressBoard(`﻿[{"id":"1","title":"BOM","percent":5}]`)).toHaveLength(1);
+  });
+});
+
+describe("pickSharedProgressBoard", () => {
+  const id = (value: string) => EnvironmentId.make(value);
+  const machine = (from: string, on: string, hidden = false) => ({
+    environmentId: id(from),
+    board: {
+      environmentId: id(on),
+      projectId: ProjectId.make("videos"),
+      path: "progress.json",
+      ...(hidden ? { hidden } : {}),
+    },
+  });
+
+  it("borrows a board whose project is reachable, without the source's hiding", () => {
+    const picked = pickSharedProgressBoard(
+      [
+        { environmentId: id("a"), board: null },
+        machine("b", "offline"),
+        machine("c", "c", true),
+        machine("d", "d"),
+      ],
+      [id("c"), id("d")],
+    );
+    expect(picked?.from).toBe("d");
+    expect(pickSharedProgressBoard([machine("c", "c", true)], [id("c")])?.board).not.toHaveProperty(
+      "hidden",
+    );
+  });
+
+  it("finds nothing when no other machine has a board", () => {
+    expect(pickSharedProgressBoard([{ environmentId: id("a"), board: null }], [])).toBeNull();
   });
 });

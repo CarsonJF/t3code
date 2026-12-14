@@ -13,7 +13,6 @@ import { memo, useState } from "react";
 
 import { usePollWhileVisible } from "~/hooks/usePollWhileVisible";
 import { useLocalStorage } from "~/hooks/useLocalStorage";
-import { usePrimarySettings, useUpdatePrimarySettings } from "~/hooks/useSettings";
 import { linkedThreadRouteParams } from "~/linkedThreadSurface";
 import { parseProgressBoard, type ProgressBoardRow } from "~/lib/progressBoard";
 import { cn } from "~/lib/utils";
@@ -29,32 +28,35 @@ import { Menu, MenuItem, MenuPopup } from "../ui/menu";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import { useSidebar } from "../ui/sidebar";
 import { toastManager } from "../ui/toast";
+import { useProgressBoard } from "./useProgressBoard";
 
 const SECTION_EXPANDED_KEY = "t3code:sidebar:progress-expanded";
 const POLL_INTERVAL_MS = 10_000;
 
 /** The pinned progress board above Needs you; absent until a board is set in settings. */
 export const SidebarProgressBoard = memo(function SidebarProgressBoard() {
-  const board = usePrimarySettings((settings) => settings.progressBoard);
-  if (board === null || board.hidden === true) return null;
+  const { board, hidden, setHidden } = useProgressBoard();
+  if (board === null || hidden) return null;
   return (
     <ProgressBoardSection
       key={`${board.environmentId}\n${board.projectId}\n${board.path}`}
       board={board}
+      setHidden={setHidden}
     />
   );
 });
 
-function ProgressBoardSection(props: { readonly board: ProgressBoardSettings }) {
-  const { board } = props;
+function ProgressBoardSection(props: {
+  readonly board: ProgressBoardSettings;
+  readonly setHidden: (hidden: boolean) => void;
+}) {
+  const { board, setHidden } = props;
   const gt = useGT();
   const [expanded, setExpanded] = useLocalStorage(SECTION_EXPANDED_KEY, true, Schema.Boolean);
-  const updateSettings = useUpdatePrimarySettings();
   const navigate = useNavigate();
   const [menuPosition, setMenuPosition] = useState<{ x: number; y: number } | null>(null);
   const hide = () => {
-    const { hidden: _hidden, ...shown } = board;
-    updateSettings({ progressBoard: { ...shown, hidden: true } });
+    setHidden(true);
     const toastId = toastManager.add({
       type: "info",
       title: gt`Progress board hidden`,
@@ -63,7 +65,7 @@ function ProgressBoardSection(props: { readonly board: ProgressBoardSettings }) 
         children: gt`Undo`,
         onClick: () => {
           toastManager.close(toastId);
-          updateSettings({ progressBoard: shown });
+          setHidden(false);
         },
       },
     });
