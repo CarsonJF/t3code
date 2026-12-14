@@ -1,8 +1,9 @@
 import { describe, expect, it } from "@effect/vitest";
 import {
   CheckpointId,
+  CheckpointScopeId,
+  CommandId,
   DEFAULT_HOME_TOT,
-  DEFAULT_SERVER_SETTINGS,
   EventId,
   MessageId,
   NodeId,
@@ -33,11 +34,6 @@ import * as ServerSettings from "../serverSettings.ts";
 import * as BackgroundCompactionService from "./BackgroundCompactionService.ts";
 import * as EffectOutbox from "./EffectOutbox.ts";
 import * as EventSink from "./EventSink.ts";
-import { idleCompactionWindow, type IdleCompactionRecords } from "./IdleCompaction.ts";
-import * as IdleCompactionService from "./IdleCompactionService.ts";
-import * as Orchestrator from "./Orchestrator.ts";
-import * as ProjectionStore from "./ProjectionStore.ts";
-
 import {
   IDLE_COMPACTION_SAVE_MESSAGE_ID_PREFIX,
   idleCompactionStep,
@@ -47,6 +43,11 @@ import {
   PROVIDER_PROMPT_CACHE_TTL_MS,
   type IdleCompactionRecords,
 } from "./IdleCompaction.ts";
+import * as IdleCompactionService from "./IdleCompactionService.ts";
+import * as Orchestrator from "./Orchestrator.ts";
+import * as ProjectionStore from "./ProjectionStore.ts";
+import * as ProviderAdapterRegistry from "./ProviderAdapterRegistry.ts";
+import * as ProviderReplayHarness from "../../testkit/ProviderReplayHarness.ts";
 
 const NOW_MS = Date.parse("2026-10-19T12:00:00.000Z");
 const MINUTE_MS = 60_000;
@@ -243,7 +244,10 @@ function makeIdleCompactionRuntime(input: {
   readonly settings: Partial<Parameters<typeof ServerSettings.layerTest>[0]>;
   readonly tasks?: ReadonlyMap<ScheduledTaskId, ScheduledTask>;
   readonly onHistoryRead?: () => void;
-  readonly onDispatch?: (commandId: CommandId) => void;
+  readonly onDispatch?: (
+    commandId: CommandId,
+    command: Parameters<Orchestrator.OrchestratorV2["Service"]["dispatch"]>[0],
+  ) => void;
 }) {
   const databaseLayer = SqlitePersistence.layerMemory;
   const baseRuntime = ProviderReplayHarness.layerWithRegistry(
@@ -282,7 +286,7 @@ function makeIdleCompactionRuntime(input: {
               ...orchestrator,
               dispatch: (command) =>
                 Effect.sync(() => {
-                  input.onDispatch?.(command.commandId);
+                  input.onDispatch?.(command.commandId, command);
                   return { sequence: 1, storedEvents: [] };
                 }),
             });
@@ -435,7 +439,7 @@ describe("IdleCompactionService", () => {
           "measuredTtl" in test
             ? records({ updatedAtOffsetMs: -28 * MINUTE_MS })
             : records({ cacheExpiresInMs: 2 * MINUTE_MS });
-        const data: OrchestrationV2ThreadProjection = {
+        const data: IdleCompactionRecords = {
           ...base,
           thread: {
             ...base.thread,
@@ -779,9 +783,13 @@ describe("IdleCompactionService", () => {
       const messageId = test.saved
         ? MessageId.make(`${IDLE_COMPACTION_SAVE_MESSAGE_ID_PREFIX}${totThread}:run-0`)
         : base.messages[0]!.id;
-      const data: OrchestrationV2ThreadProjection = {
+      const data: IdleCompactionRecords = {
         ...base,
-        thread: { ...base.thread, id: totThread },
+        thread: {
+          ...base.thread,
+          id: totThread,
+          lineage: { ...base.thread.lineage, rootThreadId: totThread },
+        },
         runs: base.runs.map((run) => ({ ...run, threadId: totThread, userMessageId: messageId })),
         messages: base.messages.map((message) => ({
           ...message,
@@ -789,64 +797,67 @@ describe("IdleCompactionService", () => {
           threadId: totThread,
           ...(test.saved ? { text: TOT_PRE_COMPACTION_NOTE, createdBy: "system" as const } : {}),
         })),
-        attempts: [],
-        nodes: [],
-        subagents: [],
-        providerSessions: [],
-        plans: [],
-        checkpointScopes: [],
-        checkpoints: [],
-        contextHandoffs: [],
-        visibleTurnItems: [],
-        updatedAt: at(),
+        providerThreads: base.providerThreads.map((providerThread) => ({
+          ...providerThread,
+          appThreadId: totThread,
+        })),
       };
       const dispatched: Array<{ commandId: string; text: string }> = [];
-      const streamDone = yield* Deferred.make<void>();
-      const dependencies = Layer.mergeAll(
-        Layer.mock(Orchestrator.OrchestratorV2)({
-          streamDomainEvents: Stream.make({
-            id: EventId.make("tot-completed"),
-            type: "run.updated" as const,
-            threadId: totThread,
-            runId,
-            occurredAt: at(),
-            payload: data.runs[0]!,
-          }).pipe(Stream.ensuring(Deferred.succeed(streamDone, undefined))),
-          dispatch: (command) =>
-            Effect.sync(() => {
-              if (command.type === "message.dispatch") {
-                dispatched.push({ commandId: command.commandId, text: command.text });
-              }
-              return { sequence: 1, storedEvents: [] };
-            }),
-        }),
-        Layer.mock(ProjectionStore.ProjectionStoreV2)({
-          getThread: () => Effect.succeed(data.thread),
-          getThreadRecords: () => Effect.succeed(data),
-          getMessagesById: () => Effect.succeed(new Map()),
-        }),
-        noScheduledTasks,
-        Layer.mock(ServerSettings.ServerSettingsService)({
-          getSettings: Effect.succeed({
-            ...DEFAULT_SERVER_SETTINGS,
-            idleCompaction: "onReturn",
-            totIdleCompaction: test.tot,
-            tots: [
-              {
-                ...DEFAULT_HOME_TOT,
-                threadId: totThread,
-                ...("override" in test ? { idleCompaction: test.override } : {}),
-              },
-            ],
-          }),
-        }),
-      );
+      const done = yield* Deferred.make<void>();
+      const tracer = Tracer.make({
+        span(options) {
+          const span = new Tracer.NativeSpan(options);
+          const end = span.end.bind(span);
+          span.end = (...args) => {
+            end(...args);
+            if (span.name === "IdleCompactionService.compactWhenDue") {
+              Deferred.doneUnsafe(done, Effect.void);
+            }
+          };
+          return span;
+        },
+      });
+      const runtimeLayer = makeIdleCompactionRuntime({
+        settings: {
+          idleCompaction: "onReturn",
+          totIdleCompaction: test.tot,
+          tots: [
+            {
+              ...DEFAULT_HOME_TOT,
+              threadId: totThread,
+              ...("override" in test ? { idleCompaction: test.override } : {}),
+            },
+          ],
+        },
+        onDispatch: (commandId, command) => {
+          if (command.type === "message.dispatch") {
+            dispatched.push({ commandId, text: command.text });
+          }
+        },
+      });
       yield* Effect.gen(function* () {
+        const sink = yield* EventSink.EventSinkV2;
+        yield* sink.write({ events: seedEventsFromRecords(data, "tot") });
         const service = yield* IdleCompactionService.make;
         yield* service.start();
-        yield* Deferred.await(streamDone);
+        yield* Effect.yieldNow;
+        yield* sink.write({
+          events: [
+            {
+              id: EventId.make("tot-completed"),
+              type: "run.updated",
+              threadId: totThread,
+              runId,
+              occurredAt: at(),
+              payload: data.runs[0]!,
+            },
+          ],
+        });
+        yield* Effect.yieldNow;
+        yield* Effect.yieldNow;
         yield* TestClock.adjust(MINUTE_MS);
-      }).pipe(Effect.provide(dependencies));
+        yield* Deferred.await(done);
+      }).pipe(Effect.provide(runtimeLayer), Effect.withTracer(tracer));
       if (test.expected === null) {
         expect(dispatched).toEqual([]);
       } else if (test.expected === "save") {

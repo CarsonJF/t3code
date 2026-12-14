@@ -28,6 +28,7 @@ import {
   type ScheduledTaskUpsertInput,
   managedPolicyDeniedMessage,
   scheduledTaskListenerMode,
+  scheduledTaskEffectiveSendMode,
   scheduledTaskThreadMode,
   managedRuntimeModeDenial,
   type TurnCaller,
@@ -1022,6 +1023,7 @@ export const layer = Layer.effect(
             last_run_webhook_delivery_id = ${webhookDeliveryId ?? null},
             last_run_status = 'running',
             last_run_error = NULL,
+            last_run_queued = 0,
             pending_outcome_thread_id = NULL,
             pending_outcome_message_id = NULL
         WHERE task_id = ${id}
@@ -1056,6 +1058,7 @@ export const layer = Layer.effect(
             next_run_at = ${input.nextRunAtIso},
             last_run_status = ${input.status},
             last_run_error = ${input.error},
+            last_run_queued = ${input.queued ? 1 : 0},
             pending_outcome_thread_id = ${input.pendingOutcome?.threadId ?? null},
             pending_outcome_message_id = ${input.pendingOutcome?.messageId ?? null},
             enabled = CASE WHEN ${input.disable ? 1 : 0} = 1
@@ -1196,55 +1199,168 @@ export const layer = Layer.effect(
       ),
     );
 
-    // Waits for the run a message started. Null when it never became this occurrence's own run.
+    interface OutcomeOccurrence {
+      readonly taskId: ScheduledTaskId;
+      readonly startedAtIso: string;
+      /** The message this occurrence recorded in the pending_outcome columns. */
+      readonly pendingMessageId: MessageId;
+    }
+    // The task reads as queued while its message waits in a queued run, whichever run that is.
+    const markQueued = (occurrence: OutcomeOccurrence, queued: boolean) =>
+      sql`
+        UPDATE scheduled_tasks SET last_run_queued = ${queued ? 1 : 0}
+        WHERE task_id = ${occurrence.taskId} AND last_run_at = ${occurrence.startedAtIso}
+          AND pending_outcome_message_id = ${occurrence.pendingMessageId}
+          AND last_run_queued != ${queued ? 1 : 0}
+        RETURNING task_id
+      `.pipe(Effect.map((rows) => rows.length > 0));
+    const clearHeldWarning = (occurrence: OutcomeOccurrence) =>
+      sql`
+        UPDATE scheduled_tasks
+        SET last_run_status = 'succeeded', last_run_error = NULL
+        WHERE task_id = ${occurrence.taskId} AND last_run_at = ${occurrence.startedAtIso}
+          AND pending_outcome_message_id = ${occurrence.pendingMessageId}
+          AND last_run_status = 'failed' AND last_run_error = ${HELD_OCCURRENCE_ERROR}
+        RETURNING task_id
+      `.pipe(Effect.map((rows) => rows.length > 0));
+
+    // Follows the message an occurrence sent until the run holding it ends, across requeues,
+    // steers and Send now. Each wait is bounded, so a message can wait in the queue or a turn for
+    // any length of time. Null when a newer run of the task replaced this occurrence, the task
+    // was deleted, or the message never ran.
     const awaitRunOutcome = Effect.fnUntraced(function* (
+      occurrence: OutcomeOccurrence,
       thread: { readonly projectId: ProjectId; readonly threadId: ThreadId },
       messageId: MessageId,
     ) {
-      // The prompt index covers only scheduled-task messages; a usage-limit retry's id scans.
-      const { runs } = yield* threadManagement.getProjectThreadRecords(
-        thread,
-        ["runs"],
-        messageId.startsWith("scheduled-task-message:")
-          ? { scheduledRunMessageId: messageId }
-          : undefined,
-      );
-      const dispatched = runs.find((run) => run.userMessageId === messageId);
-      if (dispatched === undefined) return null;
-      const { run } = yield* threadManagement.waitForThread({
-        ...thread,
-        runId: dispatched.id,
-        timeoutMs: RUN_OUTCOME_WAIT_MS,
-      });
-      if (run === null) return null;
-      if (!ThreadManagementService.isTerminalRunStatus(run.status)) return "unfinished" as const;
-      const terminal = { ...run, status: run.status };
-      if (run.status === "completed")
-        return { run: terminal, failure: null, joinedActiveRun: false };
-      // Only the run's failed errors feed latestRootProviderFailure; a long-lived task
-      // thread holds tens of thousands of items.
-      const { turnItems, messages } = yield* threadManagement.getProjectThreadRecords(
-        thread,
-        ["turnItems", "messages"],
-        {
-          messageIds: [messageId],
-          turnItemRunId: run.id,
-          turnItemTypes: ["error"],
-          turnItemStatuses: ["failed"],
-        },
-      );
-      // A queued message promoted to a steer cancels its run and joins the active one.
-      const dispatchedMessage = messages.find((message) => message.id === messageId);
-      if (run.status === "cancelled" && dispatchedMessage?.runId !== run.id) {
-        return dispatchedMessage?.runId != null
-          ? { run: terminal, failure: null, joinedActiveRun: true }
-          : null;
+      const { taskId, startedAtIso, pendingMessageId } = occurrence;
+      const { threadId } = thread;
+      const readMessageRunId = threadManagement
+        .getProjectThreadRecords(thread, ["messages"], { messageIds: [messageId] })
+        .pipe(
+          Effect.map(({ messages }) => messages.find((message) => message.id === messageId)?.runId),
+        );
+      while (true) {
+        const [stillThisRun] = yield* sql`
+          SELECT 1 AS present FROM scheduled_tasks
+          WHERE task_id = ${taskId} AND last_run_at = ${startedAtIso}
+            AND pending_outcome_message_id = ${pendingMessageId}
+        `;
+        if (stillThisRun === undefined) return null;
+        const afterSequence = yield* threadManagement.getThreadEventSequence(threadId);
+        const runId = yield* readMessageRunId;
+        if (runId == null) {
+          if (yield* markQueued(occurrence, false)) yield* notifyChanged;
+          return null;
+        }
+        const {
+          runs: [current],
+        } = yield* threadManagement.getProjectThreadRecords(thread, ["runs"], { runIds: [runId] });
+        if (current === undefined) return null;
+        // A declined steer, or one the turn ended without reading, requeues the message as its
+        // own run; Send now moves it into the running turn.
+        const movedToNewRun = Stream.merge(
+          threadManagement.streamStoredEventsFrom({
+            threadId,
+            afterSequence,
+            eventType: "run.created",
+          }),
+          threadManagement.streamStoredEventsFrom({
+            threadId,
+            afterSequence,
+            eventType: "run.updated",
+          }),
+        ).pipe(
+          Stream.filter(
+            ({ event }) =>
+              (event.type === "run.created" || event.type === "run.updated") &&
+              event.payload.userMessageId === messageId &&
+              event.payload.id !== runId,
+          ),
+          Stream.runHead,
+          Effect.as(null),
+        );
+        const queued = current.status === "queued";
+        // A run that already ended is recorded by the caller in one write, so it never reads as
+        // succeeded with Queued cleared in between.
+        if (!ThreadManagementService.isTerminalRunStatus(current.status)) {
+          const changed = yield* markQueued(occurrence, queued);
+          if ((!queued && (yield* clearHeldWarning(occurrence))) || changed) yield* notifyChanged;
+        }
+        const run = yield* Effect.raceFirst(
+          threadManagement
+            .waitForThread({
+              ...thread,
+              runId,
+              timeoutMs: RUN_OUTCOME_WAIT_MS,
+              untilStarted: queued,
+            })
+            .pipe(Effect.map(({ run }) => run)),
+          movedToNewRun,
+        );
+        if (run === null || queued || !ThreadManagementService.isTerminalRunStatus(run.status)) {
+          continue;
+        }
+        if ((yield* readMessageRunId) !== runId) continue;
+        // A message steered into another run's turn is settled only once its delivery is. A
+        // late fallback moves it to its own run, which this watch then follows.
+        let undelivered = false;
+        if (current.userMessageId !== messageId) {
+          yield* threadManagement.awaitActiveSteerDelivery(threadId, { messageId, runId });
+          const beforeRead = yield* threadManagement.getThreadEventSequence(threadId);
+          // The steer's item stays on the run it was sent to, even after a restart continues it.
+          const { turnItems: unread } = yield* threadManagement.getProjectThreadRecords(
+            thread,
+            ["turnItems"],
+            {
+              turnItemRunIds: [...new Set([runId, run.id])],
+              turnItemTypes: ["user_message"],
+              turnItemStatuses: ["pending"],
+            },
+          );
+          // Checked after the read: a requeue that lands during it has already moved the message.
+          if ((yield* readMessageRunId) !== runId) continue;
+          if (unread.some((item) => item.type === "user_message" && item.messageId === messageId)) {
+            const unreadSettled = threadManagement
+              .streamStoredEventsFrom({
+                threadId,
+                afterSequence: beforeRead,
+                eventType: "turn-item.updated",
+              })
+              .pipe(
+                Stream.filter(
+                  ({ event }) =>
+                    event.type === "turn-item.updated" &&
+                    event.payload.type === "user_message" &&
+                    event.payload.messageId === messageId &&
+                    event.payload.status !== "pending",
+                ),
+                Stream.runHead,
+                Effect.as(null),
+              );
+            // The delivery and checkpoint have settled. Allow the terminal reaction to commit
+            // a follow-up without watching an orphaned pending item forever.
+            const settled = yield* Effect.raceFirst(movedToNewRun, unreadSettled).pipe(
+              Effect.timeoutOption("30 seconds"),
+            );
+            if (Option.isSome(settled) || (yield* readMessageRunId) !== runId) continue;
+            undelivered = true;
+          }
+        }
+        const terminal = { ...run, status: run.status };
+        if (run.status === "completed" && !undelivered) {
+          return { run: terminal, failure: null, undelivered: false };
+        }
+        // A cancelled queued run never delivered its message, so it fails like any other end.
+        // Only the run's failed errors feed latestRootProviderFailure; a long-lived task
+        // thread holds tens of thousands of items.
+        const { turnItems } = yield* threadManagement.getProjectThreadRecords(
+          thread,
+          ["turnItems"],
+          { turnItemRunId: run.id, turnItemTypes: ["error"], turnItemStatuses: ["failed"] },
+        );
+        return { run: terminal, failure: latestRootProviderFailure(run, turnItems), undelivered };
       }
-      return {
-        run: terminal,
-        failure: latestRootProviderFailure(run, turnItems),
-        joinedActiveRun: false,
-      };
     });
 
     // A sweep that finds nothing only records it; one that finds something tells its Tot.
@@ -1277,7 +1393,6 @@ export const layer = Layer.effect(
     // The provider can still reject an accepted dispatch, so follow the run. A usage limit gets
     // one fallback retry, whose outcome stands for the occurrence. A spent one-time task is
     // removed on success and turned off on failure. A paused task also has a NULL next_run_at.
-    // "unfinished" leaves the pending_outcome columns set so a restart watches the run again.
     const followRunOutcome = Effect.fnUntraced(function* (
       task: ScheduledTask,
       startedAtIso: string,
@@ -1288,22 +1403,9 @@ export const layer = Layer.effect(
       const shell = yield* threadManagement.getThreadShell(threadId);
       if (shell === null) return;
       const thread = { projectId: shell.projectId, threadId };
-      const clearHeldWarning = () =>
-        sql`
-          UPDATE scheduled_tasks
-          SET last_run_status = 'succeeded', last_run_error = NULL
-          WHERE task_id = ${taskId} AND last_run_at = ${startedAtIso}
-            AND last_run_status = 'failed' AND last_run_error = ${HELD_OCCURRENCE_ERROR}
-          RETURNING task_id
-        `;
-      let outcome = yield* awaitRunOutcome(thread, messageId);
-      if (outcome === "unfinished") return outcome;
+      const occurrence = { taskId, startedAtIso, pendingMessageId: messageId };
+      let outcome = yield* awaitRunOutcome(occurrence, thread, messageId);
       if (outcome === null) return;
-      if (outcome.joinedActiveRun) {
-        const cleared = yield* clearHeldWarning();
-        if (cleared.length > 0) yield* notifyChanged;
-        return;
-      }
       if (outcome.run.status === "failed" && outcome.failure?.class === "usage_limit") {
         const retried = yield* fallback.retry({
           threadId,
@@ -1311,8 +1413,8 @@ export const layer = Layer.effect(
           totId: task.createdByTotId ?? null,
         });
         if (retried !== null) {
-          const retriedOutcome = yield* awaitRunOutcome(thread, retried.messageId);
-          if (retriedOutcome !== null && retriedOutcome !== "unfinished") outcome = retriedOutcome;
+          const retriedOutcome = yield* awaitRunOutcome(occurrence, thread, retried.messageId);
+          if (retriedOutcome !== null) outcome = retriedOutcome;
         }
       }
       // An unpinned bound run uses its thread's model, not the stored one, so keep the stored one
@@ -1333,15 +1435,17 @@ export const layer = Layer.effect(
           ),
         );
       }
-      const { run, failure } = outcome;
-      if (run.status === "completed" && task.readOnly === true) {
+      const { run, failure, undelivered } = outcome;
+      if (run.status === "completed" && !undelivered && task.readOnly === true) {
         yield* recordSweep(task, startedAtIso, thread, run.id);
       }
-      if (run.status === "completed") {
-        yield* clearHeldWarning();
+      if (run.status === "completed" && !undelivered) {
+        yield* clearHeldWarning(occurrence);
+        yield* markQueued(occurrence, false);
         yield* sql`
           DELETE FROM scheduled_tasks
           WHERE task_id = ${taskId} AND last_run_at = ${startedAtIso}
+            AND pending_outcome_message_id = ${messageId}
             AND last_run_status = 'succeeded' AND next_run_at IS NULL
             AND json_extract(schedule_json, '$.type') = 'once'
             AND julianday(last_run_at) >= julianday(json_extract(schedule_json, '$.runAt'))
@@ -1349,17 +1453,24 @@ export const layer = Layer.effect(
         yield* notifyChanged;
         return;
       }
-      const error = failure?.message ?? UNSUCCESSFUL_RUN_ERRORS[run.status];
+      const error =
+        failure?.message ??
+        (run.status === "completed"
+          ? "The turn ended without reading this prompt."
+          : UNSUCCESSFUL_RUN_ERRORS[run.status]);
+      // Clears Queued in the same write, so no read sees the run as succeeded meanwhile.
       const updated = yield* sql`
         UPDATE scheduled_tasks
-        SET last_run_status = 'failed', last_run_error = ${error},
+        SET last_run_status = 'failed', last_run_error = ${error}, last_run_queued = 0,
             enabled = CASE WHEN next_run_at IS NULL
               AND json_extract(schedule_json, '$.type') = 'once' THEN 0 ELSE enabled END
         WHERE task_id = ${taskId} AND last_run_at = ${startedAtIso}
+          AND pending_outcome_message_id = ${messageId}
           AND (last_run_status = 'succeeded'
             OR (last_run_status = 'failed' AND last_run_error = ${HELD_OCCURRENCE_ERROR}))
         RETURNING task_id
       `;
+      yield* markQueued(occurrence, false);
       yield* notifyChanged;
       if (updated.length === 0) return;
       yield* alerts.notifyFailure({
@@ -1438,8 +1549,7 @@ export const layer = Layer.effect(
       threadId: ThreadId,
       messageId: MessageId,
     ) {
-      const result = yield* followRunOutcome(task, startedAtIso, threadId, messageId);
-      if (result === "unfinished") return;
+      yield* followRunOutcome(task, startedAtIso, threadId, messageId);
       yield* sql`
         UPDATE scheduled_tasks
         SET pending_outcome_thread_id = NULL, pending_outcome_message_id = NULL
@@ -1457,7 +1567,7 @@ export const layer = Layer.effect(
         Effect.catchCause((cause) =>
           Effect.logWarning("Could not record scheduled run outcome", { taskId: task.id, cause }),
         ),
-        Effect.forkIn(serviceScope),
+        FiberMap.run(outcomeWatches, task.id),
         Effect.asVoid,
       );
 
@@ -1673,9 +1783,9 @@ export const layer = Layer.effect(
           ? active.threadId === sweepThreadId
             ? sweepThreadId
             : null
-          : active.threadId;
-
-        const boundThreadId = active.threadId === null ? null : ThreadId.make(active.threadId);
+          : active.threadId === null
+            ? null
+            : ThreadId.make(active.threadId);
         // The orchestrator queues a steer-or-start prompt that would not join the running turn as is.
         const boundMode = scheduledTaskEffectiveSendMode(active);
 
@@ -1696,7 +1806,7 @@ export const layer = Layer.effect(
               ...turnCaller,
               text: prompt,
               attachments: [],
-              mode: "queue",
+              mode: boundMode,
               ...(active.modelPinned === true ? { modelSelection: active.modelSelection } : {}),
               ...(threadMode === "fresh_session" ? { freshContext: true } : {}),
               ...output,
@@ -1756,8 +1866,11 @@ export const layer = Layer.effect(
             : yield* Effect.exit(
                 // The stored selection only seeds fresh threads. A bound run
                 // follows the thread's current provider unless the task pins its model.
-                sendBound(ThreadId.make(boundThreadId), active.projectId, 2).pipe(
-                  Effect.as(ThreadId.make(boundThreadId)),
+                sendBound(boundThreadId, active.projectId, 2).pipe(
+                  Effect.map((sent) => ({
+                    threadId: boundThreadId,
+                    queued: sent.delivery === "queued",
+                  })),
                 ),
               );
 

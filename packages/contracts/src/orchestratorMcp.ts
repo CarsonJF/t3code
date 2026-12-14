@@ -24,6 +24,7 @@ import {
 import {
   ScheduledTaskMissedRunGraceMinutes,
   ScheduledTaskPrecheck,
+  ScheduledTask,
   ScheduledTaskRunStatus,
   ScheduledTaskSchedule,
   ScheduledTaskUpsertSchedule,
@@ -1022,6 +1023,7 @@ export const OrchestratorMcpScheduledTask = Schema.Struct({
   boundThreadId: Schema.NullOr(ThreadId),
   freshSession: Schema.Boolean,
   modelSelection: ModelSelection,
+  sendMode: ScheduledTask.fields.sendMode,
   schedule: ScheduledTaskSchedule,
   nextRunAt: Schema.NullOr(IsoDateTime),
   lastRunStatus: ScheduledTaskRunStatus,
@@ -1030,6 +1032,7 @@ export const OrchestratorMcpScheduledTask = Schema.Struct({
   lastSkip: Schema.optional(Schema.String),
   readOnly: Schema.optional(Schema.Boolean),
   lastSweep: Schema.optional(Schema.String),
+  lastRunQueued: ScheduledTask.fields.lastRunQueued,
   webhookUrl: Schema.optional(Schema.String).annotate({
     description:
       "Webhook bearer URL, returned only on task creation to callers allowed to run it. Lists and updates omit it; the user can copy it from Settings. Creation may omit it without T3 Connect remote access or run permission.",
@@ -1078,6 +1081,7 @@ export const OrchestratorMcpUpdateScheduledTaskInput = Schema.Struct({
   precheck: Schema.optional(Schema.NullOr(ScheduledTaskPrecheck)),
   missedRunGraceMinutes: Schema.optional(Schema.NullOr(ScheduledTaskMissedRunGraceMinutes)),
   readOnly: Schema.optional(Schema.Boolean),
+  sendMode: OrchestratorMcpScheduleTaskInput.fields.sendMode,
 });
 export type OrchestratorMcpUpdateScheduledTaskInput =
   typeof OrchestratorMcpUpdateScheduledTaskInput.Type;
