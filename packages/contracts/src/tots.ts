@@ -370,7 +370,7 @@ export const totLaunchedThreadId = (totId: TotId, commandId: string): ThreadId =
 
 /** Told to a thread a Tot launched, on each turn that Tot's message starts. */
 export const TOT_WORKER_NOTE =
-  "[T3 Code: a Tot is waiting on this thread's result. Do not end your turn while a check you own is still running, unless you mark it with a background-wait tool if you have one. End with a plain statement: done, blocked, or the decision you need.]";
+  "[T3 Code: a Tot is waiting on this thread's result. Do not end your turn while a check you own is still running, unless you mark it with a background-wait tool if you have one. End with a plain statement: done, blocked, or the decision you need. To tell the Tot your answer, a blocker or a milestone before your turn can end, call t3_tot_report.]";
 
 /** A launch over a peer link records no sender, so an MCP message with none counts as the Tot's. */
 export const isTotWorkerMessage = (
