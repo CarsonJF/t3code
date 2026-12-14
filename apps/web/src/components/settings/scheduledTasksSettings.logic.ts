@@ -29,6 +29,7 @@ import {
   scheduledTaskGateDraft,
   type ScheduledTaskGateDraft,
 } from "@t3tools/client-runtime/scheduled-task-gate";
+import { weekdayShortLabel as sharedWeekdayShortLabel } from "@t3tools/client-runtime/weekday-label";
 import type { TimestampFormat } from "@t3tools/contracts/settings";
 import { type M, mSource, getLocale, msg, type Msg } from "gt-react";
 
