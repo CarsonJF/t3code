@@ -21,13 +21,14 @@ import {
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import { TOT_TEMPLATES } from "@t3tools/shared/totTemplates";
 import * as Schema from "effect/Schema";
-import { Tool, Toolkit } from "effect/ai";
+import { McpSchema, Tool, Toolkit } from "effect/ai";
 
 import * as ThreadManagementService from "../../../orchestration-v2/ThreadManagementService.ts";
 import * as ProjectService from "../../../project/ProjectService.ts";
 import * as ScheduledTaskService from "../../../scheduledTasks/ScheduledTaskService.ts";
 import * as GroupChatService from "../../../tots/GroupChatService.ts";
 import * as TotService from "../../../tots/TotService.ts";
+import { ANSWER_MAX_CHARS } from "../../../tots/totWatchTransitions.ts";
 import * as NeedsYou from "../../../needsYou/NeedsYou.ts";
 import * as McpInvocationContext from "../../McpInvocationContext.ts";
 
@@ -242,6 +243,20 @@ const NeedsYouTool = Tool.make("t3_needs_you", {
 })
   .annotate(Tool.Readonly, true)
   .annotate(Tool.Destructive, false);
+const TotReportTool = Tool.make("t3_tot_report", {
+  ...shared,
+  description: `In a thread a Tot launched, tell that Tot something now without ending your turn: your answer, a blocker it must decide, or a milestone. It reaches the Tot in seconds. Your turn's end is reported anyway, so use this only for news that should not wait for it. At most ${TotService.MAX_WORKER_PUSHES} per 10 minutes.`,
+  parameters: Schema.Struct({
+    kind: Schema.Literals(["answer", "blocker", "milestone"]),
+    text: TrimmedNonEmptyString.check(Schema.isMaxLength(ANSWER_MAX_CHARS)).annotate({
+      description: "What the Tot needs, complete: it should not have to read your thread.",
+    }),
+  }),
+  success: Schema.Struct({ ok: Schema.Literal(true), tot: Schema.String }),
+})
+  .annotate(Tool.Destructive, false)
+  .annotate(McpSchema.EnabledWhen, McpInvocationContext.hiddenFromOutsideClients);
+
 const TotWorkTool = Tool.make("t3_tot_work", {
   ...shared,
   description:
@@ -280,4 +295,5 @@ export const TotToolkit = Toolkit.make(
   TotInstructionsTool,
   NeedsYouTool,
   TotWorkTool,
+  TotReportTool,
 );
