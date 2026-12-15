@@ -136,8 +136,10 @@ it("locks background scroll on the owning pop-out window instead of the main win
   expect(document.body.style.overflow).not.toBe("hidden");
 
   await act(() => trigger.click());
-  await vi.waitFor(() =>
-    expect(popout.document.querySelector("[data-model-picker-content]")).toBeNull(),
+  // The exit animation runs on the pop-out's frames, which a loaded runner throttles.
+  await vi.waitFor(
+    () => expect(popout.document.querySelector("[data-model-picker-content]")).toBeNull(),
+    { timeout: 5_000 },
   );
   expect(wheel(popout.document.body)).toBe(false);
   expect(popout.document.body.style.overflow).toBe("");
