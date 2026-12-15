@@ -1855,7 +1855,7 @@ function ScheduledTaskEditorForm({
       );
       return;
     }
-    const gate = scheduledTaskGateFields(draft, m);
+    const gate = scheduledTaskGateFields(draft, messages);
     if (!gate.ok) {
       reportFailure(gate.title, gate.description);
       return;
