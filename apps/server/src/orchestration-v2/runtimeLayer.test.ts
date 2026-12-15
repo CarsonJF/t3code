@@ -4886,8 +4886,9 @@ const layerScratchPromotionTest = ThreadWorkspaceService.layer.pipe(
       isScratchProject: (projectId) => Effect.succeed(projectId === SCRATCH_PROJECT_ID),
       folderForThread: () => Effect.succeedNone,
       namedProjectsRoot: "/projects",
-      ensureTotProject: () => Effect.die("unused ensureTotProject"),
-      ensureRoomProject: () => Effect.die("unused ensureRoomProject"),
+      ensureTotProject: () =>
+        Effect.succeed({ projectId: SCRATCH_PROJECT_ID, workspaceRoot: SCRATCH_ROOT }),
+      ensureRoomProject: () => Effect.succeed({ projectId: SCRATCH_PROJECT_ID }),
       createNamedProject: () => Effect.die("unused createNamedProject"),
     }),
   ),
