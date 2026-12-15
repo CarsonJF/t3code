@@ -1,5 +1,4 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
-import * as TotTestkit from "../tots/TotTestkit.ts";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
 import { ProviderInstanceId } from "@t3tools/contracts";
@@ -102,6 +101,9 @@ import * as TaskFolders from "../workspace/TaskFolders.ts";
 import * as TaskFolderStore from "../workspace/TaskFolderStore.ts";
 import * as WorkspaceFolders from "../workspace/WorkspaceFolders.ts";
 import * as WorkspacePaths from "../workspace/WorkspacePaths.ts";
+import * as NeedsYou from "../needsYou/NeedsYou.ts";
+import * as GroupChatService from "../tots/GroupChatService.ts";
+import * as TotService from "../tots/TotService.ts";
 import { buildCodexAdditionalContext } from "./CodexDeveloperInstructions.ts";
 import * as DocumentText from "./DocumentText.ts";
 import * as ModelManifest from "./ModelManifest.ts";
@@ -307,9 +309,14 @@ const layerPeersAndHandoff = Layer.mergeAll(
   ThreadIssueService.layer,
 ).pipe(Layer.provideMerge(layerPeerForwarding));
 
+const layerTots = Layer.mergeAll(NeedsYou.layer, GroupChatService.layer).pipe(
+  Layer.provideMerge(TotService.layer),
+  Layer.provideMerge(layerPeersAndHandoff),
+);
+
 const layerAdvertisedTools = McpHttpServer.layerTools.pipe(
   Layer.provideMerge(McpHttpServer.layerInProcessMcpServer),
-  Layer.provide(layerPeersAndHandoff),
+  Layer.provide(layerTots),
 );
 
 const utf8Bytes = (text: string) => Buffer.byteLength(text, "utf8");
