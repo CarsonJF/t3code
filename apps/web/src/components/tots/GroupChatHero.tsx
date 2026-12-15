@@ -1,3 +1,4 @@
+import { useAtomValue } from "@effect/atom-react";
 import {
   totFaceInputFromShell,
   totFaceState,
@@ -5,7 +6,7 @@ import {
 } from "@t3tools/client-runtime/tots";
 import type { EnvironmentId, ThreadId } from "@t3tools/contracts";
 
-import { useThreadShells } from "~/state/entities";
+import { environmentThreadShells } from "~/state/threads";
 import { useGroupChats } from "~/state/tots";
 import { GroupChatAvatar, useGroupChatMembers } from "./GroupChatAvatar";
 
@@ -26,7 +27,7 @@ function Hero(props: { readonly entry: EnvironmentGroupChat }) {
   const { room } = props.entry;
   const members = useGroupChatMembers(props.entry);
   const moderator = members.find((member) => member.tot.id === room.moderatorId);
-  const shells = useThreadShells();
+  const shells = useAtomValue(environmentThreadShells.threadShellsAtom);
   const working = members.filter(({ environmentId, tot }) => {
     const shell =
       shells.find(
