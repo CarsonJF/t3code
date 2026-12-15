@@ -223,6 +223,9 @@ const makeService = (input: {
         ),
       ),
       generateReviewGuide: input.generate,
+      generateReplySuggestions: () => Effect.die("unused"),
+      generateAvatarFigure: () => Effect.die("unused"),
+      generateMemoryTidy: () => Effect.die("unused"),
     });
     const baseLayer = PullRequestReviewGuideService.layer.pipe(
       Layer.provide(

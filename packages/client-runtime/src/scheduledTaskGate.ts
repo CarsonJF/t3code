@@ -1,5 +1,5 @@
 import { MAX_MISSED_RUN_GRACE_MINUTES, type ScheduledTask } from "@t3tools/contracts";
-import { mFallback, msg } from "gt-i18n";
+import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 
 /** A scheduled task's precheck and missed-run grace as their form fields hold them. */
@@ -34,7 +34,7 @@ export interface ScheduledTaskGateFields {
  */
 export function scheduledTaskGateFields(
   draft: ScheduledTaskGateDraft,
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ):
   | { readonly ok: true; readonly fields: ScheduledTaskGateFields }
   | { readonly ok: false; readonly title: string; readonly description: string } {
@@ -70,7 +70,7 @@ export function visibleLastSkip(
   return skip;
 }
 
-export function lastSkipLabel(reason: string, resolve: M = mFallback): string {
+export function lastSkipLabel(reason: string, resolve: M = mSource): string {
   if (reason === "precheck") return resolve(msg("Skipped (precheck)"));
   if (reason === "missed") return resolve(msg("Skipped (missed run)"));
   return resolve(msg({ context: "scheduled task run" })`Skipped`);

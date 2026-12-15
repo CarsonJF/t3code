@@ -24183,6 +24183,12 @@
   "c1e05ad0282c7fe9": "Ange tavlans fil, till exempel progress.json.",
   "8ae33011ed09e84c": "Använd en sökväg i projektets mapp, till exempel progress.json.",
   "d41393c17ac444ad": "Använd en kortare titel.",
-  "9b9c80c16424722f": ["Använder tavlan som är inställd på ", ["machine"], ": ", ["path"], ". En som du sparar nedan ersätter den bara på den här datorn."],
+  "9b9c80c16424722f": [
+    "Använder tavlan som är inställd på ",
+    ["machine"],
+    ": ",
+    ["path"],
+    ". En som du sparar nedan ersätter den bara på den här datorn."
+  ],
   "a2abf7c762846f68": "Bild"
 }

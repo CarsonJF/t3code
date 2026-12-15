@@ -24462,6 +24462,12 @@
   "c1e05ad0282c7fe9": "Saisissez le fichier du tableau, par exemple progress.json.",
   "8ae33011ed09e84c": "Utilisez un chemin situé dans le dossier du projet, par exemple progress.json.",
   "d41393c17ac444ad": "Utilisez un titre plus court.",
-  "9b9c80c16424722f": ["Tableau utilisé : celui défini sur ", ["machine"], ", ", ["path"], ". Celui que vous enregistrez ci-dessous le remplace sur cette machine uniquement."],
+  "9b9c80c16424722f": [
+    "Tableau utilisé : celui défini sur ",
+    ["machine"],
+    ", ",
+    ["path"],
+    ". Celui que vous enregistrez ci-dessous le remplace sur cette machine uniquement."
+  ],
   "a2abf7c762846f68": "Image"
 }
