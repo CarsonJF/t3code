@@ -15,6 +15,7 @@ import {
   ExternalLinkIcon,
   FileTextIcon,
   PinIcon,
+  PinOffIcon,
   PowerIcon,
   PowerOffIcon,
   RotateCcwIcon,
@@ -55,11 +56,15 @@ import { useSidebar } from "../ui/sidebar";
 import { toastManager } from "../ui/toast";
 import { GroupChatsSidebarList } from "./GroupChatsSidebarList";
 import {
+  addRosterPin,
   companionDockWidth,
   companionRosterKey,
   layoutDock,
-  resolveRosterHero,
+  normalizeRosterPins,
+  removeRosterPin,
+  resolveRosterHeroes,
   totNewsCount,
+  type RosterHero,
 } from "./sidebarRoster.logic";
 import { TotAvatar } from "./TotAvatar";
 import { moveTotOrder, orderTots, totOrderKey, withVisibleTotKeys } from "./totsSidebarOrder";
@@ -77,9 +82,9 @@ const PIN_KEY = "t3code:sidebar:roster-pin";
 const MUTED_KEY = "t3code:sidebar:roster-muted";
 const CHILDREN_EXPANDED_KEY = "t3code:sidebar:companion-children-expanded";
 const StringList = Schema.Array(Schema.String);
-const PinSchema = Schema.NullOr(Schema.String);
+const PinSchema = Schema.Union([StringList, Schema.NullOr(Schema.String)]);
 const DRAG_TYPE = "application/x-t3-tot";
-const HERO = "hero";
+const HERO_DRAG_TYPE = "application/x-t3-tot-pin";
 const OVERFLOW = "overflow";
 const LONG_PRESS_MS = 500;
 
@@ -112,7 +117,7 @@ const companionPath = (entry: EnvironmentCompanion) =>
 /** `edge` is the roster's right edge when the menu opened; tile and hero menus open beside it. */
 type RosterMenu = { readonly anchor: HTMLElement; readonly edge: number } & (
   | { readonly kind: "tile"; readonly key: string }
-  | { readonly kind: "hero" }
+  | { readonly kind: "hero"; readonly key: string }
   | { readonly kind: "overflow" }
 );
 
@@ -226,7 +231,10 @@ export const SidebarRoster = memo(function SidebarRoster() {
   const shownThread: ScopedThreadRef | null = shown?.kind === "server" ? shown.threadRef : null;
   const totOrder = useUiStateStore((state) => state.totOrder);
   const setTotOrder = useUiStateStore((state) => state.setTotOrder);
-  const [pin, setPin] = useLocalStorage<string | null, string | null>(PIN_KEY, null, PinSchema);
+  const [rawPins, setRawPins] = useLocalStorage<
+    ReadonlyArray<string> | string | null,
+    ReadonlyArray<string> | string | null
+  >(PIN_KEY, null, PinSchema);
   const [mutedKeys, setMutedKeys] = useLocalStorage(
     MUTED_KEY,
     [] as ReadonlyArray<string>,
@@ -244,7 +252,7 @@ export const SidebarRoster = memo(function SidebarRoster() {
   const openCompanion = useOpenCompanion();
 
   const [menu, setMenu] = useState<RosterMenu | null>(null);
-  const [focusKey, setFocusKey] = useState<string>(HERO);
+  const [focusKey, setFocusKey] = useState<string>("");
   const [focusedKey, setFocusedKey] = useState<string | null>(null);
   const [hoverKey, setHoverKey] = useState<string | null>(null);
   const [shelfWidth, setShelfWidth] = useState<number | null>(null);
@@ -300,13 +308,16 @@ export const SidebarRoster = memo(function SidebarRoster() {
         : companionUnreadCount(entry.companion.manifest) + (needsYouByKey.get(key) ?? 0),
     };
   });
-  const hero = resolveRosterHero(pin, ordered, companions);
-  const heroKey = hero?.key ?? null;
-  const heroCount =
-    [...dockTots, ...allCompanions].find((tile) => tile.key === heroKey)?.count ?? 0;
-  const dockCompanions = allCompanions.filter((tile) => tile.key !== heroKey);
+  const heroes = resolveRosterHeroes(normalizeRosterPins(rawPins), ordered, companions);
+  const heroKeyList = heroes.map((hero) => hero.key);
+  const heroKeys = new Set(heroKeyList);
+  const allItems: ReadonlyArray<DockItem> = [...dockTots, ...allCompanions];
+  const heroCountByKey = new Map(
+    heroes.map((hero) => [hero.key, allItems.find((tile) => tile.key === hero.key)?.count ?? 0]),
+  );
+  const dockCompanions = allCompanions.filter((tile) => !heroKeys.has(tile.key));
   const dock = layoutDock(
-    dockTots.filter((tile) => tile.key !== heroKey),
+    dockTots.filter((tile) => !heroKeys.has(tile.key)),
     shelfWidth === null
       ? Number.POSITIVE_INFINITY
       : Math.max(0, shelfWidth - companionDockWidth(dockCompanions.length)),
@@ -314,15 +325,15 @@ export const SidebarRoster = memo(function SidebarRoster() {
   const withNews =
     dock.notified.length +
     dockCompanions.filter((tile) => tile.count > 0).length +
-    (heroCount > 0 ? 1 : 0);
+    heroes.filter((hero) => (heroCountByKey.get(hero.key) ?? 0) > 0).length;
   const visible = [...dock.notified, ...dock.quiet];
   const navKeys = [
-    ...(hero === null ? [] : [HERO]),
+    ...heroKeyList,
     ...visible.map((tile) => tile.key),
     ...(dock.hidden.length > 0 ? [OVERFLOW] : []),
     ...dockCompanions.map((tile) => tile.key),
   ];
-  const rovingKey = navKeys.includes(focusKey) ? focusKey : (navKeys[0] ?? HERO);
+  const rovingKey = navKeys.includes(focusKey) ? focusKey : (navKeys[0] ?? "");
   const selectedKey =
     shownThread !== null
       ? (visible.find(
@@ -332,6 +343,17 @@ export const SidebarRoster = memo(function SidebarRoster() {
         )?.key ?? null)
       : (dockCompanions.find((tile) => location.pathname === companionPath(tile.entry))?.key ??
         null);
+  const selectedHeroKey =
+    shownThread !== null
+      ? (heroes.find(
+          (hero) =>
+            hero.kind === "tot" &&
+            hero.entry.environmentId === shownThread.environmentId &&
+            hero.entry.tot.threadId === shownThread.threadId,
+        )?.key ?? null)
+      : (heroes.find(
+          (hero) => hero.kind === "companion" && location.pathname === companionPath(hero.entry),
+        )?.key ?? null);
   const menuTileKey = menu?.kind === "tile" ? menu.key : null;
   const captionKey = hoverKey ?? menuTileKey ?? focusedKey ?? selectedKey;
 
@@ -347,7 +369,7 @@ export const SidebarRoster = memo(function SidebarRoster() {
     };
     measure();
     return observeResize(shelf, measure);
-  }, [hero === null]);
+  }, [heroes.length === 0]);
 
   const orderSignature = [...visible, ...dockCompanions].map((tile) => tile.key).join("|");
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- slides reordered tiles from their old place once (FLIP)
@@ -369,7 +391,7 @@ export const SidebarRoster = memo(function SidebarRoster() {
     tileLefts.current = next;
   }, [orderSignature, reducedMotion]);
 
-  if (hero === null) return <GroupChatsSidebarList shownThread={shownThread} />;
+  if (heroes.length === 0) return <GroupChatsSidebarList shownThread={shownThread} />;
 
   const toggleMute = (key: string) =>
     setMutedKeys((current) =>
@@ -383,8 +405,8 @@ export const SidebarRoster = memo(function SidebarRoster() {
     const anchor = rosterItem(rootRef.current, key);
     if (anchor === null) return;
     const edge = rootRef.current?.getBoundingClientRect().right ?? 0;
-    if (key === HERO) setMenu({ kind: "hero", anchor, edge });
-    else if (key === OVERFLOW) setMenu({ kind: "overflow", anchor, edge });
+    if (key === OVERFLOW) setMenu({ kind: "overflow", anchor, edge });
+    else if (heroKeys.has(key)) setMenu({ kind: "hero", key, anchor, edge });
     else setMenu({ kind: "tile", key, anchor, edge });
   };
   const handleKeyDown = (event: ReactKeyboardEvent) => {
@@ -413,21 +435,40 @@ export const SidebarRoster = memo(function SidebarRoster() {
     const next = moveTotOrder(current, draggedKey, targetKey, edge);
     if (next !== current) setTotOrder(next);
   };
+  const reorderPinned = (draggedKey: string, targetKey: string, edge: "before" | "after") => {
+    const next = moveTotOrder(heroKeyList, draggedKey, targetKey, edge);
+    if (next !== heroKeyList) setRawPins(next);
+  };
 
   const noteText =
     withNews === 0
       ? gt`All quiet`
       : gt`${plural({ count: withNews }, { one: part`${{ count: withNews }} with news`, other: part`${{ count: withNews }} with news` })}`;
-  const heroName = hero.kind === "tot" ? hero.entry.tot.name : hero.entry.companion.label;
-  const heroLabel = gt`${{ name: heroName }}, pinned, ${{ note: noteText }}`;
-  const companionHero = hero.kind === "companion" ? hero.entry : null;
-  const children = companionHero?.companion.manifest?.children ?? [];
-  const childrenKey =
-    companionHero === null ? null : `${companionHero.environmentId}:${companionHero.companion.id}`;
-  const childrenOpen = childrenKey !== null && openChildren.includes(childrenKey);
+  const heroNameOf = (hero: RosterHero) =>
+    hero.kind === "tot" ? hero.entry.tot.name : hero.entry.companion.label;
+  const heroLabelOf = (hero: RosterHero) => {
+    const name = heroNameOf(hero);
+    if (heroes.length === 1) {
+      return gt`${{ name }}, pinned, ${{ note: noteText }}`;
+    }
+    const count = heroCountByKey.get(hero.key) ?? 0;
+    const parts = [gt`${{ name }}, pinned`];
+    if (count > 0) {
+      parts.push(
+        gt`${plural({ count }, { one: part`${{ count }} notification`, other: part`${{ count }} notifications` })}`,
+      );
+    }
+    if (muted.has(hero.key)) parts.push(gt`muted`);
+    return parts.join(", ");
+  };
+  const companionHeroes = heroes.flatMap((hero) =>
+    hero.kind === "companion" && (hero.entry.companion.manifest?.children ?? []).length > 0
+      ? [hero.entry]
+      : [],
+  );
   const search = location.search as { readonly channel?: unknown };
-  const activeChannel =
-    companionHero !== null && location.pathname === companionPath(companionHero)
+  const activeChannelFor = (companionHero: EnvironmentCompanion) =>
+    location.pathname === companionPath(companionHero)
       ? typeof search.channel === "string"
         ? search.channel
         : "main"
@@ -461,26 +502,33 @@ export const SidebarRoster = memo(function SidebarRoster() {
   };
   const hiddenNames = dock.hidden.map((tile) => tile.entry.tot.name).join(", ");
   const overflowLabel = gt`${{ count: dock.hidden.length }} more: ${{ names: hiddenNames }}`;
+  const menuHero =
+    menu?.kind === "hero" ? (heroes.find((hero) => hero.key === menu.key) ?? null) : null;
   const menuTile =
     menuTileKey === null
       ? null
       : [...dockTots, ...dockCompanions].find((tile) => tile.key === menuTileKey);
-  const menuMuteKey = menu?.kind === "hero" ? hero.key : (menuTile?.key ?? null);
+  const menuMuteKey = menu?.kind === "hero" ? (menuHero?.key ?? null) : (menuTile?.key ?? null);
   const menuTot =
     menu?.kind === "hero"
-      ? hero.kind === "tot"
-        ? hero.entry
+      ? menuHero?.kind === "tot"
+        ? menuHero.entry
         : null
       : menuTile?.kind === "tot"
         ? menuTile.entry
         : null;
   const pinItem =
-    menuTile === null || menuTile === undefined ? null : (
-      <MenuItem onClick={() => setPin(menuTile.key)}>
+    menuTile !== null && menuTile !== undefined ? (
+      <MenuItem onClick={() => setRawPins(addRosterPin(heroKeyList, menuTile.key))}>
         <PinIcon />
         <T>Pin to top</T>
       </MenuItem>
-    );
+    ) : menuHero !== null && heroes.length > 1 ? (
+      <MenuItem onClick={() => setRawPins(removeRosterPin(heroKeyList, menuHero.key))}>
+        <PinOffIcon />
+        <T>Unpin</T>
+      </MenuItem>
+    ) : null;
   const muteItem =
     menuMuteKey === null ? null : (
       <MenuItem onClick={() => toggleMute(menuMuteKey)}>
@@ -488,7 +536,7 @@ export const SidebarRoster = memo(function SidebarRoster() {
         {muted.has(menuMuteKey) ? <T>Unmute notifications</T> : <T>Mute notifications</T>}
       </MenuItem>
     );
-  const pinCandidates = companions.filter((entry) => companionRosterKey(entry) !== hero.key);
+  const pinCandidates = companions.filter((entry) => !heroKeys.has(companionRosterKey(entry)));
   const menuAnchor =
     menu === null
       ? null
@@ -513,151 +561,220 @@ export const SidebarRoster = memo(function SidebarRoster() {
         className="flex flex-col items-center gap-3 border-(--roster-line) border-b px-1 pt-3 pb-3 text-(--roster-ink)"
       >
         {Array.from(dockTots, (tile) => (
-          <TotToasts key={tile.key} entry={tile.entry} active={tile.key === selectedKey} />
+          <TotToasts
+            key={tile.key}
+            entry={tile.entry}
+            active={tile.key === selectedKey || tile.key === selectedHeroKey}
+          />
         ))}
         <div className="flex w-full flex-col items-center">
-          <button
-            type="button"
-            data-roster-key={HERO}
-            data-testid="roster-hero"
-            aria-label={heroLabel}
-            tabIndex={rovingKey === HERO ? 0 : -1}
-            onFocus={() => setFocusKey(HERO)}
-            onClick={() =>
-              hero.kind === "tot" ? openTot(hero.entry) : openCompanion(hero.entry, "main")
-            }
-            onContextMenu={(event) => {
-              event.preventDefault();
-              openMenuFor(HERO);
-            }}
-            onPointerEnter={() => setHoverKey(HERO)}
-            onPointerLeave={() => setHoverKey(null)}
+          <div
+            data-testid="roster-heroes"
             className={cn(
-              "flex max-w-full cursor-pointer flex-col items-center rounded-lg px-2",
-              focusRing,
+              "flex w-full justify-center",
+              heroes.length > 1
+                ? "flex-wrap items-start gap-x-3 gap-y-2.5 px-1"
+                : "flex-col items-center",
             )}
           >
-            <span className="relative size-11">
-              {hero.kind === "tot" ? (
-                <TotAvatar
-                  avatar={hero.entry.tot.avatar}
-                  state={dockTots.find((tile) => tile.key === hero.key)?.state ?? "idle"}
-                  animation={animation}
-                  size={44}
-                  hovered={hoverKey === HERO}
-                />
-              ) : (
-                <CompanionFace
-                  avatar={hero.entry.companion.manifest?.avatar}
-                  seed={hero.entry.companion.id}
-                  state={hero.entry.companion.avatarStates.main}
-                  online={hero.entry.companion.connection === "connected"}
-                  size={44}
-                  hovered={hoverKey === HERO}
-                />
-              )}
-              <CountBadge count={heroCount} />
-            </span>
-            <span data-roster-hero-name="" className="mt-2 max-w-full truncate leading-4">
-              {heroName}
-            </span>
-            <span
-              data-testid="roster-note"
-              className="mt-1 text-(--roster-muted) text-2xs leading-3"
-            >
-              {noteText}
-            </span>
-          </button>
-          {childrenKey === null || children.length === 0 ? null : (
-            <div className="mt-2 flex w-full flex-col items-center">
-              <button
-                type="button"
-                aria-expanded={childrenOpen}
-                data-testid="roster-children-toggle"
-                onClick={() =>
-                  setOpenChildren((current) =>
-                    current.includes(childrenKey)
-                      ? current.filter((item) => item !== childrenKey)
-                      : [...current, childrenKey],
-                  )
-                }
-                className={cn(
-                  "flex h-6 cursor-pointer items-center gap-1 rounded-lg px-2 text-(--roster-muted) text-2xs leading-3 hover:bg-(--roster-fill-strong) hover:text-(--roster-ink)",
-                  focusRing,
-                )}
-              >
-                <ChevronRightIcon
-                  aria-hidden
-                  className={cn("size-3 shrink-0", childrenOpen && "rotate-90")}
-                />
-                <span>
-                  {companionHero?.companion.manifest?.childrenLabel ?? (
-                    <T context="a companion's sub-agents">Children</T>
+            {heroes.map((hero, index) => {
+              const name = heroNameOf(hero);
+              const count = heroCountByKey.get(hero.key) ?? 0;
+              const selected = hero.key === selectedHeroKey;
+              const heroId =
+                hero.kind === "tot" ? hero.entry.tot.id : `companion-${hero.entry.companion.id}`;
+              return (
+                <button
+                  key={hero.key}
+                  type="button"
+                  data-roster-key={hero.key}
+                  data-roster-hero={heroId}
+                  data-testid={index === 0 ? "roster-hero" : `roster-hero-${heroId}`}
+                  aria-label={heroLabelOf(hero)}
+                  aria-current={selected ? "page" : undefined}
+                  tabIndex={rovingKey === hero.key ? 0 : -1}
+                  draggable={heroes.length > 1}
+                  onFocus={() => setFocusKey(hero.key)}
+                  onClick={() =>
+                    hero.kind === "tot" ? openTot(hero.entry) : openCompanion(hero.entry, "main")
+                  }
+                  onContextMenu={(event) => {
+                    event.preventDefault();
+                    openMenuFor(hero.key);
+                  }}
+                  onPointerEnter={() => setHoverKey(hero.key)}
+                  onPointerLeave={() => setHoverKey(null)}
+                  onDragStart={(event) => {
+                    if (heroes.length <= 1) return;
+                    event.dataTransfer.effectAllowed = "move";
+                    event.dataTransfer.setData(HERO_DRAG_TYPE, hero.key);
+                  }}
+                  onDragOver={(event) => {
+                    if (heroes.length <= 1 || !event.dataTransfer.types.includes(HERO_DRAG_TYPE)) {
+                      return;
+                    }
+                    event.preventDefault();
+                    event.dataTransfer.dropEffect = "move";
+                  }}
+                  onDrop={(event) => {
+                    const draggedKey = event.dataTransfer.getData(HERO_DRAG_TYPE);
+                    if (heroes.length <= 1 || draggedKey === "") return;
+                    event.preventDefault();
+                    const rect = event.currentTarget.getBoundingClientRect();
+                    const edge = event.clientX < rect.left + rect.width / 2 ? "before" : "after";
+                    reorderPinned(draggedKey, hero.key, edge);
+                  }}
+                  className={cn(
+                    "relative flex max-w-full cursor-pointer flex-col items-center rounded-lg px-2",
+                    heroes.length > 1 && "w-18 px-1",
+                    focusRing,
                   )}
-                </span>
-                <span className="tabular-nums">{children.length}</span>
-              </button>
-              {childrenOpen && companionHero !== null ? (
-                <ul
-                  aria-label={companionHero.companion.manifest?.childrenLabel ?? gt`Children`}
-                  data-testid="roster-children"
-                  className="mt-1 flex w-full flex-col gap-px rounded-xl bg-(--roster-fill) p-1 inset-ring inset-ring-(--roster-line)"
                 >
-                  {children.map((child) => {
-                    const channel = companionChannelId(child.id);
-                    const active = activeChannel === channel;
-                    return (
-                      <li key={child.id}>
-                        <button
-                          type="button"
-                          data-testid={`roster-child-${child.id}`}
-                          data-roster-row=""
-                          aria-current={active ? "page" : undefined}
-                          aria-label={
-                            child.unreadCount > 0
-                              ? gt`${{ name: child.name }}, ${plural({ count: child.unreadCount }, { one: part`${{ count: child.unreadCount }} unread`, other: part`${{ count: child.unreadCount }} unread` })}`
-                              : child.name
-                          }
-                          onClick={() => openCompanion(companionHero, channel)}
-                          className={cn(
-                            "flex h-8 w-full cursor-pointer items-center gap-2 rounded-lg px-2 text-left leading-4 hover:bg-(--roster-fill-strong)",
-                            active && "bg-(--roster-fill-strong)",
-                            focusRing,
-                          )}
-                        >
-                          <span className="relative size-4 shrink-0">
-                            <CompanionFace
-                              avatar={child.avatar ?? companionHero.companion.manifest?.avatar}
-                              seed={`${companionHero.companion.id}:${child.id}`}
-                              state={companionHero.companion.avatarStates[child.id]}
-                              online={companionHero.companion.connection === "connected"}
-                              size={16}
-                            />
-                          </span>
-                          <span className="min-w-0 flex-1 truncate">{child.name}</span>
-                          {child.unreadCount > 0 ? (
-                            <span
-                              aria-hidden
-                              className="flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-(--roster-badge) px-0.75 font-mono font-semibold text-(--roster-badge-ink) text-4xs tabular-nums leading-none"
-                            >
-                              {child.unreadCount > 99 ? "99+" : child.unreadCount}
+                  <span className="relative size-11">
+                    {hero.kind === "tot" ? (
+                      <TotAvatar
+                        avatar={hero.entry.tot.avatar}
+                        state={dockTots.find((tile) => tile.key === hero.key)?.state ?? "idle"}
+                        animation={animation}
+                        size={44}
+                        hovered={hoverKey === hero.key}
+                      />
+                    ) : (
+                      <CompanionFace
+                        avatar={hero.entry.companion.manifest?.avatar}
+                        seed={hero.entry.companion.id}
+                        state={hero.entry.companion.avatarStates.main}
+                        online={hero.entry.companion.connection === "connected"}
+                        size={44}
+                        hovered={hoverKey === hero.key}
+                      />
+                    )}
+                    <CountBadge count={count} />
+                  </span>
+                  <span
+                    data-roster-hero-name=""
+                    className={cn(
+                      "mt-2 max-w-full truncate leading-4",
+                      heroes.length > 1 && "text-xs",
+                    )}
+                  >
+                    {name}
+                  </span>
+                  {selected && heroes.length > 1 ? (
+                    <span
+                      aria-hidden
+                      data-testid="roster-hero-selected"
+                      className="mt-1 h-0.5 w-4 rounded-full bg-(--roster-accent)"
+                    />
+                  ) : null}
+                </button>
+              );
+            })}
+          </div>
+          <span
+            data-testid="roster-note"
+            className="mt-1.5 text-(--roster-muted) text-2xs leading-3"
+          >
+            {noteText}
+          </span>
+          {companionHeroes.map((companionHero) => {
+            const children = companionHero.companion.manifest?.children ?? [];
+            const childrenKey = `${companionHero.environmentId}:${companionHero.companion.id}`;
+            const childrenOpen = openChildren.includes(childrenKey);
+            const activeChannel = activeChannelFor(companionHero);
+            return (
+              <div key={childrenKey} className="mt-2 flex w-full flex-col items-center">
+                <button
+                  type="button"
+                  aria-expanded={childrenOpen}
+                  data-testid="roster-children-toggle"
+                  onClick={() =>
+                    setOpenChildren((current) =>
+                      current.includes(childrenKey)
+                        ? current.filter((item) => item !== childrenKey)
+                        : [...current, childrenKey],
+                    )
+                  }
+                  className={cn(
+                    "flex h-6 cursor-pointer items-center gap-1 rounded-lg px-2 text-(--roster-muted) text-2xs leading-3 hover:bg-(--roster-fill-strong) hover:text-(--roster-ink)",
+                    focusRing,
+                  )}
+                >
+                  <ChevronRightIcon
+                    aria-hidden
+                    className={cn("size-3 shrink-0", childrenOpen && "rotate-90")}
+                  />
+                  <span>
+                    {companionHero.companion.manifest?.childrenLabel ?? (
+                      <T context="a companion's sub-agents">Children</T>
+                    )}
+                  </span>
+                  <span className="tabular-nums">{children.length}</span>
+                </button>
+                {childrenOpen ? (
+                  <ul
+                    aria-label={companionHero.companion.manifest?.childrenLabel ?? gt`Children`}
+                    data-testid="roster-children"
+                    className="mt-1 flex w-full flex-col gap-px rounded-xl bg-(--roster-fill) p-1 inset-ring inset-ring-(--roster-line)"
+                  >
+                    {children.map((child) => {
+                      const channel = companionChannelId(child.id);
+                      const active = activeChannel === channel;
+                      return (
+                        <li key={child.id}>
+                          <button
+                            type="button"
+                            data-testid={`roster-child-${child.id}`}
+                            data-roster-row=""
+                            aria-current={active ? "page" : undefined}
+                            aria-label={
+                              child.unreadCount > 0
+                                ? gt`${{ name: child.name }}, ${plural({ count: child.unreadCount }, { one: part`${{ count: child.unreadCount }} unread`, other: part`${{ count: child.unreadCount }} unread` })}`
+                                : child.name
+                            }
+                            onClick={() => openCompanion(companionHero, channel)}
+                            className={cn(
+                              "flex h-8 w-full cursor-pointer items-center gap-2 rounded-lg px-2 text-left leading-4 hover:bg-(--roster-fill-strong)",
+                              active && "bg-(--roster-fill-strong)",
+                              focusRing,
+                            )}
+                          >
+                            <span className="relative size-4 shrink-0">
+                              <CompanionFace
+                                avatar={child.avatar ?? companionHero.companion.manifest?.avatar}
+                                seed={`${companionHero.companion.id}:${child.id}`}
+                                state={companionHero.companion.avatarStates[child.id]}
+                                online={companionHero.companion.connection === "connected"}
+                                size={16}
+                              />
                             </span>
-                          ) : null}
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ul>
-              ) : null}
-            </div>
-          )}
+                            <span className="min-w-0 flex-1 truncate">{child.name}</span>
+                            {child.unreadCount > 0 ? (
+                              <span
+                                aria-hidden
+                                className="flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-(--roster-badge) px-0.75 font-mono font-semibold text-(--roster-badge-ink) text-4xs tabular-nums leading-none"
+                              >
+                                {child.unreadCount > 99 ? "99+" : child.unreadCount}
+                              </span>
+                            ) : null}
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                ) : null}
+              </div>
+            );
+          })}
         </div>
         <div
           ref={shelfRef}
           data-testid="roster-shelf"
           hidden={visible.length === 0 && dock.hidden.length === 0 && dockCompanions.length === 0}
           onDragEnd={() => setHoverKey(null)}
-          onPointerLeave={() => setHoverKey((current) => (current === HERO ? current : null))}
+          onPointerLeave={() =>
+            setHoverKey((current) => (current !== null && heroKeys.has(current) ? current : null))
+          }
           className="flex w-full flex-wrap items-start justify-center gap-2 rounded-xl bg-(--roster-fill) px-2 pt-3 pb-5 inset-ring inset-ring-(--roster-line)"
         >
           {visible.map((tile, index) => (
@@ -776,8 +893,8 @@ export const SidebarRoster = memo(function SidebarRoster() {
                     <MenuSeparator />
                     <MenuItem
                       onClick={() => {
-                        if (menu?.kind === "hero" && hero.kind === "companion") {
-                          openCompanion(hero.entry, "main");
+                        if (menu?.kind === "hero" && menuHero?.kind === "companion") {
+                          openCompanion(menuHero.entry, "main");
                         } else if (menuTile !== null && menuTile !== undefined) {
                           openItem(menuTile);
                         }
@@ -803,7 +920,9 @@ export const SidebarRoster = memo(function SidebarRoster() {
                       {pinCandidates.map((entry) => (
                         <MenuItem
                           key={companionRosterKey(entry)}
-                          onClick={() => setPin(companionRosterKey(entry))}
+                          onClick={() =>
+                            setRawPins(addRosterPin(heroKeyList, companionRosterKey(entry)))
+                          }
                         >
                           <span className="relative size-4 shrink-0">
                             <CompanionFace
