@@ -7,7 +7,7 @@ import type {
   TouchBarSwitcher,
   TouchBarTapAction,
 } from "@t3tools/contracts";
-import { mFallback, msg } from "gt-i18n";
+import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 
 export type TouchBarTone = "normal" | "warning" | "critical";
@@ -136,7 +136,7 @@ function modelSuffix(label: string): string | null {
 export function touchBarWindowLabel(
   window: Pick<TouchBarLimitWindow, "kind" | "label">,
   style: TouchBarSettings["labelStyle"],
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): string {
   if (style === "full") return window.label;
   const suffix = modelSuffix(window.label);
@@ -239,7 +239,7 @@ function windowItem(
 }
 
 /** Everything the Touch Bar and its settings preview draw, from the renderer's state. */
-export function buildTouchBarView(input: TouchBarViewInput, resolve: M = mFallback): TouchBarView {
+export function buildTouchBarView(input: TouchBarViewInput, resolve: M = mSource): TouchBarView {
   const { settings } = input;
   const ordered = orderTouchBarProviders(input.providers, settings);
   const options = ordered.map(({ driver, name }) => ({ driver, name }));
