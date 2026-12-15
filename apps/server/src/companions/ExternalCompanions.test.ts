@@ -3,6 +3,7 @@ import { it } from "@effect/vitest";
 import {
   type ExternalCompanionChannelEvent,
   type ExternalCompanionConfig,
+  ExternalCompanionError,
   type ExternalCompanionsState,
   type ServerSettings,
 } from "@t3tools/contracts";
@@ -24,12 +25,20 @@ import * as CompanionGrants from "./CompanionGrants.ts";
 import * as ExternalCompanions from "./ExternalCompanions.ts";
 import { DEMO_MANIFEST, makeMockCompanion, message } from "./mockCompanion.testkit.ts";
 
+// A server that grants nothing: issuing and exchanging fail as they do without a grant.
 const noGrants = Layer.succeed(CompanionGrants.CompanionGrants, {
-  issue: () => Effect.die("unused"),
+  issue: () => Effect.fail(new ExternalCompanionError({ message: "No grants in this test." })),
   revoke: () => Effect.void,
   retain: () => Effect.void,
   status: () => Effect.succeed(null),
-  exchange: () => Effect.die("unused"),
+  exchange: () =>
+    Effect.fail(
+      new CompanionGrants.CompanionGrantError({
+        status: 400,
+        error: "invalid_grant",
+        description: "No grants in this test.",
+      }),
+    ),
   companionForSession: () => Effect.undefined,
   changes: Stream.empty,
 });
