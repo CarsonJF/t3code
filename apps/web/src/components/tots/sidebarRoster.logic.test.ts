@@ -3,7 +3,14 @@ import { DEFAULT_HOME_TOT, EnvironmentId, type Tot } from "@t3tools/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import type { EnvironmentCompanion } from "../../state/companions";
-import { layoutDock, resolveRosterHero, totNewsCount } from "./sidebarRoster.logic";
+import {
+  addRosterPin,
+  layoutDock,
+  normalizeRosterPins,
+  removeRosterPin,
+  resolveRosterHeroes,
+  totNewsCount,
+} from "./sidebarRoster.logic";
 
 const local = EnvironmentId.make("local");
 const tot = (id: string): EnvironmentTot => ({
@@ -72,22 +79,66 @@ describe("layoutDock", () => {
   });
 });
 
-describe("resolveRosterHero", () => {
+describe("normalizeRosterPins", () => {
+  it("handles null, legacy single string, and deduplicates arrays", () => {
+    expect(normalizeRosterPins(null)).toEqual([]);
+    expect(normalizeRosterPins("")).toEqual([]);
+    expect(normalizeRosterPins("local:work")).toEqual(["local:work"]);
+    expect(normalizeRosterPins(["local:home", "local:work", "local:home", ""])).toEqual([
+      "local:home",
+      "local:work",
+    ]);
+  });
+});
+
+describe("resolveRosterHeroes", () => {
   const home = tot("home");
   const work = tot("work");
+  const remoteHome: EnvironmentTot = {
+    environmentId: EnvironmentId.make("remote"),
+    tot: { ...DEFAULT_HOME_TOT, id: "home" as Tot["id"], name: "remote-home" },
+  };
 
   it("defaults to Home, then to the first Tot, then to the first companion", () => {
-    expect(resolveRosterHero(null, [work, home], [])?.key).toBe("local:home");
-    expect(resolveRosterHero(null, [work], [])?.key).toBe("local:work");
-    expect(resolveRosterHero(null, [], [companion("yui")])?.key).toBe("companion:local:yui");
-    expect(resolveRosterHero(null, [], [])).toBeNull();
+    expect(resolveRosterHeroes([], [work, home], []).map((hero) => hero.key)).toEqual([
+      "local:home",
+    ]);
+    expect(resolveRosterHeroes([], [work], []).map((hero) => hero.key)).toEqual(["local:work"]);
+    expect(resolveRosterHeroes([], [], [companion("yui")]).map((hero) => hero.key)).toEqual([
+      "companion:local:yui",
+    ]);
+    expect(resolveRosterHeroes([], [], [])).toEqual([]);
   });
 
-  it("follows the pin, to a Tot or a companion, and falls back when it is gone", () => {
-    expect(resolveRosterHero("local:work", [home, work], [])?.key).toBe("local:work");
-    const pinned = resolveRosterHero("companion:local:yui", [home], [companion("yui")]);
-    expect(pinned?.kind).toBe("companion");
-    expect(resolveRosterHero("local:gone", [home, work], [])?.key).toBe("local:home");
+  it("resolves multiple pins in order, scopes by environment, and falls back when all are gone", () => {
+    expect(
+      resolveRosterHeroes(
+        ["local:work", "remote:home", "local:home"],
+        [home, work, remoteHome],
+        [],
+      ).map((hero) => hero.key),
+    ).toEqual(["local:work", "remote:home", "local:home"]);
+
+    const mixed = resolveRosterHeroes(
+      ["local:home", "companion:local:yui"],
+      [home],
+      [companion("yui")],
+    );
+    expect(mixed.map((hero) => `${hero.kind}:${hero.key}`)).toEqual([
+      "tot:local:home",
+      "companion:companion:local:yui",
+    ]);
+
+    expect(resolveRosterHeroes(["local:gone"], [home, work], []).map((hero) => hero.key)).toEqual([
+      "local:home",
+    ]);
+  });
+
+  it("adds and removes pins while never emptying the last pin", () => {
+    expect(addRosterPin(["local:home"], "local:work")).toEqual(["local:home", "local:work"]);
+    expect(addRosterPin(["local:home"], "local:home")).toEqual(["local:home"]);
+    expect(removeRosterPin(["local:home", "local:work"], "local:home")).toEqual(["local:work"]);
+    expect(removeRosterPin(["local:home"], "local:home")).toEqual(["local:home"]);
   });
 });
 
