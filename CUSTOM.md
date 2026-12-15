@@ -34,8 +34,9 @@ runs hundreds of test files.
 
 ## How the pipeline works
 
-`.github/workflows/custom-nightly.yml` runs every 3 hours, on every push to `custom` (see
-[Shipping merges](#shipping-merges)), and on demand:
+`.github/workflows/custom-nightly.yml` runs once a day (08:00 UTC). Pushing/merging to `custom`
+(see [Shipping merges](#shipping-merges)) and manual dispatch (`workflow_dispatch` or the
+`publish-custom-nightly` tag) still trigger builds immediately when needed:
 
 1. Finds the newest published upstream `v*-nightly.*` release and this fork's newest release
    built on it (`<that tag>-custom`, or `<that tag>.<N>-custom`). If `custom` has moved past
