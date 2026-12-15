@@ -1571,11 +1571,13 @@ export const layer = Layer.effect(
       messageId: MessageId,
     ) {
       yield* followRunOutcome(task, startedAtIso, threadId, messageId);
-      yield* sql`
+      const finished = yield* sql`
         UPDATE scheduled_tasks
         SET pending_outcome_thread_id = NULL, pending_outcome_message_id = NULL
         WHERE task_id = ${task.id} AND pending_outcome_message_id = ${messageId}
+        RETURNING task_id
       `;
+      if (finished.length > 0) yield* notifyChanged;
     });
 
     const watchRunOutcome = (
