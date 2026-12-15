@@ -4,11 +4,13 @@ import {
   ProviderInstanceId,
   RuntimeRequestId,
   ScheduledTaskId,
+  type OrchestrationV2ThreadProjection,
 } from "@t3tools/contracts";
 import * as Effect from "effect/Effect";
 import { Provider, Story, Thread } from "../testkit/story/Story.ts";
 import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
 import * as DateTime from "effect/DateTime";
+import * as ThreadManagement from "../src/orchestration-v2/ThreadManagementService.ts";
 
 describe("Spec: Steering & Completion Races", () => {
   const story = Story.make({ name: "steering-completion" });
@@ -781,6 +783,48 @@ describe("Regressions: Steering & Stop Safety", () => {
         Story.when(Thread.promoteQueued(t1, 0)),
         Story.call(Provider.steerTurn, { threadId: t1 }),
         Story.succeed(Provider.steerTurn),
+      );
+    },
+  );
+
+  it.effect(
+    "a queued message promoted to a steer takes its cancelled run's place, so a Tot's watch follows it",
+    () => {
+      const t1 = Thread.ref("promoted-queued-continuation");
+      let promoted: OrchestrationV2ThreadProjection | undefined;
+      return story(
+        Story.runningTurn(t1, "first"),
+        Story.when(Thread.queue(t1, "change direction")),
+        Story.runs(t1, ["running", "queued"]),
+        Story.when(Thread.promoteQueued(t1, 0)),
+        Story.call(Provider.steerTurn, { threadId: t1, text: "change direction" }),
+        Story.succeed(Provider.steerTurn),
+        Story.projection(t1, (p) => {
+          promoted = p;
+        }),
+      ).pipe(
+        Effect.andThen(
+          Effect.gen(function* () {
+            assert.ok(promoted !== undefined);
+            const [parent, queued] = promoted.runs.toSorted((a, b) => a.ordinal - b.ordinal);
+            assert.ok(parent !== undefined && queued !== undefined);
+            assert.equal(queued.status, "cancelled");
+            const moved = promoted.messages.find((message) => message.id === queued.userMessageId);
+            assert.equal(moved?.runId, parent.id);
+            const messages = promoted.messages;
+            assert.equal(
+              yield* ThreadManagement.resolveRunContinuation(
+                promoted.runs,
+                queued.id,
+                ({ messageIds }) =>
+                  Effect.succeed(
+                    messages.filter((message) => messageIds?.includes(message.id) === true),
+                  ),
+              ),
+              parent.id,
+            );
+          }),
+        ),
       );
     },
   );

@@ -4102,7 +4102,6 @@ it.layer(layerMcpSupportBase)("OrchestratorMcpService provider resolution", (it)
             service(
               masterRepository,
               yield* Ref.make<ReadonlyArray<ScheduledTask["workspaceStrategy"]>>([]),
-              existing,
               inputs,
             ),
           ),
@@ -4127,7 +4126,6 @@ it.layer(layerMcpSupportBase)("OrchestratorMcpService provider resolution", (it)
             service(
               masterRepository,
               yield* Ref.make<ReadonlyArray<ScheduledTask["workspaceStrategy"]>>([]),
-              existing,
               inputs,
             ),
           ),
@@ -4192,7 +4190,6 @@ it.layer(layerMcpSupportBase)("OrchestratorMcpService provider resolution", (it)
               service(
                 masterRepository,
                 yield* Ref.make<ReadonlyArray<ScheduledTask["workspaceStrategy"]>>([]),
-                existing,
                 inputs,
               ),
             ),
