@@ -22,8 +22,8 @@ import { IssueTrackerAccount } from "@t3tools/source-control-core/server/IssueTr
 
 import * as IssueTrackerBindings from "../persistence/IssueTrackerBindings.ts";
 import IssueTrackerBindingsMigration from "../persistence/Migrations/097_IssueTrackerBindings.ts";
-import IssueTrackerAdditionalScopesMigration from "../persistence/Migrations/103_IssueTrackerAdditionalScopes.ts";
-import IssueTrackerAccountsMigration from "../persistence/Migrations/109_IssueTrackerAccounts.ts";
+import IssueTrackerAdditionalScopesMigration from "../persistence/Migrations/104_IssueTrackerAdditionalScopes.ts";
+import IssueTrackerAccountsMigration from "../persistence/Migrations/110_IssueTrackerAccounts.ts";
 import { normalizeGitRemoteUrl } from "@t3tools/shared/git";
 
 import * as ProjectService from "../project/ProjectService.ts";

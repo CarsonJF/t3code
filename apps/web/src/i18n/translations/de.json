@@ -24415,6 +24415,12 @@
   "c1e05ad0282c7fe9": "Gib die Board-Datei ein, zum Beispiel progress.json.",
   "8ae33011ed09e84c": "Verwende einen Pfad innerhalb des Projektordners, zum Beispiel progress.json.",
   "d41393c17ac444ad": "Verwende einen kürzeren Titel.",
-  "9b9c80c16424722f": ["Das auf ", ["machine"], " festgelegte Board wird verwendet: ", ["path"], ". Ein unten gespeichertes ersetzt es nur auf diesem Rechner."],
+  "9b9c80c16424722f": [
+    "Das auf ",
+    ["machine"],
+    " festgelegte Board wird verwendet: ",
+    ["path"],
+    ". Ein unten gespeichertes ersetzt es nur auf diesem Rechner."
+  ],
   "a2abf7c762846f68": "Bild"
 }

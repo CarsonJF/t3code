@@ -1,9 +1,8 @@
 import { useAtomValue } from "@effect/atom-react";
 import type { EnvironmentId, HomeTotHost, ServerSettingsPatch } from "@t3tools/contracts";
-import { msg } from "gt-react";
+import { msg, useMessages } from "gt-react";
 import { useEffect } from "react";
 
-import { m } from "~/i18n/messages";
 import { environmentSummaries } from "~/state/presentation";
 import { serverEnvironment } from "~/state/server";
 import { useHomeTotHost, useHomeTotHostSyncTargets } from "~/state/tots";
@@ -12,6 +11,7 @@ import { toastManager } from "../ui/toast";
 
 /** Writes Home's machine and the guide's state to every connected machine, so each one agrees. */
 export function useHomeTotHostActions() {
+  const m = useMessages();
   const update = useAtomCommand(serverEnvironment.updateSettings, { reportFailure: false });
   const connected = useAtomValue(environmentSummaries.connectedEnvironmentIdsAtom);
   const writeAll = async (patch: ServerSettingsPatch) => {
