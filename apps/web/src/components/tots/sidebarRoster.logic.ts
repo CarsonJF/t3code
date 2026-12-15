@@ -16,32 +16,77 @@ export type RosterHero =
   | { readonly kind: "tot"; readonly key: string; readonly entry: EnvironmentTot }
   | { readonly kind: "companion"; readonly key: string; readonly entry: EnvironmentCompanion };
 
+/** Normalizes legacy single-pin (`string | null`) or multi-pin (`string[]`) storage. */
+export function normalizeRosterPins(
+  raw: string | ReadonlyArray<string> | null,
+): ReadonlyArray<string> {
+  if (raw === null) return [];
+  const list = typeof raw === "string" ? [raw] : raw;
+  const seen = new Set<string>();
+  const result: Array<string> = [];
+  for (const key of list) {
+    if (key === "" || seen.has(key)) continue;
+    seen.add(key);
+    result.push(key);
+  }
+  return result;
+}
+
 /**
- * The pinned slot is never empty: the saved pin while it still exists, else Home, else the
- * first Tot, else the first companion.
+ * The pinned area is never empty: resolves saved pins in order while they still exist,
+ * else falls back to Home, else the first Tot, else the first companion.
  */
-export function resolveRosterHero(
-  pin: string | null,
+export function resolveRosterHeroes(
+  pins: ReadonlyArray<string>,
   tots: ReadonlyArray<EnvironmentTot>,
   companions: ReadonlyArray<EnvironmentCompanion>,
-): RosterHero | null {
+): ReadonlyArray<RosterHero> {
   const asTot = (entry: EnvironmentTot): RosterHero => ({
     kind: "tot",
     key: totOrderKey(entry),
     entry,
   });
-  if (pin !== null) {
+  const asCompanion = (entry: EnvironmentCompanion): RosterHero => ({
+    kind: "companion",
+    key: companionRosterKey(entry),
+    entry,
+  });
+  const resolved: Array<RosterHero> = [];
+  const seen = new Set<string>();
+  for (const pin of pins) {
+    if (seen.has(pin)) continue;
     const tot = tots.find((entry) => totOrderKey(entry) === pin);
-    if (tot !== undefined) return asTot(tot);
+    if (tot !== undefined) {
+      seen.add(pin);
+      resolved.push(asTot(tot));
+      continue;
+    }
     const companion = companions.find((entry) => companionRosterKey(entry) === pin);
-    if (companion !== undefined) return { kind: "companion", key: pin, entry: companion };
+    if (companion !== undefined) {
+      seen.add(pin);
+      resolved.push(asCompanion(companion));
+    }
   }
+  if (resolved.length > 0) return resolved;
   const fallback = tots.find((entry) => entry.tot.id === HOME_TOT_ID) ?? tots[0];
-  if (fallback !== undefined) return asTot(fallback);
+  if (fallback !== undefined) return [asTot(fallback)];
   const companion = companions[0];
-  return companion === undefined
-    ? null
-    : { kind: "companion", key: companionRosterKey(companion), entry: companion };
+  return companion === undefined ? [] : [asCompanion(companion)];
+}
+
+export function addRosterPin(
+  currentKeys: ReadonlyArray<string>,
+  key: string,
+): ReadonlyArray<string> {
+  return currentKeys.includes(key) ? currentKeys : [...currentKeys, key];
+}
+
+export function removeRosterPin(
+  currentKeys: ReadonlyArray<string>,
+  key: string,
+): ReadonlyArray<string> {
+  if (currentKeys.length <= 1) return currentKeys;
+  return currentKeys.filter((item) => item !== key);
 }
 
 /**

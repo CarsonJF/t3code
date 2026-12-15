@@ -236,7 +236,7 @@ it("folds only quiet Tots into +N on a narrow sidebar, naming them", async () =>
   await expect.element(page.getByRole("menuitem", { name: "q2" })).toBeVisible();
 });
 
-it("swaps the pin from a tile's menu and keeps it across a remount", async () => {
+it("pins multiple Tots from tile menus, persists across remount, and unpins from hero menu", async () => {
   using _ = seed(["home", "alpha", "beta"]);
   {
     await using screen = await renderRoster();
@@ -248,16 +248,35 @@ it("swaps the pin from a tile's menu and keeps it across a remount", async () =>
     await expect.element(menuItems.nth(2)).toHaveTextContent("Mute notifications");
     await userEvent.click(page.getByRole("menuitem", { name: "Pin to top" }));
 
+    await expect.element(screen.getByTestId("roster-hero")).toHaveAccessibleName("home, pinned");
     await expect
-      .element(screen.getByTestId("roster-hero"))
-      .toHaveAccessibleName("alpha, pinned, All quiet");
-    expect(dockOrder(screen.container)).toEqual(["home", "beta"]);
+      .element(screen.getByTestId("roster-hero-alpha"))
+      .toHaveAccessibleName("alpha, pinned");
+    expect(dockOrder(screen.container)).toEqual(["beta"]);
   }
-  expect(window.localStorage.getItem(PIN_KEY)).toBe('"local:alpha"');
+  expect(window.localStorage.getItem(PIN_KEY)).toBe('["local:home","local:alpha"]');
   await using again = await renderRoster();
+  await expect.element(again.getByTestId("roster-hero")).toHaveAccessibleName("home, pinned");
+  await expect
+    .element(again.getByTestId("roster-hero-alpha"))
+    .toHaveAccessibleName("alpha, pinned");
+
+  await userEvent.click(again.getByTestId("roster-hero"), { button: "right" });
+  await userEvent.click(page.getByRole("menuitem", { name: "Unpin" }));
   await expect
     .element(again.getByTestId("roster-hero"))
     .toHaveAccessibleName("alpha, pinned, All quiet");
+  expect(dockOrder(again.container)).toEqual(["home", "beta"]);
+});
+
+it("reads a legacy single-string pin from localStorage", async () => {
+  using _ = seed(["home", "alpha", "beta"]);
+  window.localStorage.setItem(PIN_KEY, '"local:alpha"');
+  await using screen = await renderRoster();
+  await expect
+    .element(screen.getByTestId("roster-hero"))
+    .toHaveAccessibleName("alpha, pinned, All quiet");
+  expect(dockOrder(screen.container)).toEqual(["home", "beta"]);
 });
 
 const menuLabels = () =>
@@ -414,12 +433,13 @@ it("shows every companion after the Tots and pins one from its tile", async () =
 
   await userEvent.click(screen.getByTestId("roster-tile-companion-yui"), { button: "right" });
   await userEvent.click(page.getByRole("menuitem", { name: "Pin to top" }));
+  await expect.element(screen.getByTestId("roster-hero")).toHaveAccessibleName("home, pinned");
   await expect
-    .element(screen.getByTestId("roster-hero"))
-    .toHaveAccessibleName("yui, pinned, 1 with news");
-  expect(dockOrder(screen.container)).toEqual(["home", "alpha", "‖", "companion-cardinal"]);
+    .element(screen.getByTestId("roster-hero-companion-yui"))
+    .toHaveAccessibleName("yui, pinned, 2 notifications");
+  expect(dockOrder(screen.container)).toEqual(["alpha", "‖", "companion-cardinal"]);
 
-  await userEvent.click(screen.getByTestId("roster-hero"), { button: "right" });
+  await userEvent.click(screen.getByTestId("roster-hero-companion-yui"), { button: "right" });
   await expect.element(page.getByText("Pin a companion")).toBeVisible();
   await expect.element(page.getByRole("menuitem", { name: "cardinal" })).toBeVisible();
 });
