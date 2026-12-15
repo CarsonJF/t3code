@@ -53,6 +53,10 @@ const oldProviderThreadId = ThreadId.make("thread:old-provider-background");
 const archivedThreadId = ThreadId.make("thread:archived-background");
 const unknownOwnerThreadId = ThreadId.make("thread:unknown-background-owner");
 const sweepThreadId = lookAroundThreadId(ScheduledTaskId.make("task:look-around"));
+// A Tot's threads whose current run is an outside caller's limited turn, or an unlimited one.
+const totRestrictions = ["ask", "read-only", undefined] as const;
+const totThreadId = (restriction: "ask" | "read-only" | undefined) =>
+  ThreadId.make(`tot:home:restricted-${restriction ?? "none"}`);
 
 const seedThread = (
   projections: ProjectionStore.ProjectionStoreV2["Service"],
@@ -81,6 +85,7 @@ const seedRun = (
   projections: ProjectionStore.ProjectionStoreV2["Service"],
   threadId: ThreadId,
   status: "running" | "completed",
+  restriction?: "ask" | "read-only",
 ) => {
   const runId = RunId.make(`run:${threadId}`);
   return projections.apply({
@@ -105,6 +110,7 @@ const seedRun = (
       completedAt: status === "completed" ? EPOCH : null,
       checkpointId: null,
       contextHandoffId: null,
+      ...(restriction === undefined ? {} : { restriction }),
     },
   });
 };
@@ -211,6 +217,11 @@ const makeSeededThreadsLayer = () => {
       // Even a sweep thread stored in Full access stays read-only.
       yield* seedThread(projections, sweepThreadId);
       yield* seedRun(projections, sweepThreadId, "running");
+
+      for (const restriction of totRestrictions) {
+        yield* seedThread(projections, totThreadId(restriction));
+        yield* seedRun(projections, totThreadId(restriction), "running", restriction);
+      }
 
       yield* seedThread(projections, endedThreadId);
 
@@ -737,24 +748,6 @@ it.effect("refuses to build a thread-bound tool that outside clients would be of
   }),
 );
 
-// A Tot's thread whose current run is an outside caller's limited turn.
-const totThreadId = ThreadId.make("tot:home:restricted");
-const totShell = liveThreadShell(totThreadId);
-const totRun = (restriction: "ask" | "read-only" | undefined) =>
-  Layer.mock(ThreadManagement.ThreadManagementService)({
-    getThreadShell: (threadId) =>
-      Effect.succeed(threadId === totThreadId ? totShell : (shells.get(threadId) ?? null)),
-    getProjectThreadRecords: () =>
-      Effect.succeed({
-        runs: [
-          {
-            id: totShell.activeRunId,
-            ...(restriction === undefined ? {} : { restriction }),
-          },
-        ],
-      } as never),
-  });
-
 it.effect.each([
   ["reads", "read-only", "ran"],
   ["writes", "read-only", "capability_denied"],
@@ -769,8 +762,8 @@ it.effect.each([
   ["writes_environment", "ask", "capability_denied"],
   ["writes_owner_work", "read-only", "capability_denied"],
 ] as const)("%s from a Tot turn limited to %s: %s", ([tool, restriction, expected]) =>
-  call(tool, threadCaller(totThreadId), {}).pipe(
+  call(tool, threadCaller(totThreadId(restriction)), {}).pipe(
     Effect.map((outcome) => expect(outcome).toBe(expected)),
-    Effect.provide(probeServer(totRun(restriction))),
+    Effect.provide(probeServer()),
   ),
 );

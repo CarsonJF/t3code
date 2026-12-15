@@ -448,23 +448,38 @@ const makeTest = Effect.fn("serverSettings.makeTest")(function* (
   const currentSettingsRef = yield* Ref.make<ServerSettings>(initialSettings);
   const changesPubSub = yield* PubSub.unbounded<ServerSettings>();
   const writeSemaphore = yield* Semaphore.make(1);
+  const threadGroupHistoryRef = yield* Ref.make(EMPTY_THREAD_GROUP_HISTORY);
   const getSettings = Ref.get(currentSettingsRef).pipe(Effect.map(resolveTextGenerationProvider));
+
+  const recordThreadGroupChange = Effect.fnUntraced(function* (
+    previous: ServerSettings["threadGroups"],
+    next: ServerSettings["threadGroups"],
+  ) {
+    if (sameThreadGroups(previous, next)) return;
+    const at = DateTime.formatIso(yield* DateTime.now);
+    yield* Ref.update(threadGroupHistoryRef, (history) =>
+      appendThreadGroupHistory(history, previous, next, at),
+    );
+  });
 
   const updateTestSettings = (
     update: (current: ServerSettings) => Effect.Effect<ServerSettings, ServerSettingsError>,
     guard?: (current: ServerSettings) => boolean,
   ): Effect.Effect<ServerSettings, ServerSettingsError> =>
     writeSemaphore.withPermits(1)(
-      Effect.gen(function* () {
-        const current = yield* Ref.get(currentSettingsRef);
-        if (guard && !guard(current)) return resolveTextGenerationProvider(current);
-        return yield* update(current).pipe(
-          Effect.flatMap(normalizeServerSettings),
-          Effect.tap((nextSettings) => Ref.set(currentSettingsRef, nextSettings)),
-          Effect.map(resolveTextGenerationProvider),
-          Effect.tap((resolved) => PubSub.publish(changesPubSub, resolved)),
-        );
-      }),
+      Ref.get(currentSettingsRef).pipe(
+        Effect.flatMap((current) =>
+          update(current).pipe(
+            Effect.flatMap(normalizeServerSettings),
+            Effect.tap((nextSettings) =>
+              recordThreadGroupChange(current.threadGroups, nextSettings.threadGroups),
+            ),
+          ),
+        ),
+        Effect.tap((nextSettings) => Ref.set(currentSettingsRef, nextSettings)),
+        Effect.map(resolveTextGenerationProvider),
+        Effect.tap((resolved) => PubSub.publish(changesPubSub, resolved)),
+      ),
     );
 
   return {
@@ -504,7 +519,7 @@ const makeTest = Effect.fn("serverSettings.makeTest")(function* (
           externalCompanions: update(currentSettings.externalCompanions),
         }),
       ),
-    readThreadGroupHistory: Effect.succeed(EMPTY_THREAD_GROUP_HISTORY),
+    readThreadGroupHistory: Ref.get(threadGroupHistoryRef),
     withSettingsSnapshot: (use) =>
       writeSemaphore.withPermits(1)(getSettings.pipe(Effect.flatMap(use))),
     get streamChanges() {
