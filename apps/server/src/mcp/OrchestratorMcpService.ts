@@ -4518,10 +4518,10 @@ const make = Effect.gen(function* () {
         threadId: input.threadId,
         runId: result.run?.id ?? null,
         status,
+        ...(shownStatus === status ? {} : { threadStatus: shownStatus }),
         ...(result.pendingQuestionRequestIds === undefined
           ? {}
           : { pendingQuestionRequestIds: result.pendingQuestionRequestIds }),
-        ...(shownStatus === status ? {} : { threadStatus: shownStatus }),
         timedOut: result.timedOut,
         ...(continuedByRunId === undefined ? {} : { continuedByRunId }),
         ...(wakesCaller ? { next: ORCHESTRATOR_MCP_RUNNING_TASK_NEXT } : {}),

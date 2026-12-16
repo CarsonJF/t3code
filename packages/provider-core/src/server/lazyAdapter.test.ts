@@ -300,6 +300,9 @@ it.effect(
             generateReviewGuide: () => unsupported("generateReviewGuide"),
             generateTranscriptionPostProcessing: () =>
               unsupported("generateTranscriptionPostProcessing"),
+            generateReplySuggestions: () => unsupported("generateReplySuggestions"),
+            generateAvatarFigure: () => unsupported("generateAvatarFigure"),
+            generateMemoryTidy: () => unsupported("generateMemoryTidy"),
           } satisfies ProviderTextGeneration;
         }),
       }).pipe(
