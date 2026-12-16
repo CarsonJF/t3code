@@ -40,14 +40,13 @@ import {
   type SidebarProjectPickerEntry,
   type SidebarProjectSnapshot,
 } from "~/sidebarProjectGrouping";
-import { useVisibleThreadShells } from "~/state/entities";
+import { sortLogicalProjectsByRanks, useProjectSortRanks } from "~/hooks/useSidebarProjectGroups";
 import { usePickableProjects } from "~/state/tots";
 import { useShownThreadGroups } from "~/threadGroupsStore";
 import { useEnvironments, usePrimaryEnvironmentId } from "~/state/environments";
 import { ProjectEnvironmentBadge } from "../ProjectEnvironmentBadge";
 import { ProjectFavicon } from "../ProjectFavicon";
 import { isProjectPinShortcut, ProjectPinButton } from "../ProjectPinButton";
-import { sortLogicalProjectsForSidebar } from "../Sidebar.logic";
 import { useSortedProjectGroups } from "../CommandPaletteLookups";
 import { useVirtualizedCombobox, VirtualizedComboboxList } from "../VirtualizedComboboxList";
 import {
@@ -333,7 +332,7 @@ function DraftHeroProjectPicker({
   const baseFilter = ComboboxPrimitive.useFilter();
   const combobox = useVirtualizedCombobox();
   const { canPinProjectGroup, toggleProjectGroupPin } = useProjectPin();
-  const threads = useVisibleThreadShells();
+  const recentRanks = useProjectSortRanks("updated_at", "visible");
   const projectSortOrder = useClientSettings((settings) => settings.sidebarProjectSortOrder);
   const threadGroups = useShownThreadGroups();
 
@@ -367,7 +366,7 @@ function DraftHeroProjectPicker({
           ? null
           : (projectSortOrder === "updated_at"
               ? menuGroups
-              : sortLogicalProjectsForSidebar(menuGroups, threads, "updated_at")
+              : sortLogicalProjectsByRanks(menuGroups, recentRanks)
             )[0]!.projectKey,
     },
     hasPopupContent,
