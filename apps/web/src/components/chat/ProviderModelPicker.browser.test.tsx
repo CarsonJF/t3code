@@ -558,3 +558,94 @@ it("lays the picker out the Nyx way only while the root carries the Nyx style", 
   delete root.dataset.modelPickerStyle;
   expect(getComputedStyle(sidebar).order).toBe("0");
 });
+
+it("keeps favorite and provider tab models visible in Nyx layout when Add provider is shown", async () => {
+  await page.viewport(1024, 768);
+  const entries = deriveProviderInstanceEntries([
+    {
+      instanceId: ProviderInstanceId.make("codex"),
+      driver: ProviderDriverKind.make("codex"),
+      displayName: "Codex",
+      enabled: true,
+      installed: true,
+      version: null,
+      status: "ready",
+      auth: { status: "authenticated" },
+      checkedAt: "2026-01-01T00:00:00.000Z",
+      models: [{ slug: "gpt-5.4", name: "GPT-5.4", isCustom: false, capabilities: {} }],
+      slashCommands: [],
+      skills: [],
+    },
+    {
+      instanceId: ProviderInstanceId.make("claudeAgent"),
+      driver: ProviderDriverKind.make("claudeAgent"),
+      displayName: "Claude",
+      enabled: true,
+      installed: true,
+      version: null,
+      status: "ready",
+      auth: { status: "authenticated" },
+      checkedAt: "2026-01-01T00:00:00.000Z",
+      models: [
+        { slug: "claude-sonnet-4-6", name: "Claude Sonnet 4.6", isCustom: false, capabilities: {} },
+      ],
+      slashCommands: [],
+      skills: [],
+    },
+  ]);
+  const [codex, claude] = entries;
+  __setClientSettingsForTests({
+    ...DEFAULT_CLIENT_SETTINGS,
+    favorites: [{ provider: claude!.instanceId, model: "claude-sonnet-4-6" }],
+  });
+  const root = document.documentElement;
+  root.dataset.modelPickerStyle = "nyx";
+  using _cleanup = {
+    [Symbol.dispose]() {
+      delete root.dataset.modelPickerStyle;
+      __setClientSettingsForTests(DEFAULT_CLIENT_SETTINGS);
+    },
+  };
+
+  await using screen = await render(
+    <ProviderModelPicker
+      environmentId={null}
+      activeInstanceId={codex!.instanceId}
+      model="gpt-5.4"
+      lockedProvider={null}
+      instanceEntries={entries}
+      modelOptionsByInstance={new Map(entries.map((entry) => [entry.instanceId, entry.models]))}
+      triggerAriaLabel="Choose model"
+      effortColumn={
+        <div role="radiogroup" aria-label="Effort">
+          <button type="button" role="radio" aria-checked="true">
+            Medium
+          </button>
+        </div>
+      }
+      onAddProvider={() => {}}
+      onInstanceModelChange={() => {}}
+    />,
+  );
+
+  await screen.getByRole("button", { name: "Choose model" }).click();
+  await expect.element(page.getByRole("option", { name: /Claude Sonnet 4\.6/ })).toBeVisible();
+
+  const listbox = document.querySelector<HTMLElement>(
+    '[data-model-picker-content] [role="listbox"]',
+  );
+  const addButton = document.querySelector<HTMLElement>('button[aria-label="Add provider"]');
+  const favoriteOption = document.querySelector<HTMLElement>(
+    '[data-model-picker-content] [role="option"]',
+  );
+  expect(listbox?.getBoundingClientRect().height ?? 0).toBeGreaterThan(40);
+  expect(addButton?.getBoundingClientRect().height ?? 0).toBeLessThan(48);
+  expect(favoriteOption?.getBoundingClientRect().height ?? 0).toBeGreaterThan(0);
+
+  await page.getByRole("button", { name: "Codex", exact: true }).click();
+  await expect.element(page.getByRole("option", { name: /GPT-5\.4/ })).toBeVisible();
+  const providerOption = document.querySelector<HTMLElement>(
+    '[data-model-picker-content] [role="option"]',
+  );
+  expect(providerOption?.getBoundingClientRect().height ?? 0).toBeGreaterThan(0);
+});
