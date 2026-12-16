@@ -2963,7 +2963,15 @@ code {
 
   & [data-model-picker-sidebar] {
     order: -1;
+    flex-flow: row;
+    align-items: center;
     width: auto;
+
+    & > .overflow-y-auto {
+      min-width: 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
 
     & .flex-col {
       flex-flow: row;
@@ -2971,7 +2979,16 @@ code {
     }
 
     & .flex-col > div {
+      flex-shrink: 0;
       width: 2rem;
+    }
+
+    & > .shrink-0 {
+      padding: 0.25rem 0.5rem 0.375rem 0;
+
+      & > button {
+        width: 2rem;
+      }
     }
 
     & [data-model-picker-selected-indicator],
