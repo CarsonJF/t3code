@@ -2079,7 +2079,7 @@ export const layer = Layer.effect(
       reason: ScheduledTaskSkipReason,
       detail: string | null,
     ) {
-      const next = nextRunAt(task, now, task.nextRunAt);
+      const next = nextRunAt(task, now);
       yield* Effect.logInfo("Skipping schedule task run", {
         taskId: task.id,
         reason,
