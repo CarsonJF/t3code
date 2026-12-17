@@ -190,6 +190,11 @@
       // A vendored upstream build, kept whole; see its README.
       "ignore": ["**"],
     },
+    "packages/shared": {
+      "includeEntryExports": true,
+      // The HTML render generator bundles these entries by path.
+      "entry": ["src/htmlRender/{bootstrap,escape,filePreviewScroll,nativeOpenImage}.js!"],
+    },
     "packages/effect-acp": {
       "includeEntryExports": true,
       "entry": ["test/fixtures/*.ts"],

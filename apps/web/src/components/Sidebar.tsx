@@ -755,14 +755,18 @@ function useSidebarThreads(input: {
       (sum, { threads: groupThreads }) => sum + groupThreads.length,
       0,
     ),
+    workingShelfEnabled,
     threads,
-    searchableThreads: [
-      ...pinnedThreads,
-      ...partition.activeThreads,
-      ...partition.workingThreads,
-      ...snoozedThreads,
-      ...settledThreads,
-    ],
+    searchableThreads:
+      optimisticDrop === null
+        ? partition.searchableThreads
+        : [
+            ...pinnedThreads,
+            ...partition.activeThreads,
+            ...partition.workingThreads,
+            ...snoozedThreads,
+            ...settledThreads,
+          ],
     settledVisibleCount,
     settledCount,
     olderSettledShelf,

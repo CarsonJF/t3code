@@ -448,14 +448,37 @@ const migrationEntries = [
     "HomeWidgetInlineWorkOutput",
     () => import("./Migrations/154_HomeWidgetInlineWorkOutput.ts"),
   ],
+  [155, "ActiveThreadGroupIndex", () => import("./Migrations/155_ActiveThreadGroupIndex.ts")],
+  [156, "WebhookTaskDueIndex", () => import("./Migrations/156_WebhookTaskDueIndex.ts")],
+  [157, "GuestShareLookupIndex", () => import("./Migrations/157_GuestShareLookupIndex.ts")],
+  [158, "RunUpdatedEventIndex", () => import("./Migrations/158_RunUpdatedEventIndex.ts")],
+  [
+    159,
+    "WorkflowRunsByWorkflowIndex",
+    () => import("./Migrations/159_WorkflowRunsByWorkflowIndex.ts"),
+  ],
+  [160, "WorkflowExpiryIndexes", () => import("./Migrations/160_WorkflowExpiryIndexes.ts")],
+  [161, "WorkflowRunningStepIndex", () => import("./Migrations/161_WorkflowRunningStepIndex.ts")],
+  [162, "FreshContextRunIndex", () => import("./Migrations/162_FreshContextRunIndex.ts")],
+  [
+    163,
+    "WorkflowRunsParentWaitIndex",
+    () => import("./Migrations/163_WorkflowRunsParentWaitIndex.ts"),
+  ],
+  [164, "LiveRunForkIndex", () => import("./Migrations/164_LiveRunForkIndex.ts")],
+  [
+    165,
+    "ProjectSettledThreadsIndex",
+    () => import("./Migrations/165_ProjectSettledThreadsIndex.ts"),
+  ],
 ] as const;
 
 export const migrationManifest = migrationEntries.map(([id, name]) => [id, name] as const);
 
-// Startup screens warn before steps that scan or rewrite every turn item, event, or message.
+// Each of these scans or rewrites every turn item, event, or message: 144 took 38s on a 10 GB
+// database while the rest took milliseconds. Startup screens warn before these, so tag new ones.
 const LONG_MIGRATION_IDS: ReadonlySet<number> = new Set([
-  60, 62, 64, 66, 68, 69, 72, 73, 81, 82, 85, 86, 88, 92, 94, 95, 99, 130, 133, 134, 139, 149, 153,
-  161,
+  60, 62, 64, 66, 68, 69, 72, 73, 81, 82, 85, 86, 88, 92, 94, 95, 100, 135, 138, 139, 144, 154,
 ]);
 
 const makeMigrationLoader = (throughId?: number): Migrator.Loader<never> =>
