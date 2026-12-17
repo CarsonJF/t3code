@@ -914,15 +914,14 @@ it.live("keeps a Tot thread's name when the user first writes to it", () =>
 );
 
 it.live(
-  "a worktree child of a root thread with more than 8 discovered repositories skips a broken one",
+  "a worktree child of a thread at the root of a plain folder with more than 8 repositories gets a checkout",
   () =>
-    withGitRepo("launch-child-broken-", ({ tmp, git }) =>
+    withGitRepo("launch-child-many-repos-", ({ tmp, git }) =>
       Effect.gen(function* () {
-        const count = 9;
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
         const umbrella = path.join(tmp, "umbrella");
-        const repositories = Array.from({ length: count }, (_, index) =>
+        const repositories = Array.from({ length: 9 }, (_, index) =>
           path.join(umbrella, `repo${index + 1}`),
         );
         for (const repository of repositories) {
@@ -936,15 +935,16 @@ it.live(
             yield* git.execute({ operation: "launch-test", cwd: repository, args });
           }
         }
-        // Make one auto-discovered nested repository unable to create a worktree.
-        yield* fs.writeFileString(path.join(repositories.at(-1)!, ".git", "worktrees"), "");
         const state: TaskFoldersTestState = {
           workspaceRoot: umbrella,
-          trackedFolders: [],
+          trackedFolders: repositories.map((repository) => ({
+            path: repository,
+            name: path.basename(repository),
+          })),
           thread: null,
         };
         const layerGit = GitVcsDriver.layer.pipe(
-          Layer.provideMerge(ServerConfig.layerTest(umbrella, { prefix: "t3-launch-broken-" })),
+          Layer.provideMerge(ServerConfig.layerTest(umbrella, { prefix: "t3-launch-many-" })),
           Layer.provideMerge(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
         );
         const layerTaskFolders = layerTaskFoldersWithGit(state).pipe(
@@ -953,40 +953,30 @@ it.live(
         );
 
         yield* Effect.gen(function* () {
-          const taskFolders = yield* TaskFolders.TaskFolders;
           const fixture = makeLaunchFixture({
             workspaceRoot: umbrella,
-            taskFolders: Layer.succeed(TaskFolders.TaskFolders, taskFolders),
+            taskFolders: Layer.succeed(TaskFolders.TaskFolders, yield* TaskFolders.TaskFolders),
           });
           yield* Effect.gen(function* () {
             const launches = yield* ThreadLaunch.ThreadLaunchService;
-            const childRepositories = yield* launches.childWorktreeRepositories({
-              projectId,
-              parentWorktreePath: null,
-            });
-            const launched = yield* launches.launch({
-              ...launchInput({
-                command: "launch:child-broken",
-                thread: "thread:child-broken",
-                message: "Start",
-                workspace: {
-                  type: "worktree",
-                  baseRef: "HEAD",
-                  // As delegate_task passes them for a parent at the project root.
-                  ...(childRepositories === undefined
-                    ? {}
-                    : { repositories: childRepositories, discoveredOptional: true }),
-                },
-              }),
-              createdBy: "agent",
-              creationSource: "mcp",
-            });
-            const settled = yield* preparationSettled(launched.threadId);
-            assert.equal(settled.runs[0]?.status, "starting");
-            const worktreePath = settled.thread.worktreePath;
-            assert(worktreePath !== null);
-            const createdFolder = yield* taskFolders.find(worktreePath);
-            assert.lengthOf(createdFolder?.repositories ?? [], count - 1);
+            // delegate_task has no way to name repositories, so a parent at the project root
+            // must still get a worktree child that holds some of them.
+            const exit = yield* Effect.exit(
+              launches.childWorktreeRepositories({ projectId, parentWorktreePath: null }),
+            );
+            assert.isTrue(Exit.isSuccess(exit), String(exit));
+            assert.deepStrictEqual(
+              Exit.isSuccess(exit) ? exit.value?.map((repository) => repository.path) : null,
+              repositories,
+            );
+            // A layout command chooses its own checkouts from an empty selection.
+            yield* fs.writeFileString(
+              path.join(umbrella, "t3.json"),
+              JSON.stringify({ worktreeLayout: { create: "true" } }),
+            );
+            assert.isUndefined(
+              yield* launches.childWorktreeRepositories({ projectId, parentWorktreePath: null }),
+            );
           }).pipe(Effect.provide(fixture.layer));
         }).pipe(Effect.provide(layerTaskFolders));
       }),

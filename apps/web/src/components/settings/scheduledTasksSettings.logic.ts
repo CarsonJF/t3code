@@ -144,7 +144,7 @@ export function validateScheduledTasksSearch(raw: Record<string, unknown>): {
 export type ScheduleMode = "fixed" | "once" | "interval" | "webhook";
 export type WorkspaceMode = "root" | "worktree" | "existing_worktree";
 
-export interface DraftState extends ScheduledTaskGateDraft {
+export interface DraftState extends ScheduledTaskGateDraft, WebhookDedupeDraft {
   readonly editingId: string | null;
   readonly title: string;
   readonly prompt: string;

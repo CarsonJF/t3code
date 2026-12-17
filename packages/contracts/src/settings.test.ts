@@ -16,6 +16,7 @@ import {
   resolveIdleCompaction,
   resolveProjectProviderInstanceEnabled,
   resolveProviderInstanceEnabled,
+  resolveReportedProviderEnabled,
   resolveThreadIdleCompaction,
   ServerSettings,
   ServerSettingsPatch,

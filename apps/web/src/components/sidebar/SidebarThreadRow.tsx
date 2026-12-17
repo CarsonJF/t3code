@@ -684,7 +684,7 @@ export function StaticThreadRow(props: Parameters<typeof SortableThreadRow>[0]) 
     ...rowProps
   } = props;
   const thread =
-    useThreadShell(scopeThreadRef(rowProps.thread.environmentId, rowProps.thread.id)) ??
+    useQuietThreadShell(scopeThreadRef(rowProps.thread.environmentId, rowProps.thread.id)) ??
     rowProps.thread;
   return <SidebarThreadRow key={rowProps.variant} {...rowProps} thread={thread} />;
 }

@@ -4,6 +4,8 @@ import {
   OrchestratorMcpFailure,
   parseTotThreadId,
 } from "@t3tools/contracts";
+import { stableStringify } from "@t3tools/shared/relaySigning";
+import * as Digest from "effect/crypto/Digest";
 import * as Effect from "effect/Effect";
 import * as Hex from "effect/encoding/Hex";
 import type { Tool } from "effect/ai";
@@ -20,6 +22,7 @@ import * as McpToolAccess from "../../McpToolAccess.ts";
 import {
   isThreadManagementError,
   outsideClientCaller,
+  stableCommandId,
   threadManagementFailure,
 } from "../../OrchestratorMcpService.ts";
 import {
@@ -142,7 +145,7 @@ export const layer = McpToolAccess.toLayer(
                 ? { messageIds: [] }
                 : undefined,
             );
-            const { caller, projection } = context;
+            const { caller, projection, scope } = context;
             // The access check ran on the thread named; check the thread it resolved to.
             if (targetId !== named) {
               yield* assertTargetWithinLimits(context.limits, projection.thread);
@@ -170,10 +173,10 @@ export const layer = McpToolAccess.toLayer(
               commandId,
               messageId,
               ...(caller === undefined ? {} : { senderThreadId: caller.id }),
-              ...(caller === undefined && context.scope.client?.senderThread !== undefined
-                ? { linkedSender: context.scope.client.senderThread }
+              ...(caller === undefined && scope.client?.senderThread !== undefined
+                ? { linkedSender: scope.client.senderThread }
                 : {}),
-              ...outsideClientCaller(context.scope, caller),
+              ...outsideClientCaller(scope, caller),
               text: input.message ?? "",
               attachments,
               mode: "auto",
