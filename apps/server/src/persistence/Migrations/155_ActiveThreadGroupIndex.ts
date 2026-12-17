@@ -5,7 +5,7 @@ export default Effect.gen(function* () {
   const sql = yield* SqlClient.SqlClient;
 
   yield* sql`
-    CREATE INDEX orchestration_v2_projection_threads_active_group_idx
+    CREATE INDEX IF NOT EXISTS orchestration_v2_projection_threads_active_group_idx
     ON orchestration_v2_projection_threads(
       CASE WHEN json_valid(payload_json) THEN json_extract(payload_json, '$.group.id') END,
       updated_at, thread_id

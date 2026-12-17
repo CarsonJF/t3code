@@ -929,7 +929,7 @@ function ThreadRouteContent(
       ? null
       : scopeThreadRef(delegatedFrom.environmentId, delegatedFrom.threadId);
   // The title it had at delegation, until this client sees the parent itself.
-  const delegatedFromThread = useThreadShell(delegatedFromRef);
+  const delegatedFromThread = useQuietThreadShell(delegatedFromRef);
   const tot = useThreadTot(selectedThread);
   // A linked environment's delegated task names its parent; other linked work its origin.
   const headerOriginLabel =

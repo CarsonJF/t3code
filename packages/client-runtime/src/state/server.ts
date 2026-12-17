@@ -54,7 +54,6 @@ import {
   createEnvironmentSubscriptionAtomFamily,
   createRuntimeCommand,
 } from "./runtime.ts";
-import type { ConnectionTarget } from "../connection/model.ts";
 import { EMPTY_CHANNEL_VIEW, reduceCompanionChannel } from "../companions.ts";
 import * as EnvironmentRegistry from "../connection/registry.ts";
 import * as EnvironmentSupervisor from "../connection/supervisor.ts";

@@ -5,7 +5,7 @@ export default Effect.gen(function* () {
   const sql = yield* SqlClient.SqlClient;
 
   yield* sql`
-    CREATE INDEX idx_webhook_pending_task_due
+    CREATE INDEX IF NOT EXISTS idx_webhook_pending_task_due
     ON scheduled_task_webhook_pending(task_id, due_at)
   `;
 });

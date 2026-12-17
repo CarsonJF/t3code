@@ -407,19 +407,6 @@ export function AppearanceSettingsPanel() {
             />
           }
         />
-        {isElectron ? (
-          <SettingsRow
-            {...searchableSetting("minimap-system-audio")}
-            description={gt`When the minimap is in view, automatically follow all audio on this device, including calls and alerts. Screen access is required to start. Video stops immediately. Audio stays on this device and is never saved.`}
-            control={
-              <Switch
-                checked={syncAudio}
-                onCheckedChange={setSyncAudio}
-                aria-label={searchableSetting("minimap-system-audio").title}
-              />
-            }
-          />
-        ) : null}
         <SettingsRow
           {...searchableSetting("nyx-model-picker")}
           description={gt`Use the compact model picker layout with providers on top and a sliding effort pill.`}
