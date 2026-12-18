@@ -10298,6 +10298,629 @@
   "c49793ad30124210": "Maximizar painel",
   "624adfca6a962529": ["Restaurar tamanho do painel (", ["shortcut"], ")"],
   "045ede436cff0fe1": ["Maximizar painel (", ["shortcut"], ")"],
+  "e899a947a2091ee6": "Nome da chave",
+  "0754bbb9be3c7dbc": "Colar como está",
+  "9b20df3e21a3d401": "Renomear",
+  "9c0f379c2345a2b0": "Import…",
+  "9c0716c87ecbf161": "Save to library",
+  "cbdae45cd8fd313a": "No Tots to apply to",
+  "b90bdbf5c6672fec": "Delete…",
+  "5fd1585100726d48": "Figures",
+  "c8daa988a59fa160": "Describe a shape",
+  "aba29e77e52bca46": "Excluir",
+  "4e4e02dbf9ef2a97": "Designing…",
+  "b886153a3cdc90e4": "Começar de",
+  "029c2f2195e902c9": "Depois que o servidor ficou fora do ar, executa uma ocorrência atrasada se tiver no máximo esse atraso e ignora as mais antigas.",
+  "81a0dfe96d155888": "Organização noturna da memória",
+  "1b7c524fccf06537": "Precisa de você",
+  "5eb5603f5b29900d": "Threads",
+  "a30ccddf9846901f": "Por uma hora",
+  "2ac68b6da5c86403": "Até amanhã de manhã",
+  "39b4070d872d2028": "Adiar",
+  "df1fb90eb9a77fbf": "Tarefas agendadas",
+  "7c5a3071fb7d9f14": "Nada precisa de você",
+  "2df485ee15283e6b": "Não foi possível ler esta máquina:",
+  "9bd31b8911a11607": "Trazer de volta",
+  "cfea388d49c84ed1": "Pensando em respostas…",
+  "77ada50f836c7878": "Sugestões",
+  "5536b6ffc0e02e95": "Enviar resposta",
+  "6e96ce482c3d701e": "Dispensado",
+  "05c315b2aeaf837c": "Por quatro horas",
+  "d196bbded33998b4": "Marcar como concluído",
+  "2713e2918ae87fcc": "Trabalho",
+  "af70fa60e76b9b5f": "Não foi possível carregar o trabalho:",
+  "182049c015041be2": "Reabrir",
+  "b58e74f61e48ef30": "Redefinir tentativas",
+  "5f0519a313d37c8d": "Carregando trabalho…",
+  "09bb903bbb72cabd": "Quem pode pedir",
+  "dc99153b08bdaa53": "Confiável por padrão",
+  "c5e19e2d69c5207f": "Conectando",
+  "3974a1c8d27fb8b9": "Carregar mensagens anteriores",
+  "bed9d3e3cecc6be7": "Revogar MCP",
+  "868cf870dcb75675": "Respondido",
+  "63db50d72e72da95": "Ainda não há companheiros",
+  "017954af6e4e5255": "Filhos",
+  "9bec74fe0017bac6": "Adicione-o em Configurações → Companheiros externos.",
+  "d4a50d7c02a35383": "Este companheiro não está registrado",
+  "27979116f8b1fcd8": "Entregue este código de configuração ao companheiro. Ele funciona uma vez, em até dez minutos, e não é exibido novamente.",
+  "adf5eb437f367152": "Aprovações, perguntas e execuções com falha de cada Tot, companheiro e máquina vinculada aparecem aqui.",
+  "8d4ca23f01876a58": "O companheiro troca um código de configuração por acesso MCP de uma hora que ele mesmo renova, somente a partir desta máquina. Você pode revogá-lo aqui a qualquer momento.",
+  "95df1da03d0347d1": "Uma nova origem precisa do token de novo: um token salvo só vai para onde foi salvo.",
+  "b3c8e21b5dfc586d": "Abrir companheiro",
+  "6c8cf04cdc23eaba": "Não foi possível ler a conversa. Ela carrega de novo quando o companheiro voltar.",
+  "3f71baf70aad6a38": "O T3 lê o manifesto a partir da URL base e envia o token como token bearer.",
+  "c851cde8a524f926": "Copiado.",
+  "cd21c76abe888449": "Editar companheiro",
+  "652118d78a932e2a": "Emitir código de configuração",
+  "4e856401b998933c": "Adicionar um companheiro",
+  "f0578e109081ffe8": "Acesso",
+  "7a8677489fabed40": "Endpoint do token:",
+  "74202565bb77aaf0": "Conecte um ambiente para gerenciar os companheiros dele.",
+  "7982df88795fbe87": "Concessão MCP",
+  "09b910ec70f5ee9e": "Serviços de agentes que você executa em outro lugar e que falam External Companion Protocol v1. Este servidor conversa com eles, por isso os tokens ficam aqui.",
+  "a6b7d9df094eb2f8": "Adicionar companheiro",
+  "e7e9762bbb8514c4": "Pré-verificação (opcional)",
+  "8f1a3dd56f4ff902": "A cada (horas)",
+  "4e4eca8f36ff7d92": "Um comando de shell executado primeiro na pasta do Tot; uma saída diferente de zero pula essa varredura.",
+  "35d8b050770731d9": "Dar uma olhada",
+  "5f413c2fb91806a6": "Varrendo conforme a agenda",
+  "090ae1c0253f99c3": "Entre",
+  "01a139d89276430f": "O que verificar",
+  "ea0097edaa06817b": "Somente dias úteis",
+  "d6c5494cf45ad5e7": "Abrir Precisa de você",
+  "ce68d284623646c0": "Effect",
+  "4723ae40e33d47bb": "Styles this companion's conversation and its children's, here only. It is set in T3, never by the companion.",
+  "b9c4fa741561b5f4": "Clear theme",
+  "40e0c7efbd4045d3": "Runs in the sandboxed effect layer over the conversation; not here.",
+  "a7ecf0ead2942b8d": "CSS",
+  "262bf3d8c7cc46d9": "Themed",
+  "b451ef0e311a63c2": "Start one with Add companion: its URL and token.",
+  "0de95b8d10482cf9": "Add caller",
+  "972334b269bdd611": "Compactar",
+  "57d8044d716d2202": "Last used",
+  "9cce47a15f0e2871": "Switch providers with",
+  "734288b5d7fc06ee": ["Apply to ", ["tot"]],
+  "020eeb5c117bb195": "Warning at",
+  "61cea1f52e767af9": "Limit labels",
+  "eb87c5770106c85e": [
+    "A organização mantém o ",
+    ["memory"],
+    " de cada Tot abaixo desse tamanho e move as linhas antigas para logs datados."
+  ],
+  "bbf1fa931618e2bd": "Skipped",
+  "ed6b9af42dd51f47": "Limite de tamanho da memória em kilobytes",
+  "973cd66b28c72d40": "Notification volume",
+  "da8630c16ab3d853": "A pink fairy with butterfly wings",
+  "63524f84ce8d2e85": "Não foi possível emitir a concessão",
+  "a400c4040bb2a105": "Aprovação",
+  "78232a219860fb84": "Modelo de organização",
+  "9984b2fd1af5909d": "Bar style",
+  "4423bae42ab0ab6c": "tot memória organização tamanho limite kilobytes",
+  "a7a134dc8f88fe27": "Digite uma resposta",
+  "1b8929dac0c2fc81": "It may have been deleted or moved to another machine.",
+  "ac18bc14f8f6d59c": "Ignorada (execução perdida)",
+  "275f1f90a16b885a": "Não foi possível reverter a organização",
+  "2a744d15d0f1e5c1": "Warning at percent used",
+  "12afa5688902cade": "Companion id or client name",
+  "d5002f56848f157d": [
+    "Connect this app to ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " to retry on another account here, or open the thread there."
+  ],
+  "5e9f24d255c0b27b": [
+    "Snoozed and dismissed (",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ")"
+  ],
+  "3f98b81cb887fa54": "Cancelled",
+  "35719f30ecf3fbe3": "Model for Describe a shape. A capable but inexpensive one is enough. When off, use this environment's text generation model.",
+  "a375dcd0b23c850d": "Preview",
+  "dbb3c96e8bba4f00": "Usuário do Discord",
+  "b7465cfca29a0fca": "Plano",
+  "2b3c8a1a47da02e5": "Webhook task id",
+  "f7ac5250636f5042": "Mentions",
+  "809f11dc4cfc556d": "Saved on this device right away.",
+  "74f2628d9930a092": "Planejado",
+  "420495e182c8f41c": ["Mensagem para ", ["name"]],
+  "b83adb76ddd5f29a": "Show the strip only once some limit is above this percent used.",
+  "4ae4ab965e202adf": "Companion theme CSS",
+  "2313bb30fa3571d4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to update thread groups ", ["count"], " time"],
+        "other": ["Tried to update thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "c08123355dd1b5d8": "Show usage limits on the Touch Bar",
+  "1d448c24b9cd71a3": "Custom image",
+  "140814450d008943": ["Organização noturna da memória de ", ["name"]],
+  "2ab5056dcb3a21f5": "Salvar Dar uma olhada",
+  "b5722bb64bc9aa28": "Tapping a limit",
+  "a946e3e37782c1f5": [
+    "Retry on ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "03efb826532aa02f": "Show provider name",
+  "1deb1e5025dd8d90": "Companheiros externos",
+  "c188e6e658aae085": "macbook pro touch bar usage limits strip control",
+  "0ad30213d6758ba9": "Aguardando",
+  "cb8a06cc1b36d11b": "Touch Bar preview",
+  "c6c9c9593855446a": "Critical color",
+  "c7544b1b91c150cf": "Used",
+  "ac6ced84f04c5423": "Informe os dois horários como HH:MM, ou deixe os dois vazios para qualquer horário.",
+  "c212287c24040f04": "Uma pré-verificação executa um comando de shell, então precisa de uma tarefa com acesso total.",
+  "c6a664086b4d1c6f": "Show thread status",
+  "c2dda9742f452914": "The Touch Bar strip is off.",
+  "1fdab356037b6b95": "Shows the next provider",
+  "60a079084257d23e": "Compact Touch Bar",
+  "952e7f18503bf0c4": "Verificar o CI do fork, PRs paradas e a saúde dos contêineres",
+  "33048ce8b440de62": [
+    "Remove ",
+    ["name"],
+    "?\nIts token is forgotten; add it again to reconnect."
+  ],
+  "1c2c15a1c72cc65b": "Limite de tamanho não salvo",
+  "b4949a7024aeaef2": "Both",
+  "6b693e900871fa78": "Use the theme's accent color below the warning threshold.",
+  "8b479c9f1ead0a51": "Não foi possível enviar a decisão",
+  "b2a5f93b70e1aff9": [
+    "See all ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "0933de0aef7789b9": "Ocioso",
+  "a3b9c31d3c5027a9": "Bar width",
+  "ed6b911ec2f98c49": "Informe um número inteiro de horas, no mínimo 1.",
+  "38471ca863666a5c": "Percent used where a limit turns to the critical color.",
+  "f4b351b7716bc741": [
+    "Rename ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "620cdaf90a77beeb": [
+    ["machine"],
+    ". Moving starts a new thread on the other machine and brings its memory along."
+  ],
+  "c370b980bd5bff9d": ["Could not update ", ["tot"]],
+  "31391221849533b5": "Até",
+  "3b164b0430f9203a": "tot face open bot figure shape theme describe import export",
+  "24682ef64d010f0d": "Preview with your current limits, as if a thread were running.",
+  "eb87f0e6ce7fe455": "Swipe (scrubber)",
+  "0edf36485da05b1e": ["Não foi possível atualizar ", ["title"]],
+  "f4f70c2edcacbeee": [
+    "No messages with ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " yet."
+  ],
+  "f167618b6b15e74e": [
+    "MCP grant for ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "b31b6e5c51b54177": "Describe a face",
+  "3d6dc93f8b1bb029": "M",
+  "ae5612aca359d787": "Perguntar antes de agir",
+  "00b5a5174c190c9a": "Aceitar edições",
+  "89b9b99b47f4d85b": "New thread button",
+  "34b53aaa3965cd3a": "Não foi possível carregar as mensagens anteriores",
+  "846015271eaddd38": ["Ask ", ["name"], " to design its own face…"],
+  "746f715a84f38823": "Match theme accent",
+  "e5f1458adf88e1d8": "Asked. Its design shows up below when it answers.",
+  "8ec25c36f5836bb2": "Revertendo…",
+  "be96337ea65fe95c": ["Tentar novamente com ", ["account"]],
+  "c70ff4e12644c733": [["label"], " panel"],
+  "5c46a49040e096a0": [
+    "Delete ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "?"
+  ],
+  "dbb9037afdecdce9": "Total",
+  "2b41f662374bc4ac": "Percent shown",
+  "f414a262d92484df": "Start fresh",
+  "8dccbaabff13d49b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to check thread groups ", ["count"], " time"],
+        "other": ["Tried to check thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "7a572d6ed06b8ba1": "Same as the project",
+  "ea90601131f798e0": "Remover",
+  "23837718fb242737": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Checked thread groups ", ["count"], " time"],
+        "other": ["Checked thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "1a0874e4533e0da7": "Cycle providers",
+  "a5308c71ef7d2f7f": "Relative (3h)",
+  "d8cd3f411858501d": "Follow the focused thread",
+  "508d3945d6f62b00": "Oculto",
+  "39068f8c106a7a76": "Library section",
+  "dca6d357a704c070": [
+    "Uma varredura somente leitura agendada. Ela pode ler arquivos, executar comandos somente leitura e usar as ferramentas de leitura do T3 Code; o servidor recusa qualquer alteração. Fica em silêncio quando está tudo bem e avisa ",
+    ["name"],
+    " quando algo precisa de atenção."
+  ],
+  "09a5ad4c943f61f5": "Em branco",
+  "f9f97c6b9f1286f3": [["tot"], " now uses ", ["name"]],
+  "ecb14ba2750c5b22": "Providers and limits",
+  "551d4e475f77c199": "Limite de tamanho da memória",
+  "04399c533a5c7499": ["In points, from ", ["min"], " to ", ["max"], "."],
+  "442583dccc36acaa": "Touch Bar",
+  "e3393ba179abd6cf": "companheiro agente serviço token bearer mcp concessão filhos",
+  "faf65b94cc0bbb35": "Could not save the shape",
+  "b3b8cf16203d87ec": "Comando de pré-verificação",
+  "ad332220568a37a5": "Designing shapes",
+  "a299fb19caea288d": "Extras",
+  "b3b3b7b5d5451305": [
+    "Por volta das 03:30, um modelo barato remove duplicatas e condensa o ",
+    ["memory"],
+    ", sem trazer de volta as linhas que você apagou. A cópia anterior fica em ",
+    ["backup"],
+    " e o diff em ",
+    ["diff"],
+    "."
+  ],
+  "1a5d65832fb5c365": "Thread id",
+  "096a81c65c602d80": "Done",
+  "11ff1c84a8ab14fe": "Não foi possível trazer de volta",
+  "3f34f3d4c07edf3f": "ID do usuário do Discord",
+  "f1b9cd7aa1122757": "Percent used where a limit turns to the warning color.",
+  "fcd7a7dff413f3ff": "describe a shape avatar figure model",
+  "d9829ff416cd9e16": "Não foi possível enviar a mensagem",
+  "829ef7e899dc712e": "Filhos",
+  "5c7cdf719f6b39f4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Updated thread groups ", ["count"], " time"],
+        "other": ["Updated thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "cae7184feb323b7f": "Tolerância de execução perdida inválida",
+  "7230018479b32834": "Webhook",
+  "9c676fe6dc3b1857": "Shape model",
+  "2f73fb93ee16e015": "Token",
+  "d091099a0d9420a1": ["Imported ", ["name"]],
+  "1c8be299506c5480": "Show the next provider every few seconds.",
+  "e5e5604e7599933a": "Seconds between providers",
+  "3c1b66a2c683daa3": "Enviar",
+  "bf6c100fcd96624d": "Outro Tot",
+  "495885878856fcd8": "ID do ambiente",
+  "a4b207f9cc510102": "Preview finish",
+  "c15e8b3c7a17f25d": "Choose the order of providers and which of their limits appear.",
+  "75adf3c5863c0592": "Perguntar antes de mudanças",
+  "ad8d57b60d4dd692": "Hidden while the thread is running.",
+  "8566079a9b29c819": "Remaining",
+  "966a37a10315a633": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " tentativa"],
+        "other": [["count"], " tentativas"]
+      }
+    ]
+  ],
+  "83064617889d8d83": "Última varredura: ok",
+  "de869ccbb6ce2f25": "Shape model not saved",
+  "426721bdaa86f39e": "Look around found something",
+  "0726e1a414340e17": "Insira kilobytes inteiros de 1 a 256.",
+  "f8962773eb6a6afc": "Ask",
+  "3d7bc70eca4dba95": "Enter an id…",
+  "dfbaf45827590dfe": "Cores",
+  "345d770bbe56e60e": "Import file",
+  "cd510d9826cff631": "Pergunta",
+  "50dc5f8f62989bc5": "Última organização de memória revertida",
+  "f44d596b6f30e878": "Shows the open thread's usage limits on a MacBook Pro Touch Bar while T3 Code is the frontmost app.",
+  "df75c0ce59db0417": "Hidden until a limit passes the threshold.",
+  "58ed033cca5d7eb0": "De",
+  "71b6159157d32a76": "How loud thread alert sounds are. 0 is silent.",
+  "18338b73cd17c537": "Preview color",
+  "b366985ec106fd70": "Companion theme effect",
+  "795f6b613f378165": "Remover",
+  "0010f5e691c73936": "Acesso",
+  "509ce336ffcdeee5": "Tot avatar animation",
+  "9308824f775ac8a2": "Applies to the desktop app on a Mac with a Touch Bar. Here you can only preview it.",
+  "e6dbb84f852d6d81": "Caller type",
+  "f236ee0aa87cb421": "Callers",
+  "4acf85dff5d63825": "Could not design that shape",
+  "b585493d1eb6cb2d": "tot memória organização noturna limpeza modelo",
+  "7036165e23b9baac": "Absolute (Mon 9 PM)",
+  "40a8bee627d714a7": "Escolha um modelo",
+  "218d9c568f13a53e": "Preview with sample limits until a provider reports some.",
+  "847d908114ed26b7": "Opens the Limits page",
+  "713fa3ad7cb12e9b": "This Tot is no longer available.",
+  "2b3ee654b4426cc6": "Usar um modelo de organização separado",
+  "33a5c45c476267e4": "Segmented control",
+  "2809aeaf6482b9b8": "Sua resposta",
+  "93829906c018fb71": [
+    "Adiciona ",
+    [
+      "count",
+      "plural",
+      {
+        "=1": ["uma rotina sugerida"],
+        "other": [["count"], " rotinas sugeridas"]
+      }
+    ],
+    " em pausa. Ative-as em Configurações → Tarefas agendadas."
+  ],
+  "dad913bd99fce846": "Shape name",
+  "d995f36ed2f1c86f": "Companheiro",
+  "c32c07a3bfa9a9b0": "Running",
+  "5808bcbf893c0df3": [
+    "Objectives ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " started work for. Status follows its threads."
+  ],
+  "3e4333db7779c4fe": "Failed",
+  "aade184ba96a5307": "Glass",
+  "6727992b79ba0379": "The sound played for thread alerts. Preview uses the current volume.",
+  "1d813a4067e418a9": [
+    "Connect this app to ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " to answer its companions here."
+  ],
+  "b56f8aa608e67c48": "Reset time",
+  "fd1e21ec1b3bedb1": "Could not rename it",
+  "a2e0608132bb3156": [
+    "MCP grant issued (",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "), waiting for the companion to exchange its setup code."
+  ],
+  "0a2262d95e0d61e9": "Filled bar",
+  "4be158f9c86c2b99": "No matching mentions.",
+  "d5c3087874b4aaba": "Não foi possível enviar a resposta",
+  "29f7bcd26c599316": ["A última varredura falhou: ", ["error"]],
+  "3a38300b49708382": "em dias úteis",
+  "0d46f1568c0f2d5d": "Which provider's limits show first. Swiping on the Touch Bar picks another.",
+  "804dce628791589a": "Does nothing",
+  "e75848a2e5b5555d": "Soft",
+  "985bd6b84f2e2d95": "shell, opcional",
+  "feb95d35461c639f": "Caller",
+  "7527989fbbc8b89a": "Could not delete it",
+  "9609fdc247bef7f1": [
+    "Callers other than you that can start turns in ",
+    ["name"],
+    ". You always have full access; anyone not listed is refused."
+  ],
+  "6c92628f2aa943f9": "Dar uma olhada salvo",
+  "0a2dd9660976005e": "Não foi possível revogar a concessão",
+  "985cb9b4cadc73c1": "Abrir Precisa de você",
+  "4926ef13a988ed7e": "Fold each limit into one key so more fit.",
+  "8bb84205501066b1": "Working",
+  "e6ece3806c13ef84": "Execução interrompida",
+  "7244f96c2b818e8a": "No providers available.",
+  "5616ec2ae109413d": "Toggle Tot settings",
+  "56ec3df4c4491664": "Show a new thread button",
+  "b48e28df9906229c": "É executado na pasta do projeto antes de cada execução agendada, por até 60 segundos. Uma saída diferente de zero ignora a execução sem iniciar um agente.",
+  "958e416e95908873": "Ambiente vinculado",
+  "a248b7362b23f373": "Última varredura: precisa de atenção",
+  "a5a181992a057f86": "It is not an avatar library export.",
+  "f9a5c41aa2c2e88a": [
+    "Scoped to",
+    " ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": {
+        "i": 2,
+        "v": "v"
+      }
+    },
+    "; child channels also carry ",
+    {
+      "t": "code",
+      "i": 3,
+      "c": "data-companion-channel"
+    },
+    ". A Tot theme's CSS works unchanged."
+  ],
+  "b4466a7361f96d56": "ID do Tot",
+  "94b1bd636c6a9873": "Use a separate shape model",
+  "17bea03c31b17a5e": [
+    "O provedor de ",
+    ["name"],
+    " não consegue manter a varredura somente leitura, então ela não pode ser ativada. Escolha um modelo Codex ou Claude para este Tot."
+  ],
+  "250f49a6b331e48b": "Critical at",
+  "1ed8ecaa7160e808": "Keep the strip in the Control Strip when another app is in front. macOS offers this only through a private API, so it is not available yet.",
+  "99f2ce4421512955": [
+    "Connect this app to ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " to approve here, or open the thread there."
+  ],
+  "2a58960bd78b9160": "All Tots",
+  "047a98ac1cb0dd81": "Reverter a última organização",
+  "b3d2ac765a42cffa": "Show whether the open thread is running or idle.",
+  "3d2872aa2e331e6a": "Anyone of this type",
+  "d0f3b81a25aedc24": "Ignorada (pré-verificação)",
+  "0f60f9f8894acbb5": "Text only",
+  "b582a4135822cd3f": "Show above percent used",
+  "0c7c64872be47af9": "Modelo para a organização noturna da memória de cada Tot. Um barato basta. Desativado, usa o modelo de geração de texto deste ambiente.",
+  "6c6ba44123ece3f9": "Fluffy",
+  "001d4cac314136ed": "Lives on",
+  "778ddd6a7e84dbcc": ["Turn ", ["name"], " on to ask it for a face."],
+  "8ecb821f8562b937": ["Show ", ["name"], " on the Touch Bar"],
+  "0dd2dfaa21365025": ["Insira minutos inteiros de 0 a ", ["max"], " ou deixe em branco."],
+  "56a44ac11612ff45": "S",
+  "8818d558a0a2ee30": "Segmented blocks",
+  "e8e724951b7f99e0": ["Dar uma olhada para ", ["name"]],
+  "51d2e822cfbdfbfe": "Tot not found",
+  "9960c99f61ba597c": ["Só você pode iniciar turnos em ", ["name"], "."],
+  "5e9564611cf4d9e3": "Tot settings",
+  "b0868f2d0057b876": "Critical at percent used",
+  "ec4a0bb90254d6db": ["Reset ", ["color"], " to default"],
+  "ec61a5e4e74685b8": "Não foi possível salvar Dar uma olhada",
+  "31664706cb74d21b": [
+    "Nothing yet. Work ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " launches with an objective shows here."
+  ],
+  "14ddaa7a7795419d": "Tot toasts",
+  "76818c655a36a8a7": [["failed"], " com falha, o limite é ", ["cap"]],
+  "c335a22bda15f0ed": "W",
+  "0a5df37990e36fff": "Default provider",
+  "b90f5e864feda026": "Open AGENTS.md",
+  "166f826f4c921217": "Warning color",
+  "3500d45c786d4f0c": ["Preview color ", ["color"]],
+  "343f3ba2f605c8e4": [
+    "MCP access: ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ". Renews itself while used."
+  ],
+  "6690da4bd7c93b9a": "Normal color",
+  "712fe4c24610472f": ["What ", ["name"], " runs with. A change applies from its next turn."],
+  "25b5a5f7f421ba16": "Generated shape",
+  "5f0520f480ad0fd3": "Shape id",
+  "d3ffebc65713cb70": ["Show ", ["limit"], " for ", ["name"]],
+  "951519f6511058ad": "Only when a limit is high",
+  "30547efef3c01237": "Avatar library",
+  "8c849e0175b86948": "Organização da memória",
+  "be53fcb88a74fd09": "Editar",
+  "6d63ced27895add0": "Hide while a thread is running",
+  "f9845b017d21601a": "Não foi possível salvar os companheiros",
+  "1836dd3666028039": "Behavior",
+  "0ccce3c8dfab697c": "Não foi possível tentar novamente com essa conta",
+  "c771c70ebd199ee8": "theme effects",
+  "b19adcac8bcd87b0": "Tolerância para execuções perdidas",
+  "965ebb412a84dc2f": "Não foi possível ocultar",
+  "c672101b87fc3e66": "App theme",
+  "b9c29d7a0dd37862": ["Could not import ", ["name"]],
+  "263a68303cccdf1c": ["Actions for ", ["name"]],
+  "46e074c0259e7f22": ["Ative ", ["name"], " uma vez para configurar a varredura."],
+  "eaff6eb062d73baf": "Execução com falha",
+  "16b68ded970d0ad7": "No provider reports usage limits yet.",
+  "7bbb0bf834fe2124": "Uma execução agendada falhou",
+  "e467b0d770ffeaf4": "Nenhuma varredura ainda.",
+  "256148f1a73c1d67": "Thread status",
+  "c76b8275be3915d1": "External Companion",
+  "c550e0a81c4ddeaf": "Move…",
+  "af72647a40943a95": "Thread de agente",
+  "d12a281d1215d6bb": [
+    "Theme for ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "204e779f69d7a3f0": "Modelo de organização não salvo",
+  "4ceff8be1097fd54": "Needs you",
+  "ab50ee218c21bf5d": "Tots",
+  "4cac6649910eb479": "Notification sound",
+  "16d6e342035b38b3": "Always visible",
+  "dda0b75fc5854fda": "Excluir",
+  "ccff29a2a7df0acd": "Reset all Touch Bar settings to default",
+  "2a2b0dfe9794a241": [
+    "Answered: ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "d6b78e759a045250": "Short",
+  "532e7fdbaa98ed9b": "Content",
+  "e9d8228a3fbbfdc8": "Fixar no topo",
+  "6a90cfa8f7a0c8b2": "Fixar um companheiro",
+  "98304e95d4865598": "Reativar notificações",
+  "801e21fa5929625b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " com novidades"],
+        "other": [["count"], " com novidades"]
+      }
+    ]
+  ],
+  "b9257da65ef7153a": [["count"], " a mais: ", ["names"]],
+  "4c071a606319ed2d": "selecionado",
+  "00719f250618e841": [
+    ["name"],
+    ", ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " não lida"],
+        "other": [["count"], " não lidas"]
+      }
+    ]
+  ],
+  "58defdfd09739811": "Abrir",
+  "c21f5df9f1e9c46d": "Silenciar notificações",
+  "c1d0667eb8f090ab": "silenciado",
+  "9c8fdcaab9658f5c": "Tudo tranquilo",
+  "709c52f644d0a54d": "desligado",
+  "6f983a6a14fb8040": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " notificação"],
+        "other": [["count"], " notificações"]
+      }
+    ]
+  ],
+  "ce029cb8889e909d": [["name"], ", fixado, ", ["note"]],
+  "92c9598530108b4a": ["de ", ["name"]],
+  "920aa427020a332c": "Galáxia",
+  "f1a98f131e72cfba": "offline",
+  "8cbef9d49220e19b": "Nome de chave duplicado",
+  "8322e484448eb9c1": "Substituir a existente",
   "6235ffd3f9e6e53e": "A API da área de transferência não está disponível ao copiar o plano.",
   "b2087513c8c98673": "Falha ao copiar o plano para a área de transferência.",
   "4ec45d8f95fdcfe2": "Não foi possível copiar o plano",
@@ -10440,6 +11063,7 @@
   "9d4dd7d1d3c2c1bf": "Issues indisponíveis",
   "c9036646186708d6": "Atualize o servidor do T3 Code deste ambiente para navegar pelas issues.",
   "d11234c744676a1e": ["Mostrar ", ["label"]],
+  "fe7cbb7c366db384": "A chave completa aparecerá no rascunho e, se você o enviar, no histórico do chat.",
   "993dcd04611f9571": "Salvar com segurança",
   "c4e024a0269050de": ["Excluir o chat paralelo \"", ["title"], "\"?"],
   "a64b88f40d61fcbb": "Isso apaga permanentemente o histórico dele.",
@@ -13844,6 +14468,12 @@
       }
     }
   ],
+  "8ee720af9d54a762": "Prévia indisponível",
+  "21143872c444ccc5": "Não foi possível carregar os artefatos",
+  "8a1f9bbe21d7c3c8": "Anterior",
+  "5eb8c8980296dbfb": "Próximo",
+  "c317fa79a76d4963": "Código-fonte",
+  "552a619e54d5a384": "Nenhum artefato para esta revisão",
   "92bb23bf0e906311": ["Este branch está desatualizado em relação a ", ["baseBranch"], "."],
   "03183bdbc98d63e5": [
     [
@@ -21572,11 +22202,14 @@
   "c153f5c952ec25fd": [["count"], " máquinas precisam de atenção"],
   "dbf65348c52b51c2": [["count"], " máquinas estão com pouca memória"],
   "a7bebb258ce00a08": [["count"], " máquinas estão quase sem espaço em disco"],
+  "5941295d99a5750d": ["Espera por E/S de disco em ", ["count"], " máquinas"],
   "363c45212a7c270b": [["count"], " máquinas estão sobrecarregadas"],
   "a5f1381358ff85c4": "Pouca memória",
   "17cd422cc04c96ad": [["name"], " está com pouca memória"],
   "73c1c19ec2b2398d": "Quase sem espaço em disco",
   "ac73cf5a2fe2e009": [["name"], " está quase sem espaço em disco"],
+  "761dcc4ab9495a43": "Espera por E/S de disco",
+  "7a223883fd320bba": ["Espera por E/S de disco em ", ["name"]],
   "d931ea4a823c5243": "Máquina sobrecarregada",
   "20de429f218cecde": [["name"], " está sobrecarregado"],
   "cc68f10e6c5a1150": "Os agentes ficam esperando enquanto o sistema libera memória, então podem parar de responder. Parar o maior agente ajuda os demais.",
@@ -23111,625 +23744,6 @@
   "a7cd2f60607d45f4": "It leaves this environment's library. A Tot still wearing it draws the default figure instead. Export it first to keep a copy.",
   "1311c4dff1561b4c": "Avatar library",
   "1df56d17af3d818b": "Mine",
-  "9b20df3e21a3d401": "Renomear",
-  "9c0f379c2345a2b0": "Import…",
-  "9c0716c87ecbf161": "Save to library",
-  "cbdae45cd8fd313a": "No Tots to apply to",
-  "b90bdbf5c6672fec": "Delete…",
-  "5fd1585100726d48": "Figures",
-  "c8daa988a59fa160": "Describe a shape",
-  "aba29e77e52bca46": "Excluir",
-  "4e4e02dbf9ef2a97": "Designing…",
-  "b886153a3cdc90e4": "Começar de",
-  "029c2f2195e902c9": "Depois que o servidor ficou fora do ar, executa uma ocorrência atrasada se tiver no máximo esse atraso e ignora as mais antigas.",
-  "81a0dfe96d155888": "Organização noturna da memória",
-  "1b7c524fccf06537": "Precisa de você",
-  "5eb5603f5b29900d": "Threads",
-  "a30ccddf9846901f": "Por uma hora",
-  "2ac68b6da5c86403": "Até amanhã de manhã",
-  "39b4070d872d2028": "Adiar",
-  "df1fb90eb9a77fbf": "Tarefas agendadas",
-  "7c5a3071fb7d9f14": "Nada precisa de você",
-  "2df485ee15283e6b": "Não foi possível ler esta máquina:",
-  "9bd31b8911a11607": "Trazer de volta",
-  "cfea388d49c84ed1": "Pensando em respostas…",
-  "77ada50f836c7878": "Sugestões",
-  "5536b6ffc0e02e95": "Enviar resposta",
-  "6e96ce482c3d701e": "Dispensado",
-  "05c315b2aeaf837c": "Por quatro horas",
-  "d196bbded33998b4": "Marcar como concluído",
-  "2713e2918ae87fcc": "Trabalho",
-  "af70fa60e76b9b5f": "Não foi possível carregar o trabalho:",
-  "182049c015041be2": "Reabrir",
-  "b58e74f61e48ef30": "Redefinir tentativas",
-  "5f0519a313d37c8d": "Carregando trabalho…",
-  "09bb903bbb72cabd": "Quem pode pedir",
-  "dc99153b08bdaa53": "Confiável por padrão",
-  "c5e19e2d69c5207f": "Conectando",
-  "3974a1c8d27fb8b9": "Carregar mensagens anteriores",
-  "bed9d3e3cecc6be7": "Revogar MCP",
-  "868cf870dcb75675": "Respondido",
-  "63db50d72e72da95": "Ainda não há companheiros",
-  "017954af6e4e5255": "Filhos",
-  "9bec74fe0017bac6": "Adicione-o em Configurações → Companheiros externos.",
-  "d4a50d7c02a35383": "Este companheiro não está registrado",
-  "27979116f8b1fcd8": "Entregue este código de configuração ao companheiro. Ele funciona uma vez, em até dez minutos, e não é exibido novamente.",
-  "adf5eb437f367152": "Aprovações, perguntas e execuções com falha de cada Tot, companheiro e máquina vinculada aparecem aqui.",
-  "8d4ca23f01876a58": "O companheiro troca um código de configuração por acesso MCP de uma hora que ele mesmo renova, somente a partir desta máquina. Você pode revogá-lo aqui a qualquer momento.",
-  "95df1da03d0347d1": "Uma nova origem precisa do token de novo: um token salvo só vai para onde foi salvo.",
-  "b3c8e21b5dfc586d": "Abrir companheiro",
-  "6c8cf04cdc23eaba": "Não foi possível ler a conversa. Ela carrega de novo quando o companheiro voltar.",
-  "3f71baf70aad6a38": "O T3 lê o manifesto a partir da URL base e envia o token como token bearer.",
-  "c851cde8a524f926": "Copiado.",
-  "cd21c76abe888449": "Editar companheiro",
-  "652118d78a932e2a": "Emitir código de configuração",
-  "4e856401b998933c": "Adicionar um companheiro",
-  "f0578e109081ffe8": "Acesso",
-  "7a8677489fabed40": "Endpoint do token:",
-  "74202565bb77aaf0": "Conecte um ambiente para gerenciar os companheiros dele.",
-  "7982df88795fbe87": "Concessão MCP",
-  "09b910ec70f5ee9e": "Serviços de agentes que você executa em outro lugar e que falam External Companion Protocol v1. Este servidor conversa com eles, por isso os tokens ficam aqui.",
-  "a6b7d9df094eb2f8": "Adicionar companheiro",
-  "e7e9762bbb8514c4": "Pré-verificação (opcional)",
-  "8f1a3dd56f4ff902": "A cada (horas)",
-  "4e4eca8f36ff7d92": "Um comando de shell executado primeiro na pasta do Tot; uma saída diferente de zero pula essa varredura.",
-  "35d8b050770731d9": "Dar uma olhada",
-  "5f413c2fb91806a6": "Varrendo conforme a agenda",
-  "090ae1c0253f99c3": "Entre",
-  "01a139d89276430f": "O que verificar",
-  "ea0097edaa06817b": "Somente dias úteis",
-  "d6c5494cf45ad5e7": "Abrir Precisa de você",
-  "ce68d284623646c0": "Effect",
-  "4723ae40e33d47bb": "Styles this companion's conversation and its children's, here only. It is set in T3, never by the companion.",
-  "b9c4fa741561b5f4": "Clear theme",
-  "40e0c7efbd4045d3": "Runs in the sandboxed effect layer over the conversation; not here.",
-  "a7ecf0ead2942b8d": "CSS",
-  "262bf3d8c7cc46d9": "Themed",
-  "b451ef0e311a63c2": "Start one with Add companion: its URL and token.",
-  "0de95b8d10482cf9": "Add caller",
-  "972334b269bdd611": "Compactar",
-  "57d8044d716d2202": "Last used",
-  "9cce47a15f0e2871": "Switch providers with",
-  "734288b5d7fc06ee": ["Apply to ", ["tot"]],
-  "020eeb5c117bb195": "Warning at",
-  "61cea1f52e767af9": "Limit labels",
-  "eb87c5770106c85e": [
-    "A organização mantém o ",
-    ["memory"],
-    " de cada Tot abaixo desse tamanho e move as linhas antigas para logs datados."
-  ],
-  "bbf1fa931618e2bd": "Skipped",
-  "ed6b9af42dd51f47": "Limite de tamanho da memória em kilobytes",
-  "973cd66b28c72d40": "Notification volume",
-  "da8630c16ab3d853": "A pink fairy with butterfly wings",
-  "63524f84ce8d2e85": "Não foi possível emitir a concessão",
-  "a400c4040bb2a105": "Aprovação",
-  "78232a219860fb84": "Modelo de organização",
-  "9984b2fd1af5909d": "Bar style",
-  "4423bae42ab0ab6c": "tot memória organização tamanho limite kilobytes",
-  "a7a134dc8f88fe27": "Digite uma resposta",
-  "1b8929dac0c2fc81": "It may have been deleted or moved to another machine.",
-  "ac18bc14f8f6d59c": "Ignorada (execução perdida)",
-  "275f1f90a16b885a": "Não foi possível reverter a organização",
-  "2a744d15d0f1e5c1": "Warning at percent used",
-  "12afa5688902cade": "Companion id or client name",
-  "d5002f56848f157d": [
-    "Connect this app to ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " to retry on another account here, or open the thread there."
-  ],
-  "5e9f24d255c0b27b": [
-    "Snoozed and dismissed (",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    ")"
-  ],
-  "3f98b81cb887fa54": "Cancelled",
-  "35719f30ecf3fbe3": "Model for Describe a shape. A capable but inexpensive one is enough. When off, use this environment's text generation model.",
-  "a375dcd0b23c850d": "Preview",
-  "dbb3c96e8bba4f00": "Usuário do Discord",
-  "b7465cfca29a0fca": "Plano",
-  "2b3c8a1a47da02e5": "Webhook task id",
-  "f7ac5250636f5042": "Mentions",
-  "809f11dc4cfc556d": "Saved on this device right away.",
-  "74f2628d9930a092": "Planejado",
-  "420495e182c8f41c": ["Mensagem para ", ["name"]],
-  "b83adb76ddd5f29a": "Show the strip only once some limit is above this percent used.",
-  "4ae4ab965e202adf": "Companion theme CSS",
-  "2313bb30fa3571d4": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tried to update thread groups ", ["count"], " time"],
-        "other": ["Tried to update thread groups ", ["count"], " times"]
-      }
-    ]
-  ],
-  "c08123355dd1b5d8": "Show usage limits on the Touch Bar",
-  "1d448c24b9cd71a3": "Custom image",
-  "140814450d008943": ["Organização noturna da memória de ", ["name"]],
-  "2ab5056dcb3a21f5": "Salvar Dar uma olhada",
-  "b5722bb64bc9aa28": "Tapping a limit",
-  "a946e3e37782c1f5": [
-    "Retry on ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "03efb826532aa02f": "Show provider name",
-  "1deb1e5025dd8d90": "Companheiros externos",
-  "c188e6e658aae085": "macbook pro touch bar usage limits strip control",
-  "0ad30213d6758ba9": "Aguardando",
-  "cb8a06cc1b36d11b": "Touch Bar preview",
-  "c6c9c9593855446a": "Critical color",
-  "c7544b1b91c150cf": "Used",
-  "ac6ced84f04c5423": "Informe os dois horários como HH:MM, ou deixe os dois vazios para qualquer horário.",
-  "c212287c24040f04": "Uma pré-verificação executa um comando de shell, então precisa de uma tarefa com acesso total.",
-  "c6a664086b4d1c6f": "Show thread status",
-  "c2dda9742f452914": "The Touch Bar strip is off.",
-  "1fdab356037b6b95": "Shows the next provider",
-  "60a079084257d23e": "Compact Touch Bar",
-  "952e7f18503bf0c4": "Verificar o CI do fork, PRs paradas e a saúde dos contêineres",
-  "33048ce8b440de62": [
-    "Remove ",
-    ["name"],
-    "?\nIts token is forgotten; add it again to reconnect."
-  ],
-  "1c2c15a1c72cc65b": "Limite de tamanho não salvo",
-  "b4949a7024aeaef2": "Both",
-  "6b693e900871fa78": "Use the theme's accent color below the warning threshold.",
-  "8b479c9f1ead0a51": "Não foi possível enviar a decisão",
-  "b2a5f93b70e1aff9": [
-    "See all ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "0933de0aef7789b9": "Ocioso",
-  "a3b9c31d3c5027a9": "Bar width",
-  "ed6b911ec2f98c49": "Informe um número inteiro de horas, no mínimo 1.",
-  "38471ca863666a5c": "Percent used where a limit turns to the critical color.",
-  "f4b351b7716bc741": [
-    "Rename ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "620cdaf90a77beeb": [
-    ["machine"],
-    ". Moving starts a new thread on the other machine and brings its memory along."
-  ],
-  "c370b980bd5bff9d": ["Could not update ", ["tot"]],
-  "31391221849533b5": "Até",
-  "3b164b0430f9203a": "tot face open bot figure shape theme describe import export",
-  "24682ef64d010f0d": "Preview with your current limits, as if a thread were running.",
-  "eb87f0e6ce7fe455": "Swipe (scrubber)",
-  "0edf36485da05b1e": ["Não foi possível atualizar ", ["title"]],
-  "f4f70c2edcacbeee": [
-    "No messages with ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " yet."
-  ],
-  "f167618b6b15e74e": [
-    "MCP grant for ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "b31b6e5c51b54177": "Describe a face",
-  "3d6dc93f8b1bb029": "M",
-  "ae5612aca359d787": "Perguntar antes de agir",
-  "00b5a5174c190c9a": "Aceitar edições",
-  "89b9b99b47f4d85b": "New thread button",
-  "34b53aaa3965cd3a": "Não foi possível carregar as mensagens anteriores",
-  "846015271eaddd38": ["Ask ", ["name"], " to design its own face…"],
-  "746f715a84f38823": "Match theme accent",
-  "e5f1458adf88e1d8": "Asked. Its design shows up below when it answers.",
-  "8ec25c36f5836bb2": "Revertendo…",
-  "be96337ea65fe95c": ["Tentar novamente com ", ["account"]],
-  "c70ff4e12644c733": [["label"], " panel"],
-  "5c46a49040e096a0": [
-    "Delete ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    "?"
-  ],
-  "dbb9037afdecdce9": "Total",
-  "2b41f662374bc4ac": "Percent shown",
-  "f414a262d92484df": "Start fresh",
-  "8dccbaabff13d49b": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tried to check thread groups ", ["count"], " time"],
-        "other": ["Tried to check thread groups ", ["count"], " times"]
-      }
-    ]
-  ],
-  "7a572d6ed06b8ba1": "Same as the project",
-  "ea90601131f798e0": "Remover",
-  "23837718fb242737": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Checked thread groups ", ["count"], " time"],
-        "other": ["Checked thread groups ", ["count"], " times"]
-      }
-    ]
-  ],
-  "1a0874e4533e0da7": "Cycle providers",
-  "a5308c71ef7d2f7f": "Relative (3h)",
-  "d8cd3f411858501d": "Follow the focused thread",
-  "508d3945d6f62b00": "Oculto",
-  "39068f8c106a7a76": "Library section",
-  "dca6d357a704c070": [
-    "Uma varredura somente leitura agendada. Ela pode ler arquivos, executar comandos somente leitura e usar as ferramentas de leitura do T3 Code; o servidor recusa qualquer alteração. Fica em silêncio quando está tudo bem e avisa ",
-    ["name"],
-    " quando algo precisa de atenção."
-  ],
-  "09a5ad4c943f61f5": "Em branco",
-  "f9f97c6b9f1286f3": [["tot"], " now uses ", ["name"]],
-  "ecb14ba2750c5b22": "Providers and limits",
-  "551d4e475f77c199": "Limite de tamanho da memória",
-  "04399c533a5c7499": ["In points, from ", ["min"], " to ", ["max"], "."],
-  "442583dccc36acaa": "Touch Bar",
-  "e3393ba179abd6cf": "companheiro agente serviço token bearer mcp concessão filhos",
-  "faf65b94cc0bbb35": "Could not save the shape",
-  "b3b8cf16203d87ec": "Comando de pré-verificação",
-  "ad332220568a37a5": "Designing shapes",
-  "a299fb19caea288d": "Extras",
-  "b3b3b7b5d5451305": [
-    "Por volta das 03:30, um modelo barato remove duplicatas e condensa o ",
-    ["memory"],
-    ", sem trazer de volta as linhas que você apagou. A cópia anterior fica em ",
-    ["backup"],
-    " e o diff em ",
-    ["diff"],
-    "."
-  ],
-  "1a5d65832fb5c365": "Thread id",
-  "096a81c65c602d80": "Done",
-  "11ff1c84a8ab14fe": "Não foi possível trazer de volta",
-  "3f34f3d4c07edf3f": "ID do usuário do Discord",
-  "f1b9cd7aa1122757": "Percent used where a limit turns to the warning color.",
-  "fcd7a7dff413f3ff": "describe a shape avatar figure model",
-  "d9829ff416cd9e16": "Não foi possível enviar a mensagem",
-  "829ef7e899dc712e": "Filhos",
-  "5c7cdf719f6b39f4": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Updated thread groups ", ["count"], " time"],
-        "other": ["Updated thread groups ", ["count"], " times"]
-      }
-    ]
-  ],
-  "cae7184feb323b7f": "Tolerância de execução perdida inválida",
-  "7230018479b32834": "Webhook",
-  "9c676fe6dc3b1857": "Shape model",
-  "2f73fb93ee16e015": "Token",
-  "d091099a0d9420a1": ["Imported ", ["name"]],
-  "1c8be299506c5480": "Show the next provider every few seconds.",
-  "e5e5604e7599933a": "Seconds between providers",
-  "3c1b66a2c683daa3": "Enviar",
-  "bf6c100fcd96624d": "Outro Tot",
-  "495885878856fcd8": "ID do ambiente",
-  "a4b207f9cc510102": "Preview finish",
-  "c15e8b3c7a17f25d": "Choose the order of providers and which of their limits appear.",
-  "75adf3c5863c0592": "Perguntar antes de mudanças",
-  "ad8d57b60d4dd692": "Hidden while the thread is running.",
-  "8566079a9b29c819": "Remaining",
-  "966a37a10315a633": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " tentativa"],
-        "other": [["count"], " tentativas"]
-      }
-    ]
-  ],
-  "83064617889d8d83": "Última varredura: ok",
-  "de869ccbb6ce2f25": "Shape model not saved",
-  "426721bdaa86f39e": "Look around found something",
-  "0726e1a414340e17": "Insira kilobytes inteiros de 1 a 256.",
-  "f8962773eb6a6afc": "Ask",
-  "3d7bc70eca4dba95": "Enter an id…",
-  "dfbaf45827590dfe": "Cores",
-  "345d770bbe56e60e": "Import file",
-  "cd510d9826cff631": "Pergunta",
-  "50dc5f8f62989bc5": "Última organização de memória revertida",
-  "f44d596b6f30e878": "Shows the open thread's usage limits on a MacBook Pro Touch Bar while T3 Code is the frontmost app.",
-  "df75c0ce59db0417": "Hidden until a limit passes the threshold.",
-  "58ed033cca5d7eb0": "De",
-  "71b6159157d32a76": "How loud thread alert sounds are. 0 is silent.",
-  "18338b73cd17c537": "Preview color",
-  "b366985ec106fd70": "Companion theme effect",
-  "795f6b613f378165": "Remover",
-  "0010f5e691c73936": "Acesso",
-  "509ce336ffcdeee5": "Tot avatar animation",
-  "9308824f775ac8a2": "Applies to the desktop app on a Mac with a Touch Bar. Here you can only preview it.",
-  "e6dbb84f852d6d81": "Caller type",
-  "f236ee0aa87cb421": "Callers",
-  "4acf85dff5d63825": "Could not design that shape",
-  "b585493d1eb6cb2d": "tot memória organização noturna limpeza modelo",
-  "7036165e23b9baac": "Absolute (Mon 9 PM)",
-  "40a8bee627d714a7": "Escolha um modelo",
-  "218d9c568f13a53e": "Preview with sample limits until a provider reports some.",
-  "847d908114ed26b7": "Opens the Limits page",
-  "713fa3ad7cb12e9b": "This Tot is no longer available.",
-  "2b3ee654b4426cc6": "Usar um modelo de organização separado",
-  "33a5c45c476267e4": "Segmented control",
-  "2809aeaf6482b9b8": "Sua resposta",
-  "93829906c018fb71": [
-    "Adiciona ",
-    [
-      "count",
-      "plural",
-      {
-        "=1": ["uma rotina sugerida"],
-        "other": [["count"], " rotinas sugeridas"]
-      }
-    ],
-    " em pausa. Ative-as em Configurações → Tarefas agendadas."
-  ],
-  "dad913bd99fce846": "Shape name",
-  "d995f36ed2f1c86f": "Companheiro",
-  "c32c07a3bfa9a9b0": "Running",
-  "5808bcbf893c0df3": [
-    "Objectives ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " started work for. Status follows its threads."
-  ],
-  "3e4333db7779c4fe": "Failed",
-  "aade184ba96a5307": "Glass",
-  "6727992b79ba0379": "The sound played for thread alerts. Preview uses the current volume.",
-  "1d813a4067e418a9": [
-    "Connect this app to ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " to answer its companions here."
-  ],
-  "b56f8aa608e67c48": "Reset time",
-  "fd1e21ec1b3bedb1": "Could not rename it",
-  "a2e0608132bb3156": [
-    "MCP grant issued (",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    "), waiting for the companion to exchange its setup code."
-  ],
-  "0a2262d95e0d61e9": "Filled bar",
-  "4be158f9c86c2b99": "No matching mentions.",
-  "d5c3087874b4aaba": "Não foi possível enviar a resposta",
-  "29f7bcd26c599316": ["A última varredura falhou: ", ["error"]],
-  "3a38300b49708382": "em dias úteis",
-  "0d46f1568c0f2d5d": "Which provider's limits show first. Swiping on the Touch Bar picks another.",
-  "804dce628791589a": "Does nothing",
-  "e75848a2e5b5555d": "Soft",
-  "985bd6b84f2e2d95": "shell, opcional",
-  "feb95d35461c639f": "Caller",
-  "7527989fbbc8b89a": "Could not delete it",
-  "9609fdc247bef7f1": [
-    "Callers other than you that can start turns in ",
-    ["name"],
-    ". You always have full access; anyone not listed is refused."
-  ],
-  "6c92628f2aa943f9": "Dar uma olhada salvo",
-  "0a2dd9660976005e": "Não foi possível revogar a concessão",
-  "985cb9b4cadc73c1": "Abrir Precisa de você",
-  "4926ef13a988ed7e": "Fold each limit into one key so more fit.",
-  "8bb84205501066b1": "Working",
-  "e6ece3806c13ef84": "Execução interrompida",
-  "7244f96c2b818e8a": "No providers available.",
-  "5616ec2ae109413d": "Toggle Tot settings",
-  "56ec3df4c4491664": "Show a new thread button",
-  "b48e28df9906229c": "É executado na pasta do projeto antes de cada execução agendada, por até 60 segundos. Uma saída diferente de zero ignora a execução sem iniciar um agente.",
-  "958e416e95908873": "Ambiente vinculado",
-  "a248b7362b23f373": "Última varredura: precisa de atenção",
-  "a5a181992a057f86": "It is not an avatar library export.",
-  "f9a5c41aa2c2e88a": [
-    "Scoped to",
-    " ",
-    {
-      "t": "code",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    },
-    "; child channels also carry ",
-    {
-      "t": "code",
-      "i": 3,
-      "c": "data-companion-channel"
-    },
-    ". A Tot theme's CSS works unchanged."
-  ],
-  "b4466a7361f96d56": "ID do Tot",
-  "94b1bd636c6a9873": "Use a separate shape model",
-  "17bea03c31b17a5e": [
-    "O provedor de ",
-    ["name"],
-    " não consegue manter a varredura somente leitura, então ela não pode ser ativada. Escolha um modelo Codex ou Claude para este Tot."
-  ],
-  "250f49a6b331e48b": "Critical at",
-  "1ed8ecaa7160e808": "Keep the strip in the Control Strip when another app is in front. macOS offers this only through a private API, so it is not available yet.",
-  "99f2ce4421512955": [
-    "Connect this app to ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " to approve here, or open the thread there."
-  ],
-  "2a58960bd78b9160": "All Tots",
-  "047a98ac1cb0dd81": "Reverter a última organização",
-  "b3d2ac765a42cffa": "Show whether the open thread is running or idle.",
-  "3d2872aa2e331e6a": "Anyone of this type",
-  "d0f3b81a25aedc24": "Ignorada (pré-verificação)",
-  "0f60f9f8894acbb5": "Text only",
-  "b582a4135822cd3f": "Show above percent used",
-  "0c7c64872be47af9": "Modelo para a organização noturna da memória de cada Tot. Um barato basta. Desativado, usa o modelo de geração de texto deste ambiente.",
-  "6c6ba44123ece3f9": "Fluffy",
-  "001d4cac314136ed": "Lives on",
-  "778ddd6a7e84dbcc": ["Turn ", ["name"], " on to ask it for a face."],
-  "8ecb821f8562b937": ["Show ", ["name"], " on the Touch Bar"],
-  "0dd2dfaa21365025": ["Insira minutos inteiros de 0 a ", ["max"], " ou deixe em branco."],
-  "56a44ac11612ff45": "S",
-  "8818d558a0a2ee30": "Segmented blocks",
-  "e8e724951b7f99e0": ["Dar uma olhada para ", ["name"]],
-  "51d2e822cfbdfbfe": "Tot not found",
-  "9960c99f61ba597c": ["Só você pode iniciar turnos em ", ["name"], "."],
-  "5e9564611cf4d9e3": "Tot settings",
-  "b0868f2d0057b876": "Critical at percent used",
-  "ec4a0bb90254d6db": ["Reset ", ["color"], " to default"],
-  "ec61a5e4e74685b8": "Não foi possível salvar Dar uma olhada",
-  "31664706cb74d21b": [
-    "Nothing yet. Work ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " launches with an objective shows here."
-  ],
-  "14ddaa7a7795419d": "Tot toasts",
-  "76818c655a36a8a7": [["failed"], " com falha, o limite é ", ["cap"]],
-  "c335a22bda15f0ed": "W",
-  "0a5df37990e36fff": "Default provider",
-  "b90f5e864feda026": "Open AGENTS.md",
-  "166f826f4c921217": "Warning color",
-  "3500d45c786d4f0c": ["Preview color ", ["color"]],
-  "343f3ba2f605c8e4": [
-    "MCP access: ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    ". Renews itself while used."
-  ],
-  "6690da4bd7c93b9a": "Normal color",
-  "712fe4c24610472f": ["What ", ["name"], " runs with. A change applies from its next turn."],
-  "25b5a5f7f421ba16": "Generated shape",
-  "5f0520f480ad0fd3": "Shape id",
-  "d3ffebc65713cb70": ["Show ", ["limit"], " for ", ["name"]],
-  "951519f6511058ad": "Only when a limit is high",
-  "30547efef3c01237": "Avatar library",
-  "8c849e0175b86948": "Organização da memória",
-  "be53fcb88a74fd09": "Editar",
-  "6d63ced27895add0": "Hide while a thread is running",
-  "f9845b017d21601a": "Não foi possível salvar os companheiros",
-  "1836dd3666028039": "Behavior",
-  "0ccce3c8dfab697c": "Não foi possível tentar novamente com essa conta",
-  "c771c70ebd199ee8": "theme effects",
-  "b19adcac8bcd87b0": "Tolerância para execuções perdidas",
-  "965ebb412a84dc2f": "Não foi possível ocultar",
-  "c672101b87fc3e66": "App theme",
-  "b9c29d7a0dd37862": ["Could not import ", ["name"]],
-  "263a68303cccdf1c": ["Actions for ", ["name"]],
-  "46e074c0259e7f22": ["Ative ", ["name"], " uma vez para configurar a varredura."],
-  "eaff6eb062d73baf": "Execução com falha",
-  "16b68ded970d0ad7": "No provider reports usage limits yet.",
-  "7bbb0bf834fe2124": "Uma execução agendada falhou",
-  "e467b0d770ffeaf4": "Nenhuma varredura ainda.",
-  "256148f1a73c1d67": "Thread status",
-  "c76b8275be3915d1": "External Companion",
-  "c550e0a81c4ddeaf": "Move…",
-  "af72647a40943a95": "Thread de agente",
-  "d12a281d1215d6bb": [
-    "Theme for ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "204e779f69d7a3f0": "Modelo de organização não salvo",
-  "4ceff8be1097fd54": "Needs you",
-  "ab50ee218c21bf5d": "Tots",
-  "4cac6649910eb479": "Notification sound",
-  "16d6e342035b38b3": "Always visible",
-  "dda0b75fc5854fda": "Excluir",
-  "ccff29a2a7df0acd": "Reset all Touch Bar settings to default",
-  "2a2b0dfe9794a241": [
-    "Answered: ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "d6b78e759a045250": "Short",
-  "532e7fdbaa98ed9b": "Content",
-  "e9d8228a3fbbfdc8": "Fixar no topo",
-  "6a90cfa8f7a0c8b2": "Fixar um companheiro",
-  "98304e95d4865598": "Reativar notificações",
-  "801e21fa5929625b": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " com novidades"],
-        "other": [["count"], " com novidades"]
-      }
-    ]
-  ],
-  "b9257da65ef7153a": [["count"], " a mais: ", ["names"]],
-  "4c071a606319ed2d": "selecionado",
-  "00719f250618e841": [
-    ["name"],
-    ", ",
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " não lida"],
-        "other": [["count"], " não lidas"]
-      }
-    ]
-  ],
-  "58defdfd09739811": "Abrir",
-  "c21f5df9f1e9c46d": "Silenciar notificações",
-  "c1d0667eb8f090ab": "silenciado",
-  "9c8fdcaab9658f5c": "Tudo tranquilo",
-  "709c52f644d0a54d": "desligado",
-  "6f983a6a14fb8040": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " notificação"],
-        "other": [["count"], " notificações"]
-      }
-    ]
-  ],
-  "ce029cb8889e909d": [["name"], ", fixado, ", ["note"]],
-  "92c9598530108b4a": ["de ", ["name"]],
-  "920aa427020a332c": "Galáxia",
-  "f1a98f131e72cfba": "offline",
   "60b223a4ed49fb07": "A chave desta máquina mudou. Atualize e compare o código novamente.",
   "93cd1976850fed52": ["O relay rejeitou a solicitação da máquina (", ["reason"], ")."],
   "2bd26446508bc312": "Esta solicitação de máquina não existe mais.",
@@ -23896,6 +23910,9 @@
   "dad537d19fd2b20d": [["free"], " livres de ", ["total"]],
   "5e392fe6184a9cfd": [["percent"], "% usado"],
   "41301931ddd142c7": [["used"], " de ", ["total"], " usados, ", ["free"], " livres"],
+  "1e8399e4f616e26d": "E/S de disco",
+  "e8b1eff0331c7115": "Espera alta",
+  "4c87b38125336ea7": "Espera moderada",
   "8c4d63afc3ec27fc": "Pouco espaço em disco",
   "efe351f7ec99eea8": "Não foi possível ler esta resposta.",
   "15dd6ee655517763": "Não foi possível retomar a leitura.",
@@ -24544,6 +24561,7 @@
     }
   ],
   "1d39176684bf17b3": "Não foi possível inserir as instruções da habilidade. Escolha um arquivo de habilidade local completo e legível.",
+  "c626556267b04869": "O ditado não foi enviado. Proteja ou remova as chaves do rascunho original e envie novamente.",
   "215ec8bfe5df602c": "Ainda inserindo as instruções da habilidade nesta mensagem.",
   "3f03e263cdc77407": "Envie novamente quando elas aparecerem no rascunho.",
   "e6c000033af5bbf0": "Escolha um projeto para mostrar o quadro.",
@@ -24558,5 +24576,53 @@
     ". Salvar um abaixo o substitui apenas nesta máquina."
   ],
   "a2abf7c762846f68": "Imagem",
-  "945879e8320a11a8": [["name"], ", fixado"]
+  "945879e8320a11a8": [["name"], ", fixado"],
+  "1774ab1bf4f8947d": "Largura de painel compartilhada",
+  "0a29678f5952bd2d": "direito lateral painel diff alterações navegador redimensionar tamanho cada todas threads",
+  "b782e83d7a9d58a7": "Usa uma única largura do painel direito em todas as threads. Quando desativado, cada thread mantém sua própria largura.",
+  "73002d07c97d5cdf": "Redefinir a largura de painel compartilhada para o padrão",
+  "7617d40445b3d64c": "Usar a mesma largura do painel direito em todas as threads",
+  "ecc1823f3b7b99dc": ["Conta do ", ["label"], " para ", ["owner"], " em ", ["host"]],
+  "371d90deafc56de4": ["Conta do ", ["label"], " para ", ["repository"], " em ", ["host"]],
+  "54603e12d94d2b7d": ["Conta do ", ["label"], " · ", ["environment"]],
+  "d9d03bb9f1e156ab": ["Conta do ", ["label"]],
+  "639231705b9eebf8": "O login escolhido não está mais conectado, então a conta padrão é usada.",
+  "cdea84304882e4b6": [
+    "O login usado para ler e escrever pull requests em ",
+    ["repository"],
+    ". Padrão segue o proprietário ",
+    ["owner"],
+    " nas configurações de Controle de versão."
+  ],
+  "a21254b9f28477f8": ["Conta do ", ["label"], " para ", ["repository"]],
+  "ee6b90e6f14ca6b5": [
+    "Padrão (",
+    {
+      "t": "RedactedLogin",
+      "i": 1
+    },
+    ")"
+  ],
+  "affaa9baf4210546": "Padrão",
+  "9074ac3bf0bf490a": [
+    "Este login não está mais conectado, então ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " usa a conta padrão."
+  ],
+  "4e1b110c75783939": "Remover substituição",
+  "8c55d525001ecbb6": "Proprietários de repositórios",
+  "4e15e440ba9dc3f5": "Repositórios",
+  "3835b3c7433ed636": [
+    ["variable"],
+    " está definido no servidor, então substitui esta escolha até ser removido."
+  ],
+  "aaa9c9ba42349d8f": ["Remover substituição de ", ["name"]],
+  "a53fb5c2c4ea1862": "Conta padrão",
+  "db7510b9fd01d062": "Substituições",
+  "4b0d04596075e4c8": "Todos os repositórios usam a conta padrão. Adicione uma substituição para usar outro login em um proprietário ou repositório.",
+  "1c62629150f90c20": "Todos os repositórios deste proprietário",
+  "d474542c17ada902": "Adicionar substituição"
 }

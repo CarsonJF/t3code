@@ -9,6 +9,7 @@ import {
 import { ProjectIconColor, type ProjectIconOverride, type ThreadGroup } from "@t3tools/contracts";
 import { PROJECT_ICON_COLORS } from "@t3tools/shared/mobileTheme";
 import { AsyncResult } from "effect/reactivity";
+import { Image } from "expo-image";
 import { useGT, useMessages } from "gt-react-native";
 import { useState } from "react";
 import { Pressable, View } from "react-native";
@@ -54,6 +55,16 @@ export function ThreadGroupTint(props: {
 }
 
 export function ThreadGroupIcon({ icon, size }: { icon: ProjectIconOverride; size: number }) {
+  if (icon.kind === "image") {
+    return (
+      <Image
+        source={{ uri: icon.dataUrl }}
+        cachePolicy="memory"
+        style={{ width: size, height: size, borderRadius: size * 0.16 }}
+        contentFit="contain"
+      />
+    );
+  }
   return icon.kind === "lucide" ? (
     <SvgXml xml={groupIconSvg(icon)} width={size} height={size} />
   ) : (

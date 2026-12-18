@@ -9746,6 +9746,622 @@
   "c49793ad30124210": "パネルを最大化",
   "624adfca6a962529": ["パネルのサイズを戻す (", ["shortcut"], ")"],
   "045ede436cff0fe1": ["パネルを最大化 (", ["shortcut"], ")"],
+  "e899a947a2091ee6": "キー名",
+  "0754bbb9be3c7dbc": "そのまま貼り付け",
+  "9b20df3e21a3d401": "名前を変更",
+  "9c0f379c2345a2b0": "Import…",
+  "9c0716c87ecbf161": "Save to library",
+  "cbdae45cd8fd313a": "No Tots to apply to",
+  "b90bdbf5c6672fec": "Delete…",
+  "5fd1585100726d48": "Figures",
+  "c8daa988a59fa160": "Describe a shape",
+  "aba29e77e52bca46": "削除",
+  "4e4e02dbf9ef2a97": "Designing…",
+  "b886153a3cdc90e4": "開始テンプレート",
+  "029c2f2195e902c9": "サーバーが停止していた後、遅れがこの範囲内なら遅れた実行を 1 回だけ行い、それより古いものはスキップします。",
+  "81a0dfe96d155888": "夜間のメモリ整理",
+  "1b7c524fccf06537": "要対応",
+  "5eb5603f5b29900d": "スレッド",
+  "a30ccddf9846901f": "1時間",
+  "2ac68b6da5c86403": "明日の朝まで",
+  "39b4070d872d2028": "スヌーズ",
+  "df1fb90eb9a77fbf": "スケジュールタスク",
+  "7c5a3071fb7d9f14": "対応が必要なものはありません",
+  "2df485ee15283e6b": "このマシンを読み取れませんでした:",
+  "9bd31b8911a11607": "元に戻す",
+  "cfea388d49c84ed1": "返信を考えています…",
+  "77ada50f836c7878": "候補",
+  "5536b6ffc0e02e95": "回答を送信",
+  "6e96ce482c3d701e": "非表示",
+  "05c315b2aeaf837c": "4時間",
+  "d196bbded33998b4": "完了にする",
+  "2713e2918ae87fcc": "作業",
+  "af70fa60e76b9b5f": "作業を読み込めませんでした:",
+  "182049c015041be2": "再開",
+  "b58e74f61e48ef30": "試行をリセット",
+  "5f0519a313d37c8d": "作業を読み込み中…",
+  "09bb903bbb72cabd": "依頼できる相手",
+  "dc99153b08bdaa53": "既定で信頼",
+  "c5e19e2d69c5207f": "接続中",
+  "3974a1c8d27fb8b9": "以前のメッセージを読み込む",
+  "bed9d3e3cecc6be7": "MCP を取り消す",
+  "868cf870dcb75675": "回答済み",
+  "63db50d72e72da95": "コンパニオンはまだありません",
+  "017954af6e4e5255": "子",
+  "9bec74fe0017bac6": "設定 → 外部コンパニオンで追加してください。",
+  "d4a50d7c02a35383": "このコンパニオンは登録されていません",
+  "27979116f8b1fcd8": "このセットアップコードをコンパニオンに渡してください。10 分以内に 1 回だけ使え、再表示されません。",
+  "adf5eb437f367152": "すべての Tot、コンパニオン、リンク済みマシンからの承認、質問、失敗した実行がここに表示されます。",
+  "8d4ca23f01876a58": "コンパニオンはセットアップコードを、自身で更新する 1 時間の MCP アクセスと交換します。このマシンからのみ有効です。ここでいつでも取り消せます。",
+  "95df1da03d0347d1": "新しいオリジンではトークンを再入力する必要があります。保存済みのトークンは、保存した宛先にのみ送信されます。",
+  "b3c8e21b5dfc586d": "コンパニオンを開く",
+  "6c8cf04cdc23eaba": "会話を読み取れませんでした。コンパニオンが復帰すると再び読み込まれます。",
+  "3f71baf70aad6a38": "T3 はベース URL からマニフェストを読み取り、トークンを bearer トークンとして送信します。",
+  "c851cde8a524f926": "コピーしました。",
+  "cd21c76abe888449": "コンパニオンを編集",
+  "652118d78a932e2a": "セットアップコードを発行",
+  "4e856401b998933c": "コンパニオンを追加",
+  "f0578e109081ffe8": "アクセス",
+  "7a8677489fabed40": "トークンエンドポイント:",
+  "74202565bb77aaf0": "環境を接続すると、そのコンパニオンを管理できます。",
+  "7982df88795fbe87": "MCP 許可",
+  "09b910ec70f5ee9e": "別の場所で実行していて External Companion Protocol v1 に対応するエージェントサービスです。このサーバーがそれらと通信するため、トークンはここに保管されます。",
+  "a6b7d9df094eb2f8": "コンパニオンを追加",
+  "e7e9762bbb8514c4": "事前チェック（任意）",
+  "8f1a3dd56f4ff902": "間隔（時間）",
+  "4e4eca8f36ff7d92": "最初に Tot のフォルダーで実行するシェルコマンドです。終了コードが 0 以外ならその回の見回りをスキップします。",
+  "35d8b050770731d9": "見回り",
+  "5f413c2fb91806a6": "スケジュールで見回り中",
+  "090ae1c0253f99c3": "時間帯",
+  "01a139d89276430f": "確認する内容",
+  "ea0097edaa06817b": "平日のみ",
+  "d6c5494cf45ad5e7": "要対応を開く",
+  "ce68d284623646c0": "Effect",
+  "4723ae40e33d47bb": "Styles this companion's conversation and its children's, here only. It is set in T3, never by the companion.",
+  "b9c4fa741561b5f4": "Clear theme",
+  "40e0c7efbd4045d3": "Runs in the sandboxed effect layer over the conversation; not here.",
+  "a7ecf0ead2942b8d": "CSS",
+  "262bf3d8c7cc46d9": "Themed",
+  "b451ef0e311a63c2": "Start one with Add companion: its URL and token.",
+  "0de95b8d10482cf9": "Add caller",
+  "972334b269bdd611": "圧縮",
+  "57d8044d716d2202": "Last used",
+  "9cce47a15f0e2871": "Switch providers with",
+  "734288b5d7fc06ee": ["Apply to ", ["tot"]],
+  "020eeb5c117bb195": "Warning at",
+  "61cea1f52e767af9": "Limit labels",
+  "eb87c5770106c85e": [
+    "整理により各 Tot の ",
+    ["memory"],
+    " をこのサイズ以下に保ち、古い行は日付付きログに移します。"
+  ],
+  "bbf1fa931618e2bd": "スキップ",
+  "ed6b9af42dd51f47": "メモリのサイズ上限 (キロバイト)",
+  "973cd66b28c72d40": "Notification volume",
+  "da8630c16ab3d853": "A pink fairy with butterfly wings",
+  "63524f84ce8d2e85": "許可を発行できませんでした",
+  "a400c4040bb2a105": "Approval",
+  "78232a219860fb84": "整理モデル",
+  "9984b2fd1af5909d": "Bar style",
+  "4423bae42ab0ab6c": "tot メモリ 整理 サイズ 上限 キロバイト",
+  "a7a134dc8f88fe27": "回答を入力",
+  "1b8929dac0c2fc81": "It may have been deleted or moved to another machine.",
+  "ac18bc14f8f6d59c": "スキップ (見逃した実行)",
+  "275f1f90a16b885a": "整理を元に戻せませんでした",
+  "2a744d15d0f1e5c1": "Warning at percent used",
+  "12afa5688902cade": "Companion id or client name",
+  "d5002f56848f157d": [
+    "Connect this app to ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " to retry on another account here, or open the thread there."
+  ],
+  "5e9f24d255c0b27b": [
+    "Snoozed and dismissed (",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ")"
+  ],
+  "3f98b81cb887fa54": "キャンセル済み",
+  "35719f30ecf3fbe3": "Model for Describe a shape. A capable but inexpensive one is enough. When off, use this environment's text generation model.",
+  "a375dcd0b23c850d": "プレビュー",
+  "dbb3c96e8bba4f00": "Discord ユーザー",
+  "b7465cfca29a0fca": "フラット",
+  "2b3c8a1a47da02e5": "Webhook task id",
+  "f7ac5250636f5042": "Mentions",
+  "809f11dc4cfc556d": "Saved on this device right away.",
+  "74f2628d9930a092": "予定",
+  "420495e182c8f41c": [["name"], "へのメッセージ"],
+  "b83adb76ddd5f29a": "Show the strip only once some limit is above this percent used.",
+  "4ae4ab965e202adf": "Companion theme CSS",
+  "2313bb30fa3571d4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to update thread groups ", ["count"], " time"],
+        "other": ["Tried to update thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "c08123355dd1b5d8": "Show usage limits on the Touch Bar",
+  "1d448c24b9cd71a3": "Custom image",
+  "140814450d008943": [["name"], " の夜間メモリ整理"],
+  "2ab5056dcb3a21f5": "見回りを保存",
+  "b5722bb64bc9aa28": "Tapping a limit",
+  "a946e3e37782c1f5": [
+    "Retry on ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "03efb826532aa02f": "Show provider name",
+  "1deb1e5025dd8d90": "外部コンパニオン",
+  "c188e6e658aae085": "macbook pro touch bar usage limits strip control",
+  "0ad30213d6758ba9": "待機中",
+  "cb8a06cc1b36d11b": "Touch Bar preview",
+  "c6c9c9593855446a": "Critical color",
+  "c7544b1b91c150cf": "Used",
+  "ac6ced84f04c5423": "両方の時刻を HH:MM で入力するか、時刻を問わない場合は両方とも空欄にしてください。",
+  "c212287c24040f04": "事前チェックはシェルコマンドを実行するため、フルアクセスのタスクが必要です。",
+  "c6a664086b4d1c6f": "Show thread status",
+  "c2dda9742f452914": "The Touch Bar strip is off.",
+  "1fdab356037b6b95": "Shows the next provider",
+  "60a079084257d23e": "Compact Touch Bar",
+  "952e7f18503bf0c4": "フォークの CI、放置された PR、コンテナの状態を確認",
+  "33048ce8b440de62": [
+    "Remove ",
+    ["name"],
+    "?\nIts token is forgotten; add it again to reconnect."
+  ],
+  "1c2c15a1c72cc65b": "サイズ上限を保存できませんでした",
+  "b4949a7024aeaef2": "Both",
+  "6b693e900871fa78": "Use the theme's accent color below the warning threshold.",
+  "8b479c9f1ead0a51": "判断を送信できませんでした",
+  "b2a5f93b70e1aff9": [
+    "See all ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "0933de0aef7789b9": "アイドル",
+  "a3b9c31d3c5027a9": "Bar width",
+  "ed6b911ec2f98c49": "1 以上の整数で時間を入力してください。",
+  "38471ca863666a5c": "Percent used where a limit turns to the critical color.",
+  "f4b351b7716bc741": [
+    "Rename ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "620cdaf90a77beeb": [
+    ["machine"],
+    ". Moving starts a new thread on the other machine and brings its memory along."
+  ],
+  "c370b980bd5bff9d": ["Could not update ", ["tot"]],
+  "31391221849533b5": "終了",
+  "3b164b0430f9203a": "tot face open bot figure shape theme describe import export",
+  "24682ef64d010f0d": "Preview with your current limits, as if a thread were running.",
+  "eb87f0e6ce7fe455": "Swipe (scrubber)",
+  "0edf36485da05b1e": [["title"], " を更新できませんでした"],
+  "f4f70c2edcacbeee": [
+    "No messages with ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " yet."
+  ],
+  "f167618b6b15e74e": [
+    "MCP grant for ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "b31b6e5c51b54177": "Describe a face",
+  "3d6dc93f8b1bb029": "M",
+  "ae5612aca359d787": "実行前に確認",
+  "00b5a5174c190c9a": "編集を承認",
+  "89b9b99b47f4d85b": "New thread button",
+  "34b53aaa3965cd3a": "以前のメッセージを読み込めませんでした",
+  "846015271eaddd38": ["Ask ", ["name"], " to design its own face…"],
+  "746f715a84f38823": "Match theme accent",
+  "e5f1458adf88e1d8": "Asked. Its design shows up below when it answers.",
+  "8ec25c36f5836bb2": "元に戻しています…",
+  "be96337ea65fe95c": [["account"], " で再試行"],
+  "c70ff4e12644c733": [["label"], " panel"],
+  "5c46a49040e096a0": [
+    "Delete ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "?"
+  ],
+  "dbb9037afdecdce9": "全幅",
+  "2b41f662374bc4ac": "Percent shown",
+  "f414a262d92484df": "Start fresh",
+  "8dccbaabff13d49b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to check thread groups ", ["count"], " time"],
+        "other": ["Tried to check thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "7a572d6ed06b8ba1": "Same as the project",
+  "ea90601131f798e0": "呼び出し元を削除",
+  "23837718fb242737": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Checked thread groups ", ["count"], " time"],
+        "other": ["Checked thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "1a0874e4533e0da7": "Cycle providers",
+  "a5308c71ef7d2f7f": "Relative (3h)",
+  "d8cd3f411858501d": "Follow the focused thread",
+  "508d3945d6f62b00": "非表示",
+  "39068f8c106a7a76": "Library section",
+  "dca6d357a704c070": [
+    "スケジュールで動く読み取り専用の見回りです。ファイルの読み取り、読み取り専用コマンドの実行、T3 Code の読み取りツールが使えます。変更はすべてサーバーが拒否します。問題がなければ何も言わず、対応が必要なときは ",
+    ["name"],
+    " に知らせます。"
+  ],
+  "09a5ad4c943f61f5": "空白",
+  "f9f97c6b9f1286f3": [["tot"], " now uses ", ["name"]],
+  "ecb14ba2750c5b22": "Providers and limits",
+  "551d4e475f77c199": "メモリのサイズ上限",
+  "04399c533a5c7499": ["In points, from ", ["min"], " to ", ["max"], "."],
+  "442583dccc36acaa": "Touch Bar",
+  "e3393ba179abd6cf": "コンパニオン エージェント サービス bearer トークン mcp 許可 子",
+  "faf65b94cc0bbb35": "Could not save the shape",
+  "b3b8cf16203d87ec": "事前チェックコマンド",
+  "ad332220568a37a5": "Designing shapes",
+  "a299fb19caea288d": "Extras",
+  "b3b3b7b5d5451305": [
+    "03:30 ごろ、低コストのモデルが ",
+    ["memory"],
+    " の重複を除いて要約します。削除した行は戻しません。以前の内容は ",
+    ["backup"],
+    " に、差分は ",
+    ["diff"],
+    " に保存されます。"
+  ],
+  "1a5d65832fb5c365": "Thread id",
+  "096a81c65c602d80": "完了",
+  "11ff1c84a8ab14fe": "元に戻せませんでした",
+  "3f34f3d4c07edf3f": "Discord ユーザー ID",
+  "f1b9cd7aa1122757": "Percent used where a limit turns to the warning color.",
+  "fcd7a7dff413f3ff": "describe a shape avatar figure model",
+  "d9829ff416cd9e16": "メッセージを送信できませんでした",
+  "829ef7e899dc712e": "子",
+  "5c7cdf719f6b39f4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Updated thread groups ", ["count"], " time"],
+        "other": ["Updated thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "cae7184feb323b7f": "見逃し実行の猶予が無効です",
+  "7230018479b32834": "Webhook",
+  "9c676fe6dc3b1857": "Shape model",
+  "2f73fb93ee16e015": "トークン",
+  "d091099a0d9420a1": ["Imported ", ["name"]],
+  "1c8be299506c5480": "Show the next provider every few seconds.",
+  "e5e5604e7599933a": "Seconds between providers",
+  "3c1b66a2c683daa3": "送信",
+  "bf6c100fcd96624d": "別の Tot",
+  "495885878856fcd8": "環境 ID",
+  "a4b207f9cc510102": "Preview finish",
+  "c15e8b3c7a17f25d": "Choose the order of providers and which of their limits appear.",
+  "75adf3c5863c0592": "変更前に確認",
+  "ad8d57b60d4dd692": "Hidden while the thread is running.",
+  "8566079a9b29c819": "Remaining",
+  "966a37a10315a633": [
+    [
+      "count",
+      "plural",
+      {
+        "other": [["count"], " 回の試行"]
+      }
+    ]
+  ],
+  "83064617889d8d83": "前回の見回り: 問題なし",
+  "de869ccbb6ce2f25": "Shape model not saved",
+  "426721bdaa86f39e": "Look around found something",
+  "0726e1a414340e17": "1〜256 の整数のキロバイトを入力してください。",
+  "f8962773eb6a6afc": "Ask",
+  "3d7bc70eca4dba95": "Enter an id…",
+  "dfbaf45827590dfe": "色",
+  "345d770bbe56e60e": "Import file",
+  "cd510d9826cff631": "質問",
+  "50dc5f8f62989bc5": "前回のメモリ整理を元に戻しました",
+  "f44d596b6f30e878": "Shows the open thread's usage limits on a MacBook Pro Touch Bar while T3 Code is the frontmost app.",
+  "df75c0ce59db0417": "Hidden until a limit passes the threshold.",
+  "58ed033cca5d7eb0": "From",
+  "71b6159157d32a76": "How loud thread alert sounds are. 0 is silent.",
+  "18338b73cd17c537": "Preview color",
+  "b366985ec106fd70": "Companion theme effect",
+  "795f6b613f378165": "削除",
+  "0010f5e691c73936": "Access",
+  "509ce336ffcdeee5": "Tot avatar animation",
+  "9308824f775ac8a2": "Applies to the desktop app on a Mac with a Touch Bar. Here you can only preview it.",
+  "e6dbb84f852d6d81": "Caller type",
+  "f236ee0aa87cb421": "Callers",
+  "4acf85dff5d63825": "Could not design that shape",
+  "b585493d1eb6cb2d": "tot メモリ 整理 夜間 クリーンアップ モデル",
+  "7036165e23b9baac": "Absolute (Mon 9 PM)",
+  "40a8bee627d714a7": "テンプレートを選択",
+  "218d9c568f13a53e": "Preview with sample limits until a provider reports some.",
+  "847d908114ed26b7": "Opens the Limits page",
+  "713fa3ad7cb12e9b": "This Tot is no longer available.",
+  "2b3ee654b4426cc6": "別の整理モデルを使う",
+  "33a5c45c476267e4": "Segmented control",
+  "2809aeaf6482b9b8": "あなたの回答",
+  "93829906c018fb71": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["提案されたルーチン ", ["count"], " 件"]
+      }
+    ],
+    "を一時停止状態で追加します。設定 → スケジュールされたタスクで有効にしてください。"
+  ],
+  "dad913bd99fce846": "Shape name",
+  "d995f36ed2f1c86f": "コンパニオン",
+  "c32c07a3bfa9a9b0": "実行中",
+  "5808bcbf893c0df3": [
+    "Objectives ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " started work for. Status follows its threads."
+  ],
+  "3e4333db7779c4fe": "失敗",
+  "aade184ba96a5307": "Glass",
+  "6727992b79ba0379": "The sound played for thread alerts. Preview uses the current volume.",
+  "1d813a4067e418a9": [
+    "Connect this app to ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " to answer its companions here."
+  ],
+  "b56f8aa608e67c48": "Reset time",
+  "fd1e21ec1b3bedb1": "Could not rename it",
+  "a2e0608132bb3156": [
+    "MCP grant issued (",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "), waiting for the companion to exchange its setup code."
+  ],
+  "0a2262d95e0d61e9": "Filled bar",
+  "4be158f9c86c2b99": "No matching mentions.",
+  "d5c3087874b4aaba": "回答を送信できませんでした",
+  "29f7bcd26c599316": ["前回の見回りは失敗しました: ", ["error"]],
+  "3a38300b49708382": "平日",
+  "0d46f1568c0f2d5d": "Which provider's limits show first. Swiping on the Touch Bar picks another.",
+  "804dce628791589a": "Does nothing",
+  "e75848a2e5b5555d": "Soft",
+  "985bd6b84f2e2d95": "シェル、任意",
+  "feb95d35461c639f": "Caller",
+  "7527989fbbc8b89a": "Could not delete it",
+  "9609fdc247bef7f1": [
+    "Callers other than you that can start turns in ",
+    ["name"],
+    ". You always have full access; anyone not listed is refused."
+  ],
+  "6c92628f2aa943f9": "見回りを保存しました",
+  "0a2dd9660976005e": "許可を取り消せませんでした",
+  "985cb9b4cadc73c1": "要対応を開く",
+  "4926ef13a988ed7e": "Fold each limit into one key so more fit.",
+  "8bb84205501066b1": "作業中",
+  "e6ece3806c13ef84": "停止した実行",
+  "7244f96c2b818e8a": "No providers available.",
+  "5616ec2ae109413d": "Toggle Tot settings",
+  "56ec3df4c4491664": "Show a new thread button",
+  "b48e28df9906229c": "スケジュール実行の前にプロジェクトフォルダーで最大 60 秒間実行されます。終了コードが 0 以外の場合、エージェントを起動せずにその実行をスキップします。",
+  "958e416e95908873": "リンクされた環境",
+  "a248b7362b23f373": "前回の見回り: 対応が必要",
+  "a5a181992a057f86": "It is not an avatar library export.",
+  "f9a5c41aa2c2e88a": [
+    "Scoped to",
+    " ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": {
+        "i": 2,
+        "v": "v"
+      }
+    },
+    "; child channels also carry ",
+    {
+      "t": "code",
+      "i": 3,
+      "c": "data-companion-channel"
+    },
+    ". A Tot theme's CSS works unchanged."
+  ],
+  "b4466a7361f96d56": "Tot ID",
+  "94b1bd636c6a9873": "Use a separate shape model",
+  "17bea03c31b17a5e": [
+    ["name"],
+    " のプロバイダーは見回りを読み取り専用に保てないため、オンにできません。この Tot には Codex か Claude のモデルを選んでください。"
+  ],
+  "250f49a6b331e48b": "Critical at",
+  "1ed8ecaa7160e808": "Keep the strip in the Control Strip when another app is in front. macOS offers this only through a private API, so it is not available yet.",
+  "99f2ce4421512955": [
+    "Connect this app to ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " to approve here, or open the thread there."
+  ],
+  "2a58960bd78b9160": "All Tots",
+  "047a98ac1cb0dd81": "前回の整理を元に戻す",
+  "b3d2ac765a42cffa": "Show whether the open thread is running or idle.",
+  "3d2872aa2e331e6a": "Anyone of this type",
+  "d0f3b81a25aedc24": "スキップ (事前チェック)",
+  "0f60f9f8894acbb5": "Text only",
+  "b582a4135822cd3f": "Show above percent used",
+  "0c7c64872be47af9": "各 Tot の夜間メモリ整理に使うモデル。低コストのもので十分です。オフのときはこの環境のテキスト生成モデルを使います。",
+  "6c6ba44123ece3f9": "Fluffy",
+  "001d4cac314136ed": "Lives on",
+  "778ddd6a7e84dbcc": ["Turn ", ["name"], " on to ask it for a face."],
+  "8ecb821f8562b937": ["Show ", ["name"], " on the Touch Bar"],
+  "0dd2dfaa21365025": ["0〜", ["max"], " の整数の分を入力するか、空欄のままにしてください。"],
+  "56a44ac11612ff45": "S",
+  "8818d558a0a2ee30": "Segmented blocks",
+  "e8e724951b7f99e0": [["name"], " の見回り"],
+  "51d2e822cfbdfbfe": "Tot not found",
+  "9960c99f61ba597c": [["name"], " でターンを始められるのはあなただけです。"],
+  "5e9564611cf4d9e3": "Tot settings",
+  "b0868f2d0057b876": "Critical at percent used",
+  "ec4a0bb90254d6db": ["Reset ", ["color"], " to default"],
+  "ec61a5e4e74685b8": "見回りを保存できませんでした",
+  "31664706cb74d21b": [
+    "Nothing yet. Work ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " launches with an objective shows here."
+  ],
+  "14ddaa7a7795419d": "Tot toasts",
+  "76818c655a36a8a7": [["failed"], " 回失敗、上限は ", ["cap"], " 回"],
+  "c335a22bda15f0ed": "W",
+  "0a5df37990e36fff": "Default provider",
+  "b90f5e864feda026": "Open AGENTS.md",
+  "166f826f4c921217": "Warning color",
+  "3500d45c786d4f0c": ["Preview color ", ["color"]],
+  "343f3ba2f605c8e4": [
+    "MCP access: ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ". Renews itself while used."
+  ],
+  "6690da4bd7c93b9a": "Normal color",
+  "712fe4c24610472f": ["What ", ["name"], " runs with. A change applies from its next turn."],
+  "25b5a5f7f421ba16": "Generated shape",
+  "5f0520f480ad0fd3": "Shape id",
+  "d3ffebc65713cb70": ["Show ", ["limit"], " for ", ["name"]],
+  "951519f6511058ad": "Only when a limit is high",
+  "30547efef3c01237": "Avatar library",
+  "8c849e0175b86948": "メモリ整理",
+  "be53fcb88a74fd09": "編集",
+  "6d63ced27895add0": "Hide while a thread is running",
+  "f9845b017d21601a": "コンパニオンを保存できませんでした",
+  "1836dd3666028039": "Behavior",
+  "0ccce3c8dfab697c": "そのアカウントで再試行できませんでした",
+  "c771c70ebd199ee8": "theme effects",
+  "b19adcac8bcd87b0": "見逃し実行の猶予",
+  "965ebb412a84dc2f": "非表示にできませんでした",
+  "c672101b87fc3e66": "App theme",
+  "b9c29d7a0dd37862": ["Could not import ", ["name"]],
+  "263a68303cccdf1c": ["Actions for ", ["name"]],
+  "46e074c0259e7f22": ["見回りを設定するには、", ["name"], " を一度オンにしてください。"],
+  "eaff6eb062d73baf": "失敗した実行",
+  "16b68ded970d0ad7": "No provider reports usage limits yet.",
+  "7bbb0bf834fe2124": "スケジュール実行が失敗しました",
+  "e467b0d770ffeaf4": "まだ見回りはありません。",
+  "256148f1a73c1d67": "Thread status",
+  "c76b8275be3915d1": "External Companion",
+  "c550e0a81c4ddeaf": "Move…",
+  "af72647a40943a95": "エージェントスレッド",
+  "d12a281d1215d6bb": [
+    "Theme for ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "204e779f69d7a3f0": "整理モデルを保存できませんでした",
+  "4ceff8be1097fd54": "要対応",
+  "ab50ee218c21bf5d": "Tots",
+  "4cac6649910eb479": "Notification sound",
+  "16d6e342035b38b3": "Always visible",
+  "dda0b75fc5854fda": "削除",
+  "ccff29a2a7df0acd": "Reset all Touch Bar settings to default",
+  "2a2b0dfe9794a241": [
+    "Answered: ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "d6b78e759a045250": "Short",
+  "532e7fdbaa98ed9b": "Content",
+  "e9d8228a3fbbfdc8": "上部にピン留め",
+  "6a90cfa8f7a0c8b2": "コンパニオンをピン留め",
+  "98304e95d4865598": "通知のミュートを解除",
+  "801e21fa5929625b": [
+    [
+      "count",
+      "plural",
+      {
+        "other": [["count"], " 件の新着"]
+      }
+    ]
+  ],
+  "b9257da65ef7153a": ["他 ", ["count"], " 件: ", ["names"]],
+  "4c071a606319ed2d": "選択中",
+  "00719f250618e841": [
+    ["name"],
+    "、",
+    [
+      "count",
+      "plural",
+      {
+        "other": [["count"], " 件未読"]
+      }
+    ]
+  ],
+  "58defdfd09739811": "開く",
+  "c21f5df9f1e9c46d": "通知をミュート",
+  "c1d0667eb8f090ab": "ミュート中",
+  "9c8fdcaab9658f5c": "静かです",
+  "709c52f644d0a54d": "オフ",
+  "6f983a6a14fb8040": [
+    [
+      "count",
+      "plural",
+      {
+        "other": [["count"], " 件の通知"]
+      }
+    ]
+  ],
+  "ce029cb8889e909d": [["name"], "、ピン留め、", ["note"]],
+  "92c9598530108b4a": [["name"], " から"],
+  "920aa427020a332c": "銀河",
+  "f1a98f131e72cfba": "オフライン",
+  "8cbef9d49220e19b": "キー名が重複しています",
+  "8322e484448eb9c1": "既存のキーを置き換える",
   "6235ffd3f9e6e53e": "プランをコピーする際にクリップボード API を利用できませんでした。",
   "b2087513c8c98673": "プランをクリップボードにコピーできませんでした。",
   "4ec45d8f95fdcfe2": "プランをコピーできませんでした",
@@ -9882,6 +10498,7 @@
   "9d4dd7d1d3c2c1bf": "Issue を利用できません",
   "c9036646186708d6": "Issue を参照するには、この環境の T3 Code サーバーを更新してください。",
   "d11234c744676a1e": [["label"], "を表示"],
+  "fe7cbb7c366db384": "キーの全文が下書きに表示され、送信するとチャット履歴にも残ります。",
   "993dcd04611f9571": "安全に保存",
   "c4e024a0269050de": ["サイドチャット「", ["title"], "」を削除しますか？"],
   "a64b88f40d61fcbb": "会話履歴が完全に消去されます。",
@@ -10041,7 +10658,6 @@
   "a249c54a2e2de3b4": "CPU",
   "15166c1be00d83be": "利用不可",
   "9086c514bf648d6b": [["count"], " 個の CPU"],
-  "84abaaf04253aea5": "処理が空き CPU またはディスクを待っているため、エージェントの動作が遅くなっています。",
   "74e11fa4858279e7": "メモリ",
   "1c528b5b00db717f": [["available"], " 使用可能"],
   "2a38ecc77815d9a8": "システムがメモリを解放する間、エージェントが待たされ続けています。",
@@ -13216,6 +13832,12 @@
     },
     "のアクティビティを読み込めませんでした"
   ],
+  "8ee720af9d54a762": "プレビューを表示できません",
+  "21143872c444ccc5": "成果物を読み込めませんでした",
+  "8a1f9bbe21d7c3c8": "前へ",
+  "5eb8c8980296dbfb": "次へ",
+  "c317fa79a76d4963": "ソース",
+  "552a619e54d5a384": "このリビジョンに成果物はありません",
   "92bb23bf0e906311": ["このブランチは ", ["baseBranch"], " より古くなっています。"],
   "03183bdbc98d63e5": [
     [
@@ -20636,11 +21258,14 @@
   "c153f5c952ec25fd": [["count"], " 台のマシンに対応が必要です"],
   "dbf65348c52b51c2": [["count"], " 台のマシンでメモリが不足しています"],
   "a7bebb258ce00a08": [["count"], " 台のマシンでディスクの空き容量がほとんどありません"],
+  "5941295d99a5750d": [["count"], " 台のマシンでディスク I/O 待ちが発生しています"],
   "363c45212a7c270b": [["count"], " 台のマシンが過負荷です"],
   "a5f1381358ff85c4": "メモリ不足",
   "17cd422cc04c96ad": [["name"], " のメモリが不足しています"],
   "73c1c19ec2b2398d": "ディスク容量がほぼありません",
   "ac73cf5a2fe2e009": [["name"], " のディスク容量がほぼありません"],
+  "761dcc4ab9495a43": "ディスク I/O 待ち",
+  "7a223883fd320bba": [["name"], " でディスク I/O 待ちが発生しています"],
   "d931ea4a823c5243": "マシンが過負荷です",
   "20de429f218cecde": [["name"], " が過負荷です"],
   "cc68f10e6c5a1150": "システムがメモリを解放する間、エージェントが待たされ続けるため、応答しなくなる可能性があります。最も大きいエージェントを停止すると、他のエージェントが楽になります。",
@@ -20650,8 +21275,8 @@
     ["free"],
     " です。いっぱいになるとエージェントは失敗します。不要になったワークツリーを削除してください。"
   ],
-  "79c1175191d93fb9": "ほとんどの時間、処理が空き CPU を待っているため、エージェントとビルドの動作が遅くなっています。",
-  "a6932d527b6e3772": "ほとんどの時間、処理がディスクの読み書きを待っているため、エージェントの動作が遅くなっています。",
+  "a2ef71d438eccb33": "一部のタスクが CPU の空きを待っています。",
+  "17fa2f20e4ca5c3f": "一部のタスクがディスクの読み書きの完了を待っています。",
   "3bcac46e6636e88c": [["count"], " コア"],
   "c49a17fe2c9e1346": "通知を閉じる",
   "4845d80ee1fe19a3": "解消するまで",
@@ -22076,618 +22701,6 @@
   "a7cd2f60607d45f4": "It leaves this environment's library. A Tot still wearing it draws the default figure instead. Export it first to keep a copy.",
   "1311c4dff1561b4c": "Avatar library",
   "1df56d17af3d818b": "Mine",
-  "9b20df3e21a3d401": "名前を変更",
-  "9c0f379c2345a2b0": "Import…",
-  "9c0716c87ecbf161": "Save to library",
-  "cbdae45cd8fd313a": "No Tots to apply to",
-  "b90bdbf5c6672fec": "Delete…",
-  "5fd1585100726d48": "Figures",
-  "c8daa988a59fa160": "Describe a shape",
-  "aba29e77e52bca46": "削除",
-  "4e4e02dbf9ef2a97": "Designing…",
-  "b886153a3cdc90e4": "開始テンプレート",
-  "029c2f2195e902c9": "サーバーが停止していた後、遅れがこの範囲内なら遅れた実行を 1 回だけ行い、それより古いものはスキップします。",
-  "81a0dfe96d155888": "夜間のメモリ整理",
-  "1b7c524fccf06537": "要対応",
-  "5eb5603f5b29900d": "スレッド",
-  "a30ccddf9846901f": "1時間",
-  "2ac68b6da5c86403": "明日の朝まで",
-  "39b4070d872d2028": "スヌーズ",
-  "df1fb90eb9a77fbf": "スケジュールタスク",
-  "7c5a3071fb7d9f14": "対応が必要なものはありません",
-  "2df485ee15283e6b": "このマシンを読み取れませんでした:",
-  "9bd31b8911a11607": "元に戻す",
-  "cfea388d49c84ed1": "返信を考えています…",
-  "77ada50f836c7878": "候補",
-  "5536b6ffc0e02e95": "回答を送信",
-  "6e96ce482c3d701e": "非表示",
-  "05c315b2aeaf837c": "4時間",
-  "d196bbded33998b4": "完了にする",
-  "2713e2918ae87fcc": "作業",
-  "af70fa60e76b9b5f": "作業を読み込めませんでした:",
-  "182049c015041be2": "再開",
-  "b58e74f61e48ef30": "試行をリセット",
-  "5f0519a313d37c8d": "作業を読み込み中…",
-  "09bb903bbb72cabd": "依頼できる相手",
-  "dc99153b08bdaa53": "既定で信頼",
-  "c5e19e2d69c5207f": "接続中",
-  "3974a1c8d27fb8b9": "以前のメッセージを読み込む",
-  "bed9d3e3cecc6be7": "MCP を取り消す",
-  "868cf870dcb75675": "回答済み",
-  "63db50d72e72da95": "コンパニオンはまだありません",
-  "017954af6e4e5255": "子",
-  "9bec74fe0017bac6": "設定 → 外部コンパニオンで追加してください。",
-  "d4a50d7c02a35383": "このコンパニオンは登録されていません",
-  "27979116f8b1fcd8": "このセットアップコードをコンパニオンに渡してください。10 分以内に 1 回だけ使え、再表示されません。",
-  "adf5eb437f367152": "すべての Tot、コンパニオン、リンク済みマシンからの承認、質問、失敗した実行がここに表示されます。",
-  "8d4ca23f01876a58": "コンパニオンはセットアップコードを、自身で更新する 1 時間の MCP アクセスと交換します。このマシンからのみ有効です。ここでいつでも取り消せます。",
-  "95df1da03d0347d1": "新しいオリジンではトークンを再入力する必要があります。保存済みのトークンは、保存した宛先にのみ送信されます。",
-  "b3c8e21b5dfc586d": "コンパニオンを開く",
-  "6c8cf04cdc23eaba": "会話を読み取れませんでした。コンパニオンが復帰すると再び読み込まれます。",
-  "3f71baf70aad6a38": "T3 はベース URL からマニフェストを読み取り、トークンを bearer トークンとして送信します。",
-  "c851cde8a524f926": "コピーしました。",
-  "cd21c76abe888449": "コンパニオンを編集",
-  "652118d78a932e2a": "セットアップコードを発行",
-  "4e856401b998933c": "コンパニオンを追加",
-  "f0578e109081ffe8": "アクセス",
-  "7a8677489fabed40": "トークンエンドポイント:",
-  "74202565bb77aaf0": "環境を接続すると、そのコンパニオンを管理できます。",
-  "7982df88795fbe87": "MCP 許可",
-  "09b910ec70f5ee9e": "別の場所で実行していて External Companion Protocol v1 に対応するエージェントサービスです。このサーバーがそれらと通信するため、トークンはここに保管されます。",
-  "a6b7d9df094eb2f8": "コンパニオンを追加",
-  "e7e9762bbb8514c4": "事前チェック（任意）",
-  "8f1a3dd56f4ff902": "間隔（時間）",
-  "4e4eca8f36ff7d92": "最初に Tot のフォルダーで実行するシェルコマンドです。終了コードが 0 以外ならその回の見回りをスキップします。",
-  "35d8b050770731d9": "見回り",
-  "5f413c2fb91806a6": "スケジュールで見回り中",
-  "090ae1c0253f99c3": "時間帯",
-  "01a139d89276430f": "確認する内容",
-  "ea0097edaa06817b": "平日のみ",
-  "d6c5494cf45ad5e7": "要対応を開く",
-  "ce68d284623646c0": "Effect",
-  "4723ae40e33d47bb": "Styles this companion's conversation and its children's, here only. It is set in T3, never by the companion.",
-  "b9c4fa741561b5f4": "Clear theme",
-  "40e0c7efbd4045d3": "Runs in the sandboxed effect layer over the conversation; not here.",
-  "a7ecf0ead2942b8d": "CSS",
-  "262bf3d8c7cc46d9": "Themed",
-  "b451ef0e311a63c2": "Start one with Add companion: its URL and token.",
-  "0de95b8d10482cf9": "Add caller",
-  "972334b269bdd611": "圧縮",
-  "57d8044d716d2202": "Last used",
-  "9cce47a15f0e2871": "Switch providers with",
-  "734288b5d7fc06ee": ["Apply to ", ["tot"]],
-  "020eeb5c117bb195": "Warning at",
-  "61cea1f52e767af9": "Limit labels",
-  "eb87c5770106c85e": [
-    "整理により各 Tot の ",
-    ["memory"],
-    " をこのサイズ以下に保ち、古い行は日付付きログに移します。"
-  ],
-  "bbf1fa931618e2bd": "スキップ",
-  "ed6b9af42dd51f47": "メモリのサイズ上限 (キロバイト)",
-  "973cd66b28c72d40": "Notification volume",
-  "da8630c16ab3d853": "A pink fairy with butterfly wings",
-  "63524f84ce8d2e85": "許可を発行できませんでした",
-  "a400c4040bb2a105": "Approval",
-  "78232a219860fb84": "整理モデル",
-  "9984b2fd1af5909d": "Bar style",
-  "4423bae42ab0ab6c": "tot メモリ 整理 サイズ 上限 キロバイト",
-  "a7a134dc8f88fe27": "回答を入力",
-  "1b8929dac0c2fc81": "It may have been deleted or moved to another machine.",
-  "ac18bc14f8f6d59c": "スキップ (見逃した実行)",
-  "275f1f90a16b885a": "整理を元に戻せませんでした",
-  "2a744d15d0f1e5c1": "Warning at percent used",
-  "12afa5688902cade": "Companion id or client name",
-  "d5002f56848f157d": [
-    "Connect this app to ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " to retry on another account here, or open the thread there."
-  ],
-  "5e9f24d255c0b27b": [
-    "Snoozed and dismissed (",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    ")"
-  ],
-  "3f98b81cb887fa54": "キャンセル済み",
-  "35719f30ecf3fbe3": "Model for Describe a shape. A capable but inexpensive one is enough. When off, use this environment's text generation model.",
-  "a375dcd0b23c850d": "プレビュー",
-  "dbb3c96e8bba4f00": "Discord ユーザー",
-  "b7465cfca29a0fca": "フラット",
-  "2b3c8a1a47da02e5": "Webhook task id",
-  "f7ac5250636f5042": "Mentions",
-  "809f11dc4cfc556d": "Saved on this device right away.",
-  "74f2628d9930a092": "予定",
-  "420495e182c8f41c": [["name"], "へのメッセージ"],
-  "b83adb76ddd5f29a": "Show the strip only once some limit is above this percent used.",
-  "4ae4ab965e202adf": "Companion theme CSS",
-  "2313bb30fa3571d4": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tried to update thread groups ", ["count"], " time"],
-        "other": ["Tried to update thread groups ", ["count"], " times"]
-      }
-    ]
-  ],
-  "c08123355dd1b5d8": "Show usage limits on the Touch Bar",
-  "1d448c24b9cd71a3": "Custom image",
-  "140814450d008943": [["name"], " の夜間メモリ整理"],
-  "2ab5056dcb3a21f5": "見回りを保存",
-  "b5722bb64bc9aa28": "Tapping a limit",
-  "a946e3e37782c1f5": [
-    "Retry on ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "03efb826532aa02f": "Show provider name",
-  "1deb1e5025dd8d90": "外部コンパニオン",
-  "c188e6e658aae085": "macbook pro touch bar usage limits strip control",
-  "0ad30213d6758ba9": "待機中",
-  "cb8a06cc1b36d11b": "Touch Bar preview",
-  "c6c9c9593855446a": "Critical color",
-  "c7544b1b91c150cf": "Used",
-  "ac6ced84f04c5423": "両方の時刻を HH:MM で入力するか、時刻を問わない場合は両方とも空欄にしてください。",
-  "c212287c24040f04": "事前チェックはシェルコマンドを実行するため、フルアクセスのタスクが必要です。",
-  "c6a664086b4d1c6f": "Show thread status",
-  "c2dda9742f452914": "The Touch Bar strip is off.",
-  "1fdab356037b6b95": "Shows the next provider",
-  "60a079084257d23e": "Compact Touch Bar",
-  "952e7f18503bf0c4": "フォークの CI、放置された PR、コンテナの状態を確認",
-  "33048ce8b440de62": [
-    "Remove ",
-    ["name"],
-    "?\nIts token is forgotten; add it again to reconnect."
-  ],
-  "1c2c15a1c72cc65b": "サイズ上限を保存できませんでした",
-  "b4949a7024aeaef2": "Both",
-  "6b693e900871fa78": "Use the theme's accent color below the warning threshold.",
-  "8b479c9f1ead0a51": "判断を送信できませんでした",
-  "b2a5f93b70e1aff9": [
-    "See all ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "0933de0aef7789b9": "アイドル",
-  "a3b9c31d3c5027a9": "Bar width",
-  "ed6b911ec2f98c49": "1 以上の整数で時間を入力してください。",
-  "38471ca863666a5c": "Percent used where a limit turns to the critical color.",
-  "f4b351b7716bc741": [
-    "Rename ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "620cdaf90a77beeb": [
-    ["machine"],
-    ". Moving starts a new thread on the other machine and brings its memory along."
-  ],
-  "c370b980bd5bff9d": ["Could not update ", ["tot"]],
-  "31391221849533b5": "終了",
-  "3b164b0430f9203a": "tot face open bot figure shape theme describe import export",
-  "24682ef64d010f0d": "Preview with your current limits, as if a thread were running.",
-  "eb87f0e6ce7fe455": "Swipe (scrubber)",
-  "0edf36485da05b1e": [["title"], " を更新できませんでした"],
-  "f4f70c2edcacbeee": [
-    "No messages with ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " yet."
-  ],
-  "f167618b6b15e74e": [
-    "MCP grant for ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "b31b6e5c51b54177": "Describe a face",
-  "3d6dc93f8b1bb029": "M",
-  "ae5612aca359d787": "実行前に確認",
-  "00b5a5174c190c9a": "編集を承認",
-  "89b9b99b47f4d85b": "New thread button",
-  "34b53aaa3965cd3a": "以前のメッセージを読み込めませんでした",
-  "846015271eaddd38": ["Ask ", ["name"], " to design its own face…"],
-  "746f715a84f38823": "Match theme accent",
-  "e5f1458adf88e1d8": "Asked. Its design shows up below when it answers.",
-  "8ec25c36f5836bb2": "元に戻しています…",
-  "be96337ea65fe95c": [["account"], " で再試行"],
-  "c70ff4e12644c733": [["label"], " panel"],
-  "5c46a49040e096a0": [
-    "Delete ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    "?"
-  ],
-  "dbb9037afdecdce9": "全幅",
-  "2b41f662374bc4ac": "Percent shown",
-  "f414a262d92484df": "Start fresh",
-  "8dccbaabff13d49b": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tried to check thread groups ", ["count"], " time"],
-        "other": ["Tried to check thread groups ", ["count"], " times"]
-      }
-    ]
-  ],
-  "7a572d6ed06b8ba1": "Same as the project",
-  "ea90601131f798e0": "呼び出し元を削除",
-  "23837718fb242737": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Checked thread groups ", ["count"], " time"],
-        "other": ["Checked thread groups ", ["count"], " times"]
-      }
-    ]
-  ],
-  "1a0874e4533e0da7": "Cycle providers",
-  "a5308c71ef7d2f7f": "Relative (3h)",
-  "d8cd3f411858501d": "Follow the focused thread",
-  "508d3945d6f62b00": "非表示",
-  "39068f8c106a7a76": "Library section",
-  "dca6d357a704c070": [
-    "スケジュールで動く読み取り専用の見回りです。ファイルの読み取り、読み取り専用コマンドの実行、T3 Code の読み取りツールが使えます。変更はすべてサーバーが拒否します。問題がなければ何も言わず、対応が必要なときは ",
-    ["name"],
-    " に知らせます。"
-  ],
-  "09a5ad4c943f61f5": "空白",
-  "f9f97c6b9f1286f3": [["tot"], " now uses ", ["name"]],
-  "ecb14ba2750c5b22": "Providers and limits",
-  "551d4e475f77c199": "メモリのサイズ上限",
-  "04399c533a5c7499": ["In points, from ", ["min"], " to ", ["max"], "."],
-  "442583dccc36acaa": "Touch Bar",
-  "e3393ba179abd6cf": "コンパニオン エージェント サービス bearer トークン mcp 許可 子",
-  "faf65b94cc0bbb35": "Could not save the shape",
-  "b3b8cf16203d87ec": "事前チェックコマンド",
-  "ad332220568a37a5": "Designing shapes",
-  "a299fb19caea288d": "Extras",
-  "b3b3b7b5d5451305": [
-    "03:30 ごろ、低コストのモデルが ",
-    ["memory"],
-    " の重複を除いて要約します。削除した行は戻しません。以前の内容は ",
-    ["backup"],
-    " に、差分は ",
-    ["diff"],
-    " に保存されます。"
-  ],
-  "1a5d65832fb5c365": "Thread id",
-  "096a81c65c602d80": "完了",
-  "11ff1c84a8ab14fe": "元に戻せませんでした",
-  "3f34f3d4c07edf3f": "Discord ユーザー ID",
-  "f1b9cd7aa1122757": "Percent used where a limit turns to the warning color.",
-  "fcd7a7dff413f3ff": "describe a shape avatar figure model",
-  "d9829ff416cd9e16": "メッセージを送信できませんでした",
-  "829ef7e899dc712e": "子",
-  "5c7cdf719f6b39f4": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Updated thread groups ", ["count"], " time"],
-        "other": ["Updated thread groups ", ["count"], " times"]
-      }
-    ]
-  ],
-  "cae7184feb323b7f": "見逃し実行の猶予が無効です",
-  "7230018479b32834": "Webhook",
-  "9c676fe6dc3b1857": "Shape model",
-  "2f73fb93ee16e015": "トークン",
-  "d091099a0d9420a1": ["Imported ", ["name"]],
-  "1c8be299506c5480": "Show the next provider every few seconds.",
-  "e5e5604e7599933a": "Seconds between providers",
-  "3c1b66a2c683daa3": "送信",
-  "bf6c100fcd96624d": "別の Tot",
-  "495885878856fcd8": "環境 ID",
-  "a4b207f9cc510102": "Preview finish",
-  "c15e8b3c7a17f25d": "Choose the order of providers and which of their limits appear.",
-  "75adf3c5863c0592": "変更前に確認",
-  "ad8d57b60d4dd692": "Hidden while the thread is running.",
-  "8566079a9b29c819": "Remaining",
-  "966a37a10315a633": [
-    [
-      "count",
-      "plural",
-      {
-        "other": [["count"], " 回の試行"]
-      }
-    ]
-  ],
-  "83064617889d8d83": "前回の見回り: 問題なし",
-  "de869ccbb6ce2f25": "Shape model not saved",
-  "426721bdaa86f39e": "Look around found something",
-  "0726e1a414340e17": "1〜256 の整数のキロバイトを入力してください。",
-  "f8962773eb6a6afc": "Ask",
-  "3d7bc70eca4dba95": "Enter an id…",
-  "dfbaf45827590dfe": "色",
-  "345d770bbe56e60e": "Import file",
-  "cd510d9826cff631": "質問",
-  "50dc5f8f62989bc5": "前回のメモリ整理を元に戻しました",
-  "f44d596b6f30e878": "Shows the open thread's usage limits on a MacBook Pro Touch Bar while T3 Code is the frontmost app.",
-  "df75c0ce59db0417": "Hidden until a limit passes the threshold.",
-  "58ed033cca5d7eb0": "From",
-  "71b6159157d32a76": "How loud thread alert sounds are. 0 is silent.",
-  "18338b73cd17c537": "Preview color",
-  "b366985ec106fd70": "Companion theme effect",
-  "795f6b613f378165": "削除",
-  "0010f5e691c73936": "Access",
-  "509ce336ffcdeee5": "Tot avatar animation",
-  "9308824f775ac8a2": "Applies to the desktop app on a Mac with a Touch Bar. Here you can only preview it.",
-  "e6dbb84f852d6d81": "Caller type",
-  "f236ee0aa87cb421": "Callers",
-  "4acf85dff5d63825": "Could not design that shape",
-  "b585493d1eb6cb2d": "tot メモリ 整理 夜間 クリーンアップ モデル",
-  "7036165e23b9baac": "Absolute (Mon 9 PM)",
-  "40a8bee627d714a7": "テンプレートを選択",
-  "218d9c568f13a53e": "Preview with sample limits until a provider reports some.",
-  "847d908114ed26b7": "Opens the Limits page",
-  "713fa3ad7cb12e9b": "This Tot is no longer available.",
-  "2b3ee654b4426cc6": "別の整理モデルを使う",
-  "33a5c45c476267e4": "Segmented control",
-  "2809aeaf6482b9b8": "あなたの回答",
-  "93829906c018fb71": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["提案されたルーチン ", ["count"], " 件"]
-      }
-    ],
-    "を一時停止状態で追加します。設定 → スケジュールされたタスクで有効にしてください。"
-  ],
-  "dad913bd99fce846": "Shape name",
-  "d995f36ed2f1c86f": "コンパニオン",
-  "c32c07a3bfa9a9b0": "実行中",
-  "5808bcbf893c0df3": [
-    "Objectives ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " started work for. Status follows its threads."
-  ],
-  "3e4333db7779c4fe": "失敗",
-  "aade184ba96a5307": "Glass",
-  "6727992b79ba0379": "The sound played for thread alerts. Preview uses the current volume.",
-  "1d813a4067e418a9": [
-    "Connect this app to ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " to answer its companions here."
-  ],
-  "b56f8aa608e67c48": "Reset time",
-  "fd1e21ec1b3bedb1": "Could not rename it",
-  "a2e0608132bb3156": [
-    "MCP grant issued (",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    "), waiting for the companion to exchange its setup code."
-  ],
-  "0a2262d95e0d61e9": "Filled bar",
-  "4be158f9c86c2b99": "No matching mentions.",
-  "d5c3087874b4aaba": "回答を送信できませんでした",
-  "29f7bcd26c599316": ["前回の見回りは失敗しました: ", ["error"]],
-  "3a38300b49708382": "平日",
-  "0d46f1568c0f2d5d": "Which provider's limits show first. Swiping on the Touch Bar picks another.",
-  "804dce628791589a": "Does nothing",
-  "e75848a2e5b5555d": "Soft",
-  "985bd6b84f2e2d95": "シェル、任意",
-  "feb95d35461c639f": "Caller",
-  "7527989fbbc8b89a": "Could not delete it",
-  "9609fdc247bef7f1": [
-    "Callers other than you that can start turns in ",
-    ["name"],
-    ". You always have full access; anyone not listed is refused."
-  ],
-  "6c92628f2aa943f9": "見回りを保存しました",
-  "0a2dd9660976005e": "許可を取り消せませんでした",
-  "985cb9b4cadc73c1": "要対応を開く",
-  "4926ef13a988ed7e": "Fold each limit into one key so more fit.",
-  "8bb84205501066b1": "作業中",
-  "e6ece3806c13ef84": "停止した実行",
-  "7244f96c2b818e8a": "No providers available.",
-  "5616ec2ae109413d": "Toggle Tot settings",
-  "56ec3df4c4491664": "Show a new thread button",
-  "b48e28df9906229c": "スケジュール実行の前にプロジェクトフォルダーで最大 60 秒間実行されます。終了コードが 0 以外の場合、エージェントを起動せずにその実行をスキップします。",
-  "958e416e95908873": "リンクされた環境",
-  "a248b7362b23f373": "前回の見回り: 対応が必要",
-  "a5a181992a057f86": "It is not an avatar library export.",
-  "f9a5c41aa2c2e88a": [
-    "Scoped to",
-    " ",
-    {
-      "t": "code",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    },
-    "; child channels also carry ",
-    {
-      "t": "code",
-      "i": 3,
-      "c": "data-companion-channel"
-    },
-    ". A Tot theme's CSS works unchanged."
-  ],
-  "b4466a7361f96d56": "Tot ID",
-  "94b1bd636c6a9873": "Use a separate shape model",
-  "17bea03c31b17a5e": [
-    ["name"],
-    " のプロバイダーは見回りを読み取り専用に保てないため、オンにできません。この Tot には Codex か Claude のモデルを選んでください。"
-  ],
-  "250f49a6b331e48b": "Critical at",
-  "1ed8ecaa7160e808": "Keep the strip in the Control Strip when another app is in front. macOS offers this only through a private API, so it is not available yet.",
-  "99f2ce4421512955": [
-    "Connect this app to ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " to approve here, or open the thread there."
-  ],
-  "2a58960bd78b9160": "All Tots",
-  "047a98ac1cb0dd81": "前回の整理を元に戻す",
-  "b3d2ac765a42cffa": "Show whether the open thread is running or idle.",
-  "3d2872aa2e331e6a": "Anyone of this type",
-  "d0f3b81a25aedc24": "スキップ (事前チェック)",
-  "0f60f9f8894acbb5": "Text only",
-  "b582a4135822cd3f": "Show above percent used",
-  "0c7c64872be47af9": "各 Tot の夜間メモリ整理に使うモデル。低コストのもので十分です。オフのときはこの環境のテキスト生成モデルを使います。",
-  "6c6ba44123ece3f9": "Fluffy",
-  "001d4cac314136ed": "Lives on",
-  "778ddd6a7e84dbcc": ["Turn ", ["name"], " on to ask it for a face."],
-  "8ecb821f8562b937": ["Show ", ["name"], " on the Touch Bar"],
-  "0dd2dfaa21365025": ["0〜", ["max"], " の整数の分を入力するか、空欄のままにしてください。"],
-  "56a44ac11612ff45": "S",
-  "8818d558a0a2ee30": "Segmented blocks",
-  "e8e724951b7f99e0": [["name"], " の見回り"],
-  "51d2e822cfbdfbfe": "Tot not found",
-  "9960c99f61ba597c": [["name"], " でターンを始められるのはあなただけです。"],
-  "5e9564611cf4d9e3": "Tot settings",
-  "b0868f2d0057b876": "Critical at percent used",
-  "ec4a0bb90254d6db": ["Reset ", ["color"], " to default"],
-  "ec61a5e4e74685b8": "見回りを保存できませんでした",
-  "31664706cb74d21b": [
-    "Nothing yet. Work ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " launches with an objective shows here."
-  ],
-  "14ddaa7a7795419d": "Tot toasts",
-  "76818c655a36a8a7": [["failed"], " 回失敗、上限は ", ["cap"], " 回"],
-  "c335a22bda15f0ed": "W",
-  "0a5df37990e36fff": "Default provider",
-  "b90f5e864feda026": "Open AGENTS.md",
-  "166f826f4c921217": "Warning color",
-  "3500d45c786d4f0c": ["Preview color ", ["color"]],
-  "343f3ba2f605c8e4": [
-    "MCP access: ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    ". Renews itself while used."
-  ],
-  "6690da4bd7c93b9a": "Normal color",
-  "712fe4c24610472f": ["What ", ["name"], " runs with. A change applies from its next turn."],
-  "25b5a5f7f421ba16": "Generated shape",
-  "5f0520f480ad0fd3": "Shape id",
-  "d3ffebc65713cb70": ["Show ", ["limit"], " for ", ["name"]],
-  "951519f6511058ad": "Only when a limit is high",
-  "30547efef3c01237": "Avatar library",
-  "8c849e0175b86948": "メモリ整理",
-  "be53fcb88a74fd09": "編集",
-  "6d63ced27895add0": "Hide while a thread is running",
-  "f9845b017d21601a": "コンパニオンを保存できませんでした",
-  "1836dd3666028039": "Behavior",
-  "0ccce3c8dfab697c": "そのアカウントで再試行できませんでした",
-  "c771c70ebd199ee8": "theme effects",
-  "b19adcac8bcd87b0": "見逃し実行の猶予",
-  "965ebb412a84dc2f": "非表示にできませんでした",
-  "c672101b87fc3e66": "App theme",
-  "b9c29d7a0dd37862": ["Could not import ", ["name"]],
-  "263a68303cccdf1c": ["Actions for ", ["name"]],
-  "46e074c0259e7f22": ["見回りを設定するには、", ["name"], " を一度オンにしてください。"],
-  "eaff6eb062d73baf": "失敗した実行",
-  "16b68ded970d0ad7": "No provider reports usage limits yet.",
-  "7bbb0bf834fe2124": "スケジュール実行が失敗しました",
-  "e467b0d770ffeaf4": "まだ見回りはありません。",
-  "256148f1a73c1d67": "Thread status",
-  "c76b8275be3915d1": "External Companion",
-  "c550e0a81c4ddeaf": "Move…",
-  "af72647a40943a95": "エージェントスレッド",
-  "d12a281d1215d6bb": [
-    "Theme for ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "204e779f69d7a3f0": "整理モデルを保存できませんでした",
-  "4ceff8be1097fd54": "要対応",
-  "ab50ee218c21bf5d": "Tots",
-  "4cac6649910eb479": "Notification sound",
-  "16d6e342035b38b3": "Always visible",
-  "dda0b75fc5854fda": "削除",
-  "ccff29a2a7df0acd": "Reset all Touch Bar settings to default",
-  "2a2b0dfe9794a241": [
-    "Answered: ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "d6b78e759a045250": "Short",
-  "532e7fdbaa98ed9b": "Content",
-  "e9d8228a3fbbfdc8": "上部にピン留め",
-  "6a90cfa8f7a0c8b2": "コンパニオンをピン留め",
-  "98304e95d4865598": "通知のミュートを解除",
-  "801e21fa5929625b": [
-    [
-      "count",
-      "plural",
-      {
-        "other": [["count"], " 件の新着"]
-      }
-    ]
-  ],
-  "b9257da65ef7153a": ["他 ", ["count"], " 件: ", ["names"]],
-  "4c071a606319ed2d": "選択中",
-  "00719f250618e841": [
-    ["name"],
-    "、",
-    [
-      "count",
-      "plural",
-      {
-        "other": [["count"], " 件未読"]
-      }
-    ]
-  ],
-  "58defdfd09739811": "開く",
-  "c21f5df9f1e9c46d": "通知をミュート",
-  "c1d0667eb8f090ab": "ミュート中",
-  "9c8fdcaab9658f5c": "静かです",
-  "709c52f644d0a54d": "オフ",
-  "6f983a6a14fb8040": [
-    [
-      "count",
-      "plural",
-      {
-        "other": [["count"], " 件の通知"]
-      }
-    ]
-  ],
-  "ce029cb8889e909d": [["name"], "、ピン留め、", ["note"]],
-  "92c9598530108b4a": [["name"], " から"],
-  "920aa427020a332c": "銀河",
-  "f1a98f131e72cfba": "オフライン",
   "60b223a4ed49fb07": "このマシンのキーが変わりました。更新してコードをもう一度照合してください。",
   "93cd1976850fed52": ["リレーがマシンリクエストを拒否しました (", ["reason"], ")。"],
   "2bd26446508bc312": "このマシンリクエストはもう存在しません。",
@@ -22841,6 +22854,9 @@
   "dad537d19fd2b20d": [["total"], " 中 ", ["free"], " 空き"],
   "5e392fe6184a9cfd": [["percent"], "% 使用中"],
   "41301931ddd142c7": [["total"], " 中 ", ["used"], " 使用中、空き ", ["free"]],
+  "1e8399e4f616e26d": "ディスク I/O",
+  "e8b1eff0331c7115": "待ち時間が長い",
+  "4c87b38125336ea7": "待ち時間がやや長い",
   "8c4d63afc3ec27fc": "ディスク空き容量が少なくなっています",
   "efe351f7ec99eea8": "この応答を読み上げられませんでした。",
   "15dd6ee655517763": "読み上げを再開できませんでした。",
@@ -23467,6 +23483,7 @@
     }
   ],
   "1d39176684bf17b3": "スキルの指示を挿入できませんでした。読み取り可能な完全なローカルスキルファイルを選択してください。",
+  "c626556267b04869": "音声入力は送信されませんでした。元の下書きのキーを安全に保存するか削除してから、もう一度送信してください。",
   "215ec8bfe5df602c": "スキルの指示をまだこのメッセージに挿入しています。",
   "3f03e263cdc77407": "下書きに表示されたら、もう一度送信してください。",
   "e6c000033af5bbf0": "ボードを表示するにはプロジェクトを選択してください。",
@@ -23481,5 +23498,53 @@
     "。下で保存すると、このマシンでのみ置き換わります。"
   ],
   "a2abf7c762846f68": "画像",
-  "945879e8320a11a8": [["name"], "、ピン留め"]
+  "945879e8320a11a8": [["name"], "、ピン留め"],
+  "1774ab1bf4f8947d": "パネル幅の共有",
+  "0a29678f5952bd2d": "右 サイド パネル 差分 変更 ブラウザー リサイズ サイズ すべて 各 スレッド panel width",
+  "b782e83d7a9d58a7": "すべてのスレッドで同じ右パネルの幅を使用します。オフにすると、スレッドごとに独自の幅を保持します。",
+  "73002d07c97d5cdf": "パネル幅の共有をデフォルトにリセット",
+  "7617d40445b3d64c": "すべてのスレッドで同じ右パネルの幅を使用する",
+  "ecc1823f3b7b99dc": [["owner"], " の ", ["label"], " アカウント（", ["host"], "）"],
+  "371d90deafc56de4": [["repository"], " の ", ["label"], " アカウント（", ["host"], "）"],
+  "54603e12d94d2b7d": [["label"], " アカウント · ", ["environment"]],
+  "d9d03bb9f1e156ab": [["label"], " アカウント"],
+  "639231705b9eebf8": "選択したログインはサインインしていないため、デフォルトのアカウントを使用します。",
+  "cdea84304882e4b6": [
+    ["repository"],
+    " のプルリクエストを読み書きするログインです。デフォルトはソース管理設定の ",
+    ["owner"],
+    " オーナーの設定に従います。"
+  ],
+  "a21254b9f28477f8": [["repository"], " の ", ["label"], " アカウント"],
+  "ee6b90e6f14ca6b5": [
+    "デフォルト（",
+    {
+      "t": "RedactedLogin",
+      "i": 1
+    },
+    "）"
+  ],
+  "affaa9baf4210546": "デフォルト",
+  "9074ac3bf0bf490a": [
+    "このログインはサインインしていないため、",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " はデフォルトのアカウントを使用します。"
+  ],
+  "4e1b110c75783939": "上書きを解除",
+  "8c55d525001ecbb6": "リポジトリのオーナー",
+  "4e15e440ba9dc3f5": "リポジトリ",
+  "3835b3c7433ed636": [
+    "サーバーで ",
+    ["variable"],
+    " が設定されているため、解除するまでこの選択より優先されます。"
+  ],
+  "aaa9c9ba42349d8f": [["name"], " の上書きを解除"],
+  "a53fb5c2c4ea1862": "デフォルトのアカウント",
+  "db7510b9fd01d062": "上書き",
+  "4b0d04596075e4c8": "すべてのリポジトリでデフォルトのアカウントを使用します。オーナーやリポジトリごとに別のログインを使うには、上書きを追加してください。",
+  "1c62629150f90c20": "このオーナーのすべてのリポジトリ",
+  "d474542c17ada902": "上書きを追加"
 }

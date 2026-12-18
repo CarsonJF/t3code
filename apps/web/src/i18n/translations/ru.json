@@ -11200,6 +11200,630 @@
   "c49793ad30124210": "Развернуть панель",
   "624adfca6a962529": ["Восстановить размер панели (", ["shortcut"], ")"],
   "045ede436cff0fe1": ["Развернуть панель (", ["shortcut"], ")"],
+  "e899a947a2091ee6": "Имя ключа",
+  "0754bbb9be3c7dbc": "Вставить как есть",
+  "9b20df3e21a3d401": "Переименовать",
+  "9c0f379c2345a2b0": "Import…",
+  "9c0716c87ecbf161": "Save to library",
+  "cbdae45cd8fd313a": "No Tots to apply to",
+  "b90bdbf5c6672fec": "Delete…",
+  "5fd1585100726d48": "Figures",
+  "c8daa988a59fa160": "Describe a shape",
+  "aba29e77e52bca46": "Удалить",
+  "4e4e02dbf9ef2a97": "Designing…",
+  "b886153a3cdc90e4": "Начать с",
+  "029c2f2195e902c9": "После простоя сервера выполняет один опоздавший запуск, если опоздание не больше этого, а более старые пропускает.",
+  "81a0dfe96d155888": "Ночная уборка памяти",
+  "1b7c524fccf06537": "Ждёт вас",
+  "5eb5603f5b29900d": "Треды",
+  "a30ccddf9846901f": "На час",
+  "2ac68b6da5c86403": "До завтрашнего утра",
+  "39b4070d872d2028": "Отложить",
+  "df1fb90eb9a77fbf": "Запланированные задачи",
+  "7c5a3071fb7d9f14": "Ничего не ждёт вас",
+  "2df485ee15283e6b": "Не удалось прочитать эту машину:",
+  "9bd31b8911a11607": "Вернуть",
+  "cfea388d49c84ed1": "Подбираем ответы…",
+  "77ada50f836c7878": "Предложения",
+  "5536b6ffc0e02e95": "Отправить ответ",
+  "6e96ce482c3d701e": "Скрыто",
+  "05c315b2aeaf837c": "На четыре часа",
+  "d196bbded33998b4": "Отметить готовым",
+  "2713e2918ae87fcc": "Работа",
+  "af70fa60e76b9b5f": "Не удалось загрузить работу:",
+  "182049c015041be2": "Открыть снова",
+  "b58e74f61e48ef30": "Сбросить попытки",
+  "5f0519a313d37c8d": "Загрузка работы…",
+  "09bb903bbb72cabd": "Кто может просить",
+  "dc99153b08bdaa53": "Доверенный по умолчанию",
+  "c5e19e2d69c5207f": "Подключение",
+  "3974a1c8d27fb8b9": "Загрузить более ранние сообщения",
+  "bed9d3e3cecc6be7": "Отозвать MCP",
+  "868cf870dcb75675": "Отвечено",
+  "63db50d72e72da95": "Компаньонов пока нет",
+  "017954af6e4e5255": "Дочерние",
+  "9bec74fe0017bac6": "Добавьте его в Настройки → Внешние компаньоны.",
+  "d4a50d7c02a35383": "Этот компаньон не зарегистрирован",
+  "27979116f8b1fcd8": "Передайте компаньону этот код настройки. Он действует один раз в течение десяти минут и больше не показывается.",
+  "adf5eb437f367152": "Здесь появляются одобрения, вопросы и неудачные запуски от каждого Tot, компаньона и связанного компьютера.",
+  "8d4ca23f01876a58": "Компаньон обменивает код настройки на часовой MCP-доступ, который сам продлевает, только с этого компьютера. Вы можете отозвать его здесь в любой момент.",
+  "95df1da03d0347d1": "Для нового источника токен нужен снова: сохранённый токен отправляется только туда, для чего он был сохранён.",
+  "b3c8e21b5dfc586d": "Открыть компаньона",
+  "6c8cf04cdc23eaba": "Не удалось прочитать беседу. Она загрузится снова, когда компаньон вернётся.",
+  "3f71baf70aad6a38": "T3 читает его манифест по базовому URL и отправляет токен как bearer-токен.",
+  "c851cde8a524f926": "Скопировано.",
+  "cd21c76abe888449": "Изменить компаньона",
+  "652118d78a932e2a": "Выдать код настройки",
+  "4e856401b998933c": "Добавить компаньона",
+  "f0578e109081ffe8": "Доступ",
+  "7a8677489fabed40": "Конечная точка токена:",
+  "74202565bb77aaf0": "Подключите среду, чтобы управлять её компаньонами.",
+  "7982df88795fbe87": "MCP-доступ",
+  "09b910ec70f5ee9e": "Агентские сервисы, которые вы запускаете в другом месте и которые работают по External Companion Protocol v1. Этот сервер общается с ними, поэтому их токены хранятся здесь.",
+  "a6b7d9df094eb2f8": "Добавить компаньона",
+  "e7e9762bbb8514c4": "Предварительная проверка (необязательно)",
+  "8f1a3dd56f4ff902": "Каждые (часы)",
+  "4e4eca8f36ff7d92": "Команда оболочки, которая сначала запускается в папке Tot; ненулевой код выхода пропускает этот обход.",
+  "35d8b050770731d9": "Обход",
+  "5f413c2fb91806a6": "Обход по расписанию",
+  "090ae1c0253f99c3": "Между",
+  "01a139d89276430f": "Что проверять",
+  "ea0097edaa06817b": "Только по будням",
+  "d6c5494cf45ad5e7": "Открыть «Ждёт вас»",
+  "ce68d284623646c0": "Effect",
+  "4723ae40e33d47bb": "Styles this companion's conversation and its children's, here only. It is set in T3, never by the companion.",
+  "b9c4fa741561b5f4": "Clear theme",
+  "40e0c7efbd4045d3": "Runs in the sandboxed effect layer over the conversation; not here.",
+  "a7ecf0ead2942b8d": "CSS",
+  "262bf3d8c7cc46d9": "Themed",
+  "b451ef0e311a63c2": "Start one with Add companion: its URL and token.",
+  "0de95b8d10482cf9": "Add caller",
+  "972334b269bdd611": "Сжать",
+  "57d8044d716d2202": "Last used",
+  "9cce47a15f0e2871": "Switch providers with",
+  "734288b5d7fc06ee": ["Apply to ", ["tot"]],
+  "020eeb5c117bb195": "Warning at",
+  "61cea1f52e767af9": "Limit labels",
+  "eb87c5770106c85e": [
+    "Уборка держит ",
+    ["memory"],
+    " каждого Tot в пределах этого размера и переносит старые строки в журналы с датами."
+  ],
+  "bbf1fa931618e2bd": "Skipped",
+  "ed6b9af42dd51f47": "Ограничение размера памяти в килобайтах",
+  "973cd66b28c72d40": "Notification volume",
+  "da8630c16ab3d853": "A pink fairy with butterfly wings",
+  "63524f84ce8d2e85": "Не удалось выдать доступ",
+  "a400c4040bb2a105": "Approval",
+  "78232a219860fb84": "Модель уборки",
+  "9984b2fd1af5909d": "Bar style",
+  "4423bae42ab0ab6c": "tot память уборка размер лимит килобайты",
+  "a7a134dc8f88fe27": "Введите ответ",
+  "1b8929dac0c2fc81": "It may have been deleted or moved to another machine.",
+  "ac18bc14f8f6d59c": "Пропущено (пропущенный запуск)",
+  "275f1f90a16b885a": "Не удалось отменить уборку",
+  "2a744d15d0f1e5c1": "Warning at percent used",
+  "12afa5688902cade": "Companion id or client name",
+  "d5002f56848f157d": [
+    "Connect this app to ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " to retry on another account here, or open the thread there."
+  ],
+  "5e9f24d255c0b27b": [
+    "Snoozed and dismissed (",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ")"
+  ],
+  "3f98b81cb887fa54": "Cancelled",
+  "35719f30ecf3fbe3": "Model for Describe a shape. A capable but inexpensive one is enough. When off, use this environment's text generation model.",
+  "a375dcd0b23c850d": "Предпросмотр",
+  "dbb3c96e8bba4f00": "Пользователь Discord",
+  "b7465cfca29a0fca": "Плоский",
+  "2b3c8a1a47da02e5": "Webhook task id",
+  "f7ac5250636f5042": "Mentions",
+  "809f11dc4cfc556d": "Saved on this device right away.",
+  "74f2628d9930a092": "Запланировано",
+  "420495e182c8f41c": ["Сообщение для ", ["name"]],
+  "b83adb76ddd5f29a": "Show the strip only once some limit is above this percent used.",
+  "4ae4ab965e202adf": "Companion theme CSS",
+  "2313bb30fa3571d4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to update thread groups ", ["count"], " time"],
+        "other": ["Tried to update thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "c08123355dd1b5d8": "Show usage limits on the Touch Bar",
+  "1d448c24b9cd71a3": "Custom image",
+  "140814450d008943": ["Ночная уборка памяти для ", ["name"]],
+  "2ab5056dcb3a21f5": "Сохранить обход",
+  "b5722bb64bc9aa28": "Tapping a limit",
+  "a946e3e37782c1f5": [
+    "Retry on ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "03efb826532aa02f": "Show provider name",
+  "1deb1e5025dd8d90": "Внешние компаньоны",
+  "c188e6e658aae085": "macbook pro touch bar usage limits strip control",
+  "0ad30213d6758ba9": "Waiting",
+  "cb8a06cc1b36d11b": "Touch Bar preview",
+  "c6c9c9593855446a": "Critical color",
+  "c7544b1b91c150cf": "Used",
+  "ac6ced84f04c5423": "Введите оба времени в формате ЧЧ:ММ или оставьте оба поля пустыми для любого времени.",
+  "c212287c24040f04": "Предварительная проверка запускает команду оболочки, поэтому нужна задача с полным доступом.",
+  "c6a664086b4d1c6f": "Show thread status",
+  "c2dda9742f452914": "The Touch Bar strip is off.",
+  "1fdab356037b6b95": "Shows the next provider",
+  "60a079084257d23e": "Compact Touch Bar",
+  "952e7f18503bf0c4": "Проверить CI форка, зависшие PR, состояние контейнеров",
+  "33048ce8b440de62": [
+    "Remove ",
+    ["name"],
+    "?\nIts token is forgotten; add it again to reconnect."
+  ],
+  "1c2c15a1c72cc65b": "Ограничение размера не сохранено",
+  "b4949a7024aeaef2": "Both",
+  "6b693e900871fa78": "Use the theme's accent color below the warning threshold.",
+  "8b479c9f1ead0a51": "Не удалось отправить решение",
+  "b2a5f93b70e1aff9": [
+    "See all ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "0933de0aef7789b9": "Idle",
+  "a3b9c31d3c5027a9": "Bar width",
+  "ed6b911ec2f98c49": "Введите целое число часов, не меньше 1.",
+  "38471ca863666a5c": "Percent used where a limit turns to the critical color.",
+  "f4b351b7716bc741": [
+    "Rename ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "620cdaf90a77beeb": [
+    ["machine"],
+    ". Moving starts a new thread on the other machine and brings its memory along."
+  ],
+  "c370b980bd5bff9d": ["Could not update ", ["tot"]],
+  "31391221849533b5": "До",
+  "3b164b0430f9203a": "tot face open bot figure shape theme describe import export",
+  "24682ef64d010f0d": "Preview with your current limits, as if a thread were running.",
+  "eb87f0e6ce7fe455": "Swipe (scrubber)",
+  "0edf36485da05b1e": ["Не удалось обновить ", ["title"]],
+  "f4f70c2edcacbeee": [
+    "No messages with ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " yet."
+  ],
+  "f167618b6b15e74e": [
+    "MCP grant for ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "b31b6e5c51b54177": "Describe a face",
+  "3d6dc93f8b1bb029": "M",
+  "ae5612aca359d787": "Спрашивать перед действием",
+  "00b5a5174c190c9a": "Принимать правки",
+  "89b9b99b47f4d85b": "New thread button",
+  "34b53aaa3965cd3a": "Не удалось загрузить более ранние сообщения",
+  "846015271eaddd38": ["Ask ", ["name"], " to design its own face…"],
+  "746f715a84f38823": "Match theme accent",
+  "e5f1458adf88e1d8": "Asked. Its design shows up below when it answers.",
+  "8ec25c36f5836bb2": "Отмена…",
+  "be96337ea65fe95c": ["Повторить с ", ["account"]],
+  "c70ff4e12644c733": [["label"], " panel"],
+  "5c46a49040e096a0": [
+    "Delete ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "?"
+  ],
+  "dbb9037afdecdce9": "Во всю ширину",
+  "2b41f662374bc4ac": "Percent shown",
+  "f414a262d92484df": "Start fresh",
+  "8dccbaabff13d49b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to check thread groups ", ["count"], " time"],
+        "other": ["Tried to check thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "7a572d6ed06b8ba1": "Same as the project",
+  "ea90601131f798e0": "Удалить",
+  "23837718fb242737": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Checked thread groups ", ["count"], " time"],
+        "other": ["Checked thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "1a0874e4533e0da7": "Cycle providers",
+  "a5308c71ef7d2f7f": "Relative (3h)",
+  "d8cd3f411858501d": "Follow the focused thread",
+  "508d3945d6f62b00": "Скрыто",
+  "39068f8c106a7a76": "Library section",
+  "dca6d357a704c070": [
+    "Обход только для чтения по расписанию. Он может читать файлы, выполнять команды только для чтения и пользоваться инструментами чтения T3 Code; сервер отклоняет любые изменения. Когда всё в порядке, он молчит, а если что-то требует внимания, сообщает ",
+    ["name"],
+    "."
+  ],
+  "09a5ad4c943f61f5": "Пустой",
+  "f9f97c6b9f1286f3": [["tot"], " now uses ", ["name"]],
+  "ecb14ba2750c5b22": "Providers and limits",
+  "551d4e475f77c199": "Ограничение размера памяти",
+  "04399c533a5c7499": ["In points, from ", ["min"], " to ", ["max"], "."],
+  "442583dccc36acaa": "Touch Bar",
+  "e3393ba179abd6cf": "компаньон агент сервис bearer токен mcp доступ дочерние",
+  "faf65b94cc0bbb35": "Could not save the shape",
+  "b3b8cf16203d87ec": "Команда предварительной проверки",
+  "ad332220568a37a5": "Designing shapes",
+  "a299fb19caea288d": "Extras",
+  "b3b3b7b5d5451305": [
+    "Около 03:30 недорогая модель убирает повторы и сжимает ",
+    ["memory"],
+    ", не возвращая удалённые вами строки. Предыдущая копия хранится в ",
+    ["backup"],
+    ", а diff — в ",
+    ["diff"],
+    "."
+  ],
+  "1a5d65832fb5c365": "Thread id",
+  "096a81c65c602d80": "Готово",
+  "11ff1c84a8ab14fe": "Не удалось вернуть",
+  "3f34f3d4c07edf3f": "ID пользователя Discord",
+  "f1b9cd7aa1122757": "Percent used where a limit turns to the warning color.",
+  "fcd7a7dff413f3ff": "describe a shape avatar figure model",
+  "d9829ff416cd9e16": "Не удалось отправить сообщение",
+  "829ef7e899dc712e": "Дочерние",
+  "5c7cdf719f6b39f4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Updated thread groups ", ["count"], " time"],
+        "other": ["Updated thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "cae7184feb323b7f": "Недопустимый запас для пропущенного запуска",
+  "7230018479b32834": "Вебхук",
+  "9c676fe6dc3b1857": "Shape model",
+  "2f73fb93ee16e015": "Токен",
+  "d091099a0d9420a1": ["Imported ", ["name"]],
+  "1c8be299506c5480": "Show the next provider every few seconds.",
+  "e5e5604e7599933a": "Seconds between providers",
+  "3c1b66a2c683daa3": "Отправить",
+  "bf6c100fcd96624d": "Другой Tot",
+  "495885878856fcd8": "ID окружения",
+  "a4b207f9cc510102": "Preview finish",
+  "c15e8b3c7a17f25d": "Choose the order of providers and which of their limits appear.",
+  "75adf3c5863c0592": "Спрашивать перед изменениями",
+  "ad8d57b60d4dd692": "Hidden while the thread is running.",
+  "8566079a9b29c819": "Remaining",
+  "966a37a10315a633": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " попытка"],
+        "few": [["count"], " попытки"],
+        "many": [["count"], " попыток"],
+        "other": [["count"], " попытки"]
+      }
+    ]
+  ],
+  "83064617889d8d83": "Последний обход: всё в порядке",
+  "de869ccbb6ce2f25": "Shape model not saved",
+  "426721bdaa86f39e": "Look around found something",
+  "0726e1a414340e17": "Введите целое число килобайт от 1 до 256.",
+  "f8962773eb6a6afc": "Ask",
+  "3d7bc70eca4dba95": "Enter an id…",
+  "dfbaf45827590dfe": "Цвета",
+  "345d770bbe56e60e": "Import file",
+  "cd510d9826cff631": "Вопрос",
+  "50dc5f8f62989bc5": "Последняя уборка памяти отменена",
+  "f44d596b6f30e878": "Shows the open thread's usage limits on a MacBook Pro Touch Bar while T3 Code is the frontmost app.",
+  "df75c0ce59db0417": "Hidden until a limit passes the threshold.",
+  "58ed033cca5d7eb0": "From",
+  "71b6159157d32a76": "How loud thread alert sounds are. 0 is silent.",
+  "18338b73cd17c537": "Preview color",
+  "b366985ec106fd70": "Companion theme effect",
+  "795f6b613f378165": "Удалить",
+  "0010f5e691c73936": "Доступ",
+  "509ce336ffcdeee5": "Tot avatar animation",
+  "9308824f775ac8a2": "Applies to the desktop app on a Mac with a Touch Bar. Here you can only preview it.",
+  "e6dbb84f852d6d81": "Caller type",
+  "f236ee0aa87cb421": "Callers",
+  "4acf85dff5d63825": "Could not design that shape",
+  "b585493d1eb6cb2d": "tot память уборка ночная очистка модель",
+  "7036165e23b9baac": "Absolute (Mon 9 PM)",
+  "40a8bee627d714a7": "Выберите шаблон",
+  "218d9c568f13a53e": "Preview with sample limits until a provider reports some.",
+  "847d908114ed26b7": "Opens the Limits page",
+  "713fa3ad7cb12e9b": "This Tot is no longer available.",
+  "2b3ee654b4426cc6": "Использовать отдельную модель уборки",
+  "33a5c45c476267e4": "Segmented control",
+  "2809aeaf6482b9b8": "Ваш ответ",
+  "93829906c018fb71": [
+    "Добавляет предложенные процедуры (",
+    ["count"],
+    ") на паузе. Включите их в Настройки → Запланированные задачи."
+  ],
+  "dad913bd99fce846": "Shape name",
+  "d995f36ed2f1c86f": "Компаньон",
+  "c32c07a3bfa9a9b0": "Running",
+  "5808bcbf893c0df3": [
+    "Objectives ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " started work for. Status follows its threads."
+  ],
+  "3e4333db7779c4fe": "Failed",
+  "aade184ba96a5307": "Glass",
+  "6727992b79ba0379": "The sound played for thread alerts. Preview uses the current volume.",
+  "1d813a4067e418a9": [
+    "Connect this app to ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " to answer its companions here."
+  ],
+  "b56f8aa608e67c48": "Reset time",
+  "fd1e21ec1b3bedb1": "Could not rename it",
+  "a2e0608132bb3156": [
+    "MCP grant issued (",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "), waiting for the companion to exchange its setup code."
+  ],
+  "0a2262d95e0d61e9": "Filled bar",
+  "4be158f9c86c2b99": "No matching mentions.",
+  "d5c3087874b4aaba": "Не удалось отправить ответ",
+  "29f7bcd26c599316": ["Последний обход не удался: ", ["error"]],
+  "3a38300b49708382": "по будням",
+  "0d46f1568c0f2d5d": "Which provider's limits show first. Swiping on the Touch Bar picks another.",
+  "804dce628791589a": "Does nothing",
+  "e75848a2e5b5555d": "Soft",
+  "985bd6b84f2e2d95": "оболочка, необязательно",
+  "feb95d35461c639f": "Caller",
+  "7527989fbbc8b89a": "Could not delete it",
+  "9609fdc247bef7f1": [
+    "Callers other than you that can start turns in ",
+    ["name"],
+    ". You always have full access; anyone not listed is refused."
+  ],
+  "6c92628f2aa943f9": "Обход сохранён",
+  "0a2dd9660976005e": "Не удалось отозвать доступ",
+  "985cb9b4cadc73c1": "Открыть «Ждёт вас»",
+  "4926ef13a988ed7e": "Fold each limit into one key so more fit.",
+  "8bb84205501066b1": "Working",
+  "e6ece3806c13ef84": "Остановленный запуск",
+  "7244f96c2b818e8a": "No providers available.",
+  "5616ec2ae109413d": "Toggle Tot settings",
+  "56ec3df4c4491664": "Show a new thread button",
+  "b48e28df9906229c": "Запускается в папке проекта перед каждым запланированным запуском, не дольше 60 секунд. Ненулевой код выхода пропускает запуск без старта агента.",
+  "958e416e95908873": "Связанное окружение",
+  "a248b7362b23f373": "Последний обход: требует внимания",
+  "a5a181992a057f86": "It is not an avatar library export.",
+  "f9a5c41aa2c2e88a": [
+    "Scoped to",
+    " ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": {
+        "i": 2,
+        "v": "v"
+      }
+    },
+    "; child channels also carry ",
+    {
+      "t": "code",
+      "i": 3,
+      "c": "data-companion-channel"
+    },
+    ". A Tot theme's CSS works unchanged."
+  ],
+  "b4466a7361f96d56": "ID Tot",
+  "94b1bd636c6a9873": "Use a separate shape model",
+  "17bea03c31b17a5e": [
+    "Провайдер ",
+    ["name"],
+    " не может удерживать обход в режиме только для чтения, поэтому его нельзя включить. Выберите для этого Tot модель Codex или Claude."
+  ],
+  "250f49a6b331e48b": "Critical at",
+  "1ed8ecaa7160e808": "Keep the strip in the Control Strip when another app is in front. macOS offers this only through a private API, so it is not available yet.",
+  "99f2ce4421512955": [
+    "Connect this app to ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " to approve here, or open the thread there."
+  ],
+  "2a58960bd78b9160": "All Tots",
+  "047a98ac1cb0dd81": "Отменить последнюю уборку",
+  "b3d2ac765a42cffa": "Show whether the open thread is running or idle.",
+  "3d2872aa2e331e6a": "Anyone of this type",
+  "d0f3b81a25aedc24": "Пропущено (предварительная проверка)",
+  "0f60f9f8894acbb5": "Text only",
+  "b582a4135822cd3f": "Show above percent used",
+  "0c7c64872be47af9": "Модель для ночной уборки памяти каждого Tot. Достаточно недорогой. Когда выключено, используется модель генерации текста этой среды.",
+  "6c6ba44123ece3f9": "Fluffy",
+  "001d4cac314136ed": "Lives on",
+  "778ddd6a7e84dbcc": ["Turn ", ["name"], " on to ask it for a face."],
+  "8ecb821f8562b937": ["Show ", ["name"], " on the Touch Bar"],
+  "0dd2dfaa21365025": ["Введите целое число минут от 0 до ", ["max"], " или оставьте поле пустым."],
+  "56a44ac11612ff45": "S",
+  "8818d558a0a2ee30": "Segmented blocks",
+  "e8e724951b7f99e0": ["Обход для ", ["name"]],
+  "51d2e822cfbdfbfe": "Tot not found",
+  "9960c99f61ba597c": ["Начинать ходы в ", ["name"], " можете только вы."],
+  "5e9564611cf4d9e3": "Tot settings",
+  "b0868f2d0057b876": "Critical at percent used",
+  "ec4a0bb90254d6db": ["Reset ", ["color"], " to default"],
+  "ec61a5e4e74685b8": "Не удалось сохранить обход",
+  "31664706cb74d21b": [
+    "Nothing yet. Work ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " launches with an objective shows here."
+  ],
+  "14ddaa7a7795419d": "Tot toasts",
+  "76818c655a36a8a7": ["Неудачных: ", ["failed"], ", лимит ", ["cap"]],
+  "c335a22bda15f0ed": "W",
+  "0a5df37990e36fff": "Default provider",
+  "b90f5e864feda026": "Open AGENTS.md",
+  "166f826f4c921217": "Warning color",
+  "3500d45c786d4f0c": ["Preview color ", ["color"]],
+  "343f3ba2f605c8e4": [
+    "MCP access: ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ". Renews itself while used."
+  ],
+  "6690da4bd7c93b9a": "Normal color",
+  "712fe4c24610472f": ["What ", ["name"], " runs with. A change applies from its next turn."],
+  "25b5a5f7f421ba16": "Generated shape",
+  "5f0520f480ad0fd3": "Shape id",
+  "d3ffebc65713cb70": ["Show ", ["limit"], " for ", ["name"]],
+  "951519f6511058ad": "Only when a limit is high",
+  "30547efef3c01237": "Avatar library",
+  "8c849e0175b86948": "Уборка памяти",
+  "be53fcb88a74fd09": "Изменить",
+  "6d63ced27895add0": "Hide while a thread is running",
+  "f9845b017d21601a": "Не удалось сохранить компаньонов",
+  "1836dd3666028039": "Behavior",
+  "0ccce3c8dfab697c": "Не удалось повторить с этим аккаунтом",
+  "c771c70ebd199ee8": "theme effects",
+  "b19adcac8bcd87b0": "Запас для пропущенных запусков",
+  "965ebb412a84dc2f": "Не удалось скрыть",
+  "c672101b87fc3e66": "App theme",
+  "b9c29d7a0dd37862": ["Could not import ", ["name"]],
+  "263a68303cccdf1c": ["Actions for ", ["name"]],
+  "46e074c0259e7f22": ["Включите ", ["name"], " один раз, чтобы настроить обход."],
+  "eaff6eb062d73baf": "Неудачный запуск",
+  "16b68ded970d0ad7": "No provider reports usage limits yet.",
+  "7bbb0bf834fe2124": "Запланированный запуск не удался",
+  "e467b0d770ffeaf4": "Обходов ещё не было.",
+  "256148f1a73c1d67": "Thread status",
+  "c76b8275be3915d1": "External Companion",
+  "c550e0a81c4ddeaf": "Move…",
+  "af72647a40943a95": "Тред агента",
+  "d12a281d1215d6bb": [
+    "Theme for ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "204e779f69d7a3f0": "Модель уборки не сохранена",
+  "4ceff8be1097fd54": "Needs you",
+  "ab50ee218c21bf5d": "Tots",
+  "4cac6649910eb479": "Notification sound",
+  "16d6e342035b38b3": "Always visible",
+  "dda0b75fc5854fda": "Удалить",
+  "ccff29a2a7df0acd": "Reset all Touch Bar settings to default",
+  "2a2b0dfe9794a241": [
+    "Answered: ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "d6b78e759a045250": "Short",
+  "532e7fdbaa98ed9b": "Content",
+  "e9d8228a3fbbfdc8": "Закрепить наверху",
+  "6a90cfa8f7a0c8b2": "Закрепить компаньона",
+  "98304e95d4865598": "Включить уведомления",
+  "801e21fa5929625b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " с новостями"],
+        "few": [["count"], " с новостями"],
+        "many": [["count"], " с новостями"],
+        "other": [["count"], " с новостями"]
+      }
+    ]
+  ],
+  "b9257da65ef7153a": [["count"], " ещё: ", ["names"]],
+  "4c071a606319ed2d": "выбран",
+  "00719f250618e841": [
+    ["name"],
+    ", ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " непрочитанное"],
+        "few": [["count"], " непрочитанных"],
+        "many": [["count"], " непрочитанных"],
+        "other": [["count"], " непрочитанного"]
+      }
+    ]
+  ],
+  "58defdfd09739811": "Открыть",
+  "c21f5df9f1e9c46d": "Отключить уведомления",
+  "c1d0667eb8f090ab": "без звука",
+  "9c8fdcaab9658f5c": "Всё спокойно",
+  "709c52f644d0a54d": "выключен",
+  "6f983a6a14fb8040": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " уведомление"],
+        "few": [["count"], " уведомления"],
+        "many": [["count"], " уведомлений"],
+        "other": [["count"], " уведомления"]
+      }
+    ]
+  ],
+  "ce029cb8889e909d": [["name"], ", закреплён, ", ["note"]],
+  "92c9598530108b4a": ["от ", ["name"]],
+  "920aa427020a332c": "Галактика",
+  "f1a98f131e72cfba": "не в сети",
+  "8cbef9d49220e19b": "Имя ключа повторяется",
+  "8322e484448eb9c1": "Заменить существующий",
   "6235ffd3f9e6e53e": "API буфера обмена недоступен при копировании плана.",
   "b2087513c8c98673": "Не удалось скопировать план в буфер обмена.",
   "4ec45d8f95fdcfe2": "Не удалось скопировать план",
@@ -11348,6 +11972,7 @@
   "9d4dd7d1d3c2c1bf": "Issue недоступны",
   "c9036646186708d6": "Обновите сервер T3 Code в этом окружении, чтобы просматривать issue.",
   "d11234c744676a1e": ["Показать ", ["label"]],
+  "fe7cbb7c366db384": "Ключ целиком появится в черновике, а после отправки — в истории чата.",
   "993dcd04611f9571": "Сохранить безопасно",
   "c4e024a0269050de": ["Удалить боковой чат «", ["title"], "»?"],
   "a64b88f40d61fcbb": "Его история беседы будет удалена безвозвратно.",
@@ -14863,6 +15488,12 @@
       }
     }
   ],
+  "8ee720af9d54a762": "Предпросмотр недоступен",
+  "21143872c444ccc5": "Не удалось загрузить артефакты",
+  "8a1f9bbe21d7c3c8": "Назад",
+  "5eb8c8980296dbfb": "Далее",
+  "c317fa79a76d4963": "Исходный код",
+  "552a619e54d5a384": "Для этой версии нет артефактов",
   "92bb23bf0e906311": ["Эта ветка отстаёт от ", ["baseBranch"], "."],
   "03183bdbc98d63e5": [
     [
@@ -22969,6 +23600,8 @@
   "17cd422cc04c96ad": ["На ", ["name"], " мало памяти"],
   "73c1c19ec2b2398d": "Почти нет места на диске",
   "ac73cf5a2fe2e009": ["На ", ["name"], " почти нет места на диске"],
+  "761dcc4ab9495a43": "Ожидание дисковых операций",
+  "7a223883fd320bba": ["Ожидание дисковых операций на ", ["name"]],
   "d931ea4a823c5243": "Машина перегружена",
   "20de429f218cecde": [["name"], " перегружен"],
   "cc68f10e6c5a1150": "Агенты постоянно ждут, пока система освобождает память, и могут перестать отвечать. Остановка самого крупного агента поможет остальным.",
@@ -24607,626 +25240,6 @@
   "a7cd2f60607d45f4": "It leaves this environment's library. A Tot still wearing it draws the default figure instead. Export it first to keep a copy.",
   "1311c4dff1561b4c": "Avatar library",
   "1df56d17af3d818b": "Mine",
-  "9b20df3e21a3d401": "Переименовать",
-  "9c0f379c2345a2b0": "Import…",
-  "9c0716c87ecbf161": "Save to library",
-  "cbdae45cd8fd313a": "No Tots to apply to",
-  "b90bdbf5c6672fec": "Delete…",
-  "5fd1585100726d48": "Figures",
-  "c8daa988a59fa160": "Describe a shape",
-  "aba29e77e52bca46": "Удалить",
-  "4e4e02dbf9ef2a97": "Designing…",
-  "b886153a3cdc90e4": "Начать с",
-  "029c2f2195e902c9": "После простоя сервера выполняет один опоздавший запуск, если опоздание не больше этого, а более старые пропускает.",
-  "81a0dfe96d155888": "Ночная уборка памяти",
-  "1b7c524fccf06537": "Ждёт вас",
-  "5eb5603f5b29900d": "Треды",
-  "a30ccddf9846901f": "На час",
-  "2ac68b6da5c86403": "До завтрашнего утра",
-  "39b4070d872d2028": "Отложить",
-  "df1fb90eb9a77fbf": "Запланированные задачи",
-  "7c5a3071fb7d9f14": "Ничего не ждёт вас",
-  "2df485ee15283e6b": "Не удалось прочитать эту машину:",
-  "9bd31b8911a11607": "Вернуть",
-  "cfea388d49c84ed1": "Подбираем ответы…",
-  "77ada50f836c7878": "Предложения",
-  "5536b6ffc0e02e95": "Отправить ответ",
-  "6e96ce482c3d701e": "Скрыто",
-  "05c315b2aeaf837c": "На четыре часа",
-  "d196bbded33998b4": "Отметить готовым",
-  "2713e2918ae87fcc": "Работа",
-  "af70fa60e76b9b5f": "Не удалось загрузить работу:",
-  "182049c015041be2": "Открыть снова",
-  "b58e74f61e48ef30": "Сбросить попытки",
-  "5f0519a313d37c8d": "Загрузка работы…",
-  "09bb903bbb72cabd": "Кто может просить",
-  "dc99153b08bdaa53": "Доверенный по умолчанию",
-  "c5e19e2d69c5207f": "Подключение",
-  "3974a1c8d27fb8b9": "Загрузить более ранние сообщения",
-  "bed9d3e3cecc6be7": "Отозвать MCP",
-  "868cf870dcb75675": "Отвечено",
-  "63db50d72e72da95": "Компаньонов пока нет",
-  "017954af6e4e5255": "Дочерние",
-  "9bec74fe0017bac6": "Добавьте его в Настройки → Внешние компаньоны.",
-  "d4a50d7c02a35383": "Этот компаньон не зарегистрирован",
-  "27979116f8b1fcd8": "Передайте компаньону этот код настройки. Он действует один раз в течение десяти минут и больше не показывается.",
-  "adf5eb437f367152": "Здесь появляются одобрения, вопросы и неудачные запуски от каждого Tot, компаньона и связанного компьютера.",
-  "8d4ca23f01876a58": "Компаньон обменивает код настройки на часовой MCP-доступ, который сам продлевает, только с этого компьютера. Вы можете отозвать его здесь в любой момент.",
-  "95df1da03d0347d1": "Для нового источника токен нужен снова: сохранённый токен отправляется только туда, для чего он был сохранён.",
-  "b3c8e21b5dfc586d": "Открыть компаньона",
-  "6c8cf04cdc23eaba": "Не удалось прочитать беседу. Она загрузится снова, когда компаньон вернётся.",
-  "3f71baf70aad6a38": "T3 читает его манифест по базовому URL и отправляет токен как bearer-токен.",
-  "c851cde8a524f926": "Скопировано.",
-  "cd21c76abe888449": "Изменить компаньона",
-  "652118d78a932e2a": "Выдать код настройки",
-  "4e856401b998933c": "Добавить компаньона",
-  "f0578e109081ffe8": "Доступ",
-  "7a8677489fabed40": "Конечная точка токена:",
-  "74202565bb77aaf0": "Подключите среду, чтобы управлять её компаньонами.",
-  "7982df88795fbe87": "MCP-доступ",
-  "09b910ec70f5ee9e": "Агентские сервисы, которые вы запускаете в другом месте и которые работают по External Companion Protocol v1. Этот сервер общается с ними, поэтому их токены хранятся здесь.",
-  "a6b7d9df094eb2f8": "Добавить компаньона",
-  "e7e9762bbb8514c4": "Предварительная проверка (необязательно)",
-  "8f1a3dd56f4ff902": "Каждые (часы)",
-  "4e4eca8f36ff7d92": "Команда оболочки, которая сначала запускается в папке Tot; ненулевой код выхода пропускает этот обход.",
-  "35d8b050770731d9": "Обход",
-  "5f413c2fb91806a6": "Обход по расписанию",
-  "090ae1c0253f99c3": "Между",
-  "01a139d89276430f": "Что проверять",
-  "ea0097edaa06817b": "Только по будням",
-  "d6c5494cf45ad5e7": "Открыть «Ждёт вас»",
-  "ce68d284623646c0": "Effect",
-  "4723ae40e33d47bb": "Styles this companion's conversation and its children's, here only. It is set in T3, never by the companion.",
-  "b9c4fa741561b5f4": "Clear theme",
-  "40e0c7efbd4045d3": "Runs in the sandboxed effect layer over the conversation; not here.",
-  "a7ecf0ead2942b8d": "CSS",
-  "262bf3d8c7cc46d9": "Themed",
-  "b451ef0e311a63c2": "Start one with Add companion: its URL and token.",
-  "0de95b8d10482cf9": "Add caller",
-  "972334b269bdd611": "Сжать",
-  "57d8044d716d2202": "Last used",
-  "9cce47a15f0e2871": "Switch providers with",
-  "734288b5d7fc06ee": ["Apply to ", ["tot"]],
-  "020eeb5c117bb195": "Warning at",
-  "61cea1f52e767af9": "Limit labels",
-  "eb87c5770106c85e": [
-    "Уборка держит ",
-    ["memory"],
-    " каждого Tot в пределах этого размера и переносит старые строки в журналы с датами."
-  ],
-  "bbf1fa931618e2bd": "Skipped",
-  "ed6b9af42dd51f47": "Ограничение размера памяти в килобайтах",
-  "973cd66b28c72d40": "Notification volume",
-  "da8630c16ab3d853": "A pink fairy with butterfly wings",
-  "63524f84ce8d2e85": "Не удалось выдать доступ",
-  "a400c4040bb2a105": "Approval",
-  "78232a219860fb84": "Модель уборки",
-  "9984b2fd1af5909d": "Bar style",
-  "4423bae42ab0ab6c": "tot память уборка размер лимит килобайты",
-  "a7a134dc8f88fe27": "Введите ответ",
-  "1b8929dac0c2fc81": "It may have been deleted or moved to another machine.",
-  "ac18bc14f8f6d59c": "Пропущено (пропущенный запуск)",
-  "275f1f90a16b885a": "Не удалось отменить уборку",
-  "2a744d15d0f1e5c1": "Warning at percent used",
-  "12afa5688902cade": "Companion id or client name",
-  "d5002f56848f157d": [
-    "Connect this app to ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " to retry on another account here, or open the thread there."
-  ],
-  "5e9f24d255c0b27b": [
-    "Snoozed and dismissed (",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    ")"
-  ],
-  "3f98b81cb887fa54": "Cancelled",
-  "35719f30ecf3fbe3": "Model for Describe a shape. A capable but inexpensive one is enough. When off, use this environment's text generation model.",
-  "a375dcd0b23c850d": "Предпросмотр",
-  "dbb3c96e8bba4f00": "Пользователь Discord",
-  "b7465cfca29a0fca": "Плоский",
-  "2b3c8a1a47da02e5": "Webhook task id",
-  "f7ac5250636f5042": "Mentions",
-  "809f11dc4cfc556d": "Saved on this device right away.",
-  "74f2628d9930a092": "Запланировано",
-  "420495e182c8f41c": ["Сообщение для ", ["name"]],
-  "b83adb76ddd5f29a": "Show the strip only once some limit is above this percent used.",
-  "4ae4ab965e202adf": "Companion theme CSS",
-  "2313bb30fa3571d4": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tried to update thread groups ", ["count"], " time"],
-        "other": ["Tried to update thread groups ", ["count"], " times"]
-      }
-    ]
-  ],
-  "c08123355dd1b5d8": "Show usage limits on the Touch Bar",
-  "1d448c24b9cd71a3": "Custom image",
-  "140814450d008943": ["Ночная уборка памяти для ", ["name"]],
-  "2ab5056dcb3a21f5": "Сохранить обход",
-  "b5722bb64bc9aa28": "Tapping a limit",
-  "a946e3e37782c1f5": [
-    "Retry on ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "03efb826532aa02f": "Show provider name",
-  "1deb1e5025dd8d90": "Внешние компаньоны",
-  "c188e6e658aae085": "macbook pro touch bar usage limits strip control",
-  "0ad30213d6758ba9": "Waiting",
-  "cb8a06cc1b36d11b": "Touch Bar preview",
-  "c6c9c9593855446a": "Critical color",
-  "c7544b1b91c150cf": "Used",
-  "ac6ced84f04c5423": "Введите оба времени в формате ЧЧ:ММ или оставьте оба поля пустыми для любого времени.",
-  "c212287c24040f04": "Предварительная проверка запускает команду оболочки, поэтому нужна задача с полным доступом.",
-  "c6a664086b4d1c6f": "Show thread status",
-  "c2dda9742f452914": "The Touch Bar strip is off.",
-  "1fdab356037b6b95": "Shows the next provider",
-  "60a079084257d23e": "Compact Touch Bar",
-  "952e7f18503bf0c4": "Проверить CI форка, зависшие PR, состояние контейнеров",
-  "33048ce8b440de62": [
-    "Remove ",
-    ["name"],
-    "?\nIts token is forgotten; add it again to reconnect."
-  ],
-  "1c2c15a1c72cc65b": "Ограничение размера не сохранено",
-  "b4949a7024aeaef2": "Both",
-  "6b693e900871fa78": "Use the theme's accent color below the warning threshold.",
-  "8b479c9f1ead0a51": "Не удалось отправить решение",
-  "b2a5f93b70e1aff9": [
-    "See all ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "0933de0aef7789b9": "Idle",
-  "a3b9c31d3c5027a9": "Bar width",
-  "ed6b911ec2f98c49": "Введите целое число часов, не меньше 1.",
-  "38471ca863666a5c": "Percent used where a limit turns to the critical color.",
-  "f4b351b7716bc741": [
-    "Rename ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "620cdaf90a77beeb": [
-    ["machine"],
-    ". Moving starts a new thread on the other machine and brings its memory along."
-  ],
-  "c370b980bd5bff9d": ["Could not update ", ["tot"]],
-  "31391221849533b5": "До",
-  "3b164b0430f9203a": "tot face open bot figure shape theme describe import export",
-  "24682ef64d010f0d": "Preview with your current limits, as if a thread were running.",
-  "eb87f0e6ce7fe455": "Swipe (scrubber)",
-  "0edf36485da05b1e": ["Не удалось обновить ", ["title"]],
-  "f4f70c2edcacbeee": [
-    "No messages with ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " yet."
-  ],
-  "f167618b6b15e74e": [
-    "MCP grant for ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "b31b6e5c51b54177": "Describe a face",
-  "3d6dc93f8b1bb029": "M",
-  "ae5612aca359d787": "Спрашивать перед действием",
-  "00b5a5174c190c9a": "Принимать правки",
-  "89b9b99b47f4d85b": "New thread button",
-  "34b53aaa3965cd3a": "Не удалось загрузить более ранние сообщения",
-  "846015271eaddd38": ["Ask ", ["name"], " to design its own face…"],
-  "746f715a84f38823": "Match theme accent",
-  "e5f1458adf88e1d8": "Asked. Its design shows up below when it answers.",
-  "8ec25c36f5836bb2": "Отмена…",
-  "be96337ea65fe95c": ["Повторить с ", ["account"]],
-  "c70ff4e12644c733": [["label"], " panel"],
-  "5c46a49040e096a0": [
-    "Delete ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    "?"
-  ],
-  "dbb9037afdecdce9": "Во всю ширину",
-  "2b41f662374bc4ac": "Percent shown",
-  "f414a262d92484df": "Start fresh",
-  "8dccbaabff13d49b": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tried to check thread groups ", ["count"], " time"],
-        "other": ["Tried to check thread groups ", ["count"], " times"]
-      }
-    ]
-  ],
-  "7a572d6ed06b8ba1": "Same as the project",
-  "ea90601131f798e0": "Удалить",
-  "23837718fb242737": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Checked thread groups ", ["count"], " time"],
-        "other": ["Checked thread groups ", ["count"], " times"]
-      }
-    ]
-  ],
-  "1a0874e4533e0da7": "Cycle providers",
-  "a5308c71ef7d2f7f": "Relative (3h)",
-  "d8cd3f411858501d": "Follow the focused thread",
-  "508d3945d6f62b00": "Скрыто",
-  "39068f8c106a7a76": "Library section",
-  "dca6d357a704c070": [
-    "Обход только для чтения по расписанию. Он может читать файлы, выполнять команды только для чтения и пользоваться инструментами чтения T3 Code; сервер отклоняет любые изменения. Когда всё в порядке, он молчит, а если что-то требует внимания, сообщает ",
-    ["name"],
-    "."
-  ],
-  "09a5ad4c943f61f5": "Пустой",
-  "f9f97c6b9f1286f3": [["tot"], " now uses ", ["name"]],
-  "ecb14ba2750c5b22": "Providers and limits",
-  "551d4e475f77c199": "Ограничение размера памяти",
-  "04399c533a5c7499": ["In points, from ", ["min"], " to ", ["max"], "."],
-  "442583dccc36acaa": "Touch Bar",
-  "e3393ba179abd6cf": "компаньон агент сервис bearer токен mcp доступ дочерние",
-  "faf65b94cc0bbb35": "Could not save the shape",
-  "b3b8cf16203d87ec": "Команда предварительной проверки",
-  "ad332220568a37a5": "Designing shapes",
-  "a299fb19caea288d": "Extras",
-  "b3b3b7b5d5451305": [
-    "Около 03:30 недорогая модель убирает повторы и сжимает ",
-    ["memory"],
-    ", не возвращая удалённые вами строки. Предыдущая копия хранится в ",
-    ["backup"],
-    ", а diff — в ",
-    ["diff"],
-    "."
-  ],
-  "1a5d65832fb5c365": "Thread id",
-  "096a81c65c602d80": "Готово",
-  "11ff1c84a8ab14fe": "Не удалось вернуть",
-  "3f34f3d4c07edf3f": "ID пользователя Discord",
-  "f1b9cd7aa1122757": "Percent used where a limit turns to the warning color.",
-  "fcd7a7dff413f3ff": "describe a shape avatar figure model",
-  "d9829ff416cd9e16": "Не удалось отправить сообщение",
-  "829ef7e899dc712e": "Дочерние",
-  "5c7cdf719f6b39f4": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Updated thread groups ", ["count"], " time"],
-        "other": ["Updated thread groups ", ["count"], " times"]
-      }
-    ]
-  ],
-  "cae7184feb323b7f": "Недопустимый запас для пропущенного запуска",
-  "7230018479b32834": "Вебхук",
-  "9c676fe6dc3b1857": "Shape model",
-  "2f73fb93ee16e015": "Токен",
-  "d091099a0d9420a1": ["Imported ", ["name"]],
-  "1c8be299506c5480": "Show the next provider every few seconds.",
-  "e5e5604e7599933a": "Seconds between providers",
-  "3c1b66a2c683daa3": "Отправить",
-  "bf6c100fcd96624d": "Другой Tot",
-  "495885878856fcd8": "ID окружения",
-  "a4b207f9cc510102": "Preview finish",
-  "c15e8b3c7a17f25d": "Choose the order of providers and which of their limits appear.",
-  "75adf3c5863c0592": "Спрашивать перед изменениями",
-  "ad8d57b60d4dd692": "Hidden while the thread is running.",
-  "8566079a9b29c819": "Remaining",
-  "966a37a10315a633": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " попытка"],
-        "few": [["count"], " попытки"],
-        "many": [["count"], " попыток"],
-        "other": [["count"], " попытки"]
-      }
-    ]
-  ],
-  "83064617889d8d83": "Последний обход: всё в порядке",
-  "de869ccbb6ce2f25": "Shape model not saved",
-  "426721bdaa86f39e": "Look around found something",
-  "0726e1a414340e17": "Введите целое число килобайт от 1 до 256.",
-  "f8962773eb6a6afc": "Ask",
-  "3d7bc70eca4dba95": "Enter an id…",
-  "dfbaf45827590dfe": "Цвета",
-  "345d770bbe56e60e": "Import file",
-  "cd510d9826cff631": "Вопрос",
-  "50dc5f8f62989bc5": "Последняя уборка памяти отменена",
-  "f44d596b6f30e878": "Shows the open thread's usage limits on a MacBook Pro Touch Bar while T3 Code is the frontmost app.",
-  "df75c0ce59db0417": "Hidden until a limit passes the threshold.",
-  "58ed033cca5d7eb0": "From",
-  "71b6159157d32a76": "How loud thread alert sounds are. 0 is silent.",
-  "18338b73cd17c537": "Preview color",
-  "b366985ec106fd70": "Companion theme effect",
-  "795f6b613f378165": "Удалить",
-  "0010f5e691c73936": "Доступ",
-  "509ce336ffcdeee5": "Tot avatar animation",
-  "9308824f775ac8a2": "Applies to the desktop app on a Mac with a Touch Bar. Here you can only preview it.",
-  "e6dbb84f852d6d81": "Caller type",
-  "f236ee0aa87cb421": "Callers",
-  "4acf85dff5d63825": "Could not design that shape",
-  "b585493d1eb6cb2d": "tot память уборка ночная очистка модель",
-  "7036165e23b9baac": "Absolute (Mon 9 PM)",
-  "40a8bee627d714a7": "Выберите шаблон",
-  "218d9c568f13a53e": "Preview with sample limits until a provider reports some.",
-  "847d908114ed26b7": "Opens the Limits page",
-  "713fa3ad7cb12e9b": "This Tot is no longer available.",
-  "2b3ee654b4426cc6": "Использовать отдельную модель уборки",
-  "33a5c45c476267e4": "Segmented control",
-  "2809aeaf6482b9b8": "Ваш ответ",
-  "93829906c018fb71": [
-    "Добавляет предложенные процедуры (",
-    ["count"],
-    ") на паузе. Включите их в Настройки → Запланированные задачи."
-  ],
-  "dad913bd99fce846": "Shape name",
-  "d995f36ed2f1c86f": "Компаньон",
-  "c32c07a3bfa9a9b0": "Running",
-  "5808bcbf893c0df3": [
-    "Objectives ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " started work for. Status follows its threads."
-  ],
-  "3e4333db7779c4fe": "Failed",
-  "aade184ba96a5307": "Glass",
-  "6727992b79ba0379": "The sound played for thread alerts. Preview uses the current volume.",
-  "1d813a4067e418a9": [
-    "Connect this app to ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " to answer its companions here."
-  ],
-  "b56f8aa608e67c48": "Reset time",
-  "fd1e21ec1b3bedb1": "Could not rename it",
-  "a2e0608132bb3156": [
-    "MCP grant issued (",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    "), waiting for the companion to exchange its setup code."
-  ],
-  "0a2262d95e0d61e9": "Filled bar",
-  "4be158f9c86c2b99": "No matching mentions.",
-  "d5c3087874b4aaba": "Не удалось отправить ответ",
-  "29f7bcd26c599316": ["Последний обход не удался: ", ["error"]],
-  "3a38300b49708382": "по будням",
-  "0d46f1568c0f2d5d": "Which provider's limits show first. Swiping on the Touch Bar picks another.",
-  "804dce628791589a": "Does nothing",
-  "e75848a2e5b5555d": "Soft",
-  "985bd6b84f2e2d95": "оболочка, необязательно",
-  "feb95d35461c639f": "Caller",
-  "7527989fbbc8b89a": "Could not delete it",
-  "9609fdc247bef7f1": [
-    "Callers other than you that can start turns in ",
-    ["name"],
-    ". You always have full access; anyone not listed is refused."
-  ],
-  "6c92628f2aa943f9": "Обход сохранён",
-  "0a2dd9660976005e": "Не удалось отозвать доступ",
-  "985cb9b4cadc73c1": "Открыть «Ждёт вас»",
-  "4926ef13a988ed7e": "Fold each limit into one key so more fit.",
-  "8bb84205501066b1": "Working",
-  "e6ece3806c13ef84": "Остановленный запуск",
-  "7244f96c2b818e8a": "No providers available.",
-  "5616ec2ae109413d": "Toggle Tot settings",
-  "56ec3df4c4491664": "Show a new thread button",
-  "b48e28df9906229c": "Запускается в папке проекта перед каждым запланированным запуском, не дольше 60 секунд. Ненулевой код выхода пропускает запуск без старта агента.",
-  "958e416e95908873": "Связанное окружение",
-  "a248b7362b23f373": "Последний обход: требует внимания",
-  "a5a181992a057f86": "It is not an avatar library export.",
-  "f9a5c41aa2c2e88a": [
-    "Scoped to",
-    " ",
-    {
-      "t": "code",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    },
-    "; child channels also carry ",
-    {
-      "t": "code",
-      "i": 3,
-      "c": "data-companion-channel"
-    },
-    ". A Tot theme's CSS works unchanged."
-  ],
-  "b4466a7361f96d56": "ID Tot",
-  "94b1bd636c6a9873": "Use a separate shape model",
-  "17bea03c31b17a5e": [
-    "Провайдер ",
-    ["name"],
-    " не может удерживать обход в режиме только для чтения, поэтому его нельзя включить. Выберите для этого Tot модель Codex или Claude."
-  ],
-  "250f49a6b331e48b": "Critical at",
-  "1ed8ecaa7160e808": "Keep the strip in the Control Strip when another app is in front. macOS offers this only through a private API, so it is not available yet.",
-  "99f2ce4421512955": [
-    "Connect this app to ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " to approve here, or open the thread there."
-  ],
-  "2a58960bd78b9160": "All Tots",
-  "047a98ac1cb0dd81": "Отменить последнюю уборку",
-  "b3d2ac765a42cffa": "Show whether the open thread is running or idle.",
-  "3d2872aa2e331e6a": "Anyone of this type",
-  "d0f3b81a25aedc24": "Пропущено (предварительная проверка)",
-  "0f60f9f8894acbb5": "Text only",
-  "b582a4135822cd3f": "Show above percent used",
-  "0c7c64872be47af9": "Модель для ночной уборки памяти каждого Tot. Достаточно недорогой. Когда выключено, используется модель генерации текста этой среды.",
-  "6c6ba44123ece3f9": "Fluffy",
-  "001d4cac314136ed": "Lives on",
-  "778ddd6a7e84dbcc": ["Turn ", ["name"], " on to ask it for a face."],
-  "8ecb821f8562b937": ["Show ", ["name"], " on the Touch Bar"],
-  "0dd2dfaa21365025": ["Введите целое число минут от 0 до ", ["max"], " или оставьте поле пустым."],
-  "56a44ac11612ff45": "S",
-  "8818d558a0a2ee30": "Segmented blocks",
-  "e8e724951b7f99e0": ["Обход для ", ["name"]],
-  "51d2e822cfbdfbfe": "Tot not found",
-  "9960c99f61ba597c": ["Начинать ходы в ", ["name"], " можете только вы."],
-  "5e9564611cf4d9e3": "Tot settings",
-  "b0868f2d0057b876": "Critical at percent used",
-  "ec4a0bb90254d6db": ["Reset ", ["color"], " to default"],
-  "ec61a5e4e74685b8": "Не удалось сохранить обход",
-  "31664706cb74d21b": [
-    "Nothing yet. Work ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " launches with an objective shows here."
-  ],
-  "14ddaa7a7795419d": "Tot toasts",
-  "76818c655a36a8a7": ["Неудачных: ", ["failed"], ", лимит ", ["cap"]],
-  "c335a22bda15f0ed": "W",
-  "0a5df37990e36fff": "Default provider",
-  "b90f5e864feda026": "Open AGENTS.md",
-  "166f826f4c921217": "Warning color",
-  "3500d45c786d4f0c": ["Preview color ", ["color"]],
-  "343f3ba2f605c8e4": [
-    "MCP access: ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    ". Renews itself while used."
-  ],
-  "6690da4bd7c93b9a": "Normal color",
-  "712fe4c24610472f": ["What ", ["name"], " runs with. A change applies from its next turn."],
-  "25b5a5f7f421ba16": "Generated shape",
-  "5f0520f480ad0fd3": "Shape id",
-  "d3ffebc65713cb70": ["Show ", ["limit"], " for ", ["name"]],
-  "951519f6511058ad": "Only when a limit is high",
-  "30547efef3c01237": "Avatar library",
-  "8c849e0175b86948": "Уборка памяти",
-  "be53fcb88a74fd09": "Изменить",
-  "6d63ced27895add0": "Hide while a thread is running",
-  "f9845b017d21601a": "Не удалось сохранить компаньонов",
-  "1836dd3666028039": "Behavior",
-  "0ccce3c8dfab697c": "Не удалось повторить с этим аккаунтом",
-  "c771c70ebd199ee8": "theme effects",
-  "b19adcac8bcd87b0": "Запас для пропущенных запусков",
-  "965ebb412a84dc2f": "Не удалось скрыть",
-  "c672101b87fc3e66": "App theme",
-  "b9c29d7a0dd37862": ["Could not import ", ["name"]],
-  "263a68303cccdf1c": ["Actions for ", ["name"]],
-  "46e074c0259e7f22": ["Включите ", ["name"], " один раз, чтобы настроить обход."],
-  "eaff6eb062d73baf": "Неудачный запуск",
-  "16b68ded970d0ad7": "No provider reports usage limits yet.",
-  "7bbb0bf834fe2124": "Запланированный запуск не удался",
-  "e467b0d770ffeaf4": "Обходов ещё не было.",
-  "256148f1a73c1d67": "Thread status",
-  "c76b8275be3915d1": "External Companion",
-  "c550e0a81c4ddeaf": "Move…",
-  "af72647a40943a95": "Тред агента",
-  "d12a281d1215d6bb": [
-    "Theme for ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "204e779f69d7a3f0": "Модель уборки не сохранена",
-  "4ceff8be1097fd54": "Needs you",
-  "ab50ee218c21bf5d": "Tots",
-  "4cac6649910eb479": "Notification sound",
-  "16d6e342035b38b3": "Always visible",
-  "dda0b75fc5854fda": "Удалить",
-  "ccff29a2a7df0acd": "Reset all Touch Bar settings to default",
-  "2a2b0dfe9794a241": [
-    "Answered: ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "d6b78e759a045250": "Short",
-  "532e7fdbaa98ed9b": "Content",
-  "e9d8228a3fbbfdc8": "Закрепить наверху",
-  "6a90cfa8f7a0c8b2": "Закрепить компаньона",
-  "98304e95d4865598": "Включить уведомления",
-  "801e21fa5929625b": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " с новостями"],
-        "few": [["count"], " с новостями"],
-        "many": [["count"], " с новостями"],
-        "other": [["count"], " с новостями"]
-      }
-    ]
-  ],
-  "b9257da65ef7153a": [["count"], " ещё: ", ["names"]],
-  "4c071a606319ed2d": "выбран",
-  "00719f250618e841": [
-    ["name"],
-    ", ",
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " непрочитанное"],
-        "few": [["count"], " непрочитанных"],
-        "many": [["count"], " непрочитанных"],
-        "other": [["count"], " непрочитанного"]
-      }
-    ]
-  ],
-  "58defdfd09739811": "Открыть",
-  "c21f5df9f1e9c46d": "Отключить уведомления",
-  "c1d0667eb8f090ab": "без звука",
-  "9c8fdcaab9658f5c": "Всё спокойно",
-  "709c52f644d0a54d": "выключен",
-  "6f983a6a14fb8040": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " уведомление"],
-        "few": [["count"], " уведомления"],
-        "many": [["count"], " уведомлений"],
-        "other": [["count"], " уведомления"]
-      }
-    ]
-  ],
-  "ce029cb8889e909d": [["name"], ", закреплён, ", ["note"]],
-  "92c9598530108b4a": ["от ", ["name"]],
-  "920aa427020a332c": "Галактика",
-  "f1a98f131e72cfba": "не в сети",
   "60b223a4ed49fb07": "Ключ этого компьютера изменился. Обновите и снова сравните код.",
   "93cd1976850fed52": ["Relay отклонил запрос компьютера (", ["reason"], ")."],
   "2bd26446508bc312": "Этого запроса компьютера больше нет.",
@@ -25396,6 +25409,9 @@
   "dad537d19fd2b20d": ["Свободно ", ["free"], " из ", ["total"]],
   "5e392fe6184a9cfd": ["Занято ", ["percent"], "%"],
   "41301931ddd142c7": ["Занято ", ["used"], " из ", ["total"], ", свободно ", ["free"]],
+  "1e8399e4f616e26d": "I/O диска",
+  "e8b1eff0331c7115": "Долгое ожидание",
+  "4c87b38125336ea7": "Заметное ожидание",
   "8c4d63afc3ec27fc": "Мало места на диске",
   "efe351f7ec99eea8": "Не удалось прочитать этот ответ.",
   "15dd6ee655517763": "Не удалось возобновить чтение.",
@@ -26068,6 +26084,7 @@
     }
   ],
   "1d39176684bf17b3": "Не удалось вставить инструкции навыка. Выберите полный локальный файл навыка, доступный для чтения.",
+  "c626556267b04869": "Продиктованный текст не отправлен. Сохраните ключи из исходного черновика в защищённом виде или удалите их и повторите отправку.",
   "215ec8bfe5df602c": "Инструкции навыка ещё вставляются в сообщение.",
   "3f03e263cdc77407": "Отправьте снова, когда они появятся в черновике.",
   "e6c000033af5bbf0": "Выберите проект, чтобы показать доску.",
@@ -26082,5 +26099,53 @@
     ". Сохранённая ниже заменит её только на этом компьютере."
   ],
   "a2abf7c762846f68": "Изображение",
-  "945879e8320a11a8": [["name"], ", закреплён"]
+  "945879e8320a11a8": [["name"], ", закреплён"],
+  "1774ab1bf4f8947d": "Общая ширина панели",
+  "0a29678f5952bd2d": "правая боковая панель diff изменения браузер изменение размера размер каждый все треды",
+  "b782e83d7a9d58a7": "Использовать одну ширину правой панели во всех тредах. Если выключено, каждый тред сохраняет свою ширину.",
+  "73002d07c97d5cdf": "Сбросить общую ширину панели к значению по умолчанию",
+  "7617d40445b3d64c": "Использовать одинаковую ширину правой панели во всех тредах",
+  "ecc1823f3b7b99dc": ["Аккаунт ", ["label"], " для ", ["owner"], " на ", ["host"]],
+  "371d90deafc56de4": ["Аккаунт ", ["label"], " для ", ["repository"], " на ", ["host"]],
+  "54603e12d94d2b7d": ["Аккаунт ", ["label"], " · ", ["environment"]],
+  "d9d03bb9f1e156ab": ["Аккаунт ", ["label"]],
+  "639231705b9eebf8": "Выбранный вход больше не активен, поэтому используется аккаунт по умолчанию.",
+  "cdea84304882e4b6": [
+    "Вход, от имени которого читаются и пишутся пул-реквесты в ",
+    ["repository"],
+    ". «По умолчанию» следует правилу владельца ",
+    ["owner"],
+    " в настройках контроля версий."
+  ],
+  "a21254b9f28477f8": ["Аккаунт ", ["label"], " для ", ["repository"]],
+  "ee6b90e6f14ca6b5": [
+    "По умолчанию (",
+    {
+      "t": "RedactedLogin",
+      "i": 1
+    },
+    ")"
+  ],
+  "affaa9baf4210546": "По умолчанию",
+  "9074ac3bf0bf490a": [
+    "Этот вход больше не активен, поэтому ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " использует аккаунт по умолчанию."
+  ],
+  "4e1b110c75783939": "Сбросить переопределение",
+  "8c55d525001ecbb6": "Владельцы репозиториев",
+  "4e15e440ba9dc3f5": "Репозитории",
+  "3835b3c7433ed636": [
+    ["variable"],
+    " задана на сервере, поэтому переопределяет этот выбор, пока её не уберут."
+  ],
+  "aaa9c9ba42349d8f": ["Удалить переопределение для ", ["name"]],
+  "a53fb5c2c4ea1862": "Аккаунт по умолчанию",
+  "db7510b9fd01d062": "Переопределения",
+  "4b0d04596075e4c8": "Все репозитории используют аккаунт по умолчанию. Добавьте переопределение, чтобы использовать другой вход для владельца или репозитория.",
+  "1c62629150f90c20": "Все репозитории этого владельца",
+  "d474542c17ada902": "Добавить переопределение"
 }

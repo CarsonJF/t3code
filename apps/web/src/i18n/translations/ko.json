@@ -9639,6 +9639,622 @@
   "c49793ad30124210": "패널 최대화",
   "624adfca6a962529": ["패널 크기 복원(", ["shortcut"], ")"],
   "045ede436cff0fe1": ["패널 최대화(", ["shortcut"], ")"],
+  "e899a947a2091ee6": "키 이름",
+  "0754bbb9be3c7dbc": "그대로 붙여넣기",
+  "9b20df3e21a3d401": "이름 변경",
+  "9c0f379c2345a2b0": "Import…",
+  "9c0716c87ecbf161": "Save to library",
+  "cbdae45cd8fd313a": "No Tots to apply to",
+  "b90bdbf5c6672fec": "Delete…",
+  "5fd1585100726d48": "Figures",
+  "c8daa988a59fa160": "Describe a shape",
+  "aba29e77e52bca46": "삭제",
+  "4e4e02dbf9ef2a97": "Designing…",
+  "b886153a3cdc90e4": "시작 템플릿",
+  "029c2f2195e902c9": "서버가 중단된 후에는 지연이 이 시간 이내면 늦은 실행을 한 번 하고, 더 오래된 것은 건너뜁니다.",
+  "81a0dfe96d155888": "야간 메모리 정리",
+  "1b7c524fccf06537": "확인 필요",
+  "5eb5603f5b29900d": "스레드",
+  "a30ccddf9846901f": "1시간 동안",
+  "2ac68b6da5c86403": "내일 아침까지",
+  "39b4070d872d2028": "다시 알림",
+  "df1fb90eb9a77fbf": "예약 작업",
+  "7c5a3071fb7d9f14": "확인할 항목이 없습니다",
+  "2df485ee15283e6b": "이 머신을 읽을 수 없습니다:",
+  "9bd31b8911a11607": "다시 표시",
+  "cfea388d49c84ed1": "답변을 생각하는 중…",
+  "77ada50f836c7878": "추천",
+  "5536b6ffc0e02e95": "답변 보내기",
+  "6e96ce482c3d701e": "닫음",
+  "05c315b2aeaf837c": "4시간 동안",
+  "d196bbded33998b4": "완료로 표시",
+  "2713e2918ae87fcc": "작업",
+  "af70fa60e76b9b5f": "작업을 불러올 수 없습니다:",
+  "182049c015041be2": "다시 열기",
+  "b58e74f61e48ef30": "시도 초기화",
+  "5f0519a313d37c8d": "작업을 불러오는 중…",
+  "09bb903bbb72cabd": "요청할 수 있는 대상",
+  "dc99153b08bdaa53": "기본 신뢰",
+  "c5e19e2d69c5207f": "연결 중",
+  "3974a1c8d27fb8b9": "이전 메시지 불러오기",
+  "bed9d3e3cecc6be7": "MCP 철회",
+  "868cf870dcb75675": "답변함",
+  "63db50d72e72da95": "아직 컴패니언이 없습니다",
+  "017954af6e4e5255": "하위 항목",
+  "9bec74fe0017bac6": "설정 → 외부 컴패니언에서 추가하세요.",
+  "d4a50d7c02a35383": "이 컴패니언은 등록되어 있지 않습니다",
+  "27979116f8b1fcd8": "이 설정 코드를 컴패니언에 전달하세요. 10분 안에 한 번만 사용할 수 있으며 다시 표시되지 않습니다.",
+  "adf5eb437f367152": "모든 Tot, 컴패니언, 연결된 머신의 승인, 질문, 실패한 실행이 여기에 표시됩니다.",
+  "8d4ca23f01876a58": "컴패니언은 설정 코드를 스스로 갱신하는 1시간짜리 MCP 액세스로 교환하며, 이 머신에서만 가능합니다. 여기서 언제든지 철회할 수 있습니다.",
+  "95df1da03d0347d1": "새 출처에는 토큰이 다시 필요합니다. 저장된 토큰은 저장된 곳으로만 전송됩니다.",
+  "b3c8e21b5dfc586d": "컴패니언 열기",
+  "6c8cf04cdc23eaba": "대화를 읽지 못했습니다. 컴패니언이 다시 연결되면 다시 불러옵니다.",
+  "3f71baf70aad6a38": "T3는 기본 URL에서 매니페스트를 읽고 토큰을 bearer 토큰으로 보냅니다.",
+  "c851cde8a524f926": "복사했습니다.",
+  "cd21c76abe888449": "컴패니언 편집",
+  "652118d78a932e2a": "설정 코드 발급",
+  "4e856401b998933c": "컴패니언 추가",
+  "f0578e109081ffe8": "액세스",
+  "7a8677489fabed40": "토큰 엔드포인트:",
+  "74202565bb77aaf0": "환경을 연결하면 해당 컴패니언을 관리할 수 있습니다.",
+  "7982df88795fbe87": "MCP 권한",
+  "09b910ec70f5ee9e": "다른 곳에서 실행하며 External Companion Protocol v1을 사용하는 에이전트 서비스입니다. 이 서버가 해당 서비스와 통신하므로 토큰은 여기에 보관됩니다.",
+  "a6b7d9df094eb2f8": "컴패니언 추가",
+  "e7e9762bbb8514c4": "사전 확인(선택)",
+  "8f1a3dd56f4ff902": "간격(시간)",
+  "4e4eca8f36ff7d92": "Tot 폴더에서 먼저 실행하는 셸 명령입니다. 종료 코드가 0이 아니면 그 점검을 건너뜁니다.",
+  "35d8b050770731d9": "둘러보기",
+  "5f413c2fb91806a6": "일정에 따라 점검 중",
+  "090ae1c0253f99c3": "시간대",
+  "01a139d89276430f": "확인할 항목",
+  "ea0097edaa06817b": "평일만",
+  "d6c5494cf45ad5e7": "확인 필요 열기",
+  "ce68d284623646c0": "Effect",
+  "4723ae40e33d47bb": "Styles this companion's conversation and its children's, here only. It is set in T3, never by the companion.",
+  "b9c4fa741561b5f4": "Clear theme",
+  "40e0c7efbd4045d3": "Runs in the sandboxed effect layer over the conversation; not here.",
+  "a7ecf0ead2942b8d": "CSS",
+  "262bf3d8c7cc46d9": "Themed",
+  "b451ef0e311a63c2": "Start one with Add companion: its URL and token.",
+  "0de95b8d10482cf9": "Add caller",
+  "972334b269bdd611": "압축",
+  "57d8044d716d2202": "Last used",
+  "9cce47a15f0e2871": "Switch providers with",
+  "734288b5d7fc06ee": ["Apply to ", ["tot"]],
+  "020eeb5c117bb195": "Warning at",
+  "61cea1f52e767af9": "Limit labels",
+  "eb87c5770106c85e": [
+    "정리는 각 Tot의 ",
+    ["memory"],
+    "를 이 크기 이하로 유지하고 오래된 줄을 날짜별 로그로 옮깁니다."
+  ],
+  "bbf1fa931618e2bd": "건너뜀",
+  "ed6b9af42dd51f47": "메모리 크기 한도(킬로바이트)",
+  "973cd66b28c72d40": "Notification volume",
+  "da8630c16ab3d853": "A pink fairy with butterfly wings",
+  "63524f84ce8d2e85": "권한을 발급하지 못했습니다",
+  "a400c4040bb2a105": "승인",
+  "78232a219860fb84": "정리 모델",
+  "9984b2fd1af5909d": "Bar style",
+  "4423bae42ab0ab6c": "tot 메모리 정리 크기 한도 킬로바이트",
+  "a7a134dc8f88fe27": "답변 입력",
+  "1b8929dac0c2fc81": "It may have been deleted or moved to another machine.",
+  "ac18bc14f8f6d59c": "건너뜀 (놓친 실행)",
+  "275f1f90a16b885a": "정리를 되돌리지 못했습니다",
+  "2a744d15d0f1e5c1": "Warning at percent used",
+  "12afa5688902cade": "Companion id or client name",
+  "d5002f56848f157d": [
+    "Connect this app to ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " to retry on another account here, or open the thread there."
+  ],
+  "5e9f24d255c0b27b": [
+    "Snoozed and dismissed (",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ")"
+  ],
+  "3f98b81cb887fa54": "취소됨",
+  "35719f30ecf3fbe3": "Model for Describe a shape. A capable but inexpensive one is enough. When off, use this environment's text generation model.",
+  "a375dcd0b23c850d": "미리 보기",
+  "dbb3c96e8bba4f00": "Discord 사용자",
+  "b7465cfca29a0fca": "평면",
+  "2b3c8a1a47da02e5": "Webhook task id",
+  "f7ac5250636f5042": "Mentions",
+  "809f11dc4cfc556d": "Saved on this device right away.",
+  "74f2628d9930a092": "계획됨",
+  "420495e182c8f41c": [["name"], "에게 메시지"],
+  "b83adb76ddd5f29a": "Show the strip only once some limit is above this percent used.",
+  "4ae4ab965e202adf": "Companion theme CSS",
+  "2313bb30fa3571d4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to update thread groups ", ["count"], " time"],
+        "other": ["Tried to update thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "c08123355dd1b5d8": "Show usage limits on the Touch Bar",
+  "1d448c24b9cd71a3": "Custom image",
+  "140814450d008943": [["name"], "의 야간 메모리 정리"],
+  "2ab5056dcb3a21f5": "둘러보기 저장",
+  "b5722bb64bc9aa28": "Tapping a limit",
+  "a946e3e37782c1f5": [
+    "Retry on ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "03efb826532aa02f": "Show provider name",
+  "1deb1e5025dd8d90": "외부 컴패니언",
+  "c188e6e658aae085": "macbook pro touch bar usage limits strip control",
+  "0ad30213d6758ba9": "대기 중",
+  "cb8a06cc1b36d11b": "Touch Bar preview",
+  "c6c9c9593855446a": "Critical color",
+  "c7544b1b91c150cf": "Used",
+  "ac6ced84f04c5423": "두 시간을 HH:MM 형식으로 입력하거나, 시간 제한이 없으면 둘 다 비워 두세요.",
+  "c212287c24040f04": "사전 확인은 셸 명령을 실행하므로 전체 액세스 작업이 필요합니다.",
+  "c6a664086b4d1c6f": "Show thread status",
+  "c2dda9742f452914": "The Touch Bar strip is off.",
+  "1fdab356037b6b95": "Shows the next provider",
+  "60a079084257d23e": "Compact Touch Bar",
+  "952e7f18503bf0c4": "포크의 CI, 방치된 PR, 컨테이너 상태 확인",
+  "33048ce8b440de62": [
+    "Remove ",
+    ["name"],
+    "?\nIts token is forgotten; add it again to reconnect."
+  ],
+  "1c2c15a1c72cc65b": "크기 한도가 저장되지 않았습니다",
+  "b4949a7024aeaef2": "Both",
+  "6b693e900871fa78": "Use the theme's accent color below the warning threshold.",
+  "8b479c9f1ead0a51": "결정을 보낼 수 없습니다",
+  "b2a5f93b70e1aff9": [
+    "See all ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "0933de0aef7789b9": "유휴",
+  "a3b9c31d3c5027a9": "Bar width",
+  "ed6b911ec2f98c49": "1 이상의 정수로 시간을 입력하세요.",
+  "38471ca863666a5c": "Percent used where a limit turns to the critical color.",
+  "f4b351b7716bc741": [
+    "Rename ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "620cdaf90a77beeb": [
+    ["machine"],
+    ". Moving starts a new thread on the other machine and brings its memory along."
+  ],
+  "c370b980bd5bff9d": ["Could not update ", ["tot"]],
+  "31391221849533b5": "종료",
+  "3b164b0430f9203a": "tot face open bot figure shape theme describe import export",
+  "24682ef64d010f0d": "Preview with your current limits, as if a thread were running.",
+  "eb87f0e6ce7fe455": "Swipe (scrubber)",
+  "0edf36485da05b1e": [["title"], "을(를) 업데이트할 수 없습니다"],
+  "f4f70c2edcacbeee": [
+    "No messages with ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " yet."
+  ],
+  "f167618b6b15e74e": [
+    "MCP grant for ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "b31b6e5c51b54177": "Describe a face",
+  "3d6dc93f8b1bb029": "M",
+  "ae5612aca359d787": "실행 전에 확인",
+  "00b5a5174c190c9a": "편집 수락",
+  "89b9b99b47f4d85b": "New thread button",
+  "34b53aaa3965cd3a": "이전 메시지를 불러오지 못했습니다",
+  "846015271eaddd38": ["Ask ", ["name"], " to design its own face…"],
+  "746f715a84f38823": "Match theme accent",
+  "e5f1458adf88e1d8": "Asked. Its design shows up below when it answers.",
+  "8ec25c36f5836bb2": "되돌리는 중…",
+  "be96337ea65fe95c": [["account"], "(으)로 다시 시도"],
+  "c70ff4e12644c733": [["label"], " panel"],
+  "5c46a49040e096a0": [
+    "Delete ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "?"
+  ],
+  "dbb9037afdecdce9": "전체",
+  "2b41f662374bc4ac": "Percent shown",
+  "f414a262d92484df": "Start fresh",
+  "8dccbaabff13d49b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to check thread groups ", ["count"], " time"],
+        "other": ["Tried to check thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "7a572d6ed06b8ba1": "Same as the project",
+  "ea90601131f798e0": "호출자 제거",
+  "23837718fb242737": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Checked thread groups ", ["count"], " time"],
+        "other": ["Checked thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "1a0874e4533e0da7": "Cycle providers",
+  "a5308c71ef7d2f7f": "Relative (3h)",
+  "d8cd3f411858501d": "Follow the focused thread",
+  "508d3945d6f62b00": "숨김",
+  "39068f8c106a7a76": "Library section",
+  "dca6d357a704c070": [
+    "일정에 따라 실행되는 읽기 전용 점검입니다. 파일 읽기, 읽기 전용 명령 실행, T3 Code 읽기 도구를 쓸 수 있으며, 변경은 서버가 모두 거부합니다. 문제가 없으면 조용히 있고, 확인이 필요하면 ",
+    ["name"],
+    "에게 알립니다."
+  ],
+  "09a5ad4c943f61f5": "빈 템플릿",
+  "f9f97c6b9f1286f3": [["tot"], " now uses ", ["name"]],
+  "ecb14ba2750c5b22": "Providers and limits",
+  "551d4e475f77c199": "메모리 크기 한도",
+  "04399c533a5c7499": ["In points, from ", ["min"], " to ", ["max"], "."],
+  "442583dccc36acaa": "Touch Bar",
+  "e3393ba179abd6cf": "컴패니언 에이전트 서비스 bearer 토큰 mcp 권한 하위 항목",
+  "faf65b94cc0bbb35": "Could not save the shape",
+  "b3b8cf16203d87ec": "사전 확인 명령",
+  "ad332220568a37a5": "Designing shapes",
+  "a299fb19caea288d": "Extras",
+  "b3b3b7b5d5451305": [
+    "03:30쯤 저렴한 모델이 ",
+    ["memory"],
+    "의 중복을 없애고 요약하며, 삭제한 줄은 다시 넣지 않습니다. 이전 사본은 ",
+    ["backup"],
+    "에, diff는 ",
+    ["diff"],
+    "에 보관됩니다."
+  ],
+  "1a5d65832fb5c365": "Thread id",
+  "096a81c65c602d80": "완료",
+  "11ff1c84a8ab14fe": "다시 가져올 수 없습니다",
+  "3f34f3d4c07edf3f": "Discord 사용자 ID",
+  "f1b9cd7aa1122757": "Percent used where a limit turns to the warning color.",
+  "fcd7a7dff413f3ff": "describe a shape avatar figure model",
+  "d9829ff416cd9e16": "메시지를 보내지 못했습니다",
+  "829ef7e899dc712e": "하위 항목",
+  "5c7cdf719f6b39f4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Updated thread groups ", ["count"], " time"],
+        "other": ["Updated thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "cae7184feb323b7f": "놓친 실행 유예 시간이 잘못되었습니다",
+  "7230018479b32834": "Webhook",
+  "9c676fe6dc3b1857": "Shape model",
+  "2f73fb93ee16e015": "토큰",
+  "d091099a0d9420a1": ["Imported ", ["name"]],
+  "1c8be299506c5480": "Show the next provider every few seconds.",
+  "e5e5604e7599933a": "Seconds between providers",
+  "3c1b66a2c683daa3": "보내기",
+  "bf6c100fcd96624d": "다른 Tot",
+  "495885878856fcd8": "환경 ID",
+  "a4b207f9cc510102": "Preview finish",
+  "c15e8b3c7a17f25d": "Choose the order of providers and which of their limits appear.",
+  "75adf3c5863c0592": "변경 전에 확인",
+  "ad8d57b60d4dd692": "Hidden while the thread is running.",
+  "8566079a9b29c819": "Remaining",
+  "966a37a10315a633": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["시도 ", ["count"], "회"]
+      }
+    ]
+  ],
+  "83064617889d8d83": "마지막 점검: 정상",
+  "de869ccbb6ce2f25": "Shape model not saved",
+  "426721bdaa86f39e": "Look around found something",
+  "0726e1a414340e17": "1~256 사이의 정수 킬로바이트를 입력하세요.",
+  "f8962773eb6a6afc": "Ask",
+  "3d7bc70eca4dba95": "Enter an id…",
+  "dfbaf45827590dfe": "색상",
+  "345d770bbe56e60e": "Import file",
+  "cd510d9826cff631": "질문",
+  "50dc5f8f62989bc5": "마지막 메모리 정리를 되돌렸습니다",
+  "f44d596b6f30e878": "Shows the open thread's usage limits on a MacBook Pro Touch Bar while T3 Code is the frontmost app.",
+  "df75c0ce59db0417": "Hidden until a limit passes the threshold.",
+  "58ed033cca5d7eb0": "From",
+  "71b6159157d32a76": "How loud thread alert sounds are. 0 is silent.",
+  "18338b73cd17c537": "Preview color",
+  "b366985ec106fd70": "Companion theme effect",
+  "795f6b613f378165": "제거",
+  "0010f5e691c73936": "Access",
+  "509ce336ffcdeee5": "Tot avatar animation",
+  "9308824f775ac8a2": "Applies to the desktop app on a Mac with a Touch Bar. Here you can only preview it.",
+  "e6dbb84f852d6d81": "Caller type",
+  "f236ee0aa87cb421": "Callers",
+  "4acf85dff5d63825": "Could not design that shape",
+  "b585493d1eb6cb2d": "tot 메모리 정리 야간 청소 모델",
+  "7036165e23b9baac": "Absolute (Mon 9 PM)",
+  "40a8bee627d714a7": "템플릿 선택",
+  "218d9c568f13a53e": "Preview with sample limits until a provider reports some.",
+  "847d908114ed26b7": "Opens the Limits page",
+  "713fa3ad7cb12e9b": "This Tot is no longer available.",
+  "2b3ee654b4426cc6": "별도의 정리 모델 사용",
+  "33a5c45c476267e4": "Segmented control",
+  "2809aeaf6482b9b8": "내 답변",
+  "93829906c018fb71": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["추천 루틴 ", ["count"], "개"]
+      }
+    ],
+    "를 일시 중지 상태로 추가합니다. 설정 → 예약된 작업에서 켜세요."
+  ],
+  "dad913bd99fce846": "Shape name",
+  "d995f36ed2f1c86f": "컴패니언",
+  "c32c07a3bfa9a9b0": "Running",
+  "5808bcbf893c0df3": [
+    "Objectives ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " started work for. Status follows its threads."
+  ],
+  "3e4333db7779c4fe": "실패",
+  "aade184ba96a5307": "Glass",
+  "6727992b79ba0379": "The sound played for thread alerts. Preview uses the current volume.",
+  "1d813a4067e418a9": [
+    "Connect this app to ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " to answer its companions here."
+  ],
+  "b56f8aa608e67c48": "Reset time",
+  "fd1e21ec1b3bedb1": "Could not rename it",
+  "a2e0608132bb3156": [
+    "MCP grant issued (",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "), waiting for the companion to exchange its setup code."
+  ],
+  "0a2262d95e0d61e9": "Filled bar",
+  "4be158f9c86c2b99": "No matching mentions.",
+  "d5c3087874b4aaba": "답변을 보낼 수 없습니다",
+  "29f7bcd26c599316": ["마지막 점검 실패: ", ["error"]],
+  "3a38300b49708382": "평일",
+  "0d46f1568c0f2d5d": "Which provider's limits show first. Swiping on the Touch Bar picks another.",
+  "804dce628791589a": "Does nothing",
+  "e75848a2e5b5555d": "Soft",
+  "985bd6b84f2e2d95": "셸, 선택 사항",
+  "feb95d35461c639f": "Caller",
+  "7527989fbbc8b89a": "Could not delete it",
+  "9609fdc247bef7f1": [
+    "Callers other than you that can start turns in ",
+    ["name"],
+    ". You always have full access; anyone not listed is refused."
+  ],
+  "6c92628f2aa943f9": "둘러보기를 저장했습니다",
+  "0a2dd9660976005e": "권한을 철회하지 못했습니다",
+  "985cb9b4cadc73c1": "확인 필요 열기",
+  "4926ef13a988ed7e": "Fold each limit into one key so more fit.",
+  "8bb84205501066b1": "Working",
+  "e6ece3806c13ef84": "중지된 실행",
+  "7244f96c2b818e8a": "No providers available.",
+  "5616ec2ae109413d": "Toggle Tot settings",
+  "56ec3df4c4491664": "Show a new thread button",
+  "b48e28df9906229c": "예약된 실행 전마다 프로젝트 폴더에서 최대 60초 동안 실행됩니다. 0이 아닌 종료 코드면 에이전트를 시작하지 않고 실행을 건너뜁니다.",
+  "958e416e95908873": "연결된 환경",
+  "a248b7362b23f373": "마지막 점검: 확인 필요",
+  "a5a181992a057f86": "It is not an avatar library export.",
+  "f9a5c41aa2c2e88a": [
+    "Scoped to",
+    " ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": {
+        "i": 2,
+        "v": "v"
+      }
+    },
+    "; child channels also carry ",
+    {
+      "t": "code",
+      "i": 3,
+      "c": "data-companion-channel"
+    },
+    ". A Tot theme's CSS works unchanged."
+  ],
+  "b4466a7361f96d56": "Tot ID",
+  "94b1bd636c6a9873": "Use a separate shape model",
+  "17bea03c31b17a5e": [
+    ["name"],
+    "의 제공자는 점검을 읽기 전용으로 유지할 수 없어 켤 수 없습니다. 이 Tot에는 Codex 또는 Claude 모델을 선택하세요."
+  ],
+  "250f49a6b331e48b": "Critical at",
+  "1ed8ecaa7160e808": "Keep the strip in the Control Strip when another app is in front. macOS offers this only through a private API, so it is not available yet.",
+  "99f2ce4421512955": [
+    "Connect this app to ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " to approve here, or open the thread there."
+  ],
+  "2a58960bd78b9160": "All Tots",
+  "047a98ac1cb0dd81": "마지막 정리 되돌리기",
+  "b3d2ac765a42cffa": "Show whether the open thread is running or idle.",
+  "3d2872aa2e331e6a": "Anyone of this type",
+  "d0f3b81a25aedc24": "건너뜀 (사전 확인)",
+  "0f60f9f8894acbb5": "Text only",
+  "b582a4135822cd3f": "Show above percent used",
+  "0c7c64872be47af9": "각 Tot의 야간 메모리 정리에 쓰는 모델입니다. 저렴한 모델이면 충분합니다. 끄면 이 환경의 텍스트 생성 모델을 사용합니다.",
+  "6c6ba44123ece3f9": "Fluffy",
+  "001d4cac314136ed": "Lives on",
+  "778ddd6a7e84dbcc": ["Turn ", ["name"], " on to ask it for a face."],
+  "8ecb821f8562b937": ["Show ", ["name"], " on the Touch Bar"],
+  "0dd2dfaa21365025": ["0~", ["max"], " 사이의 정수 분을 입력하거나 비워 두세요."],
+  "56a44ac11612ff45": "S",
+  "8818d558a0a2ee30": "Segmented blocks",
+  "e8e724951b7f99e0": [["name"], " 둘러보기"],
+  "51d2e822cfbdfbfe": "Tot not found",
+  "9960c99f61ba597c": [["name"], "에서는 당신만 턴을 시작할 수 있습니다."],
+  "5e9564611cf4d9e3": "Tot settings",
+  "b0868f2d0057b876": "Critical at percent used",
+  "ec4a0bb90254d6db": ["Reset ", ["color"], " to default"],
+  "ec61a5e4e74685b8": "둘러보기를 저장하지 못했습니다",
+  "31664706cb74d21b": [
+    "Nothing yet. Work ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " launches with an objective shows here."
+  ],
+  "14ddaa7a7795419d": "Tot toasts",
+  "76818c655a36a8a7": [["failed"], "회 실패, 한도는 ", ["cap"], "회"],
+  "c335a22bda15f0ed": "W",
+  "0a5df37990e36fff": "Default provider",
+  "b90f5e864feda026": "Open AGENTS.md",
+  "166f826f4c921217": "Warning color",
+  "3500d45c786d4f0c": ["Preview color ", ["color"]],
+  "343f3ba2f605c8e4": [
+    "MCP access: ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ". Renews itself while used."
+  ],
+  "6690da4bd7c93b9a": "Normal color",
+  "712fe4c24610472f": ["What ", ["name"], " runs with. A change applies from its next turn."],
+  "25b5a5f7f421ba16": "Generated shape",
+  "5f0520f480ad0fd3": "Shape id",
+  "d3ffebc65713cb70": ["Show ", ["limit"], " for ", ["name"]],
+  "951519f6511058ad": "Only when a limit is high",
+  "30547efef3c01237": "Avatar library",
+  "8c849e0175b86948": "메모리 정리",
+  "be53fcb88a74fd09": "편집",
+  "6d63ced27895add0": "Hide while a thread is running",
+  "f9845b017d21601a": "컴패니언을 저장하지 못했습니다",
+  "1836dd3666028039": "Behavior",
+  "0ccce3c8dfab697c": "해당 계정으로 다시 시도하지 못했습니다",
+  "c771c70ebd199ee8": "theme effects",
+  "b19adcac8bcd87b0": "놓친 실행 유예 시간",
+  "965ebb412a84dc2f": "숨길 수 없습니다",
+  "c672101b87fc3e66": "App theme",
+  "b9c29d7a0dd37862": ["Could not import ", ["name"]],
+  "263a68303cccdf1c": ["Actions for ", ["name"]],
+  "46e074c0259e7f22": ["점검을 설정하려면 ", ["name"], "을(를) 한 번 켜세요."],
+  "eaff6eb062d73baf": "실패한 실행",
+  "16b68ded970d0ad7": "No provider reports usage limits yet.",
+  "7bbb0bf834fe2124": "예약 실행 실패",
+  "e467b0d770ffeaf4": "아직 점검이 없습니다.",
+  "256148f1a73c1d67": "Thread status",
+  "c76b8275be3915d1": "External Companion",
+  "c550e0a81c4ddeaf": "Move…",
+  "af72647a40943a95": "에이전트 스레드",
+  "d12a281d1215d6bb": [
+    "Theme for ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "204e779f69d7a3f0": "정리 모델이 저장되지 않았습니다",
+  "4ceff8be1097fd54": "확인 필요",
+  "ab50ee218c21bf5d": "Tots",
+  "4cac6649910eb479": "Notification sound",
+  "16d6e342035b38b3": "Always visible",
+  "dda0b75fc5854fda": "삭제",
+  "ccff29a2a7df0acd": "Reset all Touch Bar settings to default",
+  "2a2b0dfe9794a241": [
+    "Answered: ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "d6b78e759a045250": "Short",
+  "532e7fdbaa98ed9b": "Content",
+  "e9d8228a3fbbfdc8": "맨 위에 고정",
+  "6a90cfa8f7a0c8b2": "컴패니언 고정",
+  "98304e95d4865598": "알림 음소거 해제",
+  "801e21fa5929625b": [
+    [
+      "count",
+      "plural",
+      {
+        "other": [["count"], "개 새 소식"]
+      }
+    ]
+  ],
+  "b9257da65ef7153a": ["외 ", ["count"], "개: ", ["names"]],
+  "4c071a606319ed2d": "선택됨",
+  "00719f250618e841": [
+    ["name"],
+    ", ",
+    [
+      "count",
+      "plural",
+      {
+        "other": [["count"], "개 읽지 않음"]
+      }
+    ]
+  ],
+  "58defdfd09739811": "열기",
+  "c21f5df9f1e9c46d": "알림 음소거",
+  "c1d0667eb8f090ab": "음소거됨",
+  "9c8fdcaab9658f5c": "조용함",
+  "709c52f644d0a54d": "꺼짐",
+  "6f983a6a14fb8040": [
+    [
+      "count",
+      "plural",
+      {
+        "other": [["count"], "개 알림"]
+      }
+    ]
+  ],
+  "ce029cb8889e909d": [["name"], ", 고정됨, ", ["note"]],
+  "92c9598530108b4a": ["보낸 사람: ", ["name"]],
+  "920aa427020a332c": "은하",
+  "f1a98f131e72cfba": "오프라인",
+  "8cbef9d49220e19b": "중복된 키 이름",
+  "8322e484448eb9c1": "기존 키 교체",
   "6235ffd3f9e6e53e": "계획을 복사하는 중 클립보드 API를 사용할 수 없습니다.",
   "b2087513c8c98673": "계획을 클립보드에 복사하지 못했습니다.",
   "4ec45d8f95fdcfe2": "계획을 복사할 수 없습니다",
@@ -9771,6 +10387,7 @@
   "9d4dd7d1d3c2c1bf": "이슈를 사용할 수 없음",
   "c9036646186708d6": "이슈를 탐색하려면 이 환경의 T3 Code 서버를 업데이트하세요.",
   "d11234c744676a1e": [["label"], " 표시"],
+  "fe7cbb7c366db384": "키 전체가 초안에 표시되며 전송하면 채팅 기록에도 남습니다.",
   "993dcd04611f9571": "안전하게 저장",
   "c4e024a0269050de": ["사이드 채팅 \"", ["title"], "\"을(를) 삭제할까요?"],
   "a64b88f40d61fcbb": "대화 기록이 영구적으로 삭제됩니다.",
@@ -9929,7 +10546,6 @@
   "a249c54a2e2de3b4": "CPU",
   "15166c1be00d83be": "사용할 수 없음",
   "9086c514bf648d6b": ["CPU ", ["count"], "개"],
-  "84abaaf04253aea5": "작업이 여유 CPU나 디스크를 기다리고 있어 에이전트가 느리게 실행됩니다.",
   "74e11fa4858279e7": "메모리",
   "1c528b5b00db717f": [["available"], " 사용 가능"],
   "2a38ecc77815d9a8": "시스템이 메모리를 확보하는 동안 에이전트가 계속 기다리고 있습니다.",
@@ -13071,6 +13687,12 @@
     " ",
     "활동을 불러올 수 없습니다"
   ],
+  "8ee720af9d54a762": "미리보기를 사용할 수 없습니다",
+  "21143872c444ccc5": "아티팩트를 불러올 수 없습니다",
+  "8a1f9bbe21d7c3c8": "이전",
+  "5eb8c8980296dbfb": "다음",
+  "c317fa79a76d4963": "소스",
+  "552a619e54d5a384": "이 리비전에는 아티팩트가 없습니다",
   "92bb23bf0e906311": ["이 브랜치는 ", ["baseBranch"], "보다 오래되었습니다."],
   "03183bdbc98d63e5": [
     [
@@ -20481,11 +21103,14 @@
   "c153f5c952ec25fd": [["count"], "대의 머신에 조치가 필요합니다"],
   "dbf65348c52b51c2": [["count"], "대의 머신에 메모리가 부족합니다"],
   "a7bebb258ce00a08": [["count"], "대의 머신에 디스크 공간이 거의 없습니다"],
+  "5941295d99a5750d": ["머신 ", ["count"], "대에서 디스크 I/O 대기 중"],
   "363c45212a7c270b": [["count"], "대의 머신이 과부하 상태입니다"],
   "a5f1381358ff85c4": "메모리 부족",
   "17cd422cc04c96ad": [["name"], "의 메모리 부족"],
   "73c1c19ec2b2398d": "디스크 공간이 거의 없음",
   "ac73cf5a2fe2e009": [["name"], "의 디스크 공간이 거의 없음"],
+  "761dcc4ab9495a43": "디스크 I/O 대기",
+  "7a223883fd320bba": [["name"], "에서 디스크 I/O 대기 중"],
   "d931ea4a823c5243": "머신 과부하",
   "20de429f218cecde": [["name"], " 과부하"],
   "cc68f10e6c5a1150": "시스템이 메모리를 확보하는 동안 에이전트가 계속 기다리므로 응답하지 않을 수 있습니다. 가장 큰 에이전트를 중지하면 나머지에 도움이 됩니다.",
@@ -20495,8 +21120,8 @@
     ["free"],
     " 남았습니다. 가득 차면 에이전트가 실패합니다. 더 이상 필요 없는 워크트리를 삭제하세요."
   ],
-  "79c1175191d93fb9": "작업이 대부분의 시간 동안 여유 CPU를 기다리고 있어 에이전트와 빌드가 느리게 실행됩니다.",
-  "a6932d527b6e3772": "작업이 대부분의 시간 동안 디스크 읽기와 쓰기를 기다리고 있어 에이전트가 느리게 실행됩니다.",
+  "a2ef71d438eccb33": "일부 작업이 CPU를 사용할 수 있을 때까지 기다리고 있습니다.",
+  "17fa2f20e4ca5c3f": "일부 작업이 디스크 읽기 또는 쓰기가 끝날 때까지 기다리고 있습니다.",
   "3bcac46e6636e88c": [["count"], "코어"],
   "c49a17fe2c9e1346": "알림 닫기",
   "4845d80ee1fe19a3": "해소될 때까지",
@@ -21915,618 +22540,6 @@
   "a7cd2f60607d45f4": "It leaves this environment's library. A Tot still wearing it draws the default figure instead. Export it first to keep a copy.",
   "1311c4dff1561b4c": "Avatar library",
   "1df56d17af3d818b": "Mine",
-  "9b20df3e21a3d401": "이름 바꾸기",
-  "9c0f379c2345a2b0": "Import…",
-  "9c0716c87ecbf161": "Save to library",
-  "cbdae45cd8fd313a": "No Tots to apply to",
-  "b90bdbf5c6672fec": "Delete…",
-  "5fd1585100726d48": "Figures",
-  "c8daa988a59fa160": "Describe a shape",
-  "aba29e77e52bca46": "삭제",
-  "4e4e02dbf9ef2a97": "Designing…",
-  "b886153a3cdc90e4": "시작 템플릿",
-  "029c2f2195e902c9": "서버가 중단된 후에는 지연이 이 시간 이내면 늦은 실행을 한 번 하고, 더 오래된 것은 건너뜁니다.",
-  "81a0dfe96d155888": "야간 메모리 정리",
-  "1b7c524fccf06537": "확인 필요",
-  "5eb5603f5b29900d": "스레드",
-  "a30ccddf9846901f": "1시간 동안",
-  "2ac68b6da5c86403": "내일 아침까지",
-  "39b4070d872d2028": "다시 알림",
-  "df1fb90eb9a77fbf": "예약 작업",
-  "7c5a3071fb7d9f14": "확인할 항목이 없습니다",
-  "2df485ee15283e6b": "이 머신을 읽을 수 없습니다:",
-  "9bd31b8911a11607": "다시 표시",
-  "cfea388d49c84ed1": "답변을 생각하는 중…",
-  "77ada50f836c7878": "추천",
-  "5536b6ffc0e02e95": "답변 보내기",
-  "6e96ce482c3d701e": "닫음",
-  "05c315b2aeaf837c": "4시간 동안",
-  "d196bbded33998b4": "완료로 표시",
-  "2713e2918ae87fcc": "작업",
-  "af70fa60e76b9b5f": "작업을 불러올 수 없습니다:",
-  "182049c015041be2": "다시 열기",
-  "b58e74f61e48ef30": "시도 초기화",
-  "5f0519a313d37c8d": "작업을 불러오는 중…",
-  "09bb903bbb72cabd": "요청할 수 있는 대상",
-  "dc99153b08bdaa53": "기본 신뢰",
-  "c5e19e2d69c5207f": "연결 중",
-  "3974a1c8d27fb8b9": "이전 메시지 불러오기",
-  "bed9d3e3cecc6be7": "MCP 철회",
-  "868cf870dcb75675": "답변함",
-  "63db50d72e72da95": "아직 컴패니언이 없습니다",
-  "017954af6e4e5255": "하위 항목",
-  "9bec74fe0017bac6": "설정 → 외부 컴패니언에서 추가하세요.",
-  "d4a50d7c02a35383": "이 컴패니언은 등록되어 있지 않습니다",
-  "27979116f8b1fcd8": "이 설정 코드를 컴패니언에 전달하세요. 10분 안에 한 번만 사용할 수 있으며 다시 표시되지 않습니다.",
-  "adf5eb437f367152": "모든 Tot, 컴패니언, 연결된 머신의 승인, 질문, 실패한 실행이 여기에 표시됩니다.",
-  "8d4ca23f01876a58": "컴패니언은 설정 코드를 스스로 갱신하는 1시간짜리 MCP 액세스로 교환하며, 이 머신에서만 가능합니다. 여기서 언제든지 철회할 수 있습니다.",
-  "95df1da03d0347d1": "새 출처에는 토큰이 다시 필요합니다. 저장된 토큰은 저장된 곳으로만 전송됩니다.",
-  "b3c8e21b5dfc586d": "컴패니언 열기",
-  "6c8cf04cdc23eaba": "대화를 읽지 못했습니다. 컴패니언이 다시 연결되면 다시 불러옵니다.",
-  "3f71baf70aad6a38": "T3는 기본 URL에서 매니페스트를 읽고 토큰을 bearer 토큰으로 보냅니다.",
-  "c851cde8a524f926": "복사했습니다.",
-  "cd21c76abe888449": "컴패니언 편집",
-  "652118d78a932e2a": "설정 코드 발급",
-  "4e856401b998933c": "컴패니언 추가",
-  "f0578e109081ffe8": "액세스",
-  "7a8677489fabed40": "토큰 엔드포인트:",
-  "74202565bb77aaf0": "환경을 연결하면 해당 컴패니언을 관리할 수 있습니다.",
-  "7982df88795fbe87": "MCP 권한",
-  "09b910ec70f5ee9e": "다른 곳에서 실행하며 External Companion Protocol v1을 사용하는 에이전트 서비스입니다. 이 서버가 해당 서비스와 통신하므로 토큰은 여기에 보관됩니다.",
-  "a6b7d9df094eb2f8": "컴패니언 추가",
-  "e7e9762bbb8514c4": "사전 확인(선택)",
-  "8f1a3dd56f4ff902": "간격(시간)",
-  "4e4eca8f36ff7d92": "Tot 폴더에서 먼저 실행하는 셸 명령입니다. 종료 코드가 0이 아니면 그 점검을 건너뜁니다.",
-  "35d8b050770731d9": "둘러보기",
-  "5f413c2fb91806a6": "일정에 따라 점검 중",
-  "090ae1c0253f99c3": "시간대",
-  "01a139d89276430f": "확인할 항목",
-  "ea0097edaa06817b": "평일만",
-  "d6c5494cf45ad5e7": "확인 필요 열기",
-  "ce68d284623646c0": "Effect",
-  "4723ae40e33d47bb": "Styles this companion's conversation and its children's, here only. It is set in T3, never by the companion.",
-  "b9c4fa741561b5f4": "Clear theme",
-  "40e0c7efbd4045d3": "Runs in the sandboxed effect layer over the conversation; not here.",
-  "a7ecf0ead2942b8d": "CSS",
-  "262bf3d8c7cc46d9": "Themed",
-  "b451ef0e311a63c2": "Start one with Add companion: its URL and token.",
-  "0de95b8d10482cf9": "Add caller",
-  "972334b269bdd611": "압축",
-  "57d8044d716d2202": "Last used",
-  "9cce47a15f0e2871": "Switch providers with",
-  "734288b5d7fc06ee": ["Apply to ", ["tot"]],
-  "020eeb5c117bb195": "Warning at",
-  "61cea1f52e767af9": "Limit labels",
-  "eb87c5770106c85e": [
-    "정리는 각 Tot의 ",
-    ["memory"],
-    "를 이 크기 이하로 유지하고 오래된 줄을 날짜별 로그로 옮깁니다."
-  ],
-  "bbf1fa931618e2bd": "건너뜀",
-  "ed6b9af42dd51f47": "메모리 크기 한도(킬로바이트)",
-  "973cd66b28c72d40": "Notification volume",
-  "da8630c16ab3d853": "A pink fairy with butterfly wings",
-  "63524f84ce8d2e85": "권한을 발급하지 못했습니다",
-  "a400c4040bb2a105": "승인",
-  "78232a219860fb84": "정리 모델",
-  "9984b2fd1af5909d": "Bar style",
-  "4423bae42ab0ab6c": "tot 메모리 정리 크기 한도 킬로바이트",
-  "a7a134dc8f88fe27": "답변 입력",
-  "1b8929dac0c2fc81": "It may have been deleted or moved to another machine.",
-  "ac18bc14f8f6d59c": "건너뜀 (놓친 실행)",
-  "275f1f90a16b885a": "정리를 되돌리지 못했습니다",
-  "2a744d15d0f1e5c1": "Warning at percent used",
-  "12afa5688902cade": "Companion id or client name",
-  "d5002f56848f157d": [
-    "Connect this app to ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " to retry on another account here, or open the thread there."
-  ],
-  "5e9f24d255c0b27b": [
-    "Snoozed and dismissed (",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    ")"
-  ],
-  "3f98b81cb887fa54": "취소됨",
-  "35719f30ecf3fbe3": "Model for Describe a shape. A capable but inexpensive one is enough. When off, use this environment's text generation model.",
-  "a375dcd0b23c850d": "미리 보기",
-  "dbb3c96e8bba4f00": "Discord 사용자",
-  "b7465cfca29a0fca": "평면",
-  "2b3c8a1a47da02e5": "Webhook task id",
-  "f7ac5250636f5042": "Mentions",
-  "809f11dc4cfc556d": "Saved on this device right away.",
-  "74f2628d9930a092": "계획됨",
-  "420495e182c8f41c": [["name"], "에게 메시지"],
-  "b83adb76ddd5f29a": "Show the strip only once some limit is above this percent used.",
-  "4ae4ab965e202adf": "Companion theme CSS",
-  "2313bb30fa3571d4": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tried to update thread groups ", ["count"], " time"],
-        "other": ["Tried to update thread groups ", ["count"], " times"]
-      }
-    ]
-  ],
-  "c08123355dd1b5d8": "Show usage limits on the Touch Bar",
-  "1d448c24b9cd71a3": "Custom image",
-  "140814450d008943": [["name"], "의 야간 메모리 정리"],
-  "2ab5056dcb3a21f5": "둘러보기 저장",
-  "b5722bb64bc9aa28": "Tapping a limit",
-  "a946e3e37782c1f5": [
-    "Retry on ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "03efb826532aa02f": "Show provider name",
-  "1deb1e5025dd8d90": "외부 컴패니언",
-  "c188e6e658aae085": "macbook pro touch bar usage limits strip control",
-  "0ad30213d6758ba9": "대기 중",
-  "cb8a06cc1b36d11b": "Touch Bar preview",
-  "c6c9c9593855446a": "Critical color",
-  "c7544b1b91c150cf": "Used",
-  "ac6ced84f04c5423": "두 시간을 HH:MM 형식으로 입력하거나, 시간 제한이 없으면 둘 다 비워 두세요.",
-  "c212287c24040f04": "사전 확인은 셸 명령을 실행하므로 전체 액세스 작업이 필요합니다.",
-  "c6a664086b4d1c6f": "Show thread status",
-  "c2dda9742f452914": "The Touch Bar strip is off.",
-  "1fdab356037b6b95": "Shows the next provider",
-  "60a079084257d23e": "Compact Touch Bar",
-  "952e7f18503bf0c4": "포크의 CI, 방치된 PR, 컨테이너 상태 확인",
-  "33048ce8b440de62": [
-    "Remove ",
-    ["name"],
-    "?\nIts token is forgotten; add it again to reconnect."
-  ],
-  "1c2c15a1c72cc65b": "크기 한도가 저장되지 않았습니다",
-  "b4949a7024aeaef2": "Both",
-  "6b693e900871fa78": "Use the theme's accent color below the warning threshold.",
-  "8b479c9f1ead0a51": "결정을 보낼 수 없습니다",
-  "b2a5f93b70e1aff9": [
-    "See all ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "0933de0aef7789b9": "유휴",
-  "a3b9c31d3c5027a9": "Bar width",
-  "ed6b911ec2f98c49": "1 이상의 정수로 시간을 입력하세요.",
-  "38471ca863666a5c": "Percent used where a limit turns to the critical color.",
-  "f4b351b7716bc741": [
-    "Rename ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "620cdaf90a77beeb": [
-    ["machine"],
-    ". Moving starts a new thread on the other machine and brings its memory along."
-  ],
-  "c370b980bd5bff9d": ["Could not update ", ["tot"]],
-  "31391221849533b5": "종료",
-  "3b164b0430f9203a": "tot face open bot figure shape theme describe import export",
-  "24682ef64d010f0d": "Preview with your current limits, as if a thread were running.",
-  "eb87f0e6ce7fe455": "Swipe (scrubber)",
-  "0edf36485da05b1e": [["title"], "을(를) 업데이트할 수 없습니다"],
-  "f4f70c2edcacbeee": [
-    "No messages with ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " yet."
-  ],
-  "f167618b6b15e74e": [
-    "MCP grant for ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "b31b6e5c51b54177": "Describe a face",
-  "3d6dc93f8b1bb029": "M",
-  "ae5612aca359d787": "실행 전에 확인",
-  "00b5a5174c190c9a": "편집 수락",
-  "89b9b99b47f4d85b": "New thread button",
-  "34b53aaa3965cd3a": "이전 메시지를 불러오지 못했습니다",
-  "846015271eaddd38": ["Ask ", ["name"], " to design its own face…"],
-  "746f715a84f38823": "Match theme accent",
-  "e5f1458adf88e1d8": "Asked. Its design shows up below when it answers.",
-  "8ec25c36f5836bb2": "되돌리는 중…",
-  "be96337ea65fe95c": [["account"], "(으)로 다시 시도"],
-  "c70ff4e12644c733": [["label"], " panel"],
-  "5c46a49040e096a0": [
-    "Delete ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    "?"
-  ],
-  "dbb9037afdecdce9": "전체",
-  "2b41f662374bc4ac": "Percent shown",
-  "f414a262d92484df": "Start fresh",
-  "8dccbaabff13d49b": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tried to check thread groups ", ["count"], " time"],
-        "other": ["Tried to check thread groups ", ["count"], " times"]
-      }
-    ]
-  ],
-  "7a572d6ed06b8ba1": "Same as the project",
-  "ea90601131f798e0": "호출자 제거",
-  "23837718fb242737": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Checked thread groups ", ["count"], " time"],
-        "other": ["Checked thread groups ", ["count"], " times"]
-      }
-    ]
-  ],
-  "1a0874e4533e0da7": "Cycle providers",
-  "a5308c71ef7d2f7f": "Relative (3h)",
-  "d8cd3f411858501d": "Follow the focused thread",
-  "508d3945d6f62b00": "숨김",
-  "39068f8c106a7a76": "Library section",
-  "dca6d357a704c070": [
-    "일정에 따라 실행되는 읽기 전용 점검입니다. 파일 읽기, 읽기 전용 명령 실행, T3 Code 읽기 도구를 쓸 수 있으며, 변경은 서버가 모두 거부합니다. 문제가 없으면 조용히 있고, 확인이 필요하면 ",
-    ["name"],
-    "에게 알립니다."
-  ],
-  "09a5ad4c943f61f5": "빈 템플릿",
-  "f9f97c6b9f1286f3": [["tot"], " now uses ", ["name"]],
-  "ecb14ba2750c5b22": "Providers and limits",
-  "551d4e475f77c199": "메모리 크기 한도",
-  "04399c533a5c7499": ["In points, from ", ["min"], " to ", ["max"], "."],
-  "442583dccc36acaa": "Touch Bar",
-  "e3393ba179abd6cf": "컴패니언 에이전트 서비스 bearer 토큰 mcp 권한 하위 항목",
-  "faf65b94cc0bbb35": "Could not save the shape",
-  "b3b8cf16203d87ec": "사전 확인 명령",
-  "ad332220568a37a5": "Designing shapes",
-  "a299fb19caea288d": "Extras",
-  "b3b3b7b5d5451305": [
-    "03:30쯤 저렴한 모델이 ",
-    ["memory"],
-    "의 중복을 없애고 요약하며, 삭제한 줄은 다시 넣지 않습니다. 이전 사본은 ",
-    ["backup"],
-    "에, diff는 ",
-    ["diff"],
-    "에 보관됩니다."
-  ],
-  "1a5d65832fb5c365": "Thread id",
-  "096a81c65c602d80": "완료",
-  "11ff1c84a8ab14fe": "다시 가져올 수 없습니다",
-  "3f34f3d4c07edf3f": "Discord 사용자 ID",
-  "f1b9cd7aa1122757": "Percent used where a limit turns to the warning color.",
-  "fcd7a7dff413f3ff": "describe a shape avatar figure model",
-  "d9829ff416cd9e16": "메시지를 보내지 못했습니다",
-  "829ef7e899dc712e": "하위 항목",
-  "5c7cdf719f6b39f4": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Updated thread groups ", ["count"], " time"],
-        "other": ["Updated thread groups ", ["count"], " times"]
-      }
-    ]
-  ],
-  "cae7184feb323b7f": "놓친 실행 유예 시간이 잘못되었습니다",
-  "7230018479b32834": "Webhook",
-  "9c676fe6dc3b1857": "Shape model",
-  "2f73fb93ee16e015": "토큰",
-  "d091099a0d9420a1": ["Imported ", ["name"]],
-  "1c8be299506c5480": "Show the next provider every few seconds.",
-  "e5e5604e7599933a": "Seconds between providers",
-  "3c1b66a2c683daa3": "보내기",
-  "bf6c100fcd96624d": "다른 Tot",
-  "495885878856fcd8": "환경 ID",
-  "a4b207f9cc510102": "Preview finish",
-  "c15e8b3c7a17f25d": "Choose the order of providers and which of their limits appear.",
-  "75adf3c5863c0592": "변경 전에 확인",
-  "ad8d57b60d4dd692": "Hidden while the thread is running.",
-  "8566079a9b29c819": "Remaining",
-  "966a37a10315a633": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["시도 ", ["count"], "회"]
-      }
-    ]
-  ],
-  "83064617889d8d83": "마지막 점검: 정상",
-  "de869ccbb6ce2f25": "Shape model not saved",
-  "426721bdaa86f39e": "Look around found something",
-  "0726e1a414340e17": "1~256 사이의 정수 킬로바이트를 입력하세요.",
-  "f8962773eb6a6afc": "Ask",
-  "3d7bc70eca4dba95": "Enter an id…",
-  "dfbaf45827590dfe": "색상",
-  "345d770bbe56e60e": "Import file",
-  "cd510d9826cff631": "질문",
-  "50dc5f8f62989bc5": "마지막 메모리 정리를 되돌렸습니다",
-  "f44d596b6f30e878": "Shows the open thread's usage limits on a MacBook Pro Touch Bar while T3 Code is the frontmost app.",
-  "df75c0ce59db0417": "Hidden until a limit passes the threshold.",
-  "58ed033cca5d7eb0": "From",
-  "71b6159157d32a76": "How loud thread alert sounds are. 0 is silent.",
-  "18338b73cd17c537": "Preview color",
-  "b366985ec106fd70": "Companion theme effect",
-  "795f6b613f378165": "제거",
-  "0010f5e691c73936": "Access",
-  "509ce336ffcdeee5": "Tot avatar animation",
-  "9308824f775ac8a2": "Applies to the desktop app on a Mac with a Touch Bar. Here you can only preview it.",
-  "e6dbb84f852d6d81": "Caller type",
-  "f236ee0aa87cb421": "Callers",
-  "4acf85dff5d63825": "Could not design that shape",
-  "b585493d1eb6cb2d": "tot 메모리 정리 야간 청소 모델",
-  "7036165e23b9baac": "Absolute (Mon 9 PM)",
-  "40a8bee627d714a7": "템플릿 선택",
-  "218d9c568f13a53e": "Preview with sample limits until a provider reports some.",
-  "847d908114ed26b7": "Opens the Limits page",
-  "713fa3ad7cb12e9b": "This Tot is no longer available.",
-  "2b3ee654b4426cc6": "별도의 정리 모델 사용",
-  "33a5c45c476267e4": "Segmented control",
-  "2809aeaf6482b9b8": "내 답변",
-  "93829906c018fb71": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["추천 루틴 ", ["count"], "개"]
-      }
-    ],
-    "를 일시 중지 상태로 추가합니다. 설정 → 예약된 작업에서 켜세요."
-  ],
-  "dad913bd99fce846": "Shape name",
-  "d995f36ed2f1c86f": "컴패니언",
-  "c32c07a3bfa9a9b0": "Running",
-  "5808bcbf893c0df3": [
-    "Objectives ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " started work for. Status follows its threads."
-  ],
-  "3e4333db7779c4fe": "실패",
-  "aade184ba96a5307": "Glass",
-  "6727992b79ba0379": "The sound played for thread alerts. Preview uses the current volume.",
-  "1d813a4067e418a9": [
-    "Connect this app to ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " to answer its companions here."
-  ],
-  "b56f8aa608e67c48": "Reset time",
-  "fd1e21ec1b3bedb1": "Could not rename it",
-  "a2e0608132bb3156": [
-    "MCP grant issued (",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    "), waiting for the companion to exchange its setup code."
-  ],
-  "0a2262d95e0d61e9": "Filled bar",
-  "4be158f9c86c2b99": "No matching mentions.",
-  "d5c3087874b4aaba": "답변을 보낼 수 없습니다",
-  "29f7bcd26c599316": ["마지막 점검 실패: ", ["error"]],
-  "3a38300b49708382": "평일",
-  "0d46f1568c0f2d5d": "Which provider's limits show first. Swiping on the Touch Bar picks another.",
-  "804dce628791589a": "Does nothing",
-  "e75848a2e5b5555d": "Soft",
-  "985bd6b84f2e2d95": "셸, 선택 사항",
-  "feb95d35461c639f": "Caller",
-  "7527989fbbc8b89a": "Could not delete it",
-  "9609fdc247bef7f1": [
-    "Callers other than you that can start turns in ",
-    ["name"],
-    ". You always have full access; anyone not listed is refused."
-  ],
-  "6c92628f2aa943f9": "둘러보기를 저장했습니다",
-  "0a2dd9660976005e": "권한을 철회하지 못했습니다",
-  "985cb9b4cadc73c1": "확인 필요 열기",
-  "4926ef13a988ed7e": "Fold each limit into one key so more fit.",
-  "8bb84205501066b1": "Working",
-  "e6ece3806c13ef84": "중지된 실행",
-  "7244f96c2b818e8a": "No providers available.",
-  "5616ec2ae109413d": "Toggle Tot settings",
-  "56ec3df4c4491664": "Show a new thread button",
-  "b48e28df9906229c": "예약된 실행 전마다 프로젝트 폴더에서 최대 60초 동안 실행됩니다. 0이 아닌 종료 코드면 에이전트를 시작하지 않고 실행을 건너뜁니다.",
-  "958e416e95908873": "연결된 환경",
-  "a248b7362b23f373": "마지막 점검: 확인 필요",
-  "a5a181992a057f86": "It is not an avatar library export.",
-  "f9a5c41aa2c2e88a": [
-    "Scoped to",
-    " ",
-    {
-      "t": "code",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    },
-    "; child channels also carry ",
-    {
-      "t": "code",
-      "i": 3,
-      "c": "data-companion-channel"
-    },
-    ". A Tot theme's CSS works unchanged."
-  ],
-  "b4466a7361f96d56": "Tot ID",
-  "94b1bd636c6a9873": "Use a separate shape model",
-  "17bea03c31b17a5e": [
-    ["name"],
-    "의 제공자는 점검을 읽기 전용으로 유지할 수 없어 켤 수 없습니다. 이 Tot에는 Codex 또는 Claude 모델을 선택하세요."
-  ],
-  "250f49a6b331e48b": "Critical at",
-  "1ed8ecaa7160e808": "Keep the strip in the Control Strip when another app is in front. macOS offers this only through a private API, so it is not available yet.",
-  "99f2ce4421512955": [
-    "Connect this app to ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " to approve here, or open the thread there."
-  ],
-  "2a58960bd78b9160": "All Tots",
-  "047a98ac1cb0dd81": "마지막 정리 되돌리기",
-  "b3d2ac765a42cffa": "Show whether the open thread is running or idle.",
-  "3d2872aa2e331e6a": "Anyone of this type",
-  "d0f3b81a25aedc24": "건너뜀 (사전 확인)",
-  "0f60f9f8894acbb5": "Text only",
-  "b582a4135822cd3f": "Show above percent used",
-  "0c7c64872be47af9": "각 Tot의 야간 메모리 정리에 쓰는 모델입니다. 저렴한 모델이면 충분합니다. 끄면 이 환경의 텍스트 생성 모델을 사용합니다.",
-  "6c6ba44123ece3f9": "Fluffy",
-  "001d4cac314136ed": "Lives on",
-  "778ddd6a7e84dbcc": ["Turn ", ["name"], " on to ask it for a face."],
-  "8ecb821f8562b937": ["Show ", ["name"], " on the Touch Bar"],
-  "0dd2dfaa21365025": ["0~", ["max"], " 사이의 정수 분을 입력하거나 비워 두세요."],
-  "56a44ac11612ff45": "S",
-  "8818d558a0a2ee30": "Segmented blocks",
-  "e8e724951b7f99e0": [["name"], " 둘러보기"],
-  "51d2e822cfbdfbfe": "Tot not found",
-  "9960c99f61ba597c": [["name"], "에서는 당신만 턴을 시작할 수 있습니다."],
-  "5e9564611cf4d9e3": "Tot settings",
-  "b0868f2d0057b876": "Critical at percent used",
-  "ec4a0bb90254d6db": ["Reset ", ["color"], " to default"],
-  "ec61a5e4e74685b8": "둘러보기를 저장하지 못했습니다",
-  "31664706cb74d21b": [
-    "Nothing yet. Work ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " launches with an objective shows here."
-  ],
-  "14ddaa7a7795419d": "Tot toasts",
-  "76818c655a36a8a7": [["failed"], "회 실패, 한도는 ", ["cap"], "회"],
-  "c335a22bda15f0ed": "W",
-  "0a5df37990e36fff": "Default provider",
-  "b90f5e864feda026": "Open AGENTS.md",
-  "166f826f4c921217": "Warning color",
-  "3500d45c786d4f0c": ["Preview color ", ["color"]],
-  "343f3ba2f605c8e4": [
-    "MCP access: ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    ". Renews itself while used."
-  ],
-  "6690da4bd7c93b9a": "Normal color",
-  "712fe4c24610472f": ["What ", ["name"], " runs with. A change applies from its next turn."],
-  "25b5a5f7f421ba16": "Generated shape",
-  "5f0520f480ad0fd3": "Shape id",
-  "d3ffebc65713cb70": ["Show ", ["limit"], " for ", ["name"]],
-  "951519f6511058ad": "Only when a limit is high",
-  "30547efef3c01237": "Avatar library",
-  "8c849e0175b86948": "메모리 정리",
-  "be53fcb88a74fd09": "편집",
-  "6d63ced27895add0": "Hide while a thread is running",
-  "f9845b017d21601a": "컴패니언을 저장하지 못했습니다",
-  "1836dd3666028039": "Behavior",
-  "0ccce3c8dfab697c": "해당 계정으로 다시 시도하지 못했습니다",
-  "c771c70ebd199ee8": "theme effects",
-  "b19adcac8bcd87b0": "놓친 실행 유예 시간",
-  "965ebb412a84dc2f": "숨길 수 없습니다",
-  "c672101b87fc3e66": "App theme",
-  "b9c29d7a0dd37862": ["Could not import ", ["name"]],
-  "263a68303cccdf1c": ["Actions for ", ["name"]],
-  "46e074c0259e7f22": ["점검을 설정하려면 ", ["name"], "을(를) 한 번 켜세요."],
-  "eaff6eb062d73baf": "실패한 실행",
-  "16b68ded970d0ad7": "No provider reports usage limits yet.",
-  "7bbb0bf834fe2124": "예약 실행 실패",
-  "e467b0d770ffeaf4": "아직 점검이 없습니다.",
-  "256148f1a73c1d67": "Thread status",
-  "c76b8275be3915d1": "External Companion",
-  "c550e0a81c4ddeaf": "Move…",
-  "af72647a40943a95": "에이전트 스레드",
-  "d12a281d1215d6bb": [
-    "Theme for ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "204e779f69d7a3f0": "정리 모델이 저장되지 않았습니다",
-  "4ceff8be1097fd54": "확인 필요",
-  "ab50ee218c21bf5d": "Tots",
-  "4cac6649910eb479": "Notification sound",
-  "16d6e342035b38b3": "Always visible",
-  "dda0b75fc5854fda": "삭제",
-  "ccff29a2a7df0acd": "Reset all Touch Bar settings to default",
-  "2a2b0dfe9794a241": [
-    "Answered: ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "d6b78e759a045250": "Short",
-  "532e7fdbaa98ed9b": "Content",
-  "e9d8228a3fbbfdc8": "맨 위에 고정",
-  "6a90cfa8f7a0c8b2": "컴패니언 고정",
-  "98304e95d4865598": "알림 음소거 해제",
-  "801e21fa5929625b": [
-    [
-      "count",
-      "plural",
-      {
-        "other": [["count"], "개 새 소식"]
-      }
-    ]
-  ],
-  "b9257da65ef7153a": ["외 ", ["count"], "개: ", ["names"]],
-  "4c071a606319ed2d": "선택됨",
-  "00719f250618e841": [
-    ["name"],
-    ", ",
-    [
-      "count",
-      "plural",
-      {
-        "other": [["count"], "개 읽지 않음"]
-      }
-    ]
-  ],
-  "58defdfd09739811": "열기",
-  "c21f5df9f1e9c46d": "알림 음소거",
-  "c1d0667eb8f090ab": "음소거됨",
-  "9c8fdcaab9658f5c": "조용함",
-  "709c52f644d0a54d": "꺼짐",
-  "6f983a6a14fb8040": [
-    [
-      "count",
-      "plural",
-      {
-        "other": [["count"], "개 알림"]
-      }
-    ]
-  ],
-  "ce029cb8889e909d": [["name"], ", 고정됨, ", ["note"]],
-  "92c9598530108b4a": ["보낸 사람: ", ["name"]],
-  "920aa427020a332c": "은하",
-  "f1a98f131e72cfba": "오프라인",
   "60b223a4ed49fb07": "이 컴퓨터의 키가 바뀌었습니다. 새로 고친 뒤 코드를 다시 비교하세요.",
   "93cd1976850fed52": ["릴레이가 컴퓨터 요청을 거부했습니다 (", ["reason"], ")."],
   "2bd26446508bc312": "이 컴퓨터 요청은 더 이상 존재하지 않습니다.",
@@ -22680,6 +22693,9 @@
   "dad537d19fd2b20d": [["total"], " 중 ", ["free"], " 남음"],
   "5e392fe6184a9cfd": [["percent"], "% 사용 중"],
   "41301931ddd142c7": [["total"], " 중 ", ["used"], " 사용 중, ", ["free"], " 남음"],
+  "1e8399e4f616e26d": "디스크 I/O",
+  "e8b1eff0331c7115": "대기 시간 김",
+  "4c87b38125336ea7": "대기 시간 다소 김",
   "8c4d63afc3ec27fc": "디스크 공간 부족",
   "efe351f7ec99eea8": "이 응답을 읽을 수 없습니다.",
   "15dd6ee655517763": "읽기를 다시 시작할 수 없습니다.",
@@ -23300,6 +23316,7 @@
     }
   ],
   "1d39176684bf17b3": "스킬 지침을 삽입하지 못했습니다. 완전하고 읽을 수 있는 로컬 스킬 파일을 선택하세요.",
+  "c626556267b04869": "받아쓰기 내용이 전송되지 않았습니다. 원래 초안에서 키를 안전하게 저장하거나 삭제한 후 다시 보내세요.",
   "215ec8bfe5df602c": "스킬 지침을 아직 이 메시지에 삽입하는 중입니다.",
   "3f03e263cdc77407": "초안에 표시되면 다시 보내세요.",
   "e6c000033af5bbf0": "보드를 표시하려면 프로젝트를 선택하세요.",
@@ -23314,5 +23331,53 @@
     ". 아래에서 저장하면 이 컴퓨터에서만 대체됩니다."
   ],
   "a2abf7c762846f68": "이미지",
-  "945879e8320a11a8": [["name"], ", 고정됨"]
+  "945879e8320a11a8": [["name"], ", 고정됨"],
+  "1774ab1bf4f8947d": "공유 패널 너비",
+  "0a29678f5952bd2d": "오른쪽 사이드 패널 diff 변경 사항 브라우저 크기 조절 크기 모든 각 스레드 panel width",
+  "b782e83d7a9d58a7": "모든 스레드에서 동일한 오른쪽 패널 너비를 사용합니다. 끄면 각 스레드가 자체 너비를 유지합니다.",
+  "73002d07c97d5cdf": "공유 패널 너비 기본값으로 재설정",
+  "7617d40445b3d64c": "모든 스레드에서 동일한 오른쪽 패널 너비 사용",
+  "ecc1823f3b7b99dc": [["host"], "의 ", ["owner"], "에 대한 ", ["label"], " 계정"],
+  "371d90deafc56de4": [["host"], "의 ", ["repository"], "에 대한 ", ["label"], " 계정"],
+  "54603e12d94d2b7d": [["label"], " 계정 · ", ["environment"]],
+  "d9d03bb9f1e156ab": [["label"], " 계정"],
+  "639231705b9eebf8": "선택한 로그인이 더 이상 로그인되어 있지 않아 기본 계정을 사용합니다.",
+  "cdea84304882e4b6": [
+    ["repository"],
+    "의 풀 리퀘스트를 읽고 쓰는 로그인입니다. 기본값은 소스 제어 설정의 ",
+    ["owner"],
+    " 소유자 설정을 따릅니다."
+  ],
+  "a21254b9f28477f8": [["repository"], "에 대한 ", ["label"], " 계정"],
+  "ee6b90e6f14ca6b5": [
+    "기본값(",
+    {
+      "t": "RedactedLogin",
+      "i": 1
+    },
+    ")"
+  ],
+  "affaa9baf4210546": "기본값",
+  "9074ac3bf0bf490a": [
+    "이 로그인이 더 이상 로그인되어 있지 않아 ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "은(는) 기본 계정을 사용합니다."
+  ],
+  "4e1b110c75783939": "재정의 해제",
+  "8c55d525001ecbb6": "저장소 소유자",
+  "4e15e440ba9dc3f5": "저장소",
+  "3835b3c7433ed636": [
+    "서버에 ",
+    ["variable"],
+    "이(가) 설정되어 있어 해제할 때까지 이 선택보다 우선합니다."
+  ],
+  "aaa9c9ba42349d8f": [["name"], "의 재정의 해제"],
+  "a53fb5c2c4ea1862": "기본 계정",
+  "db7510b9fd01d062": "재정의",
+  "4b0d04596075e4c8": "모든 저장소가 기본 계정을 사용합니다. 소유자나 저장소별로 다른 로그인을 사용하려면 재정의를 추가하세요.",
+  "1c62629150f90c20": "이 소유자의 모든 저장소",
+  "d474542c17ada902": "재정의 추가"
 }

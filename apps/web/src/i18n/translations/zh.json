@@ -9422,6 +9422,623 @@
   "c49793ad30124210": "最大化面板",
   "624adfca6a962529": ["恢复面板大小 (", ["shortcut"], ")"],
   "045ede436cff0fe1": ["最大化面板 (", ["shortcut"], ")"],
+  "e899a947a2091ee6": "密钥名称",
+  "0754bbb9be3c7dbc": "原样粘贴",
+  "9b20df3e21a3d401": "重命名",
+  "9c0f379c2345a2b0": "Import…",
+  "9c0716c87ecbf161": "Save to library",
+  "cbdae45cd8fd313a": "No Tots to apply to",
+  "b90bdbf5c6672fec": "Delete…",
+  "5fd1585100726d48": "Figures",
+  "c8daa988a59fa160": "Describe a shape",
+  "aba29e77e52bca46": "删除",
+  "4e4e02dbf9ef2a97": "Designing…",
+  "b886153a3cdc90e4": "起始模板",
+  "029c2f2195e902c9": "服务器停机后，若延迟不超过此时长则补跑一次，更早的则跳过。",
+  "81a0dfe96d155888": "每晚记忆整理",
+  "1b7c524fccf06537": "待你处理",
+  "5eb5603f5b29900d": "线程",
+  "a30ccddf9846901f": "1 小时",
+  "2ac68b6da5c86403": "直到明天早上",
+  "39b4070d872d2028": "稍后提醒",
+  "df1fb90eb9a77fbf": "计划任务",
+  "7c5a3071fb7d9f14": "没有待你处理的事项",
+  "2df485ee15283e6b": "无法读取这台机器：",
+  "9bd31b8911a11607": "恢复",
+  "cfea388d49c84ed1": "正在想回复…",
+  "77ada50f836c7878": "建议",
+  "5536b6ffc0e02e95": "发送回答",
+  "6e96ce482c3d701e": "已忽略",
+  "05c315b2aeaf837c": "4 小时",
+  "d196bbded33998b4": "标记为完成",
+  "2713e2918ae87fcc": "工作",
+  "af70fa60e76b9b5f": "无法加载工作：",
+  "182049c015041be2": "重新打开",
+  "b58e74f61e48ef30": "重置尝试次数",
+  "5f0519a313d37c8d": "正在加载工作…",
+  "09bb903bbb72cabd": "谁可以提请求",
+  "dc99153b08bdaa53": "默认受信任",
+  "c5e19e2d69c5207f": "正在连接",
+  "3974a1c8d27fb8b9": "加载更早的消息",
+  "bed9d3e3cecc6be7": "撤销 MCP",
+  "868cf870dcb75675": "已回答",
+  "63db50d72e72da95": "还没有伙伴",
+  "017954af6e4e5255": "子项",
+  "9bec74fe0017bac6": "请在“设置 → 外部伙伴”中添加。",
+  "d4a50d7c02a35383": "此伙伴尚未注册",
+  "27979116f8b1fcd8": "请把此设置码交给伙伴。它只能使用一次，须在十分钟内使用，且不会再次显示。",
+  "adf5eb437f367152": "来自每个 Tot、伙伴和已关联机器的审批、问题和失败的运行都会显示在这里。",
+  "8d4ca23f01876a58": "伙伴用设置码换取有效期一小时、可自行续期的 MCP 访问，且仅限此机器。你可以随时在此撤销。",
+  "95df1da03d0347d1": "新的来源需要再次提供令牌：已保存的令牌只会发送到保存时对应的地址。",
+  "b3c8e21b5dfc586d": "打开伙伴",
+  "6c8cf04cdc23eaba": "无法读取该对话。伙伴恢复后会重新加载。",
+  "3f71baf70aad6a38": "T3 从基础 URL 读取其清单，并将令牌作为 bearer 令牌发送。",
+  "c851cde8a524f926": "已复制。",
+  "cd21c76abe888449": "编辑伙伴",
+  "652118d78a932e2a": "签发设置码",
+  "4e856401b998933c": "添加伙伴",
+  "f0578e109081ffe8": "访问",
+  "7a8677489fabed40": "令牌端点：",
+  "74202565bb77aaf0": "连接一个环境即可管理其伙伴。",
+  "7982df88795fbe87": "MCP 授权",
+  "09b910ec70f5ee9e": "你在其他地方运行、使用 External Companion Protocol v1 的智能体服务。此服务器与它们通信，因此它们的令牌保存在这里。",
+  "a6b7d9df094eb2f8": "添加伙伴",
+  "e7e9762bbb8514c4": "预检（可选）",
+  "8f1a3dd56f4ff902": "间隔（小时）",
+  "4e4eca8f36ff7d92": "先在 Tot 文件夹中运行的 shell 命令；退出码非零时跳过这次巡查。",
+  "35d8b050770731d9": "巡查",
+  "5f413c2fb91806a6": "按计划巡查中",
+  "090ae1c0253f99c3": "时间段",
+  "01a139d89276430f": "检查内容",
+  "ea0097edaa06817b": "仅工作日",
+  "d6c5494cf45ad5e7": "打开待你处理",
+  "ce68d284623646c0": "Effect",
+  "4723ae40e33d47bb": "Styles this companion's conversation and its children's, here only. It is set in T3, never by the companion.",
+  "b9c4fa741561b5f4": "Clear theme",
+  "40e0c7efbd4045d3": "Runs in the sandboxed effect layer over the conversation; not here.",
+  "a7ecf0ead2942b8d": "CSS",
+  "262bf3d8c7cc46d9": "Themed",
+  "b451ef0e311a63c2": "Start one with Add companion: its URL and token.",
+  "0de95b8d10482cf9": "Add caller",
+  "972334b269bdd611": "压缩",
+  "57d8044d716d2202": "Last used",
+  "9cce47a15f0e2871": "Switch providers with",
+  "734288b5d7fc06ee": ["Apply to ", ["tot"]],
+  "020eeb5c117bb195": "Warning at",
+  "61cea1f52e767af9": "Limit labels",
+  "eb87c5770106c85e": [
+    "整理会让每个 Tot 的 ",
+    ["memory"],
+    " 保持在此大小以内，并把较旧的行移到带日期的日志中。"
+  ],
+  "bbf1fa931618e2bd": "已跳过",
+  "ed6b9af42dd51f47": "记忆大小上限（千字节）",
+  "973cd66b28c72d40": "Notification volume",
+  "da8630c16ab3d853": "A pink fairy with butterfly wings",
+  "63524f84ce8d2e85": "无法签发授权",
+  "a400c4040bb2a105": "Approval",
+  "78232a219860fb84": "整理模型",
+  "9984b2fd1af5909d": "Bar style",
+  "4423bae42ab0ab6c": "tot 记忆 整理 大小 上限 千字节",
+  "a7a134dc8f88fe27": "输入回答",
+  "1b8929dac0c2fc81": "It may have been deleted or moved to another machine.",
+  "ac18bc14f8f6d59c": "已跳过（错过的运行）",
+  "275f1f90a16b885a": "无法撤销整理",
+  "2a744d15d0f1e5c1": "Warning at percent used",
+  "12afa5688902cade": "Companion id or client name",
+  "d5002f56848f157d": [
+    "Connect this app to ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " to retry on another account here, or open the thread there."
+  ],
+  "5e9f24d255c0b27b": [
+    "Snoozed and dismissed (",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ")"
+  ],
+  "3f98b81cb887fa54": "已取消",
+  "35719f30ecf3fbe3": "Model for Describe a shape. A capable but inexpensive one is enough. When off, use this environment's text generation model.",
+  "a375dcd0b23c850d": "预览",
+  "dbb3c96e8bba4f00": "Discord 用户",
+  "b7465cfca29a0fca": "平面",
+  "2b3c8a1a47da02e5": "Webhook task id",
+  "f7ac5250636f5042": "Mentions",
+  "809f11dc4cfc556d": "Saved on this device right away.",
+  "74f2628d9930a092": "已计划",
+  "420495e182c8f41c": ["给 ", ["name"], " 发消息"],
+  "b83adb76ddd5f29a": "Show the strip only once some limit is above this percent used.",
+  "4ae4ab965e202adf": "Companion theme CSS",
+  "2313bb30fa3571d4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to update thread groups ", ["count"], " time"],
+        "other": ["Tried to update thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "c08123355dd1b5d8": "Show usage limits on the Touch Bar",
+  "1d448c24b9cd71a3": "Custom image",
+  "140814450d008943": [["name"], " 的每晚记忆整理"],
+  "2ab5056dcb3a21f5": "保存巡查",
+  "b5722bb64bc9aa28": "Tapping a limit",
+  "a946e3e37782c1f5": [
+    "Retry on ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "03efb826532aa02f": "Show provider name",
+  "1deb1e5025dd8d90": "外部伙伴",
+  "c188e6e658aae085": "macbook pro touch bar usage limits strip control",
+  "0ad30213d6758ba9": "等待中",
+  "cb8a06cc1b36d11b": "Touch Bar preview",
+  "c6c9c9593855446a": "Critical color",
+  "c7544b1b91c150cf": "Used",
+  "ac6ced84f04c5423": "请将两个时间都填为 HH:MM，或都留空表示不限时间。",
+  "c212287c24040f04": "预检查会运行 shell 命令，因此需要完全访问权限的任务。",
+  "c6a664086b4d1c6f": "Show thread status",
+  "c2dda9742f452914": "The Touch Bar strip is off.",
+  "1fdab356037b6b95": "Shows the next provider",
+  "60a079084257d23e": "Compact Touch Bar",
+  "952e7f18503bf0c4": "检查 fork 的 CI、搁置的 PR 和容器健康状况",
+  "33048ce8b440de62": [
+    "Remove ",
+    ["name"],
+    "?\nIts token is forgotten; add it again to reconnect."
+  ],
+  "1c2c15a1c72cc65b": "未保存大小上限",
+  "b4949a7024aeaef2": "Both",
+  "6b693e900871fa78": "Use the theme's accent color below the warning threshold.",
+  "8b479c9f1ead0a51": "无法发送决定",
+  "b2a5f93b70e1aff9": [
+    "See all ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "0933de0aef7789b9": "闲置",
+  "a3b9c31d3c5027a9": "Bar width",
+  "ed6b911ec2f98c49": "请输入不少于 1 的整数小时数。",
+  "38471ca863666a5c": "Percent used where a limit turns to the critical color.",
+  "f4b351b7716bc741": [
+    "Rename ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "620cdaf90a77beeb": [
+    ["machine"],
+    ". Moving starts a new thread on the other machine and brings its memory along."
+  ],
+  "c370b980bd5bff9d": ["Could not update ", ["tot"]],
+  "31391221849533b5": "到",
+  "3b164b0430f9203a": "tot face open bot figure shape theme describe import export",
+  "24682ef64d010f0d": "Preview with your current limits, as if a thread were running.",
+  "eb87f0e6ce7fe455": "Swipe (scrubber)",
+  "0edf36485da05b1e": ["无法更新 ", ["title"]],
+  "f4f70c2edcacbeee": [
+    "No messages with ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " yet."
+  ],
+  "f167618b6b15e74e": [
+    "MCP grant for ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "b31b6e5c51b54177": "Describe a face",
+  "3d6dc93f8b1bb029": "M",
+  "ae5612aca359d787": "操作前询问",
+  "00b5a5174c190c9a": "接受编辑",
+  "89b9b99b47f4d85b": "New thread button",
+  "34b53aaa3965cd3a": "无法加载更早的消息",
+  "846015271eaddd38": ["Ask ", ["name"], " to design its own face…"],
+  "746f715a84f38823": "Match theme accent",
+  "e5f1458adf88e1d8": "Asked. Its design shows up below when it answers.",
+  "8ec25c36f5836bb2": "正在撤销…",
+  "be96337ea65fe95c": ["使用 ", ["account"], " 重试"],
+  "c70ff4e12644c733": [["label"], " panel"],
+  "5c46a49040e096a0": [
+    "Delete ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "?"
+  ],
+  "dbb9037afdecdce9": "全宽",
+  "2b41f662374bc4ac": "Percent shown",
+  "f414a262d92484df": "Start fresh",
+  "8dccbaabff13d49b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to check thread groups ", ["count"], " time"],
+        "other": ["Tried to check thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "7a572d6ed06b8ba1": "Same as the project",
+  "ea90601131f798e0": "移除调用方",
+  "23837718fb242737": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Checked thread groups ", ["count"], " time"],
+        "other": ["Checked thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "1a0874e4533e0da7": "Cycle providers",
+  "a5308c71ef7d2f7f": "Relative (3h)",
+  "d8cd3f411858501d": "Follow the focused thread",
+  "508d3945d6f62b00": "已隐藏",
+  "39068f8c106a7a76": "Library section",
+  "dca6d357a704c070": [
+    "按计划运行的只读巡查。它可以读取文件、运行只读命令并使用 T3 Code 的读取工具；任何更改都会被服务器拒绝。一切正常时它保持安静，有需要关注的事情时会告诉 ",
+    ["name"],
+    "。"
+  ],
+  "09a5ad4c943f61f5": "空白",
+  "f9f97c6b9f1286f3": [["tot"], " now uses ", ["name"]],
+  "ecb14ba2750c5b22": "Providers and limits",
+  "551d4e475f77c199": "记忆大小上限",
+  "04399c533a5c7499": ["In points, from ", ["min"], " to ", ["max"], "."],
+  "442583dccc36acaa": "Touch Bar",
+  "e3393ba179abd6cf": "伙伴 智能体 服务 bearer 令牌 mcp 授权 子项",
+  "faf65b94cc0bbb35": "Could not save the shape",
+  "b3b8cf16203d87ec": "预检查命令",
+  "ad332220568a37a5": "Designing shapes",
+  "a299fb19caea288d": "Extras",
+  "b3b3b7b5d5451305": [
+    "约 03:30，一个低成本模型会对其 ",
+    ["memory"],
+    " 去重并精简，不会加回你删除的行。之前的副本保存为 ",
+    ["backup"],
+    "，差异保存在 ",
+    ["diff"],
+    "。"
+  ],
+  "1a5d65832fb5c365": "Thread id",
+  "096a81c65c602d80": "Done",
+  "11ff1c84a8ab14fe": "无法恢复",
+  "3f34f3d4c07edf3f": "Discord 用户 ID",
+  "f1b9cd7aa1122757": "Percent used where a limit turns to the warning color.",
+  "fcd7a7dff413f3ff": "describe a shape avatar figure model",
+  "d9829ff416cd9e16": "无法发送消息",
+  "829ef7e899dc712e": "子项",
+  "5c7cdf719f6b39f4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Updated thread groups ", ["count"], " time"],
+        "other": ["Updated thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "cae7184feb323b7f": "错过运行宽限期无效",
+  "7230018479b32834": "Webhook",
+  "9c676fe6dc3b1857": "Shape model",
+  "2f73fb93ee16e015": "Token",
+  "d091099a0d9420a1": ["Imported ", ["name"]],
+  "1c8be299506c5480": "Show the next provider every few seconds.",
+  "e5e5604e7599933a": "Seconds between providers",
+  "3c1b66a2c683daa3": "发送",
+  "bf6c100fcd96624d": "其他 Tot",
+  "495885878856fcd8": "环境 ID",
+  "a4b207f9cc510102": "Preview finish",
+  "c15e8b3c7a17f25d": "Choose the order of providers and which of their limits appear.",
+  "75adf3c5863c0592": "更改前询问",
+  "ad8d57b60d4dd692": "Hidden while the thread is running.",
+  "8566079a9b29c819": "Remaining",
+  "966a37a10315a633": [
+    [
+      "count",
+      "plural",
+      {
+        "other": [["count"], " 次尝试"]
+      }
+    ]
+  ],
+  "83064617889d8d83": "上次巡查：正常",
+  "de869ccbb6ce2f25": "Shape model not saved",
+  "426721bdaa86f39e": "Look around found something",
+  "0726e1a414340e17": "请输入 1 到 256 之间的整数千字节。",
+  "f8962773eb6a6afc": "Ask",
+  "3d7bc70eca4dba95": "Enter an id…",
+  "dfbaf45827590dfe": "颜色",
+  "345d770bbe56e60e": "Import file",
+  "cd510d9826cff631": "问题",
+  "50dc5f8f62989bc5": "已撤销上次记忆整理",
+  "f44d596b6f30e878": "Shows the open thread's usage limits on a MacBook Pro Touch Bar while T3 Code is the frontmost app.",
+  "df75c0ce59db0417": "Hidden until a limit passes the threshold.",
+  "58ed033cca5d7eb0": "From",
+  "71b6159157d32a76": "How loud thread alert sounds are. 0 is silent.",
+  "18338b73cd17c537": "Preview color",
+  "b366985ec106fd70": "Companion theme effect",
+  "795f6b613f378165": "移除",
+  "0010f5e691c73936": "Access",
+  "509ce336ffcdeee5": "Tot avatar animation",
+  "9308824f775ac8a2": "Applies to the desktop app on a Mac with a Touch Bar. Here you can only preview it.",
+  "e6dbb84f852d6d81": "Caller type",
+  "f236ee0aa87cb421": "Callers",
+  "4acf85dff5d63825": "Could not design that shape",
+  "b585493d1eb6cb2d": "tot 记忆 整理 每晚 清理 模型",
+  "7036165e23b9baac": "Absolute (Mon 9 PM)",
+  "40a8bee627d714a7": "选择模板",
+  "218d9c568f13a53e": "Preview with sample limits until a provider reports some.",
+  "847d908114ed26b7": "Opens the Limits page",
+  "713fa3ad7cb12e9b": "This Tot is no longer available.",
+  "2b3ee654b4426cc6": "使用单独的整理模型",
+  "33a5c45c476267e4": "Segmented control",
+  "2809aeaf6482b9b8": "你的回答",
+  "93829906c018fb71": [
+    "添加 ",
+    [
+      "count",
+      "plural",
+      {
+        "other": [["count"], " 个建议的例行任务"]
+      }
+    ],
+    "，处于暂停状态。可在设置 → 计划任务中开启。"
+  ],
+  "dad913bd99fce846": "Shape name",
+  "d995f36ed2f1c86f": "伙伴",
+  "c32c07a3bfa9a9b0": "Running",
+  "5808bcbf893c0df3": [
+    "Objectives ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " started work for. Status follows its threads."
+  ],
+  "3e4333db7779c4fe": "失败",
+  "aade184ba96a5307": "Glass",
+  "6727992b79ba0379": "The sound played for thread alerts. Preview uses the current volume.",
+  "1d813a4067e418a9": [
+    "Connect this app to ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " to answer its companions here."
+  ],
+  "b56f8aa608e67c48": "Reset time",
+  "fd1e21ec1b3bedb1": "Could not rename it",
+  "a2e0608132bb3156": [
+    "MCP grant issued (",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "), waiting for the companion to exchange its setup code."
+  ],
+  "0a2262d95e0d61e9": "Filled bar",
+  "4be158f9c86c2b99": "No matching mentions.",
+  "d5c3087874b4aaba": "无法发送回答",
+  "29f7bcd26c599316": ["上次巡查失败：", ["error"]],
+  "3a38300b49708382": "工作日",
+  "0d46f1568c0f2d5d": "Which provider's limits show first. Swiping on the Touch Bar picks another.",
+  "804dce628791589a": "Does nothing",
+  "e75848a2e5b5555d": "Soft",
+  "985bd6b84f2e2d95": "shell，可选",
+  "feb95d35461c639f": "Caller",
+  "7527989fbbc8b89a": "Could not delete it",
+  "9609fdc247bef7f1": [
+    "Callers other than you that can start turns in ",
+    ["name"],
+    ". You always have full access; anyone not listed is refused."
+  ],
+  "6c92628f2aa943f9": "巡查已保存",
+  "0a2dd9660976005e": "无法撤销授权",
+  "985cb9b4cadc73c1": "打开待你处理",
+  "4926ef13a988ed7e": "Fold each limit into one key so more fit.",
+  "8bb84205501066b1": "Working",
+  "e6ece3806c13ef84": "已停止的运行",
+  "7244f96c2b818e8a": "No providers available.",
+  "5616ec2ae109413d": "Toggle Tot settings",
+  "56ec3df4c4491664": "Show a new thread button",
+  "b48e28df9906229c": "在每次计划运行前于项目文件夹中运行，最长 60 秒。非零退出码会跳过本次运行，不启动智能体。",
+  "958e416e95908873": "已关联的环境",
+  "a248b7362b23f373": "上次巡查：需要关注",
+  "a5a181992a057f86": "It is not an avatar library export.",
+  "f9a5c41aa2c2e88a": [
+    "Scoped to",
+    " ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": {
+        "i": 2,
+        "v": "v"
+      }
+    },
+    "; child channels also carry ",
+    {
+      "t": "code",
+      "i": 3,
+      "c": "data-companion-channel"
+    },
+    ". A Tot theme's CSS works unchanged."
+  ],
+  "b4466a7361f96d56": "Tot ID",
+  "94b1bd636c6a9873": "Use a separate shape model",
+  "17bea03c31b17a5e": [
+    ["name"],
+    " 的提供方无法让巡查保持只读，因此无法开启。请为这个 Tot 选择 Codex 或 Claude 模型。"
+  ],
+  "250f49a6b331e48b": "Critical at",
+  "1ed8ecaa7160e808": "Keep the strip in the Control Strip when another app is in front. macOS offers this only through a private API, so it is not available yet.",
+  "99f2ce4421512955": [
+    "Connect this app to ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " to approve here, or open the thread there."
+  ],
+  "2a58960bd78b9160": "All Tots",
+  "047a98ac1cb0dd81": "撤销上次整理",
+  "b3d2ac765a42cffa": "Show whether the open thread is running or idle.",
+  "3d2872aa2e331e6a": "Anyone of this type",
+  "d0f3b81a25aedc24": "已跳过（预检查）",
+  "0f60f9f8894acbb5": "Text only",
+  "b582a4135822cd3f": "Show above percent used",
+  "0c7c64872be47af9": "用于每个 Tot 每晚记忆整理的模型。低成本模型即可。关闭时使用此环境的文本生成模型。",
+  "6c6ba44123ece3f9": "Fluffy",
+  "001d4cac314136ed": "Lives on",
+  "778ddd6a7e84dbcc": ["Turn ", ["name"], " on to ask it for a face."],
+  "8ecb821f8562b937": ["Show ", ["name"], " on the Touch Bar"],
+  "0dd2dfaa21365025": ["请输入 0 到 ", ["max"], " 之间的整数分钟，或留空。"],
+  "56a44ac11612ff45": "S",
+  "8818d558a0a2ee30": "Segmented blocks",
+  "e8e724951b7f99e0": [["name"], " 的巡查"],
+  "51d2e822cfbdfbfe": "Tot not found",
+  "9960c99f61ba597c": ["只有你可以在 ", ["name"], " 中发起回合。"],
+  "5e9564611cf4d9e3": "Tot settings",
+  "b0868f2d0057b876": "Critical at percent used",
+  "ec4a0bb90254d6db": ["Reset ", ["color"], " to default"],
+  "ec61a5e4e74685b8": "无法保存巡查",
+  "31664706cb74d21b": [
+    "Nothing yet. Work ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " launches with an objective shows here."
+  ],
+  "14ddaa7a7795419d": "Tot toasts",
+  "76818c655a36a8a7": ["失败 ", ["failed"], " 次，上限为 ", ["cap"], " 次"],
+  "c335a22bda15f0ed": "W",
+  "0a5df37990e36fff": "Default provider",
+  "b90f5e864feda026": "Open AGENTS.md",
+  "166f826f4c921217": "Warning color",
+  "3500d45c786d4f0c": ["Preview color ", ["color"]],
+  "343f3ba2f605c8e4": [
+    "MCP access: ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ". Renews itself while used."
+  ],
+  "6690da4bd7c93b9a": "Normal color",
+  "712fe4c24610472f": ["What ", ["name"], " runs with. A change applies from its next turn."],
+  "25b5a5f7f421ba16": "Generated shape",
+  "5f0520f480ad0fd3": "Shape id",
+  "d3ffebc65713cb70": ["Show ", ["limit"], " for ", ["name"]],
+  "951519f6511058ad": "Only when a limit is high",
+  "30547efef3c01237": "Avatar library",
+  "8c849e0175b86948": "记忆整理",
+  "be53fcb88a74fd09": "编辑",
+  "6d63ced27895add0": "Hide while a thread is running",
+  "f9845b017d21601a": "无法保存伙伴",
+  "1836dd3666028039": "Behavior",
+  "0ccce3c8dfab697c": "无法使用该账号重试",
+  "c771c70ebd199ee8": "theme effects",
+  "b19adcac8bcd87b0": "错过运行宽限期",
+  "965ebb412a84dc2f": "无法隐藏",
+  "c672101b87fc3e66": "App theme",
+  "b9c29d7a0dd37862": ["Could not import ", ["name"]],
+  "263a68303cccdf1c": ["Actions for ", ["name"]],
+  "46e074c0259e7f22": ["先启用一次 ", ["name"], " 以设置巡查。"],
+  "eaff6eb062d73baf": "失败的运行",
+  "16b68ded970d0ad7": "No provider reports usage limits yet.",
+  "7bbb0bf834fe2124": "计划运行失败",
+  "e467b0d770ffeaf4": "尚未巡查。",
+  "256148f1a73c1d67": "Thread status",
+  "c76b8275be3915d1": "External Companion",
+  "c550e0a81c4ddeaf": "Move…",
+  "af72647a40943a95": "智能体线程",
+  "d12a281d1215d6bb": [
+    "Theme for ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "204e779f69d7a3f0": "未保存整理模型",
+  "4ceff8be1097fd54": "Needs you",
+  "ab50ee218c21bf5d": "Tots",
+  "4cac6649910eb479": "Notification sound",
+  "16d6e342035b38b3": "Always visible",
+  "dda0b75fc5854fda": "删除",
+  "ccff29a2a7df0acd": "Reset all Touch Bar settings to default",
+  "2a2b0dfe9794a241": [
+    "Answered: ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "d6b78e759a045250": "Short",
+  "532e7fdbaa98ed9b": "Content",
+  "e9d8228a3fbbfdc8": "置顶",
+  "6a90cfa8f7a0c8b2": "置顶一个伙伴",
+  "98304e95d4865598": "取消静音通知",
+  "801e21fa5929625b": [
+    [
+      "count",
+      "plural",
+      {
+        "other": [["count"], " 个有新消息"]
+      }
+    ]
+  ],
+  "b9257da65ef7153a": ["另外 ", ["count"], " 个：", ["names"]],
+  "4c071a606319ed2d": "已选中",
+  "00719f250618e841": [
+    ["name"],
+    "、",
+    [
+      "count",
+      "plural",
+      {
+        "other": [["count"], " 条未读"]
+      }
+    ]
+  ],
+  "58defdfd09739811": "打开",
+  "c21f5df9f1e9c46d": "静音通知",
+  "c1d0667eb8f090ab": "已静音",
+  "9c8fdcaab9658f5c": "一切安静",
+  "709c52f644d0a54d": "已关闭",
+  "6f983a6a14fb8040": [
+    [
+      "count",
+      "plural",
+      {
+        "other": [["count"], " 条通知"]
+      }
+    ]
+  ],
+  "ce029cb8889e909d": [["name"], "，已置顶，", ["note"]],
+  "92c9598530108b4a": ["来自 ", ["name"]],
+  "920aa427020a332c": "星系",
+  "f1a98f131e72cfba": "离线",
+  "8cbef9d49220e19b": "密钥名称重复",
+  "8322e484448eb9c1": "替换现有密钥",
   "6235ffd3f9e6e53e": "复制计划时剪贴板 API 不可用。",
   "b2087513c8c98673": "无法将计划复制到剪贴板。",
   "4ec45d8f95fdcfe2": "无法复制计划",
@@ -9557,6 +10174,7 @@
   "9d4dd7d1d3c2c1bf": "issue 不可用",
   "c9036646186708d6": "请更新此环境的 T3 Code 服务器以浏览 issue。",
   "d11234c744676a1e": ["显示", ["label"]],
+  "fe7cbb7c366db384": "完整密钥会显示在草稿中，发送后也会出现在聊天记录中。",
   "993dcd04611f9571": "安全保存",
   "c4e024a0269050de": ["删除侧聊“", ["title"], "”？"],
   "a64b88f40d61fcbb": "这会永久清除它的对话记录。",
@@ -9712,7 +10330,6 @@
   "a249c54a2e2de3b4": "CPU",
   "15166c1be00d83be": "不可用",
   "9086c514bf648d6b": [["count"], " 个 CPU"],
-  "84abaaf04253aea5": "工作在等待空闲的 CPU 或磁盘，因此智能体运行缓慢。",
   "74e11fa4858279e7": "内存",
   "1c528b5b00db717f": ["可用 ", ["available"]],
   "2a38ecc77815d9a8": "系统释放内存时智能体会反复等待。",
@@ -12801,6 +13418,12 @@
     " ",
     "活动"
   ],
+  "8ee720af9d54a762": "无法预览",
+  "21143872c444ccc5": "无法加载构件",
+  "8a1f9bbe21d7c3c8": "上一页",
+  "5eb8c8980296dbfb": "下一页",
+  "c317fa79a76d4963": "源代码",
+  "552a619e54d5a384": "此版本没有构件",
   "92bb23bf0e906311": ["此分支落后于 ", ["baseBranch"], "。"],
   "03183bdbc98d63e5": [
     [
@@ -20125,11 +20748,14 @@
   "c153f5c952ec25fd": [["count"], " 台机器需要处理"],
   "dbf65348c52b51c2": [["count"], " 台机器内存不足"],
   "a7bebb258ce00a08": [["count"], " 台机器的磁盘空间快用完了"],
+  "5941295d99a5750d": [["count"], " 台机器上有任务正在等待磁盘 I/O"],
   "363c45212a7c270b": [["count"], " 台机器负载过高"],
   "a5f1381358ff85c4": "内存不足",
   "17cd422cc04c96ad": [["name"], " 内存不足"],
   "73c1c19ec2b2398d": "磁盘空间即将用尽",
   "ac73cf5a2fe2e009": [["name"], " 的磁盘空间即将用尽"],
+  "761dcc4ab9495a43": "等待磁盘 I/O",
+  "7a223883fd320bba": [["name"], " 上有任务正在等待磁盘 I/O"],
   "d931ea4a823c5243": "机器负载过高",
   "20de429f218cecde": [["name"], " 负载过高"],
   "cc68f10e6c5a1150": "系统释放内存时智能体会反复等待，因此可能停止响应。停止占用最多的智能体可以帮助其余智能体。",
@@ -20139,8 +20765,8 @@
     ["free"],
     "。空间用尽后智能体会失败。请删除不再需要的工作树。"
   ],
-  "79c1175191d93fb9": "大部分时间工作都在等待空闲的 CPU，因此智能体和构建运行缓慢。",
-  "a6932d527b6e3772": "大部分时间工作都在等待磁盘读写，因此智能体运行缓慢。",
+  "a2ef71d438eccb33": "部分任务正在等待空闲的 CPU。",
+  "17fa2f20e4ca5c3f": "部分任务正在等待磁盘读取或写入完成。",
   "3bcac46e6636e88c": [["count"], " 个核心"],
   "c49a17fe2c9e1346": "关闭通知",
   "4845d80ee1fe19a3": "直到恢复正常",
@@ -21531,619 +22157,6 @@
   "a7cd2f60607d45f4": "It leaves this environment's library. A Tot still wearing it draws the default figure instead. Export it first to keep a copy.",
   "1311c4dff1561b4c": "Avatar library",
   "1df56d17af3d818b": "Mine",
-  "9b20df3e21a3d401": "重命名",
-  "9c0f379c2345a2b0": "Import…",
-  "9c0716c87ecbf161": "Save to library",
-  "cbdae45cd8fd313a": "No Tots to apply to",
-  "b90bdbf5c6672fec": "Delete…",
-  "5fd1585100726d48": "Figures",
-  "c8daa988a59fa160": "Describe a shape",
-  "aba29e77e52bca46": "删除",
-  "4e4e02dbf9ef2a97": "Designing…",
-  "b886153a3cdc90e4": "起始模板",
-  "029c2f2195e902c9": "服务器停机后，若延迟不超过此时长则补跑一次，更早的则跳过。",
-  "81a0dfe96d155888": "每晚记忆整理",
-  "1b7c524fccf06537": "待你处理",
-  "5eb5603f5b29900d": "线程",
-  "a30ccddf9846901f": "1 小时",
-  "2ac68b6da5c86403": "直到明天早上",
-  "39b4070d872d2028": "稍后提醒",
-  "df1fb90eb9a77fbf": "计划任务",
-  "7c5a3071fb7d9f14": "没有待你处理的事项",
-  "2df485ee15283e6b": "无法读取这台机器：",
-  "9bd31b8911a11607": "恢复",
-  "cfea388d49c84ed1": "正在想回复…",
-  "77ada50f836c7878": "建议",
-  "5536b6ffc0e02e95": "发送回答",
-  "6e96ce482c3d701e": "已忽略",
-  "05c315b2aeaf837c": "4 小时",
-  "d196bbded33998b4": "标记为完成",
-  "2713e2918ae87fcc": "工作",
-  "af70fa60e76b9b5f": "无法加载工作：",
-  "182049c015041be2": "重新打开",
-  "b58e74f61e48ef30": "重置尝试次数",
-  "5f0519a313d37c8d": "正在加载工作…",
-  "09bb903bbb72cabd": "谁可以提请求",
-  "dc99153b08bdaa53": "默认受信任",
-  "c5e19e2d69c5207f": "正在连接",
-  "3974a1c8d27fb8b9": "加载更早的消息",
-  "bed9d3e3cecc6be7": "撤销 MCP",
-  "868cf870dcb75675": "已回答",
-  "63db50d72e72da95": "还没有伙伴",
-  "017954af6e4e5255": "子项",
-  "9bec74fe0017bac6": "请在“设置 → 外部伙伴”中添加。",
-  "d4a50d7c02a35383": "此伙伴尚未注册",
-  "27979116f8b1fcd8": "请把此设置码交给伙伴。它只能使用一次，须在十分钟内使用，且不会再次显示。",
-  "adf5eb437f367152": "来自每个 Tot、伙伴和已关联机器的审批、问题和失败的运行都会显示在这里。",
-  "8d4ca23f01876a58": "伙伴用设置码换取有效期一小时、可自行续期的 MCP 访问，且仅限此机器。你可以随时在此撤销。",
-  "95df1da03d0347d1": "新的来源需要再次提供令牌：已保存的令牌只会发送到保存时对应的地址。",
-  "b3c8e21b5dfc586d": "打开伙伴",
-  "6c8cf04cdc23eaba": "无法读取该对话。伙伴恢复后会重新加载。",
-  "3f71baf70aad6a38": "T3 从基础 URL 读取其清单，并将令牌作为 bearer 令牌发送。",
-  "c851cde8a524f926": "已复制。",
-  "cd21c76abe888449": "编辑伙伴",
-  "652118d78a932e2a": "签发设置码",
-  "4e856401b998933c": "添加伙伴",
-  "f0578e109081ffe8": "访问",
-  "7a8677489fabed40": "令牌端点：",
-  "74202565bb77aaf0": "连接一个环境即可管理其伙伴。",
-  "7982df88795fbe87": "MCP 授权",
-  "09b910ec70f5ee9e": "你在其他地方运行、使用 External Companion Protocol v1 的智能体服务。此服务器与它们通信，因此它们的令牌保存在这里。",
-  "a6b7d9df094eb2f8": "添加伙伴",
-  "e7e9762bbb8514c4": "预检（可选）",
-  "8f1a3dd56f4ff902": "间隔（小时）",
-  "4e4eca8f36ff7d92": "先在 Tot 文件夹中运行的 shell 命令；退出码非零时跳过这次巡查。",
-  "35d8b050770731d9": "巡查",
-  "5f413c2fb91806a6": "按计划巡查中",
-  "090ae1c0253f99c3": "时间段",
-  "01a139d89276430f": "检查内容",
-  "ea0097edaa06817b": "仅工作日",
-  "d6c5494cf45ad5e7": "打开待你处理",
-  "ce68d284623646c0": "Effect",
-  "4723ae40e33d47bb": "Styles this companion's conversation and its children's, here only. It is set in T3, never by the companion.",
-  "b9c4fa741561b5f4": "Clear theme",
-  "40e0c7efbd4045d3": "Runs in the sandboxed effect layer over the conversation; not here.",
-  "a7ecf0ead2942b8d": "CSS",
-  "262bf3d8c7cc46d9": "Themed",
-  "b451ef0e311a63c2": "Start one with Add companion: its URL and token.",
-  "0de95b8d10482cf9": "Add caller",
-  "972334b269bdd611": "压缩",
-  "57d8044d716d2202": "Last used",
-  "9cce47a15f0e2871": "Switch providers with",
-  "734288b5d7fc06ee": ["Apply to ", ["tot"]],
-  "020eeb5c117bb195": "Warning at",
-  "61cea1f52e767af9": "Limit labels",
-  "eb87c5770106c85e": [
-    "整理会让每个 Tot 的 ",
-    ["memory"],
-    " 保持在此大小以内，并把较旧的行移到带日期的日志中。"
-  ],
-  "bbf1fa931618e2bd": "已跳过",
-  "ed6b9af42dd51f47": "记忆大小上限（千字节）",
-  "973cd66b28c72d40": "Notification volume",
-  "da8630c16ab3d853": "A pink fairy with butterfly wings",
-  "63524f84ce8d2e85": "无法签发授权",
-  "a400c4040bb2a105": "Approval",
-  "78232a219860fb84": "整理模型",
-  "9984b2fd1af5909d": "Bar style",
-  "4423bae42ab0ab6c": "tot 记忆 整理 大小 上限 千字节",
-  "a7a134dc8f88fe27": "输入回答",
-  "1b8929dac0c2fc81": "It may have been deleted or moved to another machine.",
-  "ac18bc14f8f6d59c": "已跳过（错过的运行）",
-  "275f1f90a16b885a": "无法撤销整理",
-  "2a744d15d0f1e5c1": "Warning at percent used",
-  "12afa5688902cade": "Companion id or client name",
-  "d5002f56848f157d": [
-    "Connect this app to ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " to retry on another account here, or open the thread there."
-  ],
-  "5e9f24d255c0b27b": [
-    "Snoozed and dismissed (",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    ")"
-  ],
-  "3f98b81cb887fa54": "已取消",
-  "35719f30ecf3fbe3": "Model for Describe a shape. A capable but inexpensive one is enough. When off, use this environment's text generation model.",
-  "a375dcd0b23c850d": "预览",
-  "dbb3c96e8bba4f00": "Discord 用户",
-  "b7465cfca29a0fca": "平面",
-  "2b3c8a1a47da02e5": "Webhook task id",
-  "f7ac5250636f5042": "Mentions",
-  "809f11dc4cfc556d": "Saved on this device right away.",
-  "74f2628d9930a092": "已计划",
-  "420495e182c8f41c": ["给 ", ["name"], " 发消息"],
-  "b83adb76ddd5f29a": "Show the strip only once some limit is above this percent used.",
-  "4ae4ab965e202adf": "Companion theme CSS",
-  "2313bb30fa3571d4": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tried to update thread groups ", ["count"], " time"],
-        "other": ["Tried to update thread groups ", ["count"], " times"]
-      }
-    ]
-  ],
-  "c08123355dd1b5d8": "Show usage limits on the Touch Bar",
-  "1d448c24b9cd71a3": "Custom image",
-  "140814450d008943": [["name"], " 的每晚记忆整理"],
-  "2ab5056dcb3a21f5": "保存巡查",
-  "b5722bb64bc9aa28": "Tapping a limit",
-  "a946e3e37782c1f5": [
-    "Retry on ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "03efb826532aa02f": "Show provider name",
-  "1deb1e5025dd8d90": "外部伙伴",
-  "c188e6e658aae085": "macbook pro touch bar usage limits strip control",
-  "0ad30213d6758ba9": "等待中",
-  "cb8a06cc1b36d11b": "Touch Bar preview",
-  "c6c9c9593855446a": "Critical color",
-  "c7544b1b91c150cf": "Used",
-  "ac6ced84f04c5423": "请将两个时间都填为 HH:MM，或都留空表示不限时间。",
-  "c212287c24040f04": "预检查会运行 shell 命令，因此需要完全访问权限的任务。",
-  "c6a664086b4d1c6f": "Show thread status",
-  "c2dda9742f452914": "The Touch Bar strip is off.",
-  "1fdab356037b6b95": "Shows the next provider",
-  "60a079084257d23e": "Compact Touch Bar",
-  "952e7f18503bf0c4": "检查 fork 的 CI、搁置的 PR 和容器健康状况",
-  "33048ce8b440de62": [
-    "Remove ",
-    ["name"],
-    "?\nIts token is forgotten; add it again to reconnect."
-  ],
-  "1c2c15a1c72cc65b": "未保存大小上限",
-  "b4949a7024aeaef2": "Both",
-  "6b693e900871fa78": "Use the theme's accent color below the warning threshold.",
-  "8b479c9f1ead0a51": "无法发送决定",
-  "b2a5f93b70e1aff9": [
-    "See all ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "0933de0aef7789b9": "闲置",
-  "a3b9c31d3c5027a9": "Bar width",
-  "ed6b911ec2f98c49": "请输入不少于 1 的整数小时数。",
-  "38471ca863666a5c": "Percent used where a limit turns to the critical color.",
-  "f4b351b7716bc741": [
-    "Rename ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "620cdaf90a77beeb": [
-    ["machine"],
-    ". Moving starts a new thread on the other machine and brings its memory along."
-  ],
-  "c370b980bd5bff9d": ["Could not update ", ["tot"]],
-  "31391221849533b5": "到",
-  "3b164b0430f9203a": "tot face open bot figure shape theme describe import export",
-  "24682ef64d010f0d": "Preview with your current limits, as if a thread were running.",
-  "eb87f0e6ce7fe455": "Swipe (scrubber)",
-  "0edf36485da05b1e": ["无法更新 ", ["title"]],
-  "f4f70c2edcacbeee": [
-    "No messages with ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " yet."
-  ],
-  "f167618b6b15e74e": [
-    "MCP grant for ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "b31b6e5c51b54177": "Describe a face",
-  "3d6dc93f8b1bb029": "M",
-  "ae5612aca359d787": "操作前询问",
-  "00b5a5174c190c9a": "接受编辑",
-  "89b9b99b47f4d85b": "New thread button",
-  "34b53aaa3965cd3a": "无法加载更早的消息",
-  "846015271eaddd38": ["Ask ", ["name"], " to design its own face…"],
-  "746f715a84f38823": "Match theme accent",
-  "e5f1458adf88e1d8": "Asked. Its design shows up below when it answers.",
-  "8ec25c36f5836bb2": "正在撤销…",
-  "be96337ea65fe95c": ["使用 ", ["account"], " 重试"],
-  "c70ff4e12644c733": [["label"], " panel"],
-  "5c46a49040e096a0": [
-    "Delete ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    "?"
-  ],
-  "dbb9037afdecdce9": "全宽",
-  "2b41f662374bc4ac": "Percent shown",
-  "f414a262d92484df": "Start fresh",
-  "8dccbaabff13d49b": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tried to check thread groups ", ["count"], " time"],
-        "other": ["Tried to check thread groups ", ["count"], " times"]
-      }
-    ]
-  ],
-  "7a572d6ed06b8ba1": "Same as the project",
-  "ea90601131f798e0": "移除调用方",
-  "23837718fb242737": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Checked thread groups ", ["count"], " time"],
-        "other": ["Checked thread groups ", ["count"], " times"]
-      }
-    ]
-  ],
-  "1a0874e4533e0da7": "Cycle providers",
-  "a5308c71ef7d2f7f": "Relative (3h)",
-  "d8cd3f411858501d": "Follow the focused thread",
-  "508d3945d6f62b00": "已隐藏",
-  "39068f8c106a7a76": "Library section",
-  "dca6d357a704c070": [
-    "按计划运行的只读巡查。它可以读取文件、运行只读命令并使用 T3 Code 的读取工具；任何更改都会被服务器拒绝。一切正常时它保持安静，有需要关注的事情时会告诉 ",
-    ["name"],
-    "。"
-  ],
-  "09a5ad4c943f61f5": "空白",
-  "f9f97c6b9f1286f3": [["tot"], " now uses ", ["name"]],
-  "ecb14ba2750c5b22": "Providers and limits",
-  "551d4e475f77c199": "记忆大小上限",
-  "04399c533a5c7499": ["In points, from ", ["min"], " to ", ["max"], "."],
-  "442583dccc36acaa": "Touch Bar",
-  "e3393ba179abd6cf": "伙伴 智能体 服务 bearer 令牌 mcp 授权 子项",
-  "faf65b94cc0bbb35": "Could not save the shape",
-  "b3b8cf16203d87ec": "预检查命令",
-  "ad332220568a37a5": "Designing shapes",
-  "a299fb19caea288d": "Extras",
-  "b3b3b7b5d5451305": [
-    "约 03:30，一个低成本模型会对其 ",
-    ["memory"],
-    " 去重并精简，不会加回你删除的行。之前的副本保存为 ",
-    ["backup"],
-    "，差异保存在 ",
-    ["diff"],
-    "。"
-  ],
-  "1a5d65832fb5c365": "Thread id",
-  "096a81c65c602d80": "Done",
-  "11ff1c84a8ab14fe": "无法恢复",
-  "3f34f3d4c07edf3f": "Discord 用户 ID",
-  "f1b9cd7aa1122757": "Percent used where a limit turns to the warning color.",
-  "fcd7a7dff413f3ff": "describe a shape avatar figure model",
-  "d9829ff416cd9e16": "无法发送消息",
-  "829ef7e899dc712e": "子项",
-  "5c7cdf719f6b39f4": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Updated thread groups ", ["count"], " time"],
-        "other": ["Updated thread groups ", ["count"], " times"]
-      }
-    ]
-  ],
-  "cae7184feb323b7f": "错过运行宽限期无效",
-  "7230018479b32834": "Webhook",
-  "9c676fe6dc3b1857": "Shape model",
-  "2f73fb93ee16e015": "Token",
-  "d091099a0d9420a1": ["Imported ", ["name"]],
-  "1c8be299506c5480": "Show the next provider every few seconds.",
-  "e5e5604e7599933a": "Seconds between providers",
-  "3c1b66a2c683daa3": "发送",
-  "bf6c100fcd96624d": "其他 Tot",
-  "495885878856fcd8": "环境 ID",
-  "a4b207f9cc510102": "Preview finish",
-  "c15e8b3c7a17f25d": "Choose the order of providers and which of their limits appear.",
-  "75adf3c5863c0592": "更改前询问",
-  "ad8d57b60d4dd692": "Hidden while the thread is running.",
-  "8566079a9b29c819": "Remaining",
-  "966a37a10315a633": [
-    [
-      "count",
-      "plural",
-      {
-        "other": [["count"], " 次尝试"]
-      }
-    ]
-  ],
-  "83064617889d8d83": "上次巡查：正常",
-  "de869ccbb6ce2f25": "Shape model not saved",
-  "426721bdaa86f39e": "Look around found something",
-  "0726e1a414340e17": "请输入 1 到 256 之间的整数千字节。",
-  "f8962773eb6a6afc": "Ask",
-  "3d7bc70eca4dba95": "Enter an id…",
-  "dfbaf45827590dfe": "颜色",
-  "345d770bbe56e60e": "Import file",
-  "cd510d9826cff631": "问题",
-  "50dc5f8f62989bc5": "已撤销上次记忆整理",
-  "f44d596b6f30e878": "Shows the open thread's usage limits on a MacBook Pro Touch Bar while T3 Code is the frontmost app.",
-  "df75c0ce59db0417": "Hidden until a limit passes the threshold.",
-  "58ed033cca5d7eb0": "From",
-  "71b6159157d32a76": "How loud thread alert sounds are. 0 is silent.",
-  "18338b73cd17c537": "Preview color",
-  "b366985ec106fd70": "Companion theme effect",
-  "795f6b613f378165": "移除",
-  "0010f5e691c73936": "Access",
-  "509ce336ffcdeee5": "Tot avatar animation",
-  "9308824f775ac8a2": "Applies to the desktop app on a Mac with a Touch Bar. Here you can only preview it.",
-  "e6dbb84f852d6d81": "Caller type",
-  "f236ee0aa87cb421": "Callers",
-  "4acf85dff5d63825": "Could not design that shape",
-  "b585493d1eb6cb2d": "tot 记忆 整理 每晚 清理 模型",
-  "7036165e23b9baac": "Absolute (Mon 9 PM)",
-  "40a8bee627d714a7": "选择模板",
-  "218d9c568f13a53e": "Preview with sample limits until a provider reports some.",
-  "847d908114ed26b7": "Opens the Limits page",
-  "713fa3ad7cb12e9b": "This Tot is no longer available.",
-  "2b3ee654b4426cc6": "使用单独的整理模型",
-  "33a5c45c476267e4": "Segmented control",
-  "2809aeaf6482b9b8": "你的回答",
-  "93829906c018fb71": [
-    "添加 ",
-    [
-      "count",
-      "plural",
-      {
-        "other": [["count"], " 个建议的例行任务"]
-      }
-    ],
-    "，处于暂停状态。可在设置 → 计划任务中开启。"
-  ],
-  "dad913bd99fce846": "Shape name",
-  "d995f36ed2f1c86f": "伙伴",
-  "c32c07a3bfa9a9b0": "Running",
-  "5808bcbf893c0df3": [
-    "Objectives ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " started work for. Status follows its threads."
-  ],
-  "3e4333db7779c4fe": "失败",
-  "aade184ba96a5307": "Glass",
-  "6727992b79ba0379": "The sound played for thread alerts. Preview uses the current volume.",
-  "1d813a4067e418a9": [
-    "Connect this app to ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " to answer its companions here."
-  ],
-  "b56f8aa608e67c48": "Reset time",
-  "fd1e21ec1b3bedb1": "Could not rename it",
-  "a2e0608132bb3156": [
-    "MCP grant issued (",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    "), waiting for the companion to exchange its setup code."
-  ],
-  "0a2262d95e0d61e9": "Filled bar",
-  "4be158f9c86c2b99": "No matching mentions.",
-  "d5c3087874b4aaba": "无法发送回答",
-  "29f7bcd26c599316": ["上次巡查失败：", ["error"]],
-  "3a38300b49708382": "工作日",
-  "0d46f1568c0f2d5d": "Which provider's limits show first. Swiping on the Touch Bar picks another.",
-  "804dce628791589a": "Does nothing",
-  "e75848a2e5b5555d": "Soft",
-  "985bd6b84f2e2d95": "shell，可选",
-  "feb95d35461c639f": "Caller",
-  "7527989fbbc8b89a": "Could not delete it",
-  "9609fdc247bef7f1": [
-    "Callers other than you that can start turns in ",
-    ["name"],
-    ". You always have full access; anyone not listed is refused."
-  ],
-  "6c92628f2aa943f9": "巡查已保存",
-  "0a2dd9660976005e": "无法撤销授权",
-  "985cb9b4cadc73c1": "打开待你处理",
-  "4926ef13a988ed7e": "Fold each limit into one key so more fit.",
-  "8bb84205501066b1": "Working",
-  "e6ece3806c13ef84": "已停止的运行",
-  "7244f96c2b818e8a": "No providers available.",
-  "5616ec2ae109413d": "Toggle Tot settings",
-  "56ec3df4c4491664": "Show a new thread button",
-  "b48e28df9906229c": "在每次计划运行前于项目文件夹中运行，最长 60 秒。非零退出码会跳过本次运行，不启动智能体。",
-  "958e416e95908873": "已关联的环境",
-  "a248b7362b23f373": "上次巡查：需要关注",
-  "a5a181992a057f86": "It is not an avatar library export.",
-  "f9a5c41aa2c2e88a": [
-    "Scoped to",
-    " ",
-    {
-      "t": "code",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    },
-    "; child channels also carry ",
-    {
-      "t": "code",
-      "i": 3,
-      "c": "data-companion-channel"
-    },
-    ". A Tot theme's CSS works unchanged."
-  ],
-  "b4466a7361f96d56": "Tot ID",
-  "94b1bd636c6a9873": "Use a separate shape model",
-  "17bea03c31b17a5e": [
-    ["name"],
-    " 的提供方无法让巡查保持只读，因此无法开启。请为这个 Tot 选择 Codex 或 Claude 模型。"
-  ],
-  "250f49a6b331e48b": "Critical at",
-  "1ed8ecaa7160e808": "Keep the strip in the Control Strip when another app is in front. macOS offers this only through a private API, so it is not available yet.",
-  "99f2ce4421512955": [
-    "Connect this app to ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " to approve here, or open the thread there."
-  ],
-  "2a58960bd78b9160": "All Tots",
-  "047a98ac1cb0dd81": "撤销上次整理",
-  "b3d2ac765a42cffa": "Show whether the open thread is running or idle.",
-  "3d2872aa2e331e6a": "Anyone of this type",
-  "d0f3b81a25aedc24": "已跳过（预检查）",
-  "0f60f9f8894acbb5": "Text only",
-  "b582a4135822cd3f": "Show above percent used",
-  "0c7c64872be47af9": "用于每个 Tot 每晚记忆整理的模型。低成本模型即可。关闭时使用此环境的文本生成模型。",
-  "6c6ba44123ece3f9": "Fluffy",
-  "001d4cac314136ed": "Lives on",
-  "778ddd6a7e84dbcc": ["Turn ", ["name"], " on to ask it for a face."],
-  "8ecb821f8562b937": ["Show ", ["name"], " on the Touch Bar"],
-  "0dd2dfaa21365025": ["请输入 0 到 ", ["max"], " 之间的整数分钟，或留空。"],
-  "56a44ac11612ff45": "S",
-  "8818d558a0a2ee30": "Segmented blocks",
-  "e8e724951b7f99e0": [["name"], " 的巡查"],
-  "51d2e822cfbdfbfe": "Tot not found",
-  "9960c99f61ba597c": ["只有你可以在 ", ["name"], " 中发起回合。"],
-  "5e9564611cf4d9e3": "Tot settings",
-  "b0868f2d0057b876": "Critical at percent used",
-  "ec4a0bb90254d6db": ["Reset ", ["color"], " to default"],
-  "ec61a5e4e74685b8": "无法保存巡查",
-  "31664706cb74d21b": [
-    "Nothing yet. Work ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " launches with an objective shows here."
-  ],
-  "14ddaa7a7795419d": "Tot toasts",
-  "76818c655a36a8a7": ["失败 ", ["failed"], " 次，上限为 ", ["cap"], " 次"],
-  "c335a22bda15f0ed": "W",
-  "0a5df37990e36fff": "Default provider",
-  "b90f5e864feda026": "Open AGENTS.md",
-  "166f826f4c921217": "Warning color",
-  "3500d45c786d4f0c": ["Preview color ", ["color"]],
-  "343f3ba2f605c8e4": [
-    "MCP access: ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    ". Renews itself while used."
-  ],
-  "6690da4bd7c93b9a": "Normal color",
-  "712fe4c24610472f": ["What ", ["name"], " runs with. A change applies from its next turn."],
-  "25b5a5f7f421ba16": "Generated shape",
-  "5f0520f480ad0fd3": "Shape id",
-  "d3ffebc65713cb70": ["Show ", ["limit"], " for ", ["name"]],
-  "951519f6511058ad": "Only when a limit is high",
-  "30547efef3c01237": "Avatar library",
-  "8c849e0175b86948": "记忆整理",
-  "be53fcb88a74fd09": "编辑",
-  "6d63ced27895add0": "Hide while a thread is running",
-  "f9845b017d21601a": "无法保存伙伴",
-  "1836dd3666028039": "Behavior",
-  "0ccce3c8dfab697c": "无法使用该账号重试",
-  "c771c70ebd199ee8": "theme effects",
-  "b19adcac8bcd87b0": "错过运行宽限期",
-  "965ebb412a84dc2f": "无法隐藏",
-  "c672101b87fc3e66": "App theme",
-  "b9c29d7a0dd37862": ["Could not import ", ["name"]],
-  "263a68303cccdf1c": ["Actions for ", ["name"]],
-  "46e074c0259e7f22": ["先启用一次 ", ["name"], " 以设置巡查。"],
-  "eaff6eb062d73baf": "失败的运行",
-  "16b68ded970d0ad7": "No provider reports usage limits yet.",
-  "7bbb0bf834fe2124": "计划运行失败",
-  "e467b0d770ffeaf4": "尚未巡查。",
-  "256148f1a73c1d67": "Thread status",
-  "c76b8275be3915d1": "External Companion",
-  "c550e0a81c4ddeaf": "Move…",
-  "af72647a40943a95": "智能体线程",
-  "d12a281d1215d6bb": [
-    "Theme for ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "204e779f69d7a3f0": "未保存整理模型",
-  "4ceff8be1097fd54": "Needs you",
-  "ab50ee218c21bf5d": "Tots",
-  "4cac6649910eb479": "Notification sound",
-  "16d6e342035b38b3": "Always visible",
-  "dda0b75fc5854fda": "删除",
-  "ccff29a2a7df0acd": "Reset all Touch Bar settings to default",
-  "2a2b0dfe9794a241": [
-    "Answered: ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "d6b78e759a045250": "Short",
-  "532e7fdbaa98ed9b": "Content",
-  "e9d8228a3fbbfdc8": "置顶",
-  "6a90cfa8f7a0c8b2": "置顶一个伙伴",
-  "98304e95d4865598": "取消静音通知",
-  "801e21fa5929625b": [
-    [
-      "count",
-      "plural",
-      {
-        "other": [["count"], " 个有新消息"]
-      }
-    ]
-  ],
-  "b9257da65ef7153a": ["另外 ", ["count"], " 个：", ["names"]],
-  "4c071a606319ed2d": "已选中",
-  "00719f250618e841": [
-    ["name"],
-    "、",
-    [
-      "count",
-      "plural",
-      {
-        "other": [["count"], " 条未读"]
-      }
-    ]
-  ],
-  "58defdfd09739811": "打开",
-  "c21f5df9f1e9c46d": "静音通知",
-  "c1d0667eb8f090ab": "已静音",
-  "9c8fdcaab9658f5c": "一切安静",
-  "709c52f644d0a54d": "已关闭",
-  "6f983a6a14fb8040": [
-    [
-      "count",
-      "plural",
-      {
-        "other": [["count"], " 条通知"]
-      }
-    ]
-  ],
-  "ce029cb8889e909d": [["name"], "，已置顶，", ["note"]],
-  "92c9598530108b4a": ["来自 ", ["name"]],
-  "920aa427020a332c": "星系",
-  "f1a98f131e72cfba": "离线",
   "60b223a4ed49fb07": "此机器的密钥已更改。请刷新并重新核对代码。",
   "93cd1976850fed52": ["中继拒绝了机器请求（", ["reason"], "）。"],
   "2bd26446508bc312": "此机器请求已不存在。",
@@ -22299,6 +22312,9 @@
   "dad537d19fd2b20d": ["剩余 ", ["free"], "（共 ", ["total"], "）"],
   "5e392fe6184a9cfd": ["已用 ", ["percent"], "%"],
   "41301931ddd142c7": ["已用 ", ["used"], " / ", ["total"], "，剩余 ", ["free"]],
+  "1e8399e4f616e26d": "磁盘 I/O",
+  "e8b1eff0331c7115": "等待时间很长",
+  "4c87b38125336ea7": "等待时间较长",
   "8c4d63afc3ec27fc": "磁盘空间不足",
   "efe351f7ec99eea8": "无法朗读此回复。",
   "15dd6ee655517763": "无法继续朗读。",
@@ -22919,6 +22935,7 @@
     }
   ],
   "1d39176684bf17b3": "无法插入技能说明。请选择完整且可读的本地技能文件。",
+  "c626556267b04869": "听写内容未发送。请先安全保存或移除原草稿中的密钥，然后重新发送。",
   "215ec8bfe5df602c": "仍在把技能说明插入这条消息。",
   "3f03e263cdc77407": "说明出现在草稿中后请再次发送。",
   "e6c000033af5bbf0": "请选择项目以显示看板。",
@@ -22933,5 +22950,50 @@
     "。在下方保存的看板只会在本机替换它。"
   ],
   "a2abf7c762846f68": "图片",
-  "945879e8320a11a8": [["name"], "，已置顶"]
+  "945879e8320a11a8": [["name"], "，已置顶"],
+  "1774ab1bf4f8947d": "共享面板宽度",
+  "0a29678f5952bd2d": "右侧 侧边 面板 差异 更改 浏览器 调整大小 尺寸 每个 所有 会话 panel width",
+  "b782e83d7a9d58a7": "在所有会话中使用统一的右侧面板宽度。关闭后，每个会话会保留各自的宽度。",
+  "73002d07c97d5cdf": "重置共享面板宽度为默认值",
+  "7617d40445b3d64c": "在所有会话中使用相同的右侧面板宽度",
+  "ecc1823f3b7b99dc": [["host"], " 上 ", ["owner"], " 使用的 ", ["label"], " 账户"],
+  "371d90deafc56de4": [["host"], " 上 ", ["repository"], " 使用的 ", ["label"], " 账户"],
+  "54603e12d94d2b7d": [["label"], " 账户 · ", ["environment"]],
+  "d9d03bb9f1e156ab": [["label"], " 账户"],
+  "639231705b9eebf8": "所选登录账户已不再登录，因此使用默认账户。",
+  "cdea84304882e4b6": [
+    "读写 ",
+    ["repository"],
+    " 中拉取请求所用的登录账户。默认值遵循版本控制设置中 ",
+    ["owner"],
+    " 所有者的设置。"
+  ],
+  "a21254b9f28477f8": [["repository"], " 使用的 ", ["label"], " 账户"],
+  "ee6b90e6f14ca6b5": [
+    "默认（",
+    {
+      "t": "RedactedLogin",
+      "i": 1
+    },
+    "）"
+  ],
+  "affaa9baf4210546": "默认",
+  "9074ac3bf0bf490a": [
+    "此登录账户已不再登录，因此 ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " 使用默认账户。"
+  ],
+  "4e1b110c75783939": "清除覆盖",
+  "8c55d525001ecbb6": "仓库所有者",
+  "4e15e440ba9dc3f5": "仓库",
+  "3835b3c7433ed636": ["服务器上设置了 ", ["variable"], "，因此在取消设置前它会覆盖此选择。"],
+  "aaa9c9ba42349d8f": ["移除 ", ["name"], " 的覆盖"],
+  "a53fb5c2c4ea1862": "默认账户",
+  "db7510b9fd01d062": "覆盖",
+  "4b0d04596075e4c8": "所有仓库都使用默认账户。添加覆盖即可为某个所有者或仓库使用其他登录账户。",
+  "1c62629150f90c20": "此所有者的所有仓库",
+  "d474542c17ada902": "添加覆盖"
 }

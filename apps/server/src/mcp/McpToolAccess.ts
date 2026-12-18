@@ -171,7 +171,7 @@ export const readsAsCaller = <P, A, E, R>(handle: (params: P) => Effect.Effect<A
   declare((params: P) => requireThreadCaller.pipe(Effect.flatMap(() => handle(params))), undefined);
 
 export const actsAsCaller = <P, A, E, R>(
-  handle: (params: P) => Effect.Effect<A, E, R>,
+  handle: (params: P, activeRunId: RunId | null) => Effect.Effect<A, E, R>,
   options?: {
     /** Whether a limited turn may call it, as a read-only sweep must to hand back its result. */
     readonly restrictedRuns?: "allowed";
@@ -185,7 +185,7 @@ export const actsAsCaller = <P, A, E, R>(
             ? refuseReadOnlyClient.pipe(Effect.andThen(loadCaller()), Effect.tap(assertLiveCaller))
             : writingCaller,
         ),
-        Effect.flatMap(() => handle(params)),
+        Effect.flatMap(({ caller }) => handle(params, caller?.activeRunId ?? null)),
       ),
     undefined,
   );

@@ -244,6 +244,7 @@ export function useComposerMenuItems({
           excludeThreadId: activeThreadId,
           query,
           now,
+          threadOpens,
         },
         messages,
       );
