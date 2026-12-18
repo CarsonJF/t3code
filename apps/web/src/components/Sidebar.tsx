@@ -3811,7 +3811,20 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
               : "min-h-[calc(100%+3rem)]"),
         )}
         fixedHeader={
-          <SidebarGroup className="z-[1]">
+          <SidebarGroup
+            className="z-[1]"
+            onBlur={(event) => {
+              const next = event.relatedTarget;
+              if (
+                next &&
+                (event.currentTarget.contains(next) || next === clearSearchHistoryRef.current)
+              ) {
+                return;
+              }
+              setSearchFocused(false);
+              if (showRecentSearches) setSearchHighlightKey(null);
+            }}
+          >
             <SidebarThreadHeader
               hasProjects={projectGroups.length > 0}
               projectScope={

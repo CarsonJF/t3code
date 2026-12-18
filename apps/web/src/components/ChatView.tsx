@@ -4856,12 +4856,13 @@ export default function ChatView(props: ChatViewProps) {
                     workspaceMutationId={workspaceRevision.revision}
                     isGitRepo={isGitRepo}
                     offersWorkspaceModes={workspaceModesOffered}
-                    envLocked={envLocked}
+                    envLocked={workspaceLocked}
+                    machineLocked={machineLocked}
                     availableEnvironments={logicalProjectEnvironments}
                     autoEnvironmentLabel={autoEnvironmentLabel}
                     onAutoEnvironment={
                       draftId &&
-                      !envLocked &&
+                      !machineLocked &&
                       canAutoBalanceEnvironments &&
                       loadBalancingSettings.loadBalancingEnabled
                         ? onAutoEnvironmentStable

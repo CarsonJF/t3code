@@ -1,5 +1,6 @@
 import type { HomeProjectScope } from "@t3tools/client-runtime/state/home-project-scopes";
 import { groupIconFallbacks } from "@t3tools/client-runtime/state/project-grouping";
+import { threadGroupTintColor } from "@t3tools/client-runtime/state/thread-groups";
 import {
   THREAD_LIST_SETTLED_PAGE_COUNT,
   type ProjectFolderDot,
@@ -149,6 +150,7 @@ export function ThreadGroupHeader(props: {
     ...(entry.disabled === undefined ? {} : { disabled: entry.disabled }),
     ...(entry.destructive === undefined ? {} : { destructive: entry.destructive }),
   }));
+  const tint = threadGroupTintColor(heading.group.icon);
   const handleMenuAction = (id: string) => {
     if (id === GROUP_MENU_ACTION_IDS.edit) navigation.push("ThreadGroupEdit", heading.group);
     if (id === GROUP_MENU_ACTION_IDS.ungroup) void ungroupThreadGroup(heading.group);
@@ -163,12 +165,8 @@ export function ThreadGroupHeader(props: {
         paddingRight: sidebarPane ? 12 : 4,
       }}
     >
-      {heading.group.icon && heading.group.icon.kind !== "emoji" ? (
-        <ThreadGroupTint
-          color={heading.group.icon.color}
-          heading
-          end={heading.collapsed && !heading.active}
-        />
+      {tint ? (
+        <ThreadGroupTint color={tint} heading end={heading.collapsed && !heading.active} />
       ) : null}
       <ContextMenu items={contextMenuItems} onSelect={handleMenuAction} layout={GROUP_TITLE_LAYOUT}>
         <Pressable onPress={props.onToggle} layout={GROUP_PRESSABLE_LAYOUT}>

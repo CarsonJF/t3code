@@ -173,15 +173,25 @@ vi.mock(import("./projectFilesQueryState"), async (original) => ({
     isPending: false,
     refresh: vi.fn(),
   }),
-  useProjectFileQuery: () => ({
-    data: state.file,
-    error: null,
-    isPending: false,
-    readError: state.readError,
-    isNotFile: false,
-    isFile: true,
-    refresh: state.fileRefresh,
-  }),
+  useProjectFileQuery: () => {
+    // Like the real query, an unsaved edit re-renders the panel and wins over the read.
+    const optimistic = useSyncExternalStore(
+      (listener) => {
+        state.optimisticListeners.add(listener);
+        return () => state.optimisticListeners.delete(listener);
+      },
+      () => state.optimistic,
+    );
+    return {
+      data: optimistic ?? state.file,
+      error: null,
+      isPending: false,
+      readError: state.readError,
+      isNotFile: false,
+      isFile: true,
+      refresh: state.fileRefresh,
+    };
+  },
   getOptimisticProjectFileQueryData: () => state.optimistic,
   getUnsavedProjectFileQueryData: () => null,
   setProjectFileQueryData: (

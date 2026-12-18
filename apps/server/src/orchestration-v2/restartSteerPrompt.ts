@@ -19,7 +19,7 @@ export const restartSteerPrompt = Effect.fn("ProviderTurnStartService.restartSte
     readonly attempts: ReadonlyArray<OrchestrationV2RunAttempt>;
     readonly providerMessage: OrchestrationV2ConversationMessage;
     readonly manualResume: boolean;
-    readonly supportsReceipts: boolean;
+    readonly session: ProviderAdapterSessionRuntime;
     readonly caller?: TurnCaller | undefined;
   }) {
     const { attempt, providerMessage } = input;

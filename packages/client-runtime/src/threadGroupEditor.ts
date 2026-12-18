@@ -1,7 +1,7 @@
 import {
   ProjectMonogramText,
   sameThreadGroup,
-  type ProjectIconColor,
+  type ProjectColor,
   type ProjectIconOverride,
   type ThreadGroup,
 } from "@t3tools/contracts";
@@ -13,6 +13,7 @@ import { msg } from "gt-i18n";
 import { icons, type Icons } from "lucide";
 import type { EnvironmentThreadShell } from "./state/models.ts";
 import { threadGroupEditTargets, threadGroupIcons, threadGroupName } from "./state/threadGroups.ts";
+import { isNamedProjectColor } from "./threadGroups.ts";
 
 export const groupIconColorLabels = {
   gray: msg({ context: "colour name, project icon colour" })`Gray`,
@@ -93,7 +94,7 @@ export function groupIconSvg(icon: Extract<ProjectIconOverride, { kind: "lucide"
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
     .join("");
   const nodes = iconsByName[key] ?? icons.FolderCode;
-  const color = PROJECT_ICON_COLORS[icon.color];
+  const color = isNamedProjectColor(icon.color) ? PROJECT_ICON_COLORS[icon.color] : icon.color;
   const body = nodes
     .map(([tag, attrs]) => {
       const attributes = Object.entries(attrs)
@@ -111,7 +112,7 @@ interface Draft {
   originalIcon: ThreadGroup["icon"];
   name: string;
   mode: ProjectIconOverride["kind"];
-  color: ProjectIconColor;
+  color: ProjectColor;
   iconName: string | undefined;
   emoji: string;
   letters: string;
@@ -126,7 +127,7 @@ export function groupDraft(group: ThreadGroup, threads: readonly EnvironmentThre
     originalIcon: icon,
     name,
     mode: icon?.kind ?? "lucide",
-    color: icon && icon.kind !== "emoji" ? icon.color : "blue",
+    color: icon?.kind === "lucide" || icon?.kind === "monogram" ? icon.color : "blue",
     iconName: icon?.kind === "lucide" ? icon.name : undefined,
     emoji: icon?.kind === "emoji" ? icon.emoji : "",
     letters: icon?.kind === "monogram" ? icon.text : projectMonogram(name),
@@ -149,6 +150,8 @@ export function editedThreadGroup(draft: Draft): ThreadGroup | null {
   const name = threadGroupName(draft.name);
   if (!name) return null;
   const { id, mode: kind, color, originalIcon } = draft;
+  // This editor has no image mode, so an uploaded icon is kept as it is.
+  if (kind === "image") return { id, name, ...(originalIcon ? { icon: originalIcon } : {}) };
   if (kind === "lucide") {
     return draft.iconName
       ? { id, name, icon: { kind, name: draft.iconName, color } }

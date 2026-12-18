@@ -6,6 +6,7 @@ import {
   threadPullRequestKeyOf,
   visibleThreadPullRequests,
 } from "../threadPullRequests.ts";
+import { isNamedProjectColor } from "../threadGroups.ts";
 import type { EnvironmentThreadShell } from "./models.ts";
 import type { ThreadListSection } from "./threadList.ts";
 
@@ -157,6 +158,13 @@ function groupDifferences<T extends GroupMember>(
   ]!;
 }
 
+/** The palette color a group tints its rows with; custom colors and image icons draw no tint. */
+export function threadGroupTintColor(icon: ThreadGroup["icon"]): ProjectIconColor | undefined {
+  return (icon?.kind === "lucide" || icon?.kind === "monogram") && isNamedProjectColor(icon.color)
+    ? icon.color
+    : undefined;
+}
+
 export interface ThreadGroupRow {
   /** The group name and member count, on the first row of the group only. */
   readonly heading: string | null;
@@ -190,7 +198,7 @@ export function threadGroupRows(
         heading:
           thread === members[0] ? `${thread.group!.name}  ·  ${members.length}${more}` : null,
         differences,
-        color: icon && icon.kind !== "emoji" ? icon.color : undefined,
+        color: threadGroupTintColor(icon),
       });
     }
   }

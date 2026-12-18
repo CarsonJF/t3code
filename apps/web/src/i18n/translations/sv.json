@@ -10222,6 +10222,629 @@
   "c49793ad30124210": "Maximera panelen",
   "624adfca6a962529": ["Återställ panelens storlek (", ["shortcut"], ")"],
   "045ede436cff0fe1": ["Maximera panelen (", ["shortcut"], ")"],
+  "e899a947a2091ee6": "Nyckelnamn",
+  "0754bbb9be3c7dbc": "Klistra in som den är",
+  "9b20df3e21a3d401": "Byt namn",
+  "9c0f379c2345a2b0": "Import…",
+  "9c0716c87ecbf161": "Save to library",
+  "cbdae45cd8fd313a": "No Tots to apply to",
+  "b90bdbf5c6672fec": "Delete…",
+  "5fd1585100726d48": "Figures",
+  "c8daa988a59fa160": "Describe a shape",
+  "aba29e77e52bca46": "Ta bort",
+  "4e4e02dbf9ef2a97": "Designing…",
+  "b886153a3cdc90e4": "Utgå från",
+  "029c2f2195e902c9": "Efter att servern varit nere körs en försenad körning om den är högst så här sen, och äldre hoppas över.",
+  "81a0dfe96d155888": "Nattlig minnesstädning",
+  "1b7c524fccf06537": "Behöver dig",
+  "5eb5603f5b29900d": "Trådar",
+  "a30ccddf9846901f": "I en timme",
+  "2ac68b6da5c86403": "Till i morgon bitti",
+  "39b4070d872d2028": "Snooza",
+  "df1fb90eb9a77fbf": "Schemalagda uppgifter",
+  "7c5a3071fb7d9f14": "Inget behöver dig",
+  "2df485ee15283e6b": "Kunde inte läsa den här datorn:",
+  "9bd31b8911a11607": "Ta tillbaka",
+  "cfea388d49c84ed1": "Funderar på svar…",
+  "77ada50f836c7878": "Förslag",
+  "5536b6ffc0e02e95": "Skicka svar",
+  "6e96ce482c3d701e": "Avfärdad",
+  "05c315b2aeaf837c": "I fyra timmar",
+  "d196bbded33998b4": "Markera som klar",
+  "2713e2918ae87fcc": "Arbete",
+  "af70fa60e76b9b5f": "Kunde inte läsa in arbetet:",
+  "182049c015041be2": "Öppna igen",
+  "b58e74f61e48ef30": "Nollställ försök",
+  "5f0519a313d37c8d": "Läser in arbete…",
+  "09bb903bbb72cabd": "Vem som får be",
+  "dc99153b08bdaa53": "Betrodd som standard",
+  "c5e19e2d69c5207f": "Ansluter",
+  "3974a1c8d27fb8b9": "Läs in äldre meddelanden",
+  "bed9d3e3cecc6be7": "Återkalla MCP",
+  "868cf870dcb75675": "Besvarad",
+  "63db50d72e72da95": "Inga följeslagare ännu",
+  "017954af6e4e5255": "Barn",
+  "9bec74fe0017bac6": "Lägg till den i Inställningar → Externa följeslagare.",
+  "d4a50d7c02a35383": "Den här följeslagaren är inte registrerad",
+  "27979116f8b1fcd8": "Ge följeslagaren den här installationskoden. Den fungerar en gång, inom tio minuter, och visas inte igen.",
+  "adf5eb437f367152": "Godkännanden, frågor och misslyckade körningar från varje Tot, följeslagare och länkad maskin visas här.",
+  "8d4ca23f01876a58": "Följeslagaren byter en installationskod mot en timmes MCP-åtkomst som den förnyar själv, bara från den här maskinen. Du kan återkalla den här när som helst.",
+  "95df1da03d0347d1": "Ett nytt ursprung behöver token igen: en sparad token går bara dit den sparades för.",
+  "b3c8e21b5dfc586d": "Öppna följeslagare",
+  "6c8cf04cdc23eaba": "Konversationen kunde inte läsas. Den läses in igen när följeslagaren är tillbaka.",
+  "3f71baf70aad6a38": "T3 läser dess manifest från bas-URL:en och skickar token som en bearer-token.",
+  "c851cde8a524f926": "Kopierad.",
+  "cd21c76abe888449": "Redigera följeslagare",
+  "652118d78a932e2a": "Utfärda installationskod",
+  "4e856401b998933c": "Lägg till en följeslagare",
+  "f0578e109081ffe8": "Åtkomst",
+  "7a8677489fabed40": "Token-slutpunkt:",
+  "74202565bb77aaf0": "Anslut en miljö för att hantera dess följeslagare.",
+  "7982df88795fbe87": "MCP-behörighet",
+  "09b910ec70f5ee9e": "Agenttjänster som du kör någon annanstans och som talar External Companion Protocol v1. Den här servern pratar med dem, så deras tokens stannar här.",
+  "a6b7d9df094eb2f8": "Lägg till följeslagare",
+  "e7e9762bbb8514c4": "Förkontroll (valfri)",
+  "8f1a3dd56f4ff902": "Var (timme)",
+  "4e4eca8f36ff7d92": "Ett skalkommando som körs först i Totens mapp; en slutkod som inte är noll hoppar över den rundan.",
+  "35d8b050770731d9": "Titta runt",
+  "5f413c2fb91806a6": "Rundar enligt schema",
+  "090ae1c0253f99c3": "Mellan",
+  "01a139d89276430f": "Vad som ska kollas",
+  "ea0097edaa06817b": "Endast vardagar",
+  "d6c5494cf45ad5e7": "Öppna Behöver dig",
+  "ce68d284623646c0": "Effect",
+  "4723ae40e33d47bb": "Styles this companion's conversation and its children's, here only. It is set in T3, never by the companion.",
+  "b9c4fa741561b5f4": "Clear theme",
+  "40e0c7efbd4045d3": "Runs in the sandboxed effect layer over the conversation; not here.",
+  "a7ecf0ead2942b8d": "CSS",
+  "262bf3d8c7cc46d9": "Themed",
+  "b451ef0e311a63c2": "Start one with Add companion: its URL and token.",
+  "0de95b8d10482cf9": "Add caller",
+  "972334b269bdd611": "Komprimera",
+  "57d8044d716d2202": "Last used",
+  "9cce47a15f0e2871": "Switch providers with",
+  "734288b5d7fc06ee": ["Apply to ", ["tot"]],
+  "020eeb5c117bb195": "Warning at",
+  "61cea1f52e767af9": "Limit labels",
+  "eb87c5770106c85e": [
+    "Städningen håller varje Tots ",
+    ["memory"],
+    " under den här storleken och flyttar äldre rader till daterade loggar."
+  ],
+  "bbf1fa931618e2bd": "Skipped",
+  "ed6b9af42dd51f47": "Storleksgräns för minnet i kilobyte",
+  "973cd66b28c72d40": "Notification volume",
+  "da8630c16ab3d853": "A pink fairy with butterfly wings",
+  "63524f84ce8d2e85": "Det gick inte att utfärda behörigheten",
+  "a400c4040bb2a105": "Godkännande",
+  "78232a219860fb84": "Städmodell",
+  "9984b2fd1af5909d": "Bar style",
+  "4423bae42ab0ab6c": "tot minne städning storlek gräns kilobyte",
+  "a7a134dc8f88fe27": "Skriv ett svar",
+  "1b8929dac0c2fc81": "It may have been deleted or moved to another machine.",
+  "ac18bc14f8f6d59c": "Hoppades över (missad körning)",
+  "275f1f90a16b885a": "Kunde inte ångra städningen",
+  "2a744d15d0f1e5c1": "Warning at percent used",
+  "12afa5688902cade": "Companion id or client name",
+  "d5002f56848f157d": [
+    "Connect this app to ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " to retry on another account here, or open the thread there."
+  ],
+  "5e9f24d255c0b27b": [
+    "Snoozed and dismissed (",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ")"
+  ],
+  "3f98b81cb887fa54": "Avbruten",
+  "35719f30ecf3fbe3": "Model for Describe a shape. A capable but inexpensive one is enough. When off, use this environment's text generation model.",
+  "a375dcd0b23c850d": "Förhandsvisning",
+  "dbb3c96e8bba4f00": "Discord-användare",
+  "b7465cfca29a0fca": "Platt",
+  "2b3c8a1a47da02e5": "Webhook task id",
+  "f7ac5250636f5042": "Mentions",
+  "809f11dc4cfc556d": "Saved on this device right away.",
+  "74f2628d9930a092": "Planerad",
+  "420495e182c8f41c": ["Meddelande till ", ["name"]],
+  "b83adb76ddd5f29a": "Show the strip only once some limit is above this percent used.",
+  "4ae4ab965e202adf": "Companion theme CSS",
+  "2313bb30fa3571d4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to update thread groups ", ["count"], " time"],
+        "other": ["Tried to update thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "c08123355dd1b5d8": "Show usage limits on the Touch Bar",
+  "1d448c24b9cd71a3": "Custom image",
+  "140814450d008943": ["Nattlig minnesstädning för ", ["name"]],
+  "2ab5056dcb3a21f5": "Spara Titta runt",
+  "b5722bb64bc9aa28": "Tapping a limit",
+  "a946e3e37782c1f5": [
+    "Retry on ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "03efb826532aa02f": "Show provider name",
+  "1deb1e5025dd8d90": "Externa följeslagare",
+  "c188e6e658aae085": "macbook pro touch bar usage limits strip control",
+  "0ad30213d6758ba9": "Väntar",
+  "cb8a06cc1b36d11b": "Touch Bar preview",
+  "c6c9c9593855446a": "Critical color",
+  "c7544b1b91c150cf": "Used",
+  "ac6ced84f04c5423": "Ange båda tiderna som HH:MM, eller lämna båda tomma för valfri tid.",
+  "c212287c24040f04": "En förkontroll kör ett skalkommando och kräver därför en uppgift med full åtkomst.",
+  "c6a664086b4d1c6f": "Show thread status",
+  "c2dda9742f452914": "The Touch Bar strip is off.",
+  "1fdab356037b6b95": "Shows the next provider",
+  "60a079084257d23e": "Compact Touch Bar",
+  "952e7f18503bf0c4": "Kolla CI på forken, gamla PR:er, containrarnas hälsa",
+  "33048ce8b440de62": [
+    "Remove ",
+    ["name"],
+    "?\nIts token is forgotten; add it again to reconnect."
+  ],
+  "1c2c15a1c72cc65b": "Storleksgränsen sparades inte",
+  "b4949a7024aeaef2": "Both",
+  "6b693e900871fa78": "Use the theme's accent color below the warning threshold.",
+  "8b479c9f1ead0a51": "Kunde inte skicka beslutet",
+  "b2a5f93b70e1aff9": [
+    "See all ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "0933de0aef7789b9": "Inaktiv",
+  "a3b9c31d3c5027a9": "Bar width",
+  "ed6b911ec2f98c49": "Ange ett heltal timmar, minst 1.",
+  "38471ca863666a5c": "Percent used where a limit turns to the critical color.",
+  "f4b351b7716bc741": [
+    "Rename ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "620cdaf90a77beeb": [
+    ["machine"],
+    ". Moving starts a new thread on the other machine and brings its memory along."
+  ],
+  "c370b980bd5bff9d": ["Could not update ", ["tot"]],
+  "31391221849533b5": "Till",
+  "3b164b0430f9203a": "tot face open bot figure shape theme describe import export",
+  "24682ef64d010f0d": "Preview with your current limits, as if a thread were running.",
+  "eb87f0e6ce7fe455": "Swipe (scrubber)",
+  "0edf36485da05b1e": ["Kunde inte uppdatera ", ["title"]],
+  "f4f70c2edcacbeee": [
+    "No messages with ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " yet."
+  ],
+  "f167618b6b15e74e": [
+    "MCP grant for ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "b31b6e5c51b54177": "Describe a face",
+  "3d6dc93f8b1bb029": "M",
+  "ae5612aca359d787": "Fråga innan åtgärd",
+  "00b5a5174c190c9a": "Godkänn ändringar",
+  "89b9b99b47f4d85b": "New thread button",
+  "34b53aaa3965cd3a": "Det gick inte att läsa in äldre meddelanden",
+  "846015271eaddd38": ["Ask ", ["name"], " to design its own face…"],
+  "746f715a84f38823": "Match theme accent",
+  "e5f1458adf88e1d8": "Asked. Its design shows up below when it answers.",
+  "8ec25c36f5836bb2": "Ångrar…",
+  "be96337ea65fe95c": ["Försök igen med ", ["account"]],
+  "c70ff4e12644c733": [["label"], " panel"],
+  "5c46a49040e096a0": [
+    "Delete ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "?"
+  ],
+  "dbb9037afdecdce9": "Full",
+  "2b41f662374bc4ac": "Percent shown",
+  "f414a262d92484df": "Start fresh",
+  "8dccbaabff13d49b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to check thread groups ", ["count"], " time"],
+        "other": ["Tried to check thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "7a572d6ed06b8ba1": "Same as the project",
+  "ea90601131f798e0": "Ta bort anropare",
+  "23837718fb242737": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Checked thread groups ", ["count"], " time"],
+        "other": ["Checked thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "1a0874e4533e0da7": "Cycle providers",
+  "a5308c71ef7d2f7f": "Relative (3h)",
+  "d8cd3f411858501d": "Follow the focused thread",
+  "508d3945d6f62b00": "Dolt",
+  "39068f8c106a7a76": "Library section",
+  "dca6d357a704c070": [
+    "En skrivskyddad runda enligt schema. Den kan läsa filer, köra skrivskyddade kommandon och använda T3 Codes läsverktyg; servern nekar alla ändringar. Den håller tyst när allt är bra och säger till ",
+    ["name"],
+    " när något behöver uppmärksamhet."
+  ],
+  "09a5ad4c943f61f5": "Tom",
+  "f9f97c6b9f1286f3": [["tot"], " now uses ", ["name"]],
+  "ecb14ba2750c5b22": "Providers and limits",
+  "551d4e475f77c199": "Storleksgräns för minnet",
+  "04399c533a5c7499": ["In points, from ", ["min"], " to ", ["max"], "."],
+  "442583dccc36acaa": "Touch Bar",
+  "e3393ba179abd6cf": "följeslagare agent tjänst bearer token mcp behörighet barn",
+  "faf65b94cc0bbb35": "Could not save the shape",
+  "b3b8cf16203d87ec": "Förkontrollkommando",
+  "ad332220568a37a5": "Designing shapes",
+  "a299fb19caea288d": "Extras",
+  "b3b3b7b5d5451305": [
+    "Runt 03:30 tar en billig modell bort dubbletter i ",
+    ["memory"],
+    " och kortar den, utan att lägga tillbaka rader du raderat. Den förra kopian sparas som ",
+    ["backup"],
+    " och diffen i ",
+    ["diff"],
+    "."
+  ],
+  "1a5d65832fb5c365": "Thread id",
+  "096a81c65c602d80": "Klar",
+  "11ff1c84a8ab14fe": "Kunde inte ta tillbaka den",
+  "3f34f3d4c07edf3f": "Discord-användar-ID",
+  "f1b9cd7aa1122757": "Percent used where a limit turns to the warning color.",
+  "fcd7a7dff413f3ff": "describe a shape avatar figure model",
+  "d9829ff416cd9e16": "Det gick inte att skicka meddelandet",
+  "829ef7e899dc712e": "Barn",
+  "5c7cdf719f6b39f4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Updated thread groups ", ["count"], " time"],
+        "other": ["Updated thread groups ", ["count"], " times"]
+      }
+    ]
+  ],
+  "cae7184feb323b7f": "Ogiltig respittid för missade körningar",
+  "7230018479b32834": "Webhook",
+  "9c676fe6dc3b1857": "Shape model",
+  "2f73fb93ee16e015": "Token",
+  "d091099a0d9420a1": ["Imported ", ["name"]],
+  "1c8be299506c5480": "Show the next provider every few seconds.",
+  "e5e5604e7599933a": "Seconds between providers",
+  "3c1b66a2c683daa3": "Skicka",
+  "bf6c100fcd96624d": "Annan Tot",
+  "495885878856fcd8": "Miljö-ID",
+  "a4b207f9cc510102": "Preview finish",
+  "c15e8b3c7a17f25d": "Choose the order of providers and which of their limits appear.",
+  "75adf3c5863c0592": "Fråga före ändringar",
+  "ad8d57b60d4dd692": "Hidden while the thread is running.",
+  "8566079a9b29c819": "Remaining",
+  "966a37a10315a633": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " försök"],
+        "other": [["count"], " försök"]
+      }
+    ]
+  ],
+  "83064617889d8d83": "Senaste rundan: ok",
+  "de869ccbb6ce2f25": "Shape model not saved",
+  "426721bdaa86f39e": "Look around found something",
+  "0726e1a414340e17": "Ange hela kilobyte från 1 till 256.",
+  "f8962773eb6a6afc": "Ask",
+  "3d7bc70eca4dba95": "Enter an id…",
+  "dfbaf45827590dfe": "Färger",
+  "345d770bbe56e60e": "Import file",
+  "cd510d9826cff631": "Fråga",
+  "50dc5f8f62989bc5": "Senaste minnesstädningen ångrades",
+  "f44d596b6f30e878": "Shows the open thread's usage limits on a MacBook Pro Touch Bar while T3 Code is the frontmost app.",
+  "df75c0ce59db0417": "Hidden until a limit passes the threshold.",
+  "58ed033cca5d7eb0": "Från",
+  "71b6159157d32a76": "How loud thread alert sounds are. 0 is silent.",
+  "18338b73cd17c537": "Preview color",
+  "b366985ec106fd70": "Companion theme effect",
+  "795f6b613f378165": "Ta bort",
+  "0010f5e691c73936": "Åtkomst",
+  "509ce336ffcdeee5": "Tot avatar animation",
+  "9308824f775ac8a2": "Applies to the desktop app on a Mac with a Touch Bar. Here you can only preview it.",
+  "e6dbb84f852d6d81": "Caller type",
+  "f236ee0aa87cb421": "Callers",
+  "4acf85dff5d63825": "Could not design that shape",
+  "b585493d1eb6cb2d": "tot minne städning nattlig rensning modell",
+  "7036165e23b9baac": "Absolute (Mon 9 PM)",
+  "40a8bee627d714a7": "Välj en mall",
+  "218d9c568f13a53e": "Preview with sample limits until a provider reports some.",
+  "847d908114ed26b7": "Opens the Limits page",
+  "713fa3ad7cb12e9b": "This Tot is no longer available.",
+  "2b3ee654b4426cc6": "Använd en separat städmodell",
+  "33a5c45c476267e4": "Segmented control",
+  "2809aeaf6482b9b8": "Ditt svar",
+  "93829906c018fb71": [
+    "Lägger till ",
+    [
+      "count",
+      "plural",
+      {
+        "=1": ["en föreslagen rutin"],
+        "other": [["count"], " föreslagna rutiner"]
+      }
+    ],
+    ", pausade. Slå på dem under Inställningar → Schemalagda uppgifter."
+  ],
+  "dad913bd99fce846": "Shape name",
+  "d995f36ed2f1c86f": "Följeslagare",
+  "c32c07a3bfa9a9b0": "Running",
+  "5808bcbf893c0df3": [
+    "Objectives ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " started work for. Status follows its threads."
+  ],
+  "3e4333db7779c4fe": "Failed",
+  "aade184ba96a5307": "Glass",
+  "6727992b79ba0379": "The sound played for thread alerts. Preview uses the current volume.",
+  "1d813a4067e418a9": [
+    "Connect this app to ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " to answer its companions here."
+  ],
+  "b56f8aa608e67c48": "Reset time",
+  "fd1e21ec1b3bedb1": "Could not rename it",
+  "a2e0608132bb3156": [
+    "MCP grant issued (",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "), waiting for the companion to exchange its setup code."
+  ],
+  "0a2262d95e0d61e9": "Filled bar",
+  "4be158f9c86c2b99": "No matching mentions.",
+  "d5c3087874b4aaba": "Kunde inte skicka svaret",
+  "29f7bcd26c599316": ["Senaste rundan misslyckades: ", ["error"]],
+  "3a38300b49708382": "vardagar",
+  "0d46f1568c0f2d5d": "Which provider's limits show first. Swiping on the Touch Bar picks another.",
+  "804dce628791589a": "Does nothing",
+  "e75848a2e5b5555d": "Soft",
+  "985bd6b84f2e2d95": "skal, valfritt",
+  "feb95d35461c639f": "Caller",
+  "7527989fbbc8b89a": "Could not delete it",
+  "9609fdc247bef7f1": [
+    "Callers other than you that can start turns in ",
+    ["name"],
+    ". You always have full access; anyone not listed is refused."
+  ],
+  "6c92628f2aa943f9": "Titta runt sparat",
+  "0a2dd9660976005e": "Det gick inte att återkalla behörigheten",
+  "985cb9b4cadc73c1": "Öppna Behöver dig",
+  "4926ef13a988ed7e": "Fold each limit into one key so more fit.",
+  "8bb84205501066b1": "Working",
+  "e6ece3806c13ef84": "Stoppad körning",
+  "7244f96c2b818e8a": "No providers available.",
+  "5616ec2ae109413d": "Toggle Tot settings",
+  "56ec3df4c4491664": "Show a new thread button",
+  "b48e28df9906229c": "Körs i projektmappen före varje schemalagd körning, i högst 60 sekunder. En nollskild avslutningskod hoppar över körningen utan att starta en agent.",
+  "958e416e95908873": "Länkad miljö",
+  "a248b7362b23f373": "Senaste rundan: behöver uppmärksamhet",
+  "a5a181992a057f86": "It is not an avatar library export.",
+  "f9a5c41aa2c2e88a": [
+    "Scoped to",
+    " ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": {
+        "i": 2,
+        "v": "v"
+      }
+    },
+    "; child channels also carry ",
+    {
+      "t": "code",
+      "i": 3,
+      "c": "data-companion-channel"
+    },
+    ". A Tot theme's CSS works unchanged."
+  ],
+  "b4466a7361f96d56": "Tot-ID",
+  "94b1bd636c6a9873": "Use a separate shape model",
+  "17bea03c31b17a5e": [
+    "Leverantören för ",
+    ["name"],
+    " kan inte hålla rundan skrivskyddad, så den kan inte slås på. Välj en Codex- eller Claude-modell för den här Toten."
+  ],
+  "250f49a6b331e48b": "Critical at",
+  "1ed8ecaa7160e808": "Keep the strip in the Control Strip when another app is in front. macOS offers this only through a private API, so it is not available yet.",
+  "99f2ce4421512955": [
+    "Connect this app to ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " to approve here, or open the thread there."
+  ],
+  "2a58960bd78b9160": "All Tots",
+  "047a98ac1cb0dd81": "Ångra senaste städningen",
+  "b3d2ac765a42cffa": "Show whether the open thread is running or idle.",
+  "3d2872aa2e331e6a": "Anyone of this type",
+  "d0f3b81a25aedc24": "Hoppades över (förkontroll)",
+  "0f60f9f8894acbb5": "Text only",
+  "b582a4135822cd3f": "Show above percent used",
+  "0c7c64872be47af9": "Modell för varje Tots nattliga minnesstädning. En billig räcker. När den är av används miljöns textgenereringsmodell.",
+  "6c6ba44123ece3f9": "Fluffy",
+  "001d4cac314136ed": "Lives on",
+  "778ddd6a7e84dbcc": ["Turn ", ["name"], " on to ask it for a face."],
+  "8ecb821f8562b937": ["Show ", ["name"], " on the Touch Bar"],
+  "0dd2dfaa21365025": ["Ange hela minuter från 0 till ", ["max"], ", eller lämna tomt."],
+  "56a44ac11612ff45": "S",
+  "8818d558a0a2ee30": "Segmented blocks",
+  "e8e724951b7f99e0": ["Titta runt för ", ["name"]],
+  "51d2e822cfbdfbfe": "Tot not found",
+  "9960c99f61ba597c": ["Bara du kan starta turer i ", ["name"], "."],
+  "5e9564611cf4d9e3": "Tot settings",
+  "b0868f2d0057b876": "Critical at percent used",
+  "ec4a0bb90254d6db": ["Reset ", ["color"], " to default"],
+  "ec61a5e4e74685b8": "Det gick inte att spara Titta runt",
+  "31664706cb74d21b": [
+    "Nothing yet. Work ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " launches with an objective shows here."
+  ],
+  "14ddaa7a7795419d": "Tot toasts",
+  "76818c655a36a8a7": [["failed"], " misslyckade, gränsen är ", ["cap"]],
+  "c335a22bda15f0ed": "W",
+  "0a5df37990e36fff": "Default provider",
+  "b90f5e864feda026": "Open AGENTS.md",
+  "166f826f4c921217": "Warning color",
+  "3500d45c786d4f0c": ["Preview color ", ["color"]],
+  "343f3ba2f605c8e4": [
+    "MCP access: ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ". Renews itself while used."
+  ],
+  "6690da4bd7c93b9a": "Normal color",
+  "712fe4c24610472f": ["What ", ["name"], " runs with. A change applies from its next turn."],
+  "25b5a5f7f421ba16": "Generated shape",
+  "5f0520f480ad0fd3": "Shape id",
+  "d3ffebc65713cb70": ["Show ", ["limit"], " for ", ["name"]],
+  "951519f6511058ad": "Only when a limit is high",
+  "30547efef3c01237": "Avatar library",
+  "8c849e0175b86948": "Minnesstädning",
+  "be53fcb88a74fd09": "Redigera",
+  "6d63ced27895add0": "Hide while a thread is running",
+  "f9845b017d21601a": "Det gick inte att spara följeslagarna",
+  "1836dd3666028039": "Behavior",
+  "0ccce3c8dfab697c": "Kunde inte försöka igen med det kontot",
+  "c771c70ebd199ee8": "theme effects",
+  "b19adcac8bcd87b0": "Respittid för missade körningar",
+  "965ebb412a84dc2f": "Kunde inte dölja den",
+  "c672101b87fc3e66": "App theme",
+  "b9c29d7a0dd37862": ["Could not import ", ["name"]],
+  "263a68303cccdf1c": ["Actions for ", ["name"]],
+  "46e074c0259e7f22": ["Slå på ", ["name"], " en gång för att ställa in rundan."],
+  "eaff6eb062d73baf": "Misslyckad körning",
+  "16b68ded970d0ad7": "No provider reports usage limits yet.",
+  "7bbb0bf834fe2124": "Schemalagd körning misslyckades",
+  "e467b0d770ffeaf4": "Ingen runda än.",
+  "256148f1a73c1d67": "Thread status",
+  "c76b8275be3915d1": "External Companion",
+  "c550e0a81c4ddeaf": "Move…",
+  "af72647a40943a95": "Agenttråd",
+  "d12a281d1215d6bb": [
+    "Theme for ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "204e779f69d7a3f0": "Städmodellen sparades inte",
+  "4ceff8be1097fd54": "Behöver dig",
+  "ab50ee218c21bf5d": "Tots",
+  "4cac6649910eb479": "Notification sound",
+  "16d6e342035b38b3": "Always visible",
+  "dda0b75fc5854fda": "Ta bort",
+  "ccff29a2a7df0acd": "Reset all Touch Bar settings to default",
+  "2a2b0dfe9794a241": [
+    "Answered: ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "d6b78e759a045250": "Short",
+  "532e7fdbaa98ed9b": "Content",
+  "e9d8228a3fbbfdc8": "Fäst högst upp",
+  "6a90cfa8f7a0c8b2": "Fäst en följeslagare",
+  "98304e95d4865598": "Slå på aviseringar",
+  "801e21fa5929625b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " med nyheter"],
+        "other": [["count"], " med nyheter"]
+      }
+    ]
+  ],
+  "b9257da65ef7153a": [["count"], " till: ", ["names"]],
+  "4c071a606319ed2d": "vald",
+  "00719f250618e841": [
+    ["name"],
+    ", ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " oläst"],
+        "other": [["count"], " olästa"]
+      }
+    ]
+  ],
+  "58defdfd09739811": "Öppna",
+  "c21f5df9f1e9c46d": "Stäng av aviseringar",
+  "c1d0667eb8f090ab": "tystad",
+  "9c8fdcaab9658f5c": "Allt lugnt",
+  "709c52f644d0a54d": "av",
+  "6f983a6a14fb8040": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " avisering"],
+        "other": [["count"], " aviseringar"]
+      }
+    ]
+  ],
+  "ce029cb8889e909d": [["name"], ", fäst, ", ["note"]],
+  "92c9598530108b4a": ["från ", ["name"]],
+  "920aa427020a332c": "Galax",
+  "f1a98f131e72cfba": "offline",
+  "8cbef9d49220e19b": "Dubblett av nyckelnamn",
+  "8322e484448eb9c1": "Ersätt befintlig",
   "6235ffd3f9e6e53e": "Urklipps-API:t är inte tillgängligt vid kopiering av planen.",
   "b2087513c8c98673": "Kunde inte kopiera planen till urklipp.",
   "4ec45d8f95fdcfe2": "Kunde inte kopiera planen",
@@ -10368,6 +10991,7 @@
   "9d4dd7d1d3c2c1bf": "Ärenden är inte tillgängliga",
   "c9036646186708d6": "Uppdatera T3 Code-servern i den här miljön för att bläddra bland ärenden.",
   "d11234c744676a1e": ["Visa ", ["label"]],
+  "fe7cbb7c366db384": "Hela nyckeln visas i utkastet och i chatthistoriken om du skickar det.",
   "993dcd04611f9571": "Spara säkert",
   "c4e024a0269050de": ["Ta bort sidochatten ”", ["title"], "”?"],
   "a64b88f40d61fcbb": "Det här rensar dess konversationshistorik permanent.",
@@ -13748,6 +14372,12 @@
       }
     }
   ],
+  "8ee720af9d54a762": "Förhandsvisning saknas",
+  "21143872c444ccc5": "Det gick inte att läsa in artefakterna",
+  "8a1f9bbe21d7c3c8": "Föregående",
+  "5eb8c8980296dbfb": "Nästa",
+  "c317fa79a76d4963": "Källkod",
+  "552a619e54d5a384": "Inga artefakter för den här versionen",
   "92bb23bf0e906311": ["Den här grenen är inaktuell jämfört med ", ["baseBranch"], "."],
   "03183bdbc98d63e5": [
     [
@@ -21434,11 +22064,14 @@
   "c153f5c952ec25fd": [["count"], " datorer behöver uppmärksamhet"],
   "dbf65348c52b51c2": [["count"], " datorer har ont om minne"],
   "a7bebb258ce00a08": [["count"], " datorer har nästan slut på diskutrymme"],
+  "5941295d99a5750d": ["Väntan på disk-I/O på ", ["count"], " datorer"],
   "363c45212a7c270b": [["count"], " datorer är överbelastade"],
   "a5f1381358ff85c4": "Ont om minne",
   "17cd422cc04c96ad": [["name"], " har ont om minne"],
   "73c1c19ec2b2398d": "Nästan slut på diskutrymme",
   "ac73cf5a2fe2e009": [["name"], " har nästan slut på diskutrymme"],
+  "761dcc4ab9495a43": "Väntan på disk-I/O",
+  "7a223883fd320bba": ["Väntan på disk-I/O på ", ["name"]],
   "d931ea4a823c5243": "Datorn är överbelastad",
   "20de429f218cecde": [["name"], " är överbelastad"],
   "cc68f10e6c5a1150": "Agenterna väntar hela tiden medan systemet frigör minne och kan sluta svara. Att stoppa den största agenten hjälper resten.",
@@ -22936,625 +23569,6 @@
   "a7cd2f60607d45f4": "It leaves this environment's library. A Tot still wearing it draws the default figure instead. Export it first to keep a copy.",
   "1311c4dff1561b4c": "Avatar library",
   "1df56d17af3d818b": "Mine",
-  "9b20df3e21a3d401": "Byt namn",
-  "9c0f379c2345a2b0": "Import…",
-  "9c0716c87ecbf161": "Save to library",
-  "cbdae45cd8fd313a": "No Tots to apply to",
-  "b90bdbf5c6672fec": "Delete…",
-  "5fd1585100726d48": "Figures",
-  "c8daa988a59fa160": "Describe a shape",
-  "aba29e77e52bca46": "Ta bort",
-  "4e4e02dbf9ef2a97": "Designing…",
-  "b886153a3cdc90e4": "Utgå från",
-  "029c2f2195e902c9": "Efter att servern varit nere körs en försenad körning om den är högst så här sen, och äldre hoppas över.",
-  "81a0dfe96d155888": "Nattlig minnesstädning",
-  "1b7c524fccf06537": "Behöver dig",
-  "5eb5603f5b29900d": "Trådar",
-  "a30ccddf9846901f": "I en timme",
-  "2ac68b6da5c86403": "Till i morgon bitti",
-  "39b4070d872d2028": "Snooza",
-  "df1fb90eb9a77fbf": "Schemalagda uppgifter",
-  "7c5a3071fb7d9f14": "Inget behöver dig",
-  "2df485ee15283e6b": "Kunde inte läsa den här datorn:",
-  "9bd31b8911a11607": "Ta tillbaka",
-  "cfea388d49c84ed1": "Funderar på svar…",
-  "77ada50f836c7878": "Förslag",
-  "5536b6ffc0e02e95": "Skicka svar",
-  "6e96ce482c3d701e": "Avfärdad",
-  "05c315b2aeaf837c": "I fyra timmar",
-  "d196bbded33998b4": "Markera som klar",
-  "2713e2918ae87fcc": "Arbete",
-  "af70fa60e76b9b5f": "Kunde inte läsa in arbetet:",
-  "182049c015041be2": "Öppna igen",
-  "b58e74f61e48ef30": "Nollställ försök",
-  "5f0519a313d37c8d": "Läser in arbete…",
-  "09bb903bbb72cabd": "Vem som får be",
-  "dc99153b08bdaa53": "Betrodd som standard",
-  "c5e19e2d69c5207f": "Ansluter",
-  "3974a1c8d27fb8b9": "Läs in äldre meddelanden",
-  "bed9d3e3cecc6be7": "Återkalla MCP",
-  "868cf870dcb75675": "Besvarad",
-  "63db50d72e72da95": "Inga följeslagare ännu",
-  "017954af6e4e5255": "Barn",
-  "9bec74fe0017bac6": "Lägg till den i Inställningar → Externa följeslagare.",
-  "d4a50d7c02a35383": "Den här följeslagaren är inte registrerad",
-  "27979116f8b1fcd8": "Ge följeslagaren den här installationskoden. Den fungerar en gång, inom tio minuter, och visas inte igen.",
-  "adf5eb437f367152": "Godkännanden, frågor och misslyckade körningar från varje Tot, följeslagare och länkad maskin visas här.",
-  "8d4ca23f01876a58": "Följeslagaren byter en installationskod mot en timmes MCP-åtkomst som den förnyar själv, bara från den här maskinen. Du kan återkalla den här när som helst.",
-  "95df1da03d0347d1": "Ett nytt ursprung behöver token igen: en sparad token går bara dit den sparades för.",
-  "b3c8e21b5dfc586d": "Öppna följeslagare",
-  "6c8cf04cdc23eaba": "Konversationen kunde inte läsas. Den läses in igen när följeslagaren är tillbaka.",
-  "3f71baf70aad6a38": "T3 läser dess manifest från bas-URL:en och skickar token som en bearer-token.",
-  "c851cde8a524f926": "Kopierad.",
-  "cd21c76abe888449": "Redigera följeslagare",
-  "652118d78a932e2a": "Utfärda installationskod",
-  "4e856401b998933c": "Lägg till en följeslagare",
-  "f0578e109081ffe8": "Åtkomst",
-  "7a8677489fabed40": "Token-slutpunkt:",
-  "74202565bb77aaf0": "Anslut en miljö för att hantera dess följeslagare.",
-  "7982df88795fbe87": "MCP-behörighet",
-  "09b910ec70f5ee9e": "Agenttjänster som du kör någon annanstans och som talar External Companion Protocol v1. Den här servern pratar med dem, så deras tokens stannar här.",
-  "a6b7d9df094eb2f8": "Lägg till följeslagare",
-  "e7e9762bbb8514c4": "Förkontroll (valfri)",
-  "8f1a3dd56f4ff902": "Var (timme)",
-  "4e4eca8f36ff7d92": "Ett skalkommando som körs först i Totens mapp; en slutkod som inte är noll hoppar över den rundan.",
-  "35d8b050770731d9": "Titta runt",
-  "5f413c2fb91806a6": "Rundar enligt schema",
-  "090ae1c0253f99c3": "Mellan",
-  "01a139d89276430f": "Vad som ska kollas",
-  "ea0097edaa06817b": "Endast vardagar",
-  "d6c5494cf45ad5e7": "Öppna Behöver dig",
-  "ce68d284623646c0": "Effect",
-  "4723ae40e33d47bb": "Styles this companion's conversation and its children's, here only. It is set in T3, never by the companion.",
-  "b9c4fa741561b5f4": "Clear theme",
-  "40e0c7efbd4045d3": "Runs in the sandboxed effect layer over the conversation; not here.",
-  "a7ecf0ead2942b8d": "CSS",
-  "262bf3d8c7cc46d9": "Themed",
-  "b451ef0e311a63c2": "Start one with Add companion: its URL and token.",
-  "0de95b8d10482cf9": "Add caller",
-  "972334b269bdd611": "Komprimera",
-  "57d8044d716d2202": "Last used",
-  "9cce47a15f0e2871": "Switch providers with",
-  "734288b5d7fc06ee": ["Apply to ", ["tot"]],
-  "020eeb5c117bb195": "Warning at",
-  "61cea1f52e767af9": "Limit labels",
-  "eb87c5770106c85e": [
-    "Städningen håller varje Tots ",
-    ["memory"],
-    " under den här storleken och flyttar äldre rader till daterade loggar."
-  ],
-  "bbf1fa931618e2bd": "Skipped",
-  "ed6b9af42dd51f47": "Storleksgräns för minnet i kilobyte",
-  "973cd66b28c72d40": "Notification volume",
-  "da8630c16ab3d853": "A pink fairy with butterfly wings",
-  "63524f84ce8d2e85": "Det gick inte att utfärda behörigheten",
-  "a400c4040bb2a105": "Godkännande",
-  "78232a219860fb84": "Städmodell",
-  "9984b2fd1af5909d": "Bar style",
-  "4423bae42ab0ab6c": "tot minne städning storlek gräns kilobyte",
-  "a7a134dc8f88fe27": "Skriv ett svar",
-  "1b8929dac0c2fc81": "It may have been deleted or moved to another machine.",
-  "ac18bc14f8f6d59c": "Hoppades över (missad körning)",
-  "275f1f90a16b885a": "Kunde inte ångra städningen",
-  "2a744d15d0f1e5c1": "Warning at percent used",
-  "12afa5688902cade": "Companion id or client name",
-  "d5002f56848f157d": [
-    "Connect this app to ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " to retry on another account here, or open the thread there."
-  ],
-  "5e9f24d255c0b27b": [
-    "Snoozed and dismissed (",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    ")"
-  ],
-  "3f98b81cb887fa54": "Avbruten",
-  "35719f30ecf3fbe3": "Model for Describe a shape. A capable but inexpensive one is enough. When off, use this environment's text generation model.",
-  "a375dcd0b23c850d": "Förhandsvisning",
-  "dbb3c96e8bba4f00": "Discord-användare",
-  "b7465cfca29a0fca": "Platt",
-  "2b3c8a1a47da02e5": "Webhook task id",
-  "f7ac5250636f5042": "Mentions",
-  "809f11dc4cfc556d": "Saved on this device right away.",
-  "74f2628d9930a092": "Planerad",
-  "420495e182c8f41c": ["Meddelande till ", ["name"]],
-  "b83adb76ddd5f29a": "Show the strip only once some limit is above this percent used.",
-  "4ae4ab965e202adf": "Companion theme CSS",
-  "2313bb30fa3571d4": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tried to update thread groups ", ["count"], " time"],
-        "other": ["Tried to update thread groups ", ["count"], " times"]
-      }
-    ]
-  ],
-  "c08123355dd1b5d8": "Show usage limits on the Touch Bar",
-  "1d448c24b9cd71a3": "Custom image",
-  "140814450d008943": ["Nattlig minnesstädning för ", ["name"]],
-  "2ab5056dcb3a21f5": "Spara Titta runt",
-  "b5722bb64bc9aa28": "Tapping a limit",
-  "a946e3e37782c1f5": [
-    "Retry on ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "03efb826532aa02f": "Show provider name",
-  "1deb1e5025dd8d90": "Externa följeslagare",
-  "c188e6e658aae085": "macbook pro touch bar usage limits strip control",
-  "0ad30213d6758ba9": "Väntar",
-  "cb8a06cc1b36d11b": "Touch Bar preview",
-  "c6c9c9593855446a": "Critical color",
-  "c7544b1b91c150cf": "Used",
-  "ac6ced84f04c5423": "Ange båda tiderna som HH:MM, eller lämna båda tomma för valfri tid.",
-  "c212287c24040f04": "En förkontroll kör ett skalkommando och kräver därför en uppgift med full åtkomst.",
-  "c6a664086b4d1c6f": "Show thread status",
-  "c2dda9742f452914": "The Touch Bar strip is off.",
-  "1fdab356037b6b95": "Shows the next provider",
-  "60a079084257d23e": "Compact Touch Bar",
-  "952e7f18503bf0c4": "Kolla CI på forken, gamla PR:er, containrarnas hälsa",
-  "33048ce8b440de62": [
-    "Remove ",
-    ["name"],
-    "?\nIts token is forgotten; add it again to reconnect."
-  ],
-  "1c2c15a1c72cc65b": "Storleksgränsen sparades inte",
-  "b4949a7024aeaef2": "Both",
-  "6b693e900871fa78": "Use the theme's accent color below the warning threshold.",
-  "8b479c9f1ead0a51": "Kunde inte skicka beslutet",
-  "b2a5f93b70e1aff9": [
-    "See all ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "0933de0aef7789b9": "Inaktiv",
-  "a3b9c31d3c5027a9": "Bar width",
-  "ed6b911ec2f98c49": "Ange ett heltal timmar, minst 1.",
-  "38471ca863666a5c": "Percent used where a limit turns to the critical color.",
-  "f4b351b7716bc741": [
-    "Rename ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "620cdaf90a77beeb": [
-    ["machine"],
-    ". Moving starts a new thread on the other machine and brings its memory along."
-  ],
-  "c370b980bd5bff9d": ["Could not update ", ["tot"]],
-  "31391221849533b5": "Till",
-  "3b164b0430f9203a": "tot face open bot figure shape theme describe import export",
-  "24682ef64d010f0d": "Preview with your current limits, as if a thread were running.",
-  "eb87f0e6ce7fe455": "Swipe (scrubber)",
-  "0edf36485da05b1e": ["Kunde inte uppdatera ", ["title"]],
-  "f4f70c2edcacbeee": [
-    "No messages with ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " yet."
-  ],
-  "f167618b6b15e74e": [
-    "MCP grant for ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "b31b6e5c51b54177": "Describe a face",
-  "3d6dc93f8b1bb029": "M",
-  "ae5612aca359d787": "Fråga innan åtgärd",
-  "00b5a5174c190c9a": "Godkänn ändringar",
-  "89b9b99b47f4d85b": "New thread button",
-  "34b53aaa3965cd3a": "Det gick inte att läsa in äldre meddelanden",
-  "846015271eaddd38": ["Ask ", ["name"], " to design its own face…"],
-  "746f715a84f38823": "Match theme accent",
-  "e5f1458adf88e1d8": "Asked. Its design shows up below when it answers.",
-  "8ec25c36f5836bb2": "Ångrar…",
-  "be96337ea65fe95c": ["Försök igen med ", ["account"]],
-  "c70ff4e12644c733": [["label"], " panel"],
-  "5c46a49040e096a0": [
-    "Delete ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    "?"
-  ],
-  "dbb9037afdecdce9": "Full",
-  "2b41f662374bc4ac": "Percent shown",
-  "f414a262d92484df": "Start fresh",
-  "8dccbaabff13d49b": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tried to check thread groups ", ["count"], " time"],
-        "other": ["Tried to check thread groups ", ["count"], " times"]
-      }
-    ]
-  ],
-  "7a572d6ed06b8ba1": "Same as the project",
-  "ea90601131f798e0": "Ta bort anropare",
-  "23837718fb242737": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Checked thread groups ", ["count"], " time"],
-        "other": ["Checked thread groups ", ["count"], " times"]
-      }
-    ]
-  ],
-  "1a0874e4533e0da7": "Cycle providers",
-  "a5308c71ef7d2f7f": "Relative (3h)",
-  "d8cd3f411858501d": "Follow the focused thread",
-  "508d3945d6f62b00": "Dolt",
-  "39068f8c106a7a76": "Library section",
-  "dca6d357a704c070": [
-    "En skrivskyddad runda enligt schema. Den kan läsa filer, köra skrivskyddade kommandon och använda T3 Codes läsverktyg; servern nekar alla ändringar. Den håller tyst när allt är bra och säger till ",
-    ["name"],
-    " när något behöver uppmärksamhet."
-  ],
-  "09a5ad4c943f61f5": "Tom",
-  "f9f97c6b9f1286f3": [["tot"], " now uses ", ["name"]],
-  "ecb14ba2750c5b22": "Providers and limits",
-  "551d4e475f77c199": "Storleksgräns för minnet",
-  "04399c533a5c7499": ["In points, from ", ["min"], " to ", ["max"], "."],
-  "442583dccc36acaa": "Touch Bar",
-  "e3393ba179abd6cf": "följeslagare agent tjänst bearer token mcp behörighet barn",
-  "faf65b94cc0bbb35": "Could not save the shape",
-  "b3b8cf16203d87ec": "Förkontrollkommando",
-  "ad332220568a37a5": "Designing shapes",
-  "a299fb19caea288d": "Extras",
-  "b3b3b7b5d5451305": [
-    "Runt 03:30 tar en billig modell bort dubbletter i ",
-    ["memory"],
-    " och kortar den, utan att lägga tillbaka rader du raderat. Den förra kopian sparas som ",
-    ["backup"],
-    " och diffen i ",
-    ["diff"],
-    "."
-  ],
-  "1a5d65832fb5c365": "Thread id",
-  "096a81c65c602d80": "Klar",
-  "11ff1c84a8ab14fe": "Kunde inte ta tillbaka den",
-  "3f34f3d4c07edf3f": "Discord-användar-ID",
-  "f1b9cd7aa1122757": "Percent used where a limit turns to the warning color.",
-  "fcd7a7dff413f3ff": "describe a shape avatar figure model",
-  "d9829ff416cd9e16": "Det gick inte att skicka meddelandet",
-  "829ef7e899dc712e": "Barn",
-  "5c7cdf719f6b39f4": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Updated thread groups ", ["count"], " time"],
-        "other": ["Updated thread groups ", ["count"], " times"]
-      }
-    ]
-  ],
-  "cae7184feb323b7f": "Ogiltig respittid för missade körningar",
-  "7230018479b32834": "Webhook",
-  "9c676fe6dc3b1857": "Shape model",
-  "2f73fb93ee16e015": "Token",
-  "d091099a0d9420a1": ["Imported ", ["name"]],
-  "1c8be299506c5480": "Show the next provider every few seconds.",
-  "e5e5604e7599933a": "Seconds between providers",
-  "3c1b66a2c683daa3": "Skicka",
-  "bf6c100fcd96624d": "Annan Tot",
-  "495885878856fcd8": "Miljö-ID",
-  "a4b207f9cc510102": "Preview finish",
-  "c15e8b3c7a17f25d": "Choose the order of providers and which of their limits appear.",
-  "75adf3c5863c0592": "Fråga före ändringar",
-  "ad8d57b60d4dd692": "Hidden while the thread is running.",
-  "8566079a9b29c819": "Remaining",
-  "966a37a10315a633": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " försök"],
-        "other": [["count"], " försök"]
-      }
-    ]
-  ],
-  "83064617889d8d83": "Senaste rundan: ok",
-  "de869ccbb6ce2f25": "Shape model not saved",
-  "426721bdaa86f39e": "Look around found something",
-  "0726e1a414340e17": "Ange hela kilobyte från 1 till 256.",
-  "f8962773eb6a6afc": "Ask",
-  "3d7bc70eca4dba95": "Enter an id…",
-  "dfbaf45827590dfe": "Färger",
-  "345d770bbe56e60e": "Import file",
-  "cd510d9826cff631": "Fråga",
-  "50dc5f8f62989bc5": "Senaste minnesstädningen ångrades",
-  "f44d596b6f30e878": "Shows the open thread's usage limits on a MacBook Pro Touch Bar while T3 Code is the frontmost app.",
-  "df75c0ce59db0417": "Hidden until a limit passes the threshold.",
-  "58ed033cca5d7eb0": "Från",
-  "71b6159157d32a76": "How loud thread alert sounds are. 0 is silent.",
-  "18338b73cd17c537": "Preview color",
-  "b366985ec106fd70": "Companion theme effect",
-  "795f6b613f378165": "Ta bort",
-  "0010f5e691c73936": "Åtkomst",
-  "509ce336ffcdeee5": "Tot avatar animation",
-  "9308824f775ac8a2": "Applies to the desktop app on a Mac with a Touch Bar. Here you can only preview it.",
-  "e6dbb84f852d6d81": "Caller type",
-  "f236ee0aa87cb421": "Callers",
-  "4acf85dff5d63825": "Could not design that shape",
-  "b585493d1eb6cb2d": "tot minne städning nattlig rensning modell",
-  "7036165e23b9baac": "Absolute (Mon 9 PM)",
-  "40a8bee627d714a7": "Välj en mall",
-  "218d9c568f13a53e": "Preview with sample limits until a provider reports some.",
-  "847d908114ed26b7": "Opens the Limits page",
-  "713fa3ad7cb12e9b": "This Tot is no longer available.",
-  "2b3ee654b4426cc6": "Använd en separat städmodell",
-  "33a5c45c476267e4": "Segmented control",
-  "2809aeaf6482b9b8": "Ditt svar",
-  "93829906c018fb71": [
-    "Lägger till ",
-    [
-      "count",
-      "plural",
-      {
-        "=1": ["en föreslagen rutin"],
-        "other": [["count"], " föreslagna rutiner"]
-      }
-    ],
-    ", pausade. Slå på dem under Inställningar → Schemalagda uppgifter."
-  ],
-  "dad913bd99fce846": "Shape name",
-  "d995f36ed2f1c86f": "Följeslagare",
-  "c32c07a3bfa9a9b0": "Running",
-  "5808bcbf893c0df3": [
-    "Objectives ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " started work for. Status follows its threads."
-  ],
-  "3e4333db7779c4fe": "Failed",
-  "aade184ba96a5307": "Glass",
-  "6727992b79ba0379": "The sound played for thread alerts. Preview uses the current volume.",
-  "1d813a4067e418a9": [
-    "Connect this app to ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " to answer its companions here."
-  ],
-  "b56f8aa608e67c48": "Reset time",
-  "fd1e21ec1b3bedb1": "Could not rename it",
-  "a2e0608132bb3156": [
-    "MCP grant issued (",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    "), waiting for the companion to exchange its setup code."
-  ],
-  "0a2262d95e0d61e9": "Filled bar",
-  "4be158f9c86c2b99": "No matching mentions.",
-  "d5c3087874b4aaba": "Kunde inte skicka svaret",
-  "29f7bcd26c599316": ["Senaste rundan misslyckades: ", ["error"]],
-  "3a38300b49708382": "vardagar",
-  "0d46f1568c0f2d5d": "Which provider's limits show first. Swiping on the Touch Bar picks another.",
-  "804dce628791589a": "Does nothing",
-  "e75848a2e5b5555d": "Soft",
-  "985bd6b84f2e2d95": "skal, valfritt",
-  "feb95d35461c639f": "Caller",
-  "7527989fbbc8b89a": "Could not delete it",
-  "9609fdc247bef7f1": [
-    "Callers other than you that can start turns in ",
-    ["name"],
-    ". You always have full access; anyone not listed is refused."
-  ],
-  "6c92628f2aa943f9": "Titta runt sparat",
-  "0a2dd9660976005e": "Det gick inte att återkalla behörigheten",
-  "985cb9b4cadc73c1": "Öppna Behöver dig",
-  "4926ef13a988ed7e": "Fold each limit into one key so more fit.",
-  "8bb84205501066b1": "Working",
-  "e6ece3806c13ef84": "Stoppad körning",
-  "7244f96c2b818e8a": "No providers available.",
-  "5616ec2ae109413d": "Toggle Tot settings",
-  "56ec3df4c4491664": "Show a new thread button",
-  "b48e28df9906229c": "Körs i projektmappen före varje schemalagd körning, i högst 60 sekunder. En nollskild avslutningskod hoppar över körningen utan att starta en agent.",
-  "958e416e95908873": "Länkad miljö",
-  "a248b7362b23f373": "Senaste rundan: behöver uppmärksamhet",
-  "a5a181992a057f86": "It is not an avatar library export.",
-  "f9a5c41aa2c2e88a": [
-    "Scoped to",
-    " ",
-    {
-      "t": "code",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    },
-    "; child channels also carry ",
-    {
-      "t": "code",
-      "i": 3,
-      "c": "data-companion-channel"
-    },
-    ". A Tot theme's CSS works unchanged."
-  ],
-  "b4466a7361f96d56": "Tot-ID",
-  "94b1bd636c6a9873": "Use a separate shape model",
-  "17bea03c31b17a5e": [
-    "Leverantören för ",
-    ["name"],
-    " kan inte hålla rundan skrivskyddad, så den kan inte slås på. Välj en Codex- eller Claude-modell för den här Toten."
-  ],
-  "250f49a6b331e48b": "Critical at",
-  "1ed8ecaa7160e808": "Keep the strip in the Control Strip when another app is in front. macOS offers this only through a private API, so it is not available yet.",
-  "99f2ce4421512955": [
-    "Connect this app to ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " to approve here, or open the thread there."
-  ],
-  "2a58960bd78b9160": "All Tots",
-  "047a98ac1cb0dd81": "Ångra senaste städningen",
-  "b3d2ac765a42cffa": "Show whether the open thread is running or idle.",
-  "3d2872aa2e331e6a": "Anyone of this type",
-  "d0f3b81a25aedc24": "Hoppades över (förkontroll)",
-  "0f60f9f8894acbb5": "Text only",
-  "b582a4135822cd3f": "Show above percent used",
-  "0c7c64872be47af9": "Modell för varje Tots nattliga minnesstädning. En billig räcker. När den är av används miljöns textgenereringsmodell.",
-  "6c6ba44123ece3f9": "Fluffy",
-  "001d4cac314136ed": "Lives on",
-  "778ddd6a7e84dbcc": ["Turn ", ["name"], " on to ask it for a face."],
-  "8ecb821f8562b937": ["Show ", ["name"], " on the Touch Bar"],
-  "0dd2dfaa21365025": ["Ange hela minuter från 0 till ", ["max"], ", eller lämna tomt."],
-  "56a44ac11612ff45": "S",
-  "8818d558a0a2ee30": "Segmented blocks",
-  "e8e724951b7f99e0": ["Titta runt för ", ["name"]],
-  "51d2e822cfbdfbfe": "Tot not found",
-  "9960c99f61ba597c": ["Bara du kan starta turer i ", ["name"], "."],
-  "5e9564611cf4d9e3": "Tot settings",
-  "b0868f2d0057b876": "Critical at percent used",
-  "ec4a0bb90254d6db": ["Reset ", ["color"], " to default"],
-  "ec61a5e4e74685b8": "Det gick inte att spara Titta runt",
-  "31664706cb74d21b": [
-    "Nothing yet. Work ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " launches with an objective shows here."
-  ],
-  "14ddaa7a7795419d": "Tot toasts",
-  "76818c655a36a8a7": [["failed"], " misslyckade, gränsen är ", ["cap"]],
-  "c335a22bda15f0ed": "W",
-  "0a5df37990e36fff": "Default provider",
-  "b90f5e864feda026": "Open AGENTS.md",
-  "166f826f4c921217": "Warning color",
-  "3500d45c786d4f0c": ["Preview color ", ["color"]],
-  "343f3ba2f605c8e4": [
-    "MCP access: ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    ". Renews itself while used."
-  ],
-  "6690da4bd7c93b9a": "Normal color",
-  "712fe4c24610472f": ["What ", ["name"], " runs with. A change applies from its next turn."],
-  "25b5a5f7f421ba16": "Generated shape",
-  "5f0520f480ad0fd3": "Shape id",
-  "d3ffebc65713cb70": ["Show ", ["limit"], " for ", ["name"]],
-  "951519f6511058ad": "Only when a limit is high",
-  "30547efef3c01237": "Avatar library",
-  "8c849e0175b86948": "Minnesstädning",
-  "be53fcb88a74fd09": "Redigera",
-  "6d63ced27895add0": "Hide while a thread is running",
-  "f9845b017d21601a": "Det gick inte att spara följeslagarna",
-  "1836dd3666028039": "Behavior",
-  "0ccce3c8dfab697c": "Kunde inte försöka igen med det kontot",
-  "c771c70ebd199ee8": "theme effects",
-  "b19adcac8bcd87b0": "Respittid för missade körningar",
-  "965ebb412a84dc2f": "Kunde inte dölja den",
-  "c672101b87fc3e66": "App theme",
-  "b9c29d7a0dd37862": ["Could not import ", ["name"]],
-  "263a68303cccdf1c": ["Actions for ", ["name"]],
-  "46e074c0259e7f22": ["Slå på ", ["name"], " en gång för att ställa in rundan."],
-  "eaff6eb062d73baf": "Misslyckad körning",
-  "16b68ded970d0ad7": "No provider reports usage limits yet.",
-  "7bbb0bf834fe2124": "Schemalagd körning misslyckades",
-  "e467b0d770ffeaf4": "Ingen runda än.",
-  "256148f1a73c1d67": "Thread status",
-  "c76b8275be3915d1": "External Companion",
-  "c550e0a81c4ddeaf": "Move…",
-  "af72647a40943a95": "Agenttråd",
-  "d12a281d1215d6bb": [
-    "Theme for ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "204e779f69d7a3f0": "Städmodellen sparades inte",
-  "4ceff8be1097fd54": "Behöver dig",
-  "ab50ee218c21bf5d": "Tots",
-  "4cac6649910eb479": "Notification sound",
-  "16d6e342035b38b3": "Always visible",
-  "dda0b75fc5854fda": "Ta bort",
-  "ccff29a2a7df0acd": "Reset all Touch Bar settings to default",
-  "2a2b0dfe9794a241": [
-    "Answered: ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "d6b78e759a045250": "Short",
-  "532e7fdbaa98ed9b": "Content",
-  "e9d8228a3fbbfdc8": "Fäst högst upp",
-  "6a90cfa8f7a0c8b2": "Fäst en följeslagare",
-  "98304e95d4865598": "Slå på aviseringar",
-  "801e21fa5929625b": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " med nyheter"],
-        "other": [["count"], " med nyheter"]
-      }
-    ]
-  ],
-  "b9257da65ef7153a": [["count"], " till: ", ["names"]],
-  "4c071a606319ed2d": "vald",
-  "00719f250618e841": [
-    ["name"],
-    ", ",
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " oläst"],
-        "other": [["count"], " olästa"]
-      }
-    ]
-  ],
-  "58defdfd09739811": "Öppna",
-  "c21f5df9f1e9c46d": "Stäng av aviseringar",
-  "c1d0667eb8f090ab": "tystad",
-  "9c8fdcaab9658f5c": "Allt lugnt",
-  "709c52f644d0a54d": "av",
-  "6f983a6a14fb8040": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " avisering"],
-        "other": [["count"], " aviseringar"]
-      }
-    ]
-  ],
-  "ce029cb8889e909d": [["name"], ", fäst, ", ["note"]],
-  "92c9598530108b4a": ["från ", ["name"]],
-  "920aa427020a332c": "Galax",
-  "f1a98f131e72cfba": "offline",
   "60b223a4ed49fb07": "Datorns nyckel har ändrats. Uppdatera och jämför koden igen.",
   "93cd1976850fed52": ["Relay avvisade datorbegäran (", ["reason"], ")."],
   "2bd26446508bc312": "Den här datorbegäran finns inte längre.",
@@ -23721,6 +23735,9 @@
   "dad537d19fd2b20d": [["free"], " ledigt av ", ["total"]],
   "5e392fe6184a9cfd": [["percent"], "% använt"],
   "41301931ddd142c7": [["used"], " av ", ["total"], " använt, ", ["free"], " ledigt"],
+  "1e8399e4f616e26d": "Disk-I/O",
+  "e8b1eff0331c7115": "Lång väntetid",
+  "4c87b38125336ea7": "Förhöjd väntetid",
   "8c4d63afc3ec27fc": "Ont om diskutrymme",
   "efe351f7ec99eea8": "Det gick inte att läsa upp det här svaret.",
   "15dd6ee655517763": "Det gick inte att återuppta uppläsningen.",
@@ -24365,6 +24382,7 @@
     }
   ],
   "1d39176684bf17b3": "Det gick inte att infoga färdighetens instruktioner. Välj en fullständig, läsbar lokal färdighetsfil.",
+  "c626556267b04869": "Dikteringen skickades inte. Spara nycklarna säkert eller ta bort dem från det ursprungliga utkastet och skicka igen.",
   "215ec8bfe5df602c": "Infogar fortfarande färdighetens instruktioner i det här meddelandet.",
   "3f03e263cdc77407": "Skicka igen när de visas i utkastet.",
   "e6c000033af5bbf0": "Välj ett projekt för att visa tavlan.",
@@ -24379,5 +24397,53 @@
     ". En som du sparar nedan ersätter den bara på den här datorn."
   ],
   "a2abf7c762846f68": "Bild",
-  "945879e8320a11a8": [["name"], ", fäst"]
+  "945879e8320a11a8": [["name"], ", fäst"],
+  "1774ab1bf4f8947d": "Delad panelbredd",
+  "0a29678f5952bd2d": "höger sida panel diff ändringar webbläsare ändra storlek storlek varje alla trådar",
+  "b782e83d7a9d58a7": "Använd samma bredd för högerpanelen i varje tråd. När avstängt behåller varje tråd sin egen bredd.",
+  "73002d07c97d5cdf": "Återställ delad panelbredd till standard",
+  "7617d40445b3d64c": "Använd samma bredd för högerpanelen i varje tråd",
+  "ecc1823f3b7b99dc": [["label"], "-konto för ", ["owner"], " på ", ["host"]],
+  "371d90deafc56de4": [["label"], "-konto för ", ["repository"], " på ", ["host"]],
+  "54603e12d94d2b7d": [["label"], "-konto · ", ["environment"]],
+  "d9d03bb9f1e156ab": [["label"], "-konto"],
+  "639231705b9eebf8": "Den valda inloggningen är inte längre inloggad, så standardkontot används.",
+  "cdea84304882e4b6": [
+    "Inloggningen som pull requests i ",
+    ["repository"],
+    " läses och skrivs som. Standard följer ägaren ",
+    ["owner"],
+    " i inställningarna för versionshantering."
+  ],
+  "a21254b9f28477f8": [["label"], "-konto för ", ["repository"]],
+  "ee6b90e6f14ca6b5": [
+    "Standard (",
+    {
+      "t": "RedactedLogin",
+      "i": 1
+    },
+    ")"
+  ],
+  "affaa9baf4210546": "Standard",
+  "9074ac3bf0bf490a": [
+    "Den här inloggningen är inte längre inloggad, så ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " använder standardkontot."
+  ],
+  "4e1b110c75783939": "Ta bort åsidosättning",
+  "8c55d525001ecbb6": "Ägare av repon",
+  "4e15e440ba9dc3f5": "Repon",
+  "3835b3c7433ed636": [
+    ["variable"],
+    " är satt på servern, så den åsidosätter det här valet tills den tas bort."
+  ],
+  "aaa9c9ba42349d8f": ["Ta bort åsidosättning för ", ["name"]],
+  "a53fb5c2c4ea1862": "Standardkonto",
+  "db7510b9fd01d062": "Åsidosättningar",
+  "4b0d04596075e4c8": "Alla repon använder standardkontot. Lägg till en åsidosättning för att använda en annan inloggning för en ägare eller ett repo.",
+  "1c62629150f90c20": "Alla repon som ägaren har",
+  "d474542c17ada902": "Lägg till åsidosättning"
 }

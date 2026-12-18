@@ -273,10 +273,21 @@ export const layerFromProjectStore: Layer.Layer<
               ),
             ),
           );
+        // A GitHub token set on the provider instance itself names who that agent is.
+        const instanceSetsToken = yield* serverSettings.getSettings.pipe(
+          Effect.map((settings) =>
+            (settings.providerInstances[input.modelSelection.instanceId]?.environment ?? []).some(
+              (variable) => variable.name === "GH_TOKEN" || variable.name === "GITHUB_TOKEN",
+            ),
+          ),
+          Effect.orElseSucceed(() => false),
+        );
+        const environment = instanceSetsToken ? {} : yield* agentEnvironment.forCheckout(cwd);
         return restrictRuntimePolicy(
           ProviderAdapter.ProviderAdapterRuntimePolicy.make({
             ...policy,
             ...(workspace === undefined || workspace.folders.length === 0 ? {} : { workspace }),
+            ...(Object.keys(environment).length === 0 ? {} : { environment }),
           }),
           restriction,
         );
