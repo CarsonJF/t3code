@@ -5,9 +5,8 @@ import * as SqlClient from "effect/sql/SqlClient";
  * Two-level ordinal bucket counts (`>> 10` fine, `>> 26` coarse, matching `ProjectionStore.ts`)
  * and a covering run-attempt index for bounded history pagination reads.
  */
-export default Effect.gen(function* () {
+const createBuckets = Effect.gen(function* () {
   const sql = yield* SqlClient.SqlClient;
-
   yield* sql`
     CREATE TABLE orchestration_v2_projection_turn_item_ordinal_buckets (
       thread_id TEXT NOT NULL,
@@ -36,9 +35,21 @@ export default Effect.gen(function* () {
     WHERE level = 2
     GROUP BY thread_id, bucket >> 16
   `;
+});
+
+export default Effect.gen(function* () {
+  const sql = yield* SqlClient.SqlClient;
+  // This fork renumbers upstream's migrations, so a replay can meet a database that already ran it.
+  const [existing] = yield* sql<{ readonly name: string }>`
+    SELECT name FROM sqlite_master
+    WHERE type = 'table' AND name = 'orchestration_v2_projection_turn_item_ordinal_buckets'
+  `;
+  if (existing === undefined) {
+    yield* createBuckets;
+  }
 
   yield* sql`
-    CREATE TRIGGER orchestration_v2_turn_item_ordinal_buckets_insert
+    CREATE TRIGGER IF NOT EXISTS orchestration_v2_turn_item_ordinal_buckets_insert
     AFTER INSERT ON orchestration_v2_projection_turn_items
     BEGIN
       INSERT INTO orchestration_v2_projection_turn_item_ordinal_buckets (
@@ -52,7 +63,7 @@ export default Effect.gen(function* () {
   `;
 
   yield* sql`
-    CREATE TRIGGER orchestration_v2_turn_item_ordinal_buckets_update
+    CREATE TRIGGER IF NOT EXISTS orchestration_v2_turn_item_ordinal_buckets_update
     AFTER UPDATE OF thread_id, ordinal ON orchestration_v2_projection_turn_items
     WHEN old.thread_id IS NOT new.thread_id OR old.ordinal IS NOT new.ordinal
     BEGIN
@@ -77,7 +88,7 @@ export default Effect.gen(function* () {
   `;
 
   yield* sql`
-    CREATE TRIGGER orchestration_v2_turn_item_ordinal_buckets_delete
+    CREATE TRIGGER IF NOT EXISTS orchestration_v2_turn_item_ordinal_buckets_delete
     AFTER DELETE ON orchestration_v2_projection_turn_items
     BEGIN
       UPDATE orchestration_v2_projection_turn_item_ordinal_buckets
