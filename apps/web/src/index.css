@@ -2921,3 +2921,8 @@ code {
 .messages-timeline-scroll:focus-visible {
   outline: none;
 }
+
+/* Custom frontend: pages size themselves to the viewport; the status bar takes the last row. */
+[data-status-bar-host] > div > [data-slot="sidebar-inset"] {
+  height: 100%;
+}
