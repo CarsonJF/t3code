@@ -1,0 +1,99 @@
+# Carson's custom frontend for stock T3 desktop (scripts/stock-frontend/README.md).
+# `stock-frontend` is a stock nightly tag plus a small apps/web layer. A pull request
+# checks it; a push builds apps/web and publishes the build folder as a release named
+# after the desktop version it matches, which the desktop install scripts download.
+# GitHub-hosted runners, no secrets beyond the job token.
+name: Stock frontend
+
+on:
+  pull_request:
+    branches:
+      - stock-frontend
+  push:
+    branches:
+      - stock-frontend
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stock-frontend-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Check and build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Setup Vite+
+        uses: voidzero-dev/setup-vp@250f29ce396baf5e8f24498e17c0dfdebabc26eb # v1.15.0
+        with:
+          node-version-file: package.json
+          cache: true
+          run-install: false
+
+      - name: Install dependencies
+        run: vp install
+
+      # The desktop version this build matches: the newest upstream nightly tag it contains.
+      - name: Read the base version
+        id: version
+        run: |
+          tag="$(git tag --merged HEAD --list 'v*-nightly.*' --sort=-creatordate | grep -v -- '-custom' | head -n 1)"
+          test -n "$tag"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "version=${tag#v}" >> "$GITHUB_OUTPUT"
+
+      - name: Format, lint and type check the custom layer
+        run: |
+          vp run check $(git diff --name-only --diff-filter=d "${{ steps.version.outputs.tag }}" HEAD -- apps/web packages | tr '\n' ' ')
+
+      - name: Unit tests of the custom layer
+        run: vp test run apps/web/src/custom --project unit
+
+      - name: Build apps/web
+        working-directory: apps/web
+        run: vp build
+
+      - name: Package the build folder
+        id: package
+        run: |
+          name="t3-frontend-${{ steps.version.outputs.version }}.zip"
+          (cd apps/web/dist && zip -qr "../../../$name" .)
+          sha256sum "$name" > SHA256SUMS
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+
+      - name: Upload the build
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: t3-frontend-${{ steps.version.outputs.version }}
+          path: |
+            ${{ steps.package.outputs.name }}
+            SHA256SUMS
+
+      # One release per desktop version; a later push for the same version replaces its files.
+      - name: Publish the release
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+          ZIP: ${{ steps.package.outputs.name }}
+        run: |
+          tag="stock-frontend-v$VERSION"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "$ZIP" SHA256SUMS --clobber
+          else
+            gh release create "$tag" "$ZIP" SHA256SUMS --prerelease --target "$GITHUB_SHA" \
+              --title "Stock frontend $VERSION" \
+              --notes "Custom frontend build for T3 Code desktop $VERSION (stock nightly). Install with scripts/stock-frontend/install-frontend.ps1 or install-frontend.sh."
+          fi

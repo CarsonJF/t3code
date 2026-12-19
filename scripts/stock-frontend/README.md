@@ -1,0 +1,56 @@
+# Stock frontend
+
+Carson's custom frontend for stock T3 Code desktop builds. It is upstream's web app at a stock nightly tag, plus a small layer.
+
+The layer lives in `apps/web/src/custom/`, with a few hook lines in `AppSidebarLayout`, `Sidebar`, `SidebarThreadRow`, `SidebarThreadGroup`, `ChatView`, `index.css`, and the `/tots` route. It adds:
+
+- **Tots pane:** a **Tots** entry above the thread list opens the Tots web app (Tots Core on Asuna) at `/tots`, embedded with `?embed=1`.
+- **Tot faces:** Tot faces appear on sidebar thread rows. They come from Tots Core's read-only roster and faces API, with a sidebar token the Tots pane hands over after you pair it once.
+- **Progress board:** the **December videos** board at the top of the sidebar is read from `Mods/NeoForge/2026-12/progress.json` in NestorWork on Carson11. To point it at another file, edit `apps/web/src/custom/config.ts`.
+- **Status bar at the bottom:**
+  - left: the machine, how many threads are working there, and a new-thread button;
+  - right: weekly allowance left and context used for the open thread, then CPU, memory and disk, then Agents and running/waiting counts.
+- **Thread groups:** with **Settings → Labs → Thread groups** and **Group color background** on, a group's name also takes its icon's colour. Inside a group, threads that are working or waiting on you come first.
+
+Every piece reads stock T3 APIs or Tots Core. None of it needs fork-only server code. New copy uses `gt`, but the translation catalogs are left alone to keep rebases cheap, so the layer shows English in every locale.
+
+## Install on a desktop
+
+The build must match the desktop's version (**About T3 Code**). The scripts read the installed version and download the release `stock-frontend-v<version>`.
+
+- **Windows (Carson11):** `powershell -ExecutionPolicy Bypass -File install-frontend.ps1 -Register`
+- **macOS:** `bash install-frontend.sh --register`
+
+`-Register` and `--register` also run the script at logon and every hour. When the desktop updates, the next run fetches the matching build. If that build is not out yet, the old one stays.
+
+Then do this once in the desktop: **View → Use Custom Frontend…**, paste the folder path, and choose **Trust and Use**.
+
+- Windows: `C:\Users\<you>\.t3\custom-frontend\current`
+- macOS: `~/.t3/custom-frontend/current`
+
+**View → Restore Bundled Frontend** switches back. `-Unregister` and `--unregister` remove the hourly task.
+
+## Build and release
+
+`.github/workflows/stock-frontend.yml` runs on every pull request to `stock-frontend` and on every push to it:
+
+- checks the changed files (format, lint, types);
+- runs `apps/web/src/custom` unit tests;
+- builds `apps/web` and uploads the zip.
+
+A push also publishes, or replaces, the prerelease `stock-frontend-v<version>`, where `<version>` comes from the newest upstream nightly tag the branch contains.
+
+## Follow a new stock nightly
+
+`stock-frontend` takes new nightlies by **merge**, never by rebase, so it never needs a force-push.
+
+```sh
+git fetch upstream --tags
+git checkout stock-frontend && git pull
+git merge --no-edit v<new version>     # resolve conflicts keeping the layer's intent
+vp i
+vp run check $(git diff --name-only --diff-filter=d v<new version> HEAD -- apps/web packages)
+git push
+```
+
+The push publishes the build for that version. Desktops pick it up within the hour.
