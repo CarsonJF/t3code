@@ -49,10 +49,6 @@ function readAccess(): SidebarAccess | null {
   }
 }
 
-export function hasTotsSidebarAccess() {
-  return readAccess() !== null;
-}
-
 /** Saves the token the embedded Tots app sent, then reads the roster with it. */
 export function saveTotsSidebarAccess(token: string, roster: string) {
   localStorage.setItem(TOKEN_KEY, JSON.stringify({ token, roster }));
