@@ -70,6 +70,7 @@ export function TotsPage() {
             <T>Open in browser</T>
           </Button>
         </WorkspacePageHeader>
+        {/* oxlint-disable-next-line react/iframe-missing-sandbox -- Tots needs scripts and its own origin (storage, the postMessage origin check); being cross-origin isolates it. */}
         <iframe
           key={reloads}
           ref={frameRef}
@@ -77,7 +78,6 @@ export function TotsPage() {
           src={EMBED_URL}
           className="min-h-0 w-full flex-1 border-0 bg-background"
           allow="clipboard-read; clipboard-write; microphone; notifications"
-          sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads"
         />
       </div>
     </SidebarInset>
