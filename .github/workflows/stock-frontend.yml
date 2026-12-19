@@ -61,7 +61,8 @@ jobs:
           vp run check $(git diff --name-only --diff-filter=d "${{ steps.version.outputs.tag }}" HEAD -- apps/web packages | tr '\n' ' ')
 
       - name: Unit tests of the custom layer
-        run: vp test run apps/web/src/custom --project unit
+        working-directory: apps/web
+        run: vp test run src/custom --project unit
 
       - name: Build apps/web
         working-directory: apps/web
