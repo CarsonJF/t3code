@@ -38,7 +38,7 @@ Then do this once in the desktop: **View → Use Custom Frontend…**, paste the
 - runs `apps/web/src/custom` unit tests;
 - builds `apps/web` and uploads the zip.
 
-A push also publishes, or replaces, the prerelease `stock-frontend-v<version>`, where `<version>` comes from the newest upstream nightly tag the branch contains.
+A push also publishes, or replaces, the prerelease `stock-frontend-v<version>`, where `<version>` is the stock nightly tag named in `scripts/stock-frontend/BASE`.
 
 ## Follow a new stock nightly
 
@@ -48,6 +48,7 @@ A push also publishes, or replaces, the prerelease `stock-frontend-v<version>`, 
 git fetch upstream --tags
 git checkout stock-frontend && git pull
 git merge --no-edit v<new version>     # resolve conflicts keeping the layer's intent
+echo v<new version> > scripts/stock-frontend/BASE && git commit -am "chore: follow v<new version>"
 vp i
 vp run check $(git diff --name-only --diff-filter=d v<new version> HEAD -- apps/web packages)
 git push

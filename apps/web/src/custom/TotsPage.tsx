@@ -77,6 +77,7 @@ export function TotsPage() {
           src={EMBED_URL}
           className="min-h-0 w-full flex-1 border-0 bg-background"
           allow="clipboard-read; clipboard-write; microphone; notifications"
+          sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads"
         />
       </div>
     </SidebarInset>

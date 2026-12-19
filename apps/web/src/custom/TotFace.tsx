@@ -17,7 +17,7 @@ export function TotFace(props: { readonly threadId: string; readonly environment
   ) : (
     <span
       aria-hidden
-      className="flex size-4 shrink-0 items-center justify-center rounded-full font-semibold text-[9px] text-white"
+      className="flex size-4 shrink-0 items-center justify-center rounded-full font-semibold text-4xs text-white"
       style={{ backgroundColor: tot.entry.accent ?? "var(--color-muted-foreground)" }}
       data-tot-face={tot.entry.id}
     >

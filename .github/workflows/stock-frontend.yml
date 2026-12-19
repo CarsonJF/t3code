@@ -45,12 +45,14 @@ jobs:
       - name: Install dependencies
         run: vp install
 
-      # The desktop version this build matches: the newest upstream nightly tag it contains.
+      # The desktop version this build matches: the stock nightly tag in scripts/stock-frontend/BASE.
+      # Upstream tags are not in this fork, so fetch that one to diff against.
       - name: Read the base version
         id: version
         run: |
-          tag="$(git tag --merged HEAD --list 'v*-nightly.*' --sort=-creatordate | grep -v -- '-custom' | head -n 1)"
-          test -n "$tag"
+          tag="$(tr -d '[:space:]' < scripts/stock-frontend/BASE)"
+          git fetch --no-tags https://github.com/pingdotgg/t3code.git "refs/tags/$tag:refs/tags/$tag"
+          git merge-base --is-ancestor "$tag" HEAD
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           echo "version=${tag#v}" >> "$GITHUB_OUTPUT"
 
