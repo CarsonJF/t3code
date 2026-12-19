@@ -1,0 +1,140 @@
+# Follows each new stock nightly into `stock-frontend` by merge (scripts/stock-frontend/README.md).
+# Merges the newest upstream nightly tag, points BASE at it, checks the layer, and pushes
+# without force; the push leads to stock-frontend.yml publishing `stock-frontend-v<version>`.
+# A conflict, a failed check or a rejected push opens an issue instead.
+name: Stock frontend follow
+
+on:
+  # GitHub runs schedules only from the default branch, so this one fires only once this file is
+  # also on `custom`. Until then, start it with workflow_dispatch (ref: stock-frontend).
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stock-frontend-follow
+  cancel-in-progress: false
+
+jobs:
+  follow:
+    name: Follow the newest stock nightly
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: write
+      issues: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      UPSTREAM: https://github.com/pingdotgg/t3code.git
+      # A job-token push cannot change .github/workflows (upstream nightlies often do) and starts
+      # no workflow. A fine-grained token with Contents and Workflows write lifts both limits.
+      HAS_FOLLOW_TOKEN: ${{ secrets.STOCK_FRONTEND_FOLLOW_TOKEN != '' }}
+    steps:
+      - name: Checkout stock-frontend
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: stock-frontend
+          fetch-depth: 0
+          token: ${{ secrets.STOCK_FRONTEND_FOLLOW_TOKEN || github.token }}
+
+      - name: Find a newer stock nightly
+        id: tag
+        run: |
+          base="$(tr -d '[:space:]' < scripts/stock-frontend/BASE)"
+          newest="$(git ls-remote --tags --refs "$UPSTREAM" 'v*-nightly.*' \
+            | sed 's#.*refs/tags/##' \
+            | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+-nightly\.[0-9]+\.[0-9]+$' \
+            | sort -V | tail -n 1)"
+          if [ -z "$newest" ] || [ "$newest" = "$base" ] \
+            || [ "$(printf '%s\n%s\n' "$base" "$newest" | sort -V | tail -n 1)" != "$newest" ]; then
+            echo "stock-frontend is on $base; the newest stock nightly is ${newest:-unknown}. Nothing to do."
+            exit 0
+          fi
+          echo "Following $base -> $newest"
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+          echo "tag=$newest" >> "$GITHUB_OUTPUT"
+
+      - name: Merge it
+        if: steps.tag.outputs.tag != ''
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git fetch --no-tags "$UPSTREAM" "refs/tags/$TAG:refs/tags/$TAG"
+          if ! git merge --no-edit --no-commit "$TAG"; then
+            git diff --name-only --diff-filter=U > "$RUNNER_TEMP/conflicts"
+            git merge --abort
+            exit 1
+          fi
+          echo "$TAG" > scripts/stock-frontend/BASE
+          git add scripts/stock-frontend/BASE
+          git commit -q -m "chore: follow $TAG"
+
+      - name: Setup Vite+
+        if: steps.tag.outputs.tag != ''
+        uses: voidzero-dev/setup-vp@250f29ce396baf5e8f24498e17c0dfdebabc26eb # v1.15.0
+        with:
+          node-version-file: package.json
+          cache: true
+          run-install: false
+
+      - name: Install dependencies
+        if: steps.tag.outputs.tag != ''
+        run: vp install
+
+      - name: Format, lint and type check the custom layer
+        if: steps.tag.outputs.tag != ''
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          vp run check $(git diff --name-only --diff-filter=d "$TAG" HEAD -- apps/web packages | tr '\n' ' ')
+
+      - name: Unit tests of the custom layer
+        if: steps.tag.outputs.tag != ''
+        working-directory: apps/web
+        run: vp test run src/custom --project unit
+
+      - name: Build apps/web
+        if: steps.tag.outputs.tag != ''
+        working-directory: apps/web
+        run: vp build
+
+      - name: Push
+        if: steps.tag.outputs.tag != ''
+        run: git push origin HEAD:refs/heads/stock-frontend
+
+      # A push with the follow token starts stock-frontend.yml by itself. A job-token push
+      # does not, but a job token may dispatch a workflow, and that run publishes too.
+      - name: Publish
+        if: steps.tag.outputs.tag != '' && env.HAS_FOLLOW_TOKEN != 'true'
+        run: gh workflow run stock-frontend.yml --repo "$GITHUB_REPOSITORY" --ref stock-frontend
+
+      - name: Open an issue
+        if: failure() && steps.tag.outputs.tag != ''
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+          BASE: ${{ steps.tag.outputs.base }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="stock-frontend could not follow $TAG"
+          if [ -n "$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$title\" in:title" --json number --jq '.[].number')" ]; then
+            echo "An open issue already reports $TAG."
+            exit 0
+          fi
+          {
+            echo "The scheduled follow of \`stock-frontend\` from \`$BASE\` to \`$TAG\` stopped, and nothing was pushed. Run: $RUN_URL"
+            echo
+            if [ -s "$RUNNER_TEMP/conflicts" ]; then
+              echo "The merge conflicted in:"
+              echo
+              sed 's/^/- `/; s/$/`/' "$RUNNER_TEMP/conflicts"
+              echo
+            fi
+            echo "Follow it by hand as in \`scripts/stock-frontend/README.md\` (merge, never force-push). If the push was refused because the nightly changes \`.github/workflows\`, push by hand or add the \`STOCK_FRONTEND_FOLLOW_TOKEN\` secret."
+          } > "$RUNNER_TEMP/issue.md"
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file "$RUNNER_TEMP/issue.md"

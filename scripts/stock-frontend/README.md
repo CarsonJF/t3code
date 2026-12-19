@@ -44,6 +44,13 @@ A push also publishes, or replaces, the prerelease `stock-frontend-v<version>`, 
 
 `stock-frontend` takes new nightlies by **merge**, never by rebase, so it never needs a force-push.
 
+`.github/workflows/stock-frontend-follow.yml` does this on its own. It merges the newest stock nightly, updates `BASE`, runs the same checks and the build, then pushes, and the build for that version is published. On a conflict, a failed check or a refused push it opens an issue `stock-frontend could not follow v<version>` and pushes nothing.
+
+- **Schedule:** GitHub runs schedules only from the default branch (`custom`). Until the workflow is also there, start it from **Actions → Stock frontend follow → Run workflow** on `stock-frontend`.
+- **Workflow changes:** with only the job token, GitHub refuses a push that changes `.github/workflows`, and many nightlies do. Add a fine-grained token with **Contents** and **Workflows** write on this repository as the secret `STOCK_FRONTEND_FOLLOW_TOKEN`. Without it, those nightlies need the manual steps below.
+
+By hand:
+
 ```sh
 git fetch upstream --tags
 git checkout stock-frontend && git pull
