@@ -1,4 +1,6 @@
 import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { SidebarCustomTop } from "../custom/SidebarCustomTop";
+import { liveFirstWithinGroups } from "../custom/groupOrder";
 import { type M, msg, T, useGT, useMessages, plural, part } from "gt-react";
 import { useSearchQueryHistoryStore } from "../searchQueryHistoryStore";
 import { attachSidebarTree } from "../lib/sidebarTree";
@@ -590,7 +592,7 @@ function useSidebarThreads(input: {
       ? settledTail.count
       : THREAD_LIST_SETTLED_INITIAL_COUNT;
 
-  const partition = partitionSidebarThreads({
+  const sidebarPartition = partitionSidebarThreads({
     threads,
     scopedProjectKeys,
     delegatedUnderParent,
@@ -601,6 +603,11 @@ function useSidebarThreads(input: {
     sortActiveBySend: folderGroups !== null,
     clockKey: `${snoozeWakeClock}:${inboxReturnsVersion}`,
   });
+  const partition = {
+    ...sidebarPartition,
+    pinnedThreads: liveFirstWithinGroups(sidebarPartition.pinnedThreads),
+    activeThreads: liveFirstWithinGroups(sidebarPartition.activeThreads),
+  };
 
   const { pinnedThreads, activeThreads, workingThreads, snoozedThreads, settledThreads } =
     partition;
@@ -3798,6 +3805,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
         }
       >
         <SidebarGroup className="flex-1" role="presentation">
+          {showThreadList ? <SidebarCustomTop /> : null}
           {showRecentSearches ? (
             <>
               <ul

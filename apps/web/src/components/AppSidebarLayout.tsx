@@ -1,4 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
+import { StatusBar } from "../custom/StatusBar";
 import { useGT } from "gt-react";
 import * as Schema from "effect/Schema";
 import {
@@ -510,7 +511,10 @@ export function AppSidebarLayout({
             </Sidebar>
           </>
         ) : null}
-        {children}
+        <div data-status-bar-host="" className="flex min-h-0 min-w-0 flex-1 flex-col">
+          <div className="relative flex min-h-0 min-w-0 flex-1">{children}</div>
+          <StatusBar />
+        </div>
         <BackgroundThreadAnnouncer />
         <RecentThreadSwitcher />
         <SidebarControl showSidebar={showSidebar} />

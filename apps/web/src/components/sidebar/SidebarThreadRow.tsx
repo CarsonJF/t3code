@@ -1,4 +1,5 @@
 import { formatModelSlugName } from "@t3tools/shared/model";
+import { TotFace } from "../../custom/TotFace";
 import { useSharedThreadPullRequestBadge } from "~/state/pullRequests";
 import { useAtomMount, useAtomValue } from "@effect/atom-react";
 import { asLaunchingThread } from "@t3tools/client-runtime/state/thread-inbox";
@@ -1729,6 +1730,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
       case "title":
         return (
           <>
+            <TotFace threadId={thread.id} environmentId={thread.environmentId} />
             {title}
             {isRegeneratingTitle ? (
               <span role="status" className="sr-only">
@@ -2001,6 +2003,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
             )}
             {outline ? projectFavicon : null}
             {draftIndicator}
+            <TotFace threadId={thread.id} environmentId={thread.environmentId} />
             {title}
             {outline ? (
               // The title keeps most of the line: a long machine name truncates first.

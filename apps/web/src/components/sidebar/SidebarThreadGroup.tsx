@@ -43,7 +43,7 @@ import {
 import { cn } from "~/lib/utils";
 import { textDirection } from "~/textDirection";
 import { ThreadGroupIcon } from "../ProjectFavicon";
-import { projectIconTintClassName } from "../../projectIconColors";
+import { projectIconColorClassName, projectIconTintClassName } from "../../projectIconColors";
 import {
   animateSidebarLayoutChanges,
   resolveThreadLastVisitedAt,
@@ -410,7 +410,10 @@ export function SidebarThreadGroup(props: {
                   setCutOffName(name.scrollWidth > name.clientWidth ? group.name : null),
                 );
               }}
-              className="min-w-0 flex-1 truncate"
+              className={cn(
+                "min-w-0 flex-1 truncate",
+                props.tint && projectIconColorClassName(props.tint),
+              )}
               dir={textDirection(group.name)}
             />
           }
