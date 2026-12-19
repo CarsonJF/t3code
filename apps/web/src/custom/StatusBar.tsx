@@ -115,11 +115,12 @@ export function StatusBar() {
         })`${{ count: workingHere }} working`}
       </span>
       <SharedTooltipTrigger
-        label={gt`New thread`}
+        label={gt`Start a thread`}
         render={
           <button
             type="button"
-            aria-label={gt`New thread`}
+            // Not "New thread": that name belongs to the sidebar header button.
+            aria-label={gt`Start a thread`}
             onClick={startThread}
             className="flex size-4 cursor-pointer items-center justify-center rounded hover:bg-accent hover:text-foreground"
           >
