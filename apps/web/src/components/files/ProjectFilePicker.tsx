@@ -154,7 +154,15 @@ function OpenProjectFilePicker(props: ProjectFilePickerProps & { target: ActiveP
       aria-label={gt`File picker`}
       autoHighlight="always"
       escapeLabel={gt({ context: "button, leaves the file picker" })`Back`}
-      footerActionLabel={props.pickLabel ?? gt`Open file`}
+      footerActionLabel={isSearchingKeptRows ? undefined : (props.pickLabel ?? gt`Open file`)}
+      footerTrailing={
+        isSearchingKeptRows ? (
+          <span className="flex items-center gap-1.5 text-xs">
+            <Spinner size="xs" tone="muted" />
+            {getPendingMessage(query, messages)}
+          </span>
+        ) : null
+      }
       inputProps={{ placeholder: gt`Search files…` }}
       mode="none"
       items={items.map((item) => item.value)}

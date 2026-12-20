@@ -3187,6 +3187,7 @@
     ]
   ],
   "5906e2d9c2a37c35": ["« ", ["name"], " » dépasse la limite de ", ["size"], " par pièce jointe."],
+  "b4761d662bed1fc9": "Impossible de créer un fork depuis la dernière réponse.",
   "7a852a806bf97a90": "Impossible de joindre cet environnement via T3 Connect avec ce compte.",
   "2cab5cc58b8bf952": "Les versions des outils d’appareil n’ont pas été vérifiées.",
   "faf9a54c3da0cfa0": "Hub d’appareils",
@@ -5960,6 +5961,7 @@
   "68a6002c522ab033": ["Lecture d’un fichier +", ["count"], " autres"],
   "27b24e3e8eaada60": ["Lecture de ", ["path"], " +", ["count"], " autres"],
   "1eda8f0046341481": ["Lecture de ", ["path"]],
+  "9934be8a15d616f3": [["amount"], " (partiel)"],
   "730cbd27813906fc": [
     [
       "count",
@@ -8001,6 +8003,7 @@
   "58be89b53188dea6": "Cela efface définitivement l’historique de conversation de ce fil.",
   "2713f967f437f01d": "Échec de la suppression du fil",
   "2a75a0477e58f02c": ["Projets : ", ["projects"]],
+  "055d31a92a3431ab": [["projects"], " · ", ["environments"]],
   "985e9f1dac7c604e": "Rechercher des projets",
   "c5411f9b4e5753a8": "Rechercher des projets...",
   "a39800db88f2d5c6": ["Paramètres du projet ", ["project"]],
@@ -11853,6 +11856,7 @@
       }
     }
   ],
+  "08e4f118ba567126": "En attente d’une nouvelle tentative",
   "46119b67f9a0235a": ["Reprise ", ["time"]],
   "d476966d0432c477": ["Réinitialisé ", ["time"]],
   "48ccf4190b671dc7": ["Réinitialisation ", ["time"]],
@@ -14562,6 +14566,7 @@
       }
     ]
   ],
+  "ddadb39f4b251309": [["count"], "+ fichiers"],
   "f192df1431dc553d": ["vus dans ", ["app"]],
   "b220feac2662ad6e": "vus",
   "5ed25b84783d8069": "Ces coches sont conservées ici, pas sur l’hôte",
@@ -24727,5 +24732,7 @@
   "db7510b9fd01d062": "Remplacements",
   "4b0d04596075e4c8": "Chaque dépôt utilise le compte par défaut. Ajoutez un remplacement pour utiliser un autre identifiant pour un propriétaire ou un dépôt.",
   "1c62629150f90c20": "Tous les dépôts de ce propriétaire",
-  "d474542c17ada902": "Ajouter un remplacement"
+  "d474542c17ada902": "Ajouter un remplacement",
+  "8077d6efcae6cf94": "Chargement des tickets",
+  "cd87cdd348f8dc82": "Impossible de charger les tickets"
 }

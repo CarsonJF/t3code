@@ -1583,16 +1583,18 @@ const make = Effect.gen(function* () {
       // The thread-wide check would count the runs left out above, so check the kept runs from
       // the result on, as that check does.
       const resultRun = progress.resultRun;
-      const pending =
-        dropped.size === 0
-          ? yield* orchestrator
-              .delegatedTaskResultPending(input.threadId)
-              .pipe(Effect.mapError(loadError))
-          : (yield* Effect.forEach(
-              records.runs.filter((run) => run.id === resultRun.id || runRanAfter(run, resultRun)),
-              orchestrator.restartContinuationPending,
-            )).includes(true);
-      return { resultRun: pending ? undefined : resultRun, runs: records.runs };
+      if (dropped.size === 0) {
+        const pending = yield* orchestrator
+          .delegatedTaskResultPending(input.threadId, undefined, watchContinuation)
+          .pipe(Effect.mapError(loadError));
+        return { resultRun: pending ? undefined : resultRun, runs: records.runs };
+      }
+      const pending = yield* Effect.findFirst(
+        records.runs.filter((run) => run.id === resultRun.id || runRanAfter(run, resultRun)),
+        orchestrator.restartContinuationPending,
+      );
+      if (Option.isSome(pending)) watchContinuation(pending.value);
+      return { resultRun: Option.isSome(pending) ? undefined : resultRun, runs: records.runs };
     });
     const blockingQuestions = Effect.fnUntraced(function* (
       runs: ReadonlyArray<OrchestrationV2Run>,

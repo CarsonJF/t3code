@@ -292,6 +292,7 @@ export function createThreadEnvironmentAtoms<R, E>(
     setInteractionMode: threadCommand("set-interaction-mode", setThreadInteractionMode),
     setToolOverrides: threadCommand("set-tool-overrides", setThreadToolOverrides),
     setChecklist: threadCommand("set-checklist", setThreadChecklist),
+    confirmSideChatTurn: threadCommand("confirm-side-chat-turn", confirmSideChatTurn),
     startTurn: threadCommand("start-turn", startThreadTurn),
     interruptTurn: threadCommand("interrupt-turn", interruptTurn),
     respondToApproval: threadCommand("respond-to-approval", respondToThreadApproval),

@@ -3808,6 +3808,7 @@
     ]
   ],
   "5906e2d9c2a37c35": ["'", ["name"], "' przekracza limit załącznika ", ["size"], "."],
+  "b4761d662bed1fc9": "Nie można utworzyć forka z ostatniej odpowiedzi.",
   "7a852a806bf97a90": "Nie udało się dotrzeć do tego środowiska przez T3 Connect z tego konta.",
   "2cab5cc58b8bf952": "Wersje narzędzi urządzenia nie zostały sprawdzone.",
   "faf9a54c3da0cfa0": "Hub urządzeń",
@@ -6641,6 +6642,7 @@
   "68a6002c522ab033": ["Odczytano plik +", ["count"], " więcej"],
   "27b24e3e8eaada60": ["Odczytano ", ["path"], " +", ["count"], " więcej"],
   "1eda8f0046341481": ["Odczytano ", ["path"]],
+  "9934be8a15d616f3": [["amount"], " (częściowo)"],
   "730cbd27813906fc": [
     [
       "count",
@@ -8728,6 +8730,7 @@
   "58be89b53188dea6": "To trwale czyści historię konwersacji tego wątku.",
   "2713f967f437f01d": "Nie udało się usunąć wątku",
   "2a75a0477e58f02c": ["Projekty: ", ["projects"]],
+  "055d31a92a3431ab": [["projects"], " · ", ["environments"]],
   "985e9f1dac7c604e": "Szukaj projektów",
   "c5411f9b4e5753a8": "Szukaj projektów...",
   "a39800db88f2d5c6": ["Ustawienia projektu dla ", ["project"]],
@@ -12703,6 +12706,7 @@
       }
     }
   ],
+  "08e4f118ba567126": "Oczekiwanie na ponowną próbę",
   "46119b67f9a0235a": ["Wznawia się ", ["time"]],
   "d476966d0432c477": ["Reset ", ["time"]],
   "48ccf4190b671dc7": ["Reset o ", ["time"]],
@@ -15565,6 +15569,7 @@
       }
     ]
   ],
+  "ddadb39f4b251309": [["count"], "+ plików"],
   "f192df1431dc553d": ["przeglągnięto w ", ["app"]],
   "b220feac2662ad6e": "przeglągnięto",
   "5ed25b84783d8069": "Te znaczniki są przechowywane tutaj, a nie na hoście",
@@ -26315,5 +26320,7 @@
   "db7510b9fd01d062": "Nadpisania",
   "4b0d04596075e4c8": "Każde repozytorium używa konta domyślnego. Dodaj nadpisanie, aby użyć innego loginu dla właściciela lub repozytorium.",
   "1c62629150f90c20": "Wszystkie repozytoria tego właściciela",
-  "d474542c17ada902": "Dodaj nadpisanie"
+  "d474542c17ada902": "Dodaj nadpisanie",
+  "8077d6efcae6cf94": "Wczytywanie zgłoszeń",
+  "cd87cdd348f8dc82": "Nie udało się wczytać zgłoszeń"
 }

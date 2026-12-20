@@ -11,8 +11,14 @@ import * as TestConsole from "effect/testing/TestConsole";
 import { Command } from "effect/cli";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
+import { hostShellWord } from "../cli/invocation.ts";
+import { servicePreflightCommand, trialUnderLauncher } from "../cli/servicePreflight.ts";
 import { databaseMigrationHead } from "../persistence/databaseMigrationHead.ts";
-import { BUILD_MIGRATION_HEAD, migrationManifest } from "../persistence/Migrations.ts";
+import {
+  BUILD_MIGRATION_HEAD,
+  LATEST_DEADLINE_BREAKING_MIGRATION_ID,
+  migrationManifest,
+} from "../persistence/Migrations.ts";
 
 import * as ProcessRunner from "../processRunner.ts";
 import { runServicePreflight, runStagedServicePreflight } from "./servicePreflight.ts";

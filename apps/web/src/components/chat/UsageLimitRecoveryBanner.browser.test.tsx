@@ -12,6 +12,7 @@ function Actions(props: {
     runId: RunId.make("run-1"),
     errorCode: null,
     resetAt: null,
+    isRetry: false,
     stoppedAt: new Date(2026, 9, 20, 12, 0).toISOString(),
     settled: false,
     requestPending: false,

@@ -3192,6 +3192,7 @@
     ]
   ],
   "5906e2d9c2a37c35": ["„", ["name"], "“ überschreitet das Anhanglimit von ", ["size"], "."],
+  "b4761d662bed1fc9": "Ab der letzten Antwort kann kein Fork erstellt werden.",
   "7a852a806bf97a90": "Diese Umgebung war mit diesem Konto über T3 Connect nicht erreichbar.",
   "2cab5cc58b8bf952": "Die Versionen der Geräte-Tools wurden nicht geprüft.",
   "faf9a54c3da0cfa0": "Geräte-Hub",
@@ -5992,6 +5993,7 @@
   "68a6002c522ab033": ["Datei gelesen +", ["count"], " weitere"],
   "27b24e3e8eaada60": [["path"], " gelesen +", ["count"], " weitere"],
   "1eda8f0046341481": [["path"], " gelesen"],
+  "9934be8a15d616f3": [["amount"], " (teilweise)"],
   "730cbd27813906fc": [
     [
       "count",
@@ -8016,6 +8018,7 @@
   "58be89b53188dea6": "Dadurch wird der Gesprächsverlauf dieses Threads dauerhaft gelöscht.",
   "2713f967f437f01d": "Thread konnte nicht gelöscht werden",
   "2a75a0477e58f02c": ["Projekte: ", ["projects"]],
+  "055d31a92a3431ab": [["projects"], " · ", ["environments"]],
   "985e9f1dac7c604e": "Projekte durchsuchen",
   "c5411f9b4e5753a8": "Projekte durchsuchen...",
   "a39800db88f2d5c6": ["Projekteinstellungen für ", ["project"]],
@@ -11903,6 +11906,7 @@
       }
     }
   ],
+  "08e4f118ba567126": "Warten auf den nächsten Versuch",
   "46119b67f9a0235a": ["Wird ", ["time"], " fortgesetzt"],
   "d476966d0432c477": ["Wurde ", ["time"], " zurückgesetzt"],
   "48ccf4190b671dc7": ["Wird ", ["time"], " zurückgesetzt"],
@@ -14614,6 +14618,7 @@
       }
     ]
   ],
+  "ddadb39f4b251309": [["count"], "+ Dateien"],
   "f192df1431dc553d": ["in ", ["app"], " angesehen"],
   "b220feac2662ad6e": "angesehen",
   "5ed25b84783d8069": "Diese Häkchen werden hier gespeichert, nicht auf dem Host",
@@ -24677,5 +24682,7 @@
   "db7510b9fd01d062": "Überschreibungen",
   "4b0d04596075e4c8": "Jedes Repository verwendet das Standardkonto. Füge eine Überschreibung hinzu, um für einen Besitzer oder ein Repository eine andere Anmeldung zu verwenden.",
   "1c62629150f90c20": "Alle Repositorys dieses Besitzers",
-  "d474542c17ada902": "Überschreibung hinzufügen"
+  "d474542c17ada902": "Überschreibung hinzufügen",
+  "8077d6efcae6cf94": "Issues werden geladen",
+  "cd87cdd348f8dc82": "Issues konnten nicht geladen werden"
 }

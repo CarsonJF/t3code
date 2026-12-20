@@ -4,6 +4,11 @@ import { JAVASCRIPT_TRIM_WHITESPACE } from "../../orchestration-v2/deferredComma
 
 export default Effect.gen(function* () {
   const sql = yield* SqlClient.SqlClient;
+  // This fork renumbers upstream's migrations, so a replay can meet a database that already ran it.
+  const [existing] = yield* sql`
+    SELECT 1 FROM pragma_table_info('orchestration_v2_projection_runs') WHERE name = 'model_anchor'
+  `;
+  if (existing !== undefined) return;
 
   // A sequence of notifications can be thousands of turns long. Index the last visible
   // model change in execution order, even when a queued prompt ran out of ordinal order.

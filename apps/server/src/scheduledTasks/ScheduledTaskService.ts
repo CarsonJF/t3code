@@ -1129,6 +1129,7 @@ export const layer = Layer.effect(
           UPDATE scheduled_tasks
           SET last_run_status = 'failed',
               last_run_error = ${message},
+              thread_id = ${recoveredWebhookThread},
               next_run_at = ${next},
               enabled = CASE WHEN ${next} IS NULL
                 AND json_extract(schedule_json, '$.type') = 'once' THEN 0 ELSE enabled END,
@@ -1964,7 +1965,7 @@ export const layer = Layer.effect(
             : nextRunAfterRun(
                 { ...scheduleSource, lastRunAt: startedAtIso },
                 completedAt,
-                trigger === "scheduled" ? scheduleSource.nextRunAt : null,
+                keepIntervalSlot ? scheduleSource.nextRunAt : null,
               );
           const completed: ScheduledTask = {
             ...scheduleSource,
@@ -2049,13 +2050,17 @@ export const layer = Layer.effect(
         return { task: recorded, threadId, dispatchFailed: !runSucceeded };
       }).pipe(
         Effect.onError((cause) =>
-          releaseStuckRun(
-            task,
-            startedAtIso,
-            errorMessage(cause),
-            trigger === "scheduled",
-            webhook?.deliveryId,
-          ),
+          // Leave timed runs and persisted webhook windows running on shutdown so
+          // startup can recover their receipts and any missing first thread binding.
+          (trigger === "scheduled" || persistedWebhook) && Cause.hasInterruptsOnly(cause)
+            ? Effect.void
+            : releaseStuckRun(
+                task,
+                startedAtIso,
+                errorMessage(cause),
+                trigger === "scheduled",
+                webhook?.deliveryId,
+              ),
         ),
       );
 
@@ -2289,8 +2294,10 @@ export const layer = Layer.effect(
                           DateTime.toEpochMillis(startedAt.value)
                       ? scheduledNext
                       : Option.none();
+              // An edit during dispatch can move the interval slot into the future. Its receipt
+              // still determines cadence even though that slot cannot be retried.
               const accepted =
-                Option.isSome(retryAt) &&
+                (Option.isSome(retryAt) || hasIntervalSlot) &&
                 Option.isSome(startedAt) &&
                 (yield* sql<{ readonly command_id: string }>`
                   SELECT command_id FROM orchestration_command_receipts
@@ -2305,7 +2312,7 @@ export const layer = Layer.effect(
                   Effect.map((rows) => rows.map((row) => row.command_id)),
                   Effect.orElseSucceed(() => false as const),
                 ));
-              const retry = accepted !== false && accepted.length === 0;
+              const retry = Option.isSome(retryAt) && accepted !== false && accepted.length === 0;
               // A dispatched scheduled run keeps the cadence of its slot, as when it finishes.
               const keepCadence =
                 accepted !== false && accepted.some((id) => id.endsWith(":scheduled"));
@@ -2319,6 +2326,7 @@ export const layer = Layer.effect(
                 UPDATE scheduled_tasks
                 SET last_run_status = 'failed',
                     last_run_error = 'Run was interrupted by a server restart.',
+                    thread_id = ${recoveredWebhookThread},
                     next_run_at = ${nextRunAt},
                     enabled = CASE WHEN ${nextRunAt} IS NULL
                       AND json_extract(schedule_json, '$.type') = 'once' THEN 0 ELSE enabled END,
@@ -2475,16 +2483,74 @@ export const layer = Layer.effect(
       // Look up by the *resolved* id so idempotent creates (commandId replays)
       // keep their run history, and so real load failures propagate instead
       // of silently resetting an existing row.
-      const existingTask = yield* findTask(id);
+      const initial = yield* findTask(id, null);
       // A sweep runs only in its own thread, which the server keeps read-only.
-      const readOnly = input.readOnly ?? existingTask?.readOnly ?? false;
-      const sweepThreadId = lookAroundThreadId(id);
-      if (readOnly && input.threadId != null && input.threadId !== sweepThreadId) {
+      const readOnly = input.readOnly ?? initial?.readOnly ?? false;
+      if (readOnly && input.threadId != null && input.threadId !== lookAroundThreadId(id)) {
         return yield* taskError("A Look around sweep runs in its own read-only thread.", {
           taskId: id,
         });
       }
-      const threadMode = readOnly ? "fresh_session" : resolveThreadMode(input, existingTask);
+      // An unchanged destination is not validated (it may be archived). Inherit the
+      // binding at commit time so a concurrent unbind cannot restore the old thread.
+      const threadId =
+        readOnly || input.threadId === initial?.threadId ? null : (input.threadId ?? null);
+      // An unpinned bound run uses its thread's model, so a new binding stores that one rather
+      // than a selection it ignores; each run refreshes it after that. A pin keeps the input's.
+      const destinationModel =
+        threadId !== null && input.threadMode !== "new_thread"
+          ? (yield* requireDestinationThread(threadId, input.projectId, id)).modelSelection
+          : undefined;
+      const workspaceStrategy: ScheduledTask["workspaceStrategy"] = readOnly
+        ? { type: "root" }
+        : yield* resolveWorkspaceStrategy(input.projectId, input.workspaceStrategy);
+      const origin = yield* readWebhookOrigin;
+      const saved = yield* sql
+        .withTransaction(
+          saveTaskInTx(
+            id,
+            { ...input, threadId, workspaceStrategy, readOnly },
+            initial,
+            origin,
+            destinationModel,
+          ),
+        )
+        .pipe(
+          Effect.mapError((cause) =>
+            isScheduledTaskError(cause)
+              ? cause
+              : taskError("Could not save schedule task.", { taskId: id, cause }),
+          ),
+        );
+      yield* notifyChanged;
+      return { task: saved };
+    });
+
+    const saveTaskInTx = Effect.fnUntraced(function* (
+      id: ScheduledTaskId,
+      input: ScheduledTaskUpsertInput,
+      initial: ScheduledTask | null,
+      origin: WebhookOrigin,
+      destinationModel: ScheduledTask["modelSelection"] | undefined,
+    ) {
+      const now = yield* localNow;
+      const existingTask = yield* findTask(id, origin);
+      if (input.requireExisting === true && existingTask === null) {
+        return yield* taskError("Schedule task not found.", { taskId: id });
+      }
+      // Preserve a concurrent toggle or departure disable on an unrelated edit.
+      const enabled =
+        initial?.enabled === input.enabled && existingTask !== null
+          ? existingTask.enabled
+          : input.enabled;
+      if (enabled && input.schedule.type === "webhook" && webhookPolicyBlock !== undefined) {
+        return yield* taskError(webhookPolicyBlock, { taskId: id });
+      }
+      const readOnly = input.readOnly ?? existingTask?.readOnly ?? false;
+      const sweepThreadId = lookAroundThreadId(id);
+      const threadMode = readOnly
+        ? "fresh_session"
+        : resolveThreadMode(input, existingTask ?? initial);
       const keptThreadId = readOnly
         ? existingTask?.threadId === sweepThreadId
           ? sweepThreadId
@@ -2497,12 +2563,9 @@ export const layer = Layer.effect(
         existingTask.projectId !== input.projectId &&
         keptThreadId === existingTask.threadId;
       const threadId = threadMode === "new_thread" || movedOffThread ? null : keptThreadId;
-      // An unchanged destination is not rechecked, so a task on an archived thread stays editable.
-      // An unpinned bound run uses its thread's model, so a new binding stores that one rather
-      // than a selection it ignores; each run refreshes it after that. A pin keeps the input's.
       const boundModel =
         threadId !== null && threadId !== existingTask?.threadId
-          ? (yield* requireDestinationThread(threadId, input.projectId, id)).modelSelection
+          ? destinationModel
           : threadId !== null
             ? existingTask?.modelSelection
             : undefined;
@@ -2511,7 +2574,7 @@ export const layer = Layer.effect(
       // thread runs in that thread's mode, which the orchestrator checks instead. Checked before
       // the save consumes a webhook secret.
       const modeDenial =
-        input.enabled && threadId === null && !readOnly
+        enabled && threadId === null && !readOnly
           ? managedRuntimeModeDenial(managedPolicy.summary, input.runtimeMode)
           : undefined;
       if (modeDenial !== undefined) return yield* taskError(modeDenial, { taskId: id });
@@ -2637,15 +2700,6 @@ export const layer = Layer.effect(
       } else {
         webhook = { token: null, secret: null, secretChanged: true };
       }
-      const workspaceStrategy: ScheduledTask["workspaceStrategy"] = readOnly
-        ? { type: "root" }
-        : yield* resolveWorkspaceStrategy(input.projectId, input.workspaceStrategy);
-      const scheduleUnchanged =
-        existingTask !== null &&
-        existingTask.enabled === input.enabled &&
-        isSameSchedule(existingTask.schedule, schedule);
-      if (!scheduleUnchanged)
-        yield* requireFutureOnce({ enabled: input.enabled, schedule }, now, id);
       const gateScript =
         input.gateScript === undefined ? existingTask?.gateScript : input.gateScript;
       const createdByTotId = existingTask?.createdByTotId ?? input.createdByTotId;
@@ -2674,12 +2728,12 @@ export const layer = Layer.effect(
         threadMode,
         // Omitted keeps the stored mode, so clients and tools that predate it keep it on re-save.
         sendMode: input.sendMode ?? existingTask?.sendMode ?? "queue",
-        workspaceStrategy,
+        workspaceStrategy: input.workspaceStrategy,
         modelSelection: modelPinned ? input.modelSelection : (boundModel ?? input.modelSelection),
         ...(modelPinned ? { modelPinned: true } : {}),
         runtimeMode: input.runtimeMode,
         interactionMode: readOnly ? "default" : input.interactionMode,
-        createdBy: existingTask?.createdBy ?? input.createdBy ?? "user",
+        createdBy: existingTask?.createdBy ?? initial?.createdBy ?? input.createdBy ?? "user",
         creationSource: input.creationSource ?? "web",
         ...(createdByTotId === undefined ? {} : { createdByTotId }),
         createdAt: existingTask?.createdAt ?? iso(now),
@@ -3965,8 +4019,9 @@ export const layer = Layer.effect(
                     }),
                   );
                   yield* notifyChanged;
-                  if (recorded !== undefined) {
-                    yield* watchRunOutcome(taskId, recorded.last_run_at, threadId, messageId);
+                  const recordedTask = recorded === undefined ? null : yield* findTask(taskId);
+                  if (recorded !== undefined && recordedTask !== null) {
+                    yield* watchRunOutcome(recordedTask, recorded.last_run_at, threadId, messageId);
                   }
                   continue;
                 }

@@ -317,6 +317,7 @@ const layerTots = Layer.mergeAll(NeedsYou.layer, GroupChatService.layer).pipe(
 
 const layerAdvertisedTools = McpHttpServer.layerTools.pipe(
   Layer.provideMerge(McpHttpServer.layerInProcessMcpServer),
+  Layer.provide(PullRequestSyncReactor.layer),
   Layer.provide(layerTots),
 );
 

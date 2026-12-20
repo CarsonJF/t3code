@@ -413,6 +413,13 @@ export class ServerSettingsService extends Context.Service<
     /** The thread groups before each recent change, from the backup beside settings.json. */
     readonly readThreadGroupHistory: Effect.Effect<ThreadGroupHistory>;
 
+    /** Updates one project's overrides on the latest settings so no other change is lost. */
+    readonly updateProjectSettingsOverrides: (
+      projectId: ProjectId,
+      update: (current: ProjectSettingsOverrides | undefined) => ProjectSettingsOverrides,
+      patch?: ProjectSettingsOverrides,
+    ) => Effect.Effect<ServerSettings, ServerSettingsError>;
+
     readonly withSettingsSnapshot: <A, E, R>(
       use: (settings: ServerSettings) => Effect.Effect<A, E, R>,
     ) => Effect.Effect<A, E | ServerSettingsError, R>;
@@ -467,19 +474,19 @@ const makeTest = Effect.fn("serverSettings.makeTest")(function* (
     guard?: (current: ServerSettings) => boolean,
   ): Effect.Effect<ServerSettings, ServerSettingsError> =>
     writeSemaphore.withPermits(1)(
-      Ref.get(currentSettingsRef).pipe(
-        Effect.flatMap((current) =>
-          update(current).pipe(
-            Effect.flatMap(normalizeServerSettings),
-            Effect.tap((nextSettings) =>
-              recordThreadGroupChange(current.threadGroups, nextSettings.threadGroups),
-            ),
+      Effect.gen(function* () {
+        const current = yield* Ref.get(currentSettingsRef);
+        if (guard && !guard(current)) return resolveTextGenerationProvider(current);
+        return yield* update(current).pipe(
+          Effect.flatMap(normalizeServerSettings),
+          Effect.tap((nextSettings) =>
+            recordThreadGroupChange(current.threadGroups, nextSettings.threadGroups),
           ),
-        ),
-        Effect.tap((nextSettings) => Ref.set(currentSettingsRef, nextSettings)),
-        Effect.map(resolveTextGenerationProvider),
-        Effect.tap((resolved) => PubSub.publish(changesPubSub, resolved)),
-      ),
+          Effect.tap((nextSettings) => Ref.set(currentSettingsRef, nextSettings)),
+          Effect.map(resolveTextGenerationProvider),
+          Effect.tap((resolved) => PubSub.publish(changesPubSub, resolved)),
+        );
+      }),
     );
 
   return {
@@ -520,6 +527,10 @@ const makeTest = Effect.fn("serverSettings.makeTest")(function* (
         }),
       ),
     readThreadGroupHistory: Ref.get(threadGroupHistoryRef),
+    updateProjectSettingsOverrides: (projectId, update) =>
+      updateTestSettings((currentSettings) =>
+        Effect.succeed(applyProjectSettingsOverridesUpdate(currentSettings, projectId, update)),
+      ),
     withSettingsSnapshot: (use) =>
       writeSemaphore.withPermits(1)(getSettings.pipe(Effect.flatMap(use))),
     get streamChanges() {
@@ -1922,6 +1933,12 @@ const make = Effect.gen(function* () {
         Effect.succeed({ ...current, externalCompanions: update(current.externalCompanions) }),
       ),
     readThreadGroupHistory,
+    updateProjectSettingsOverrides: (projectId, update, patch) =>
+      updateAndPersistSettings(
+        patch === undefined ? {} : { projectSettingsOverrides: { [projectId]: patch } },
+        (current) =>
+          Effect.succeed(applyProjectSettingsOverridesUpdate(current, projectId, update)),
+      ),
     withSettingsSnapshot,
     get streamChanges() {
       return Stream.fromPubSub(changesPubSub);

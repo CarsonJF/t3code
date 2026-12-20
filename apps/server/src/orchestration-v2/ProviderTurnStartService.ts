@@ -975,7 +975,11 @@ export const layer: Layer.Layer<
         return;
       }
       const resolvePolicy = runtimePolicy
-        .resolve({ thread: projection.thread, modelSelection: run.modelSelection })
+        .resolve({
+          thread: projection.thread,
+          modelSelection: run.modelSelection,
+          ...(run.restriction === undefined ? {} : { restriction: run.restriction }),
+        })
         .pipe(Effect.result);
       // A project can gain folders while queued. Check the actual grants before any startup
       // writes and use that same policy so a removed folder stays revoked.
@@ -1491,13 +1495,7 @@ export const layer: Layer.Layer<
       });
       const { isCurrentAttemptInStatus } = runControls;
 
-      const resolvedPolicy = yield* runtimePolicy
-        .resolve({
-          thread: projection.thread,
-          modelSelection: run.modelSelection,
-          ...(run.restriction === undefined ? {} : { restriction: run.restriction }),
-        })
-        .pipe(Effect.result);
+      const resolvedPolicy = sharedPolicy ?? (yield* resolvePolicy);
       if (resolvedPolicy._tag === "Failure") {
         const error = resolvedPolicy.failure;
         if (error._tag === "RuntimePolicyResolveError") return yield* error;

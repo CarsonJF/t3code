@@ -28,7 +28,16 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { msg, useGT, useMessages, type Msg } from "gt-react";
-import { Fragment, memo, useEffect, useLayoutEffect, useRef, useState } from "react";
+import {
+  Fragment,
+  memo,
+  useEffect,
+  useEffectEvent,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type RefObject,
+} from "react";
 
 import { type ComposerSlashCommand, type ComposerTriggerKind } from "../../composer-logic";
 import { observeResize } from "~/lib/observeResize";

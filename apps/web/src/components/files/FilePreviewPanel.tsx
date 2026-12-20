@@ -71,6 +71,7 @@ import {
   useState,
   type ComponentProps,
   type KeyboardEvent as ReactKeyboardEvent,
+  type ReactNode,
   type RefObject,
 } from "react";
 
@@ -2179,8 +2180,13 @@ function FilePreviewPanelContent({
           ref={mediaSurfaceRef}
           onKeyDown={handleMediaStepKeydown}
           className={cn(
-            "relative min-w-0 flex-1 flex-col overflow-hidden",
-            previewPath ? "flex" : "hidden",
+            "min-w-0 flex-1 flex-col overflow-hidden",
+            previewPath
+              ? "relative flex"
+              : keptDocuments.length > 0
+                ? // Kept documents need a laid-out box while the explorer has the panel.
+                  "pointer-events-none invisible absolute inset-0 flex"
+                : "hidden",
           )}
         >
           {keptDocuments.map((path) => {

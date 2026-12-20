@@ -293,7 +293,10 @@ const clientLaunchHarness = (input: {
             }
           : undefined,
       issuedAt: 0,
-      capabilities: new Set(["orchestration" as const]),
+      capabilities: new Set([
+        "orchestration" as const,
+        ...(input.pullRequests ? ["pull-requests" as const] : []),
+      ]),
       ...input.invocation,
     }),
     TotTestkit.totsLayer(input.tots?.list ?? [], input.tots?.watches),

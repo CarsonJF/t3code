@@ -65,6 +65,7 @@ const initialState: UiState = {
   projectExpandedById: {},
   projectOrder: [],
   sidebarProjectScopeKeys: [],
+  sidebarExcludedEnvironmentIds: [],
   totOrder: [],
   threadLastVisitedAtById: {},
   defaultAdvertisedEndpointKey: null,

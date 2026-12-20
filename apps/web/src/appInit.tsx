@@ -67,7 +67,11 @@ import { startWorkspaceFocus } from "./lib/workspaceFocus";
 import { startI18n, whenLocaleReady } from "./i18n/runtime";
 import { guardDomAgainstPageTranslation } from "./lib/pageTranslationGuard";
 import { registerOpenFavoriteEditorCommand } from "./components/chat/OpenInPickerShortcut";
-import { environmentThreadShells, threadEnvironment } from "./state/threads";
+import {
+  environmentThreadShells,
+  installIdleThreadPages,
+  threadEnvironment,
+} from "./state/threads";
 import { startThreadGroupsMigration } from "./threadGroupsStore";
 import { startTouchBarSync } from "./touchBar/touchBarSync";
 import { resolveActiveThreadRouteRef, resolveThreadRouteTarget } from "./threadRoutes";

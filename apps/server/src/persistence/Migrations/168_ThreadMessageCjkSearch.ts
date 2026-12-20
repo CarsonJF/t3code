@@ -14,6 +14,12 @@ import {
  */
 export default Effect.gen(function* () {
   const sql = yield* SqlClient.SqlClient;
+  // This fork renumbers upstream's migrations, so a replay can meet a database that already ran it.
+  const [existing] = yield* sql`
+    SELECT 1 FROM pragma_table_info('orchestration_v2_projection_messages')
+    WHERE name = 'cjk_bigrams'
+  `;
+  if (existing !== undefined) return;
   yield* sql`ALTER TABLE orchestration_v2_projection_messages ADD COLUMN cjk_bigrams TEXT`;
 
   // As in migration 69: only SQLITE_ERROR means FTS5 lacks these options, and search then scans.
