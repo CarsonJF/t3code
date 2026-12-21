@@ -13,8 +13,8 @@ servers to the custom release too.
 - `main`: pure mirror of `pingdotgg/t3code` main. Never commit to it; the pipeline force-updates it.
 - `custom` (default branch): the upstream nightly tag plus our commits. Our commits are
   everything on `custom` that is not on upstream main. CI files live only in new files
-  (`.github/workflows/custom-nightly.yml`, `custom-pr-checks.yml`, this file), so rebases
-  never conflict on them.
+  (`.github/workflows/custom-nightly.yml`, `custom-pr-checks.yml`,
+  `stock-frontend-follow.yml`, this file), so rebases never conflict on them.
 
 ## Pull request checks
 
@@ -96,8 +96,17 @@ with no failed build closes it. A conflicted rebase is aborted, so `custom` is n
 half-rebased. Pushes use the `CUSTOM_NIGHTLY_DEPLOY_KEY` secret (a write deploy key), because
 `GITHUB_TOKEN` cannot push commits that touch workflow files.
 
-The job also re-disables every workflow on the fork except these two custom ones, so
-inherited upstream workflows never run here.
+The job also re-disables every workflow on the fork except the custom ones
+(`custom-nightly.yml`, `custom-pr-checks.yml`, `stock-frontend.yml` and
+`stock-frontend-follow.yml`), so inherited upstream workflows never run here.
+
+## Stock frontend
+
+The `stock-frontend` branch is a separate line: a stock nightly plus a small web layer, taken
+forward by merge (`scripts/stock-frontend/README.md` on that branch). Its workflows live there.
+`custom` carries only `.github/workflows/stock-frontend-follow.yml`, an hourly trigger that
+starts the workflow of the same name on `stock-frontend`, because GitHub runs schedules only
+from the default branch.
 
 ## Pause / resume
 
