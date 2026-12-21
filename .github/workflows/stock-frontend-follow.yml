@@ -1,0 +1,25 @@
+# Hourly trigger for the `stock-frontend` branch. GitHub runs schedules only from the default
+# branch, so this file only starts the real workflow: the one with this name on `stock-frontend`.
+# Both paths must stay equal; a dispatch by name needs the file on the default branch too.
+name: Stock frontend follow
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  start:
+    name: Start it on stock-frontend
+    if: github.repository != 'pingdotgg/t3code'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Start the follow workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run stock-frontend-follow.yml --repo "$GITHUB_REPOSITORY" --ref stock-frontend

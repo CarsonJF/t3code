@@ -1,8 +1,8 @@
 # Fork-only pipeline: rebase `custom` onto the newest upstream nightly and ship
 # Windows x64, macOS (arm64 + x64) and Android builds of it, and ship again on
 # every merge to `custom` as <upstream version>.<N>. See CUSTOM.md.
-# Upstream's release workflows are disabled on this fork; this file and
-# custom-pr-checks.yml must stay the only active workflows.
+# Upstream's workflows are disabled on this fork; only this file, custom-pr-checks.yml and
+# the two stock-frontend workflows (see CUSTOM.md) stay active.
 name: Custom nightly
 
 on:
@@ -171,7 +171,7 @@ jobs:
         run: |
           set -euo pipefail
           gh workflow list -R "$GITHUB_REPOSITORY" --all --json path,state \
-            -q '.[] | select(.state == "active" and (.path | IN(".github/workflows/custom-nightly.yml", ".github/workflows/custom-pr-checks.yml") | not)) | .path' \
+            -q '.[] | select(.state == "active" and (.path | IN(".github/workflows/custom-nightly.yml", ".github/workflows/custom-pr-checks.yml", ".github/workflows/stock-frontend.yml", ".github/workflows/stock-frontend-follow.yml") | not)) | .path' \
             | while read -r path; do
                 echo "Disabling $path"
                 gh workflow disable "$(basename "$path")" -R "$GITHUB_REPOSITORY"
